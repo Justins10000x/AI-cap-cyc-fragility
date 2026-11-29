@@ -1,0 +1,10 @@
+item,period,value,unit,given_on,source,grade
+revenue_q,2026-10-26,115.8,USD bn,2026-11-17,"Nvidia Q3 FY27 results release (SEC 8-K); 10-Q delayed",filed_8k
+revenue_guide_q_low,2027-01-31,127.4,USD bn,2026-11-17,"Q4 FY27 outlook, as reported by tikr.com (Nov 18, 2026)",reported_secondary
+revenue_guide_q_high,2027-01-31,132.6,USD bn,2026-11-17,"Q4 FY27 outlook, as reported by tikr.com (Nov 18, 2026)",reported_secondary
+fy2028_growth_guide,FY2028,0.75,share,2026-11-17,"CFO Colette Kress on the Q3 FY27 call: 'approximately 75% year-over-year, up from 70%', via tikr.com",reported_secondary
+fy2028_consensus_revenue_pre_raise,FY2028,709,USD bn,2026-11-18,"analyst consensus before the raise, via tikr.com",reported_secondary
+supply_commitments_rest_fy2027,2026-07-26,92,USD bn,2026-08-26,"Nvidia 10-Q, Note 10 commitments table (remainder of FY2027)",filed_10q_text
+supply_commitments_fy2028,2026-07-26,87,USD bn,2026-08-26,"Nvidia 10-Q, Note 10 commitments table",filed_10q_text
+supply_commitments_fy2029,2026-07-26,88,USD bn,2026-08-26,"Nvidia 10-Q, Note 10 commitments table",filed_10q_text
+total_commitments_all_types,2026-07-26,366,USD bn,2026-08-26,"Nvidia 10-Q, Note 10 (supply, cloud, leases not commenced, equity, capex)",filed_10q_text

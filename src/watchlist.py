@@ -44,6 +44,14 @@ E1_BREADTH = 2                # E1b: this many of the five in the squeeze in the
 V12_ON = "2026-11-24"
 E2_FLOOR = 0.12
 
+# ---- v1.3, added 30 November 2026 (after seller_quality.py; before Nvidia's October-quarter
+# 10-Q, due ~4 Dec 2026). The Cisco-2001 check on the seller side. Earlier lights unchanged.
+V13_ON = "2026-11-30"
+S1_INVENTORY_DAYS = 150.0     # inventory / quarterly cost of revenue x 91 (2022 downturn: 147 then 212)
+S2_CASH_CONVERSION = 0.70     # 4q operating cash flow / 4q net income ex after-tax investment gains
+#     S3: supply and capacity commitments (10-Q/10-K text) lower than the previous quarter-end
+S4_PROVISIONS = 0.06          # inventory and purchase-commitment provisions / quarterly revenue
+
 
 def load_csv(path):
     return pd.DataFrame(list(csv.DictReader(open(path))))
@@ -177,8 +185,16 @@ def marginal_return(c: pd.DataFrame) -> dict:
                 next_quarter=str(q + 1), next_bar=bar, op_income_4q=float(cur.op_income_4q))
 
 
+def seller_panel() -> pd.DataFrame | None:
+    """Nvidia's earnings-quality panel from seller_quality.py (needs data/)."""
+    if not os.path.exists(os.path.join(DATA, "nvda_companyfacts.json")):
+        return None
+    import seller_quality as sq
+    return sq.nvda_panel()
+
+
 def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
-             ret: pd.DataFrame | None = None) -> pd.DataFrame:
+             ret: pd.DataFrame | None = None, seller: pd.DataFrame | None = None) -> pd.DataFrame:
     out = []
     def row(code, name, reading, threshold, tripped, note=""):
         # bool() matters: numpy's True is not Python's True, so "is True" would hide real trips
@@ -269,6 +285,26 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
                      f"(now ${m['op_income_4q']/1e9:.0f}B), if capital grows as in {m['quarter']}")
         row("E2", "five hyperscalers: pre-tax return on last year's new capital",
             f"{m['value']:.1%} ({m['quarter']})", f"< {E2_FLOOR:.0%}", m["tripped"], note)
+
+    # v1.3 (30 Nov 2026): seller-side earnings quality (Nvidia)
+    def latest(col):
+        if seller is None or col not in seller or seller[col].dropna().empty:
+            return None, None
+        x = seller[col].dropna()
+        return float(x.iloc[-1]), str(x.index[-1].date())
+    v, d = latest("inventory_days")
+    row("S1", "Nvidia inventory days", "n/a" if v is None else f"{v:.0f} days ({d})", f"> {S1_INVENTORY_DAYS:.0f}",
+        None if v is None else v > S1_INVENTORY_DAYS, "v1.3; 2022 downturn 147 then 212; 2024-25 boom 59-106")
+    v, d = latest("cash_conversion_ex_gains")
+    row("S2", "Nvidia cash conversion, ex investment gains", "n/a" if v is None else f"{v:.2f} ({d})",
+        f"< {S2_CASH_CONVERSION:.2f}", None if v is None else v < S2_CASH_CONVERSION, "v1.3; 2024-25 boom 0.89-1.00")
+    c = series(r, "nvda_supply_commitments_usd_bn")
+    row("S3", "Nvidia supply and capacity commitments", f"${c.iloc[-1]:.0f}B ({c.index[-1]})" if len(c) else "n/a",
+        "lower than the previous quarter-end", None if len(c) < 2 else bool(c.iloc[-1] < c.iloc[-2]),
+        "v1.3; " + " -> ".join(f"{x:.0f}" for x in c.values) if len(c) else "v1.3")
+    v, d = latest("provisions_pct_revenue")
+    row("S4", "Nvidia inventory and commitment provisions / revenue", "n/a" if v is None else f"{v:.1%} ({d})",
+        f"> {S4_PROVISIONS:.0%}", None if v is None else v > S4_PROVISIONS, "v1.3; 2022 downturn up to 8.5%; Apr 2025 export charge 5.2%")
     return pd.DataFrame(out)
 
 
@@ -276,10 +312,10 @@ if __name__ == "__main__":
     r = load_csv(os.path.join(ROOT, "reported", "watchlist_readings.csv"))
     r = refresh_filed(r)
     g = load_csv(os.path.join(ROOT, "reported", "capex_guidance.csv"))
-    e = evaluate(r, g, earnings_panel(), returns_combined())
+    e = evaluate(r, g, earnings_panel(), returns_combined(), seller_panel())
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
-    print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2)\n")
+    print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3)\n")
     print(e.to_string(index=False))
     print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting")

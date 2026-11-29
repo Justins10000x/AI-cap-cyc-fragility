@@ -120,3 +120,24 @@ def test_e2_trips_below_floor_and_reports_next_bar():
 
 def test_e2_waits_without_data():
     assert status(wl.evaluate(R(BASE), G([])), "E2") == "waiting for data"
+
+
+# ---- v1.3: seller-side lights (Nvidia)
+def SP(inv_days, conv, prov):
+    idx = pd.to_datetime(["2026-04-26", "2026-07-26"])
+    return pd.DataFrame({"inventory_days": inv_days, "cash_conversion_ex_gains": conv,
+                         "provisions_pct_revenue": prov}, index=idx)
+
+
+def test_seller_lights_trip_and_clear():
+    rows = BASE + [("nvda_supply_commitments_usd_bn", "2026-04-26", 279), ("nvda_supply_commitments_usd_bn", "2026-07-26", 250)]
+    e = wl.evaluate(R(rows), G([]), seller=SP([115, 160], [0.9, 0.65], [0.01, 0.07]))
+    assert all(status(e, c) == "TRIPPED" for c in ("S1", "S2", "S3", "S4"))
+    rows[-1] = ("nvda_supply_commitments_usd_bn", "2026-07-26", 300)
+    e = wl.evaluate(R(rows), G([]), seller=SP([115, 119], [0.9, 0.80], [0.01, 0.008]))
+    assert all(status(e, c) == "clear" for c in ("S1", "S2", "S3", "S4"))
+
+
+def test_seller_lights_wait_without_data():
+    e = wl.evaluate(R(BASE), G([]))
+    assert all(status(e, c) == "waiting for data" for c in ("S1", "S2", "S3", "S4"))

@@ -1,4 +1,4 @@
-# Handoff: where this project stands (24 Nov 2026)
+# Handoff: where this project stands (30 Nov 2026)
 
 Read this first if you are picking the project up in a new session.
 
@@ -67,10 +67,18 @@ Nothing here is investment advice.
    Next year at flat capex needs $69-82B of profit growth (last year $91B). Oracle (6%) and
    CoreWeave (negative) are below the hurdle. Candidate light v1.2: that 1-year figure below 12%.
 
+14. **Sellers** (`RESULTS_sellers_v1.md`): the returns decline is all capital outrunning revenue
+   (margins rose). Nvidia's revenue tracks the five's capex at a stable 0.49-0.55; its FY2028
+   guide needs ~$1.4T of 2027 capex vs $1.1-1.2T forecast. Late-boom signs at Nvidia (cash
+   conversion, receivables, accruals, commitments $279B); no bust signs yet. Watch list v1.3 adds
+   S1-S4 (probabilities for the Oct-quarter 10-Q in WATCHLIST.md). When the 10-Q lands: add the
+   new supply-commitment figure to `reported/watchlist_readings.csv`, re-run the fetch, then
+   `seller_quality.py` and `watchlist.py`, and score S1-S4 with the Q3 FY27 predictions.
+
 ## Working rules (keep these)
 
 - A number goes in a write-up only if a script in `src/` produces it; simulation and
-  data-handling claims are enforced by `tests/` (57 tests, `pytest -q`).
+  data-handling claims are enforced by `tests/` (65 tests, `pytest -q`).
 - Quarterly SEC figures are derived from year-to-date filings and reconciled to the 10-K
   totals on every run (`circular_funding.reconcile`).
 - "n/t" means not tagged in the SEC data, never zero.

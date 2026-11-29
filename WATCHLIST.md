@@ -110,6 +110,38 @@ assistant's judgement, not a model output.
 
 ## Status with v1.2: 0 tripped, 13 clear, 2 waiting for data
 
+## v1.3: the seller side, Nvidia (added 30 November 2026)
+
+Added after sellers v1 ([`results/RESULTS_sellers_v1.md`](results/RESULTS_sellers_v1.md)), before
+Nvidia files its 10-Q for the October 2026 quarter (due ~4 December). This is the Cisco-2001
+check. v1–v1.2 are unchanged. S1, S2 and S4 are computed by `src/seller_quality.py` from SEC
+filings. S3 is read from the filing text into `reported/watchlist_readings.csv`.
+
+| code | signal | trips when | baseline (Jul 2026 quarter) | reference |
+|---|---|---|---|---|
+| S1 | Inventory days (inventory ÷ quarterly cost of revenue × 91) | above **150** | 119 | 2024–25 boom 59–106; 2022 downturn 147 then 212 |
+| S2 | Cash conversion: 4-quarter operating cash flow ÷ 4-quarter net income excluding after-tax investment gains | below **0.70** | 0.80 | 2024–25 boom 0.89–1.00 |
+| S3 | Supply and capacity commitments | lower than at the previous quarter-end (orders cut) | $279B (from $119B) | $95B (Jan), $119B (Apr), $279B (Jul 2026) |
+| S4 | Inventory and purchase-commitment provisions ÷ quarterly revenue | above **6%** | 0.8% | 2022 downturn up to 8.5%; April 2025 export-rule charge 5.2% |
+
+**How to read them.** S2, like T7 (collection days), worsens in a late boom, when sales outrun
+collections. S1, S3 and S4 move once a downturn starts. In 2022, cash conversion rose *above* 1 as
+inventory and receivables turned back into cash, so S2 alone says nothing about a bust.
+Provisions trip for any cause. The thresholds were set on one downturn and one policy-driven
+charge, so this is a small sample.
+
+**Stated probabilities for the October 2026 quarter's 10-Q (written 30 Nov 2026).** These are the
+assistant's judgement. The 8-K already shows receivables up another $18B to $81B, and that was
+taken into account.
+- **S1 inventory above 150 days: 10%.**
+- **S2 cash conversion below 0.70: 20%.** It trips if October-quarter operating cash flow is below
+  about $22B, if net income excluding investment gains repeats July's $53.2B. July's cash flow was
+  $24.1B, when receivables rose $22B; October's rise was smaller ($18B).
+- **S3 commitments cut: 10%.** Nvidia's guidance implies more supply, not less.
+- **S4 provisions above 6%: 5%.**
+
+## Status with v1.3: 0 tripped, 17 clear, 2 waiting for data
+
 ## Sources for the baselines
 
 - Capex guidance: [Meta Q3 2026 release (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm);
@@ -121,4 +153,4 @@ assistant's judgement, not a model output.
 - [GPU Rental Price Index, November 2026](https://gpurentalprices.com/gpu-price-index/2026-11)
 - [TrendForce sees DRAM price growth slowing after Q4 2026 (EconoTimes)](https://econotimes.com/TrendForce-Sees-DRAM-Price-Growth-Slowing-After-2026-Fourth-Quarter-1778815)
 - CoreWeave CDS: S&P Global Market Intelligence via [Reuters (AOL)](https://www.aol.com/articles/ai-data-center-stocks-slip-112314000.html)
-- Backlog, high-yield spread, CoreWeave interest, E1 (operating income, depreciation) and E2 (operating income, capital): SEC company facts and FRED, refreshed by the script
+- Backlog, high-yield spread, CoreWeave interest, E1 (operating income, depreciation), E2 (operating income, capital) and S1/S2/S4 (Nvidia): SEC company facts and FRED, refreshed by the script; S3 from Nvidia's 10-K/10-Q text

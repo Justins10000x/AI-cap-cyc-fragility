@@ -8,7 +8,21 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
-## Latest: does the build-out earn its keep? Returns on capital (24 Nov 2026)
+## Latest: the seller side (30 Nov 2026)
+
+![sellers v1](results/sellers_v1.png)
+
+- **Why returns are falling:** margins went up (23% to 27% since 2021); revenue per dollar of
+  capital more than halved (3.19 to 1.51). Capital is outrunning revenue, the overbuild signature.
+- **The accelerator:** Nvidia's revenue has been 49-55% of the five hyperscalers' capex every
+  quarter since 2024. Its fiscal-2028 guide (~$741B) needs ~$1.4T of their capex in 2027, more
+  than Goldman's above-consensus $1.2T, or much more revenue from the buyers Nvidia finances.
+- **The Cisco-2001 check:** late-boom signs are showing (cash conversion 0.80 ex investment gains,
+  receivables up $40B in two quarters, accruals highest since 2012, commitments $119B to $279B);
+  bust signs are not (inventory, write-downs). Four new lights (S1-S4), set before the 10-Q. See
+  [`results/RESULTS_sellers_v1.md`](results/RESULTS_sellers_v1.md).
+
+## Does the build-out earn its keep? Returns on capital (24 Nov 2026)
 
 ![returns v1](results/returns_v1.png)
 
@@ -156,7 +170,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 57 tests, ~1 min: every simulation claim above
+pytest -q                                  # 65 tests, ~1 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -169,6 +183,8 @@ python src/depreciation.py                 # depreciation v1 -> results/deprecia
 python src/make_figure_depreciation.py     # -> results/depreciation_v1.png
 python src/returns.py                      # returns v1 (after depreciation.py) -> results/returns_*.csv
 python src/make_figure_returns.py          # -> results/returns_v1.png
+python src/dupont.py; python src/accelerator.py; python src/seller_quality.py   # sellers v1
+python src/make_figure_sellers.py          # -> results/sellers_v1.png
 python src/run_v3.py                       # tests, FDR, episodes  -> results/*.csv   (~3 min)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv
@@ -204,6 +220,10 @@ src/
   make_figure_depreciation.py
   returns.py               return on physical capital, return on new capital, hurdle test
   make_figure_returns.py
+  dupont.py                return on capital = margin x revenue per $ of capital
+  accelerator.py           Nvidia revenue vs hyperscaler capex; guidance vs capex forecasts
+  seller_quality.py        Nvidia inventory, collection, cash conversion, accruals, commitments
+  make_figure_sellers.py
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
 tests/                     the claims, as tests (test_v3.py, test_valuation.py, test_circular.py)
 results/                   RESULTS_v3.md, tables, figure

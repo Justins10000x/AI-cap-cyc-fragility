@@ -1,0 +1,5 @@
+who,companies,year,value_usd_bn,given_on,note,source,grade
+Goldman Sachs,"Amazon, Alphabet, Microsoft, Oracle, Meta",2026,800,2026-09-25,,"PYMNTS citing Bloomberg, 25 Sep 2026",reported_secondary
+Goldman Sachs,"Amazon, Alphabet, Microsoft, Oracle, Meta",2027,1200,2026-09-25,above consensus,"PYMNTS citing Bloomberg, 25 Sep 2026",reported_secondary
+Wall Street consensus,"Amazon, Alphabet, Microsoft, Oracle, Meta",2027,1100,2026-09-25,as cited by Goldman Sachs,"PYMNTS citing Bloomberg, 25 Sep 2026",reported_secondary
+Goldman Sachs,"Amazon, Alphabet, Microsoft, Oracle, Meta",2028,1400,2026-09-25,"described as +12% (article's figures do not reconcile exactly)","PYMNTS citing Bloomberg, 25 Sep 2026",reported_secondary

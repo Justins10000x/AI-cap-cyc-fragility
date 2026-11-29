@@ -14,3 +14,7 @@ T9,CoreWeave interest / revenue,22% (2026-06-30),> 30%,clear,
 E1a,five hyperscalers: operating income down y/y while depreciation rises,"op. income +20.5%, depreciation +49.9% (2026Q3)","combined, same calendar quarter",clear,v1.1; 2026Q4 trips if combined op. income < $128.7B (2026Q3: $134.3B)
 E1b,...the same squeeze at two or more of the five,1 of 5 reported (2026Q3),>= 2 in a calendar quarter,clear,v1.1; META
 E2,five hyperscalers: pre-tax return on last year's new capital,14.6% (2026Q3),< 12%,clear,"v1.2; 2026Q4 trips if 4-quarter op. income < $538B (now $527B), if capital grows as in 2026Q3"
+S1,Nvidia inventory days,119 days (2026-07-26),> 150,clear,v1.3; 2022 downturn 147 then 212; 2024-25 boom 59-106
+S2,"Nvidia cash conversion, ex investment gains",0.80 (2026-07-26),< 0.70,clear,v1.3; 2024-25 boom 0.89-1.00
+S3,Nvidia supply and capacity commitments,$279B (2026-07-26),lower than the previous quarter-end,clear,v1.3; 95 -> 119 -> 279
+S4,Nvidia inventory and commitment provisions / revenue,0.8% (2026-07-26),> 6%,clear,v1.3; 2022 downturn up to 8.5%; Apr 2025 export charge 5.2%
