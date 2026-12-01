@@ -52,6 +52,13 @@ S2_CASH_CONVERSION = 0.70     # 4q operating cash flow / 4q net income ex after-
 #     S3: supply and capacity commitments (10-Q/10-K text) lower than the previous quarter-end
 S4_PROVISIONS = 0.06          # inventory and purchase-commitment provisions / quarterly revenue
 
+# ---- v1.4, added 2 December 2026 (after market.py; M1 BEFORE the AI-basket prices were first
+# downloaded, so its data has never been seen). Earlier lights unchanged.
+V14_ON = "2026-12-02"
+M1_AR_SHIFT = 1.0             # absorption ratio of the 12-name AI basket: standardised 15-day vs 1-year
+                              # shift at or above +1 (the signal level in Kritzman et al. 2011)
+M2_CRWV_DD = 1.0              # CoreWeave Merton distance to default below 1.0
+
 
 def load_csv(path):
     return pd.DataFrame(list(csv.DictReader(open(path))))
@@ -193,8 +200,28 @@ def seller_panel() -> pd.DataFrame | None:
     return sq.nvda_panel()
 
 
+def market_readings() -> dict:
+    """Latest M1/M2 inputs from market.py, where the price files exist."""
+    import market as mk
+    out = {}
+    have = [t for t in mk.AI_BASKET if os.path.exists(os.path.join(DATA, f"{t.lower()}_us_d.csv"))]
+    if len(have) == len(mk.AI_BASKET):
+        import numpy as np
+        R = np.log(pd.concat([mk.prices(t) for t in have], axis=1, sort=True)).diff().dropna()
+        R = R[R.index >= "2015-01-01"]
+        sh = mk.ar_shift(mk.absorption_ratio(R, k=round(len(have) / 5))).dropna()
+        out["ar_shift"], out["ar_date"] = float(sh.iloc[-1]), str(sh.index[-1].date())
+    if os.path.exists(os.path.join(DATA, "crwv_us_d.csv")) and os.path.exists(os.path.join(DATA, "fedfunds.csv")):
+        ff = pd.read_csv(os.path.join(DATA, "fedfunds.csv"))
+        rate = float(pd.to_numeric(ff.iloc[:, 1], errors="coerce").dropna().iloc[-1]) / 100
+        x = mk.borrower_dd("crwv", "CRWV", rate)
+        out["crwv_dd"], out["crwv_dd_date"] = float(x["merton_dd"]), x["price_date"]
+    return out
+
+
 def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
-             ret: pd.DataFrame | None = None, seller: pd.DataFrame | None = None) -> pd.DataFrame:
+             ret: pd.DataFrame | None = None, seller: pd.DataFrame | None = None,
+             mkt: dict | None = None) -> pd.DataFrame:
     out = []
     def row(code, name, reading, threshold, tripped, note=""):
         # bool() matters: numpy's True is not Python's True, so "is True" would hide real trips
@@ -305,6 +332,15 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
     v, d = latest("provisions_pct_revenue")
     row("S4", "Nvidia inventory and commitment provisions / revenue", "n/a" if v is None else f"{v:.1%} ({d})",
         f"> {S4_PROVISIONS:.0%}", None if v is None else v > S4_PROVISIONS, "v1.3; 2022 downturn up to 8.5%; Apr 2025 export charge 5.2%")
+
+    # v1.4 (2 Dec 2026): market prices
+    mkt = mkt or {}
+    a = mkt.get("ar_shift")
+    row("M1", "AI basket absorption ratio, standardised shift", "n/a" if a is None else f"{a:+.2f} ({mkt['ar_date']})",
+        f">= +{M1_AR_SHIFT:.1f}", None if a is None else a >= M1_AR_SHIFT, "v1.4; 12 names, k=2 (Kritzman et al. 2011)")
+    dd = mkt.get("crwv_dd")
+    row("M2", "CoreWeave distance to default (Merton)", "n/a" if dd is None else f"{dd:.2f} ({mkt['crwv_dd_date']})",
+        f"< {M2_CRWV_DD:.1f}", None if dd is None else dd < M2_CRWV_DD, "v1.4; peak 1.67 (Jun 2026)")
     return pd.DataFrame(out)
 
 
@@ -312,10 +348,10 @@ if __name__ == "__main__":
     r = load_csv(os.path.join(ROOT, "reported", "watchlist_readings.csv"))
     r = refresh_filed(r)
     g = load_csv(os.path.join(ROOT, "reported", "capex_guidance.csv"))
-    e = evaluate(r, g, earnings_panel(), returns_combined(), seller_panel())
+    e = evaluate(r, g, earnings_panel(), returns_combined(), seller_panel(), market_readings())
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
-    print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3)\n")
+    print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3); M1-M2 added {V14_ON} (v1.4)\n")
     print(e.to_string(index=False))
     print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting")

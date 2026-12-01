@@ -142,6 +142,26 @@ taken into account.
 
 ## Status with v1.3: 0 tripped, 17 clear, 2 waiting for data
 
+## v1.4: market prices (added 2 December 2026)
+
+Added with `src/market.py` ([`results/RESULTS_market_v1.md`](results/RESULTS_market_v1.md)).
+**M1 was registered before the AI-basket prices were ever downloaded**, so its data has not been
+seen. Its threshold is the signal level from the published method, not one chosen here. Earlier
+lights are unchanged.
+
+| code | signal | trips when | baseline | reference |
+|---|---|---|---|---|
+| M1 | Absorption ratio of 12 AI names (NVDA, AMD, AVGO, TSM, MU, ASML, AMAT, MSFT, GOOGL, AMZN, META, ORCL): share of return variance explained by the top 2 components, 500-day window, 250-day half-life | standardised shift (15-day mean vs 1-year mean, in 1-year standard deviations) at or above **+1.0** | not yet computed | Kritzman, Li, Page & Rigobon (2011) |
+| M2 | CoreWeave distance to default (Merton; default point = debt due in 12 months + half the rest) | below **1.0** | **1.10** (6 Nov 2026); peak 1.67 (Jun 2026) | CDS 1,268bp implies ~21% a year |
+
+**Stated probabilities (written 2 Dec 2026).**
+- **M1 trips on its first computation, after the next download: 20%.**
+- **M2 trips at any month-end before 31 March 2027: 35%.** From the 6 Nov position it needs about a
+  30% fall in the share price at today's volatility, or volatility rising from 97% to about 105% a
+  year. Falling prices usually bring higher volatility, so the two tend to arrive together.
+
+## Status with v1.4: 0 tripped, 18 clear, 3 waiting for data
+
 ## Sources for the baselines
 
 - Capex guidance: [Meta Q3 2026 release (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm);

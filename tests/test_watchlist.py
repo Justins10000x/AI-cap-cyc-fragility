@@ -141,3 +141,13 @@ def test_seller_lights_trip_and_clear():
 def test_seller_lights_wait_without_data():
     e = wl.evaluate(R(BASE), G([]))
     assert all(status(e, c) == "waiting for data" for c in ("S1", "S2", "S3", "S4"))
+
+
+# ---- v1.4: market lights
+def test_market_lights():
+    e = wl.evaluate(R(BASE), G([]), mkt={"ar_shift": 1.3, "ar_date": "2026-12-01", "crwv_dd": 0.9, "crwv_dd_date": "2026-12-01"})
+    assert status(e, "M1") == "TRIPPED" and status(e, "M2") == "TRIPPED"
+    e = wl.evaluate(R(BASE), G([]), mkt={"ar_shift": 0.2, "ar_date": "2026-12-01", "crwv_dd": 1.1, "crwv_dd_date": "2026-12-01"})
+    assert status(e, "M1") == "clear" and status(e, "M2") == "clear"
+    e = wl.evaluate(R(BASE), G([]))
+    assert status(e, "M1") == "waiting for data" and status(e, "M2") == "waiting for data"

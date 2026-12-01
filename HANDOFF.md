@@ -1,4 +1,4 @@
-# Handoff: where this project stands (30 Nov 2026)
+# Handoff: where this project stands (2 Dec 2026)
 
 Read this first if you are picking the project up in a new session.
 
@@ -75,10 +75,17 @@ Nothing here is investment advice.
    new supply-commitment figure to `reported/watchlist_readings.csv`, re-run the fetch, then
    `seller_quality.py` and `watchlist.py`, and score S1-S4 with the Q3 FY27 predictions.
 
+15. **Market v1** (`RESULTS_market_v1.md`, `src/market.py`): CoreWeave's Merton distance to
+   default 1.10 (peak 1.67 in June); breadth narrowed 2023-25 and turned up in 2026. Watch list
+   v1.4 adds M1 (AI-basket absorption ratio shift >= +1, registered before the data was ever
+   downloaded) and M2 (CoreWeave distance < 1.0). `fetch_data.py` now also downloads the 11-name
+   AI basket and long FRED histories (`data/hist_*.csv`; IDs not live-checked) for testing the
+   lights on past booms, which is the next research step.
+
 ## Working rules (keep these)
 
 - A number goes in a write-up only if a script in `src/` produces it; simulation and
-  data-handling claims are enforced by `tests/` (65 tests, `pytest -q`).
+  data-handling claims are enforced by `tests/` (72 tests, `pytest -q`).
 - Quarterly SEC figures are derived from year-to-date filings and reconciled to the 10-K
   totals on every run (`circular_funding.reconcile`).
 - "n/t" means not tagged in the SEC data, never zero.

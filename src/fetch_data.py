@@ -5,7 +5,7 @@ Run from the repo root, on your own machine:
     python src/fetch_data.py --sec-contact "Your Name you@example.com"
 
 Writes (overwriting older copies):
-    data/{nvda,smh,spy,crwv,rsp}_us_d.csv   daily prices, Stooq-style columns
+    data/<ticker>_us_d.csv                  daily prices (TICKERS below), Stooq-style columns
                                             (Date,Open,High,Low,Close,Volume), split-
                                             and dividend-adjusted, so src/ code reads
                                             them unchanged
@@ -15,6 +15,7 @@ Writes (overwriting older copies):
     data/filings/*.htm                      latest 10-Q and 10-K text, Nvidia and CoreWeave
     data/fedfunds.csv, data/hy_spread.csv   Fed funds rate and high-yield credit
                                             spread, from FRED
+    data/hist_*.csv                         long FRED histories for testing the lights on past booms
 
 The SEC asks every automated client to identify itself with a name and email
 (https://www.sec.gov/os/accessing-edgar-data). Pass yours with --sec-contact;
@@ -28,7 +29,9 @@ import os
 import sys
 import urllib.request
 
-TICKERS = ["NVDA", "SMH", "SPY", "CRWV", "RSP"]
+TICKERS = ["NVDA", "SMH", "SPY", "CRWV", "RSP",
+           # the AI basket for the absorption ratio (src/market.py) and Oracle's distance to default
+           "AMD", "AVGO", "TSM", "MU", "ASML", "AMAT", "MSFT", "GOOGL", "AMZN", "META", "ORCL"]
 _SEC = "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/"
 # NVDA reported revenue under the ASC 606 tag for FY2019-FY2021 annual totals,
 # so both tags are needed for a continuous, correctly dated series.
@@ -47,7 +50,16 @@ HYPERSCALERS = {"msft": "0000789019", "googl": "0001652044", "amzn": "0001018724
 SEC_FILES.update({f"{k}_companyfacts.json":
                   f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
                   for k, cik in HYPERSCALERS.items()})
-FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2"}
+FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2",
+        # long histories for testing the warning lights on past booms (1990s onward).
+        # IDs written 2 Dec 2026 without a live check; a wrong ID fails alone and is reported.
+        "hist_ip_semiconductors.csv": "IPG3344S",          # industrial production: semiconductors & components
+        "hist_orders_computers_electronics.csv": "A34SNO",  # new orders: computers & electronic products
+        "hist_orders_core_capex.csv": "NEWORDER",           # new orders: nondefense capital goods ex aircraft
+        "hist_invest_info_equipment.csv": "Y033RC1Q027SBEA",  # private investment: information processing equipment
+        "hist_baa_spread.csv": "BAA10Y",                    # Moody's Baa yield minus 10-year Treasury
+        "hist_corporate_profits.csv": "CP",                 # corporate profits after tax
+        "hist_nasdaq.csv": "NASDAQCOM"}                     # Nasdaq Composite, daily from 1971
 
 
 def to_stooq_format(hist):

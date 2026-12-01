@@ -8,7 +8,17 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
-## Latest: the seller side (30 Nov 2026)
+## Latest: fragility read from market prices (2 Dec 2026)
+
+- **CoreWeave's distance to default (Merton) is 1.10**, down from 1.67 in June: priced as a
+  distressed borrower by both its shares and its credit (CDS ~21% a year implied default intensity).
+- **Breadth:** the equal-weight S&P is 24.5% below its 2015 peak relative to the cap-weight index
+  after three years of narrowing; it turned up in 2026 (+6%).
+- **The absorption ratio** (how tightly 12 AI names move together) is ready but needs the new
+  price download; its warning light (M1) was set before the data was ever seen. Watch list v1.4.
+  See [`results/RESULTS_market_v1.md`](results/RESULTS_market_v1.md).
+
+## The seller side (30 Nov 2026)
 
 ![sellers v1](results/sellers_v1.png)
 
@@ -170,7 +180,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 65 tests, ~1 min: every simulation claim above
+pytest -q                                  # 72 tests, ~1 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -185,6 +195,7 @@ python src/returns.py                      # returns v1 (after depreciation.py) 
 python src/make_figure_returns.py          # -> results/returns_v1.png
 python src/dupont.py; python src/accelerator.py; python src/seller_quality.py   # sellers v1
 python src/make_figure_sellers.py          # -> results/sellers_v1.png
+python src/market.py                       # breadth, absorption ratio, distance to default
 python src/run_v3.py                       # tests, FDR, episodes  -> results/*.csv   (~3 min)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv
@@ -224,6 +235,7 @@ src/
   accelerator.py           Nvidia revenue vs hyperscaler capex; guidance vs capex forecasts
   seller_quality.py        Nvidia inventory, collection, cash conversion, accruals, commitments
   make_figure_sellers.py
+  market.py                breadth, absorption ratio (AI basket), Merton distance to default
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
 tests/                     the claims, as tests (test_v3.py, test_valuation.py, test_circular.py)
 results/                   RESULTS_v3.md, tables, figure
