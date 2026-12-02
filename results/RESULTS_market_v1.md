@@ -1,67 +1,109 @@
-# Market v1: fragility read from prices (2 December 2026) — first part
+# Market v1: fragility read from prices (2–3 December 2026)
 
-**What this adds.** Filings arrive quarterly and late. Prices move daily. This adds three standard
-measures of fragility read from market prices. Two run on data already downloaded; the third
-needs the AI-basket prices that `fetch_data.py` now downloads. Code: `src/market.py`, tests
-`tests/test_market.py` (6).
+**What this adds.** Filings arrive quarterly and late; prices move daily. This adds three standard
+measures of fragility read from market prices. Data: Yahoo Finance prices to 1 Dec 2026 (via
+`fetch_data.py`), SEC filings including CoreWeave's September-quarter 10-Q (filed 12 Nov). Code:
+`src/market.py`, figure `src/make_figure_market.py`, tests `tests/test_market.py` (6).
 
-## 1. Breadth: equal-weight vs cap-weight S&P 500
+![market v1](market_v1.png)
 
-The ratio of the equal-weight index (RSP) to the cap-weight index (SPY):
-- It is **24.5% below its April 2015 peak**, after narrowing by about 10%, 10% and 6% in 2023,
-  2024 and 2025: a handful of giants carried the index.
-- **In 2026 it has turned up** (+6% for the year, +6.6% over six months).
+## 1. How tightly AI stocks move together (absorption ratio)
 
-That cuts both ways. A broadening market is healthier. But in 2000 the equal-weight index also
-began to beat the cap-weight one **after** the March peak, as the leaders fell. Breadth alone
-cannot tell which this is, so it gets no warning light. (RSP starts in 2003, so 2000 cannot be
-measured with this pair; the Nasdaq history now in the download allows a longer comparison.)
+The basket is 12 AI names: Nvidia, AMD, Broadcom, TSMC, Micron, ASML, Applied Materials,
+Microsoft, Alphabet, Amazon, Meta and Oracle. The measure is the share of their daily price
+moves explained by the two strongest common factors, over a 500-day window weighted toward
+recent days (Kritzman, Li, Page & Rigobon 2011).
+
+- **Level: 0.69**, the 43rd percentile since 2016 (range 0.63–0.79). Unremarkable on its own.
+- **Sudden shift: +2.78** standard deviations (the last 15 days against the last year). That is in
+  the top 1% of days since 2017; only March 2020 was higher (3.75). The shift rose steadily from
+  about 0 on 28 Oct to +1.0 on 9 Nov, and to +2.78 by 1 Dec. **Warning light M1 tripped.**
+
+**Back-test of M1 on this basket.** The shift was at or above +1.0 on 22% of days since 2017. It
+first crossed the line seven times:
+
+| first crossed | chip stocks (SMH), month before | 1 month after | 3 months after | 6 months after |
+|---|---|---|---|---|
+| Feb 2018 | −1% | +10% | +5% | +2% |
+| Apr 2018 | −7% | +2% | +1% | −8% |
+| Jan 2019 | −10% | +19% | +35% | +34% |
+| Mar 2020 | −27% | +16% | +33% | +53% |
+| Jun 2022 | −9% | +9% | −4% | +1% |
+| Apr 2025 | −15% | +26% | +49% | +80% |
+| **Nov 2026** | **−20%** | — | — | — |
+
+The average from any day: +2.6% one month later, +8.3% at three months, +17.9% at six.
+
+**In this basket, the light has marked sell-offs that have already happened, not tops to come.**
+Every trip followed a fall, and chip stocks did better than average afterwards (n = 6, a small
+sample). The published claim is that shifts precede further drawdowns in broad markets; here, on
+this history, they did not. M1 stays on the watch list as written (thresholds are never edited
+after the fact), with this result recorded next to it. Its trip says the November sell-off hit
+the AI complex as one block. It does not say a top is near.
 
 ## 2. CoreWeave's distance to default
 
-Merton's model treats a company's shares as an option on its assets. From the share price,
-equity volatility and debt, it estimates how many standard deviations the asset value is above
-the default point. The default point is debt due within a year plus half of the rest.
+Merton's model treats the shares as an option on the company's assets. From the share price,
+equity volatility and debt, it gives how many standard deviations the asset value sits above the
+default point (debt due within a year plus half of the rest).
 
-| 6 Nov 2026 | |
+| | 6 Nov 2026 (June balance sheet) | 1 Dec 2026 (September balance sheet) |
+|---|---|---|
+| share price | $46.40 | $51.03 |
+| equity value | $25.6B | $28.5B |
+| equity volatility, last year | 97% | 102% |
+| debt / due within 12 months | $35.6B / $6.2B | **$47.5B / $11.0B** |
+| default point | $20.9B | $29.2B |
+| **distance to default** | 1.10 | **0.91** (model probability 18% over one year) |
+
+**Warning light M2 tripped (below 1.0).** The trip comes from the balance sheet, not the share
+price: the price rose, but debt grew $12B in one quarter and debt due within a year nearly
+doubled. With June's debt at today's price, the distance would be 1.03.
+
+Month-end history, using debt as filed at the time: 1.45 (Oct 2025), 1.10 (Nov 2025), 1.01
+(Feb 2026), 1.67 (Jun), 1.19 (Oct), **0.90 (Nov 2026)**. So it has been near 1 before. This is a
+new low rather than a new regime.
+
+**CoreWeave's September quarter:**
+- Revenue $3.7B, up 42% on the quarter.
+- A small operating profit, $0.21B, the first since the September 2025 quarter.
+- Backlog $132B, up 28%.
+- Capex $9.4B against $2.0B of operating cash flow, so 79% is funded from outside.
+- Interest 21% of revenue.
+
+Fast growth paid for with fast-rising debt: the model reads the second, the backlog argues for
+the first.
+
+**Cross-check:** CoreWeave's 5-year CDS (1,268bp on 5 Nov) implies about 21% a year default
+intensity at 40% recovery. Its shares and its credit price it as a distressed borrower.
+
+## 3. Oracle's distance to default
+
+| 1 Dec 2026 | |
 |---|---|
-| equity value (551M shares × price) | $25.6B |
-| equity volatility, last year | 97% |
-| debt / due within 12 months | $35.6B / $6.2B |
-| default point | $20.9B |
-| **distance to default (Merton)** | **1.10** (model probability 13.6% over one year) |
-| simpler variant (Bharath–Shumway) | −0.03 (the past year's share-price fall drags it down) |
-| CDS cross-check | 1,268bp ≈ 21% a year implied default intensity |
+| share price / equity value | $109.23 / $330B (3,024M shares) |
+| equity volatility | 61% |
+| debt / due within 12 months | $124.9B / $7.2B |
+| **distance to default** | **3.30** (simpler variant 2.19) |
 
-Investment-grade companies typically sit at a distance of 3 or more. At about 1, CoreWeave is
-priced as a distressed borrower in both its shares and its credit.
+That is investment-grade territory. Oracle's risk is the return on its new capital (Returns v1),
+not near-term default. Its share count rose 5% in one quarter (2,880M at May to 3,024M at
+August 2026), which suggests it is issuing shares to help fund the build-out.
 
-The distance was 1.67 in June 2026 and has fallen since (1.41 in July, 1.19 in October). That
-trend uses debt and share counts as they were filed at the time.
+## 4. Breadth: equal-weight vs cap-weight S&P 500
 
-The model's probabilities are not calibrated default rates. The distance and its trend are the
-informative part.
+- **The ratio is 24.5% below its 2015 peak**, after narrowing by 10%, 10% and 6% in 2023–25.
+- **It turned up in 2026** (+6% for the year, +7.2% over six months).
 
-**Side note:** Oracle's share count rose 5% in one quarter (2,880M at May 2026 to 3,024M at August
-2026), so it looks to be issuing new shares to help pay for the build-out. Its distance to
-default will be computed once its prices are downloaded.
-
-## 3. Absorption ratio (pending data)
-
-The absorption ratio (Kritzman, Li, Page & Rigobon 2011) is the share of a basket's day-to-day
-movement explained by its top components. Here the basket is 12 AI names and k = 2. A rise means
-the names move as one, so shocks spread. Its sudden increases have preceded market drawdowns in
-the published tests. **The warning light M1 was registered before these prices were downloaded.**
+A broadening market is healthier, but in 2000 the equal-weight index also began to beat the
+cap-weight one after the March peak, as the leaders fell. It is ambiguous, so it gets no warning
+light.
 
 ## Limits
 
-- CoreWeave's share count is its latest quarterly weighted average.
-- Merton's model assumes a single debt maturity and lognormal assets.
-- One year of equity volatility is a noisy input.
+- **Merton's probabilities are not calibrated default rates.** The distance and its trend are
+  the informative part.
+- **CoreWeave's share count** is its latest quarterly weighted average.
+- **Balance sheets are point-in-time** under an assumed 45-day filing lag.
+- **The absorption-ratio back-test** has six past episodes in one basket over nine years.
 - Nothing here is investment advice.
-
-## Next
-
-Run `fetch_data.py`, then `python src/market.py` and `python src/watchlist.py`. That gives the
-absorption ratio, the M1 reading, Oracle's distance to default, and the long FRED histories for
-testing the lights on past booms.

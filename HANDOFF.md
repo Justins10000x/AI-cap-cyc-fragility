@@ -1,4 +1,4 @@
-# Handoff: where this project stands (2 Dec 2026)
+# Handoff: where this project stands (3 Dec 2026)
 
 Read this first if you are picking the project up in a new session.
 
@@ -81,6 +81,11 @@ Nothing here is investment advice.
    downloaded) and M2 (CoreWeave distance < 1.0). `fetch_data.py` now also downloads the 11-name
    AI basket and long FRED histories (`data/hist_*.csv`; IDs not live-checked) for testing the
    lights on past booms, which is the next research step.
+
+16. **First market readings (3 Dec 2026):** M1 and M2 tripped (watch list 2 tripped, 17 clear,
+   2 waiting). M1's back-test says it follows sell-offs in this basket; M2 is driven by
+   CoreWeave's new debt. `SCORECARD.md` scores every stated probability when it resolves; add
+   rows there, never edit the original statements.
 
 ## Working rules (keep these)
 

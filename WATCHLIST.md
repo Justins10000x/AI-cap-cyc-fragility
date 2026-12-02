@@ -160,7 +160,21 @@ lights are unchanged.
   30% fall in the share price at today's volatility, or volatility rising from 97% to about 105% a
   year. Falling prices usually bring higher volatility, so the two tend to arrive together.
 
-## Status with v1.4: 0 tripped, 18 clear, 3 waiting for data
+## Status with v1.4 at registration: 0 tripped, 18 clear, 3 waiting for data
+
+## First readings of v1.4 (3 December 2026, prices to 1 Dec): 2 tripped, 17 clear, 2 waiting
+
+- **M1 TRIPPED: absorption-ratio shift +2.78**, against a +1.0 threshold. It crossed +1.0 on 9 Nov.
+  **Back-test recorded after the trip:** in this basket, M1's six earlier trips (2018–2025) all
+  followed falls in chip stocks, and chip stocks did better than average afterwards. So in this
+  basket it marks a sell-off already under way, not a coming top. The threshold stays as
+  registered; see `results/RESULTS_market_v1.md`.
+- **M2 TRIPPED: CoreWeave distance to default 0.91.** CoreWeave's September-quarter 10-Q shows debt
+  up $12B to $47.5B, and debt due within a year up from $6.2B to $11.0B. With June's debt at
+  today's price, it would be 1.03.
+- Both stated probabilities resolved against the forecast (M1 20%, M2 35%); see `SCORECARD.md`.
+- Also refreshed: the US high-yield spread is 3.60% (T6 clear), CoreWeave's backlog rose 27.6%
+  (T5 clear), and its interest is 21% of revenue (T9 clear).
 
 ## Sources for the baselines
 

@@ -8,15 +8,20 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
-## Latest: fragility read from market prices (2 Dec 2026)
+## Latest: first market readings, two lights tripped (3 Dec 2026)
 
-- **CoreWeave's distance to default (Merton) is 1.10**, down from 1.67 in June: priced as a
-  distressed borrower by both its shares and its credit (CDS ~21% a year implied default intensity).
-- **Breadth:** the equal-weight S&P is 24.5% below its 2015 peak relative to the cap-weight index
-  after three years of narrowing; it turned up in 2026 (+6%).
-- **The absorption ratio** (how tightly 12 AI names move together) is ready but needs the new
-  price download; its warning light (M1) was set before the data was ever seen. Watch list v1.4.
-  See [`results/RESULTS_market_v1.md`](results/RESULTS_market_v1.md).
+![market v1](results/market_v1.png)
+
+- **M2 tripped: CoreWeave's distance to default is 0.91** (Merton). Its September-quarter 10-Q added
+  $12B of debt ($47.5B) and nearly doubled debt due within a year ($11.0B); with June's debt it
+  would be 1.03. Revenue grew 42% in the quarter, so this is fast growth on fast-rising debt.
+- **M1 tripped: the 12 AI stocks suddenly move as one** (absorption-ratio shift +2.78, top 1% of
+  days). But the back-test shows that in this basket M1 has always followed sell-offs (chips fell
+  20% in the month before this one), and chips did better than average afterwards: it marks
+  stress that has arrived, not a top.
+- **Oracle's distance to default is 3.30**: investment-grade territory.
+- Both stated probabilities missed (20% and 35%); the new [`SCORECARD.md`](SCORECARD.md) scores
+  every forecast (Brier 0.53 so far, n = 2). See [`results/RESULTS_market_v1.md`](results/RESULTS_market_v1.md).
 
 ## The seller side (30 Nov 2026)
 
@@ -196,6 +201,7 @@ python src/make_figure_returns.py          # -> results/returns_v1.png
 python src/dupont.py; python src/accelerator.py; python src/seller_quality.py   # sellers v1
 python src/make_figure_sellers.py          # -> results/sellers_v1.png
 python src/market.py                       # breadth, absorption ratio, distance to default
+python src/make_figure_market.py           # -> results/market_v1.png
 python src/run_v3.py                       # tests, FDR, episodes  -> results/*.csv   (~3 min)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv

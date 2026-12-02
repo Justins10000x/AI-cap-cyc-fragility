@@ -195,7 +195,7 @@ if __name__ == "__main__":
 
     have = [t for t in AI_BASKET if os.path.exists(os.path.join(DATA, f"{t.lower()}_us_d.csv"))]
     if len(have) >= 8:
-        R = np.log(pd.concat([prices(t) for t in have], axis=1)).diff().dropna()
+        R = np.log(pd.concat([prices(t) for t in have], axis=1, sort=True)).diff().dropna()
         R = R[R.index >= "2015-01-01"]
         ar = absorption_ratio(R, k=max(1, round(len(have) / 5)))
         sh = ar_shift(ar)
