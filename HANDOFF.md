@@ -94,10 +94,18 @@ Nothing here is investment advice.
    as now. Watch list v1.5 adds H1-H4 (2 tripped, 21 clear, 2 waiting). Next research: how a shock
    spreads through the loop (exposure map + OpenAI funding-shortfall simulation).
 
+18. **Contagion v1** (`RESULTS_contagion_v1.md`, `src/contagion.py`): OpenAI exposure map and
+   shortfall scenarios. Oracle is the concentration (~$332B OpenAI backlog, 4.6x revenue); raising
+   half of the plan's needs = paying clouds 25% less = Oracle profit hit ~1/3 of operating income;
+   Nvidia second round ~$28B. Exposures are reported (`reported/openai_exposures.csv`); update them
+   as companies disclose. Not modelled: OpenAI's own-site chip purchases, behavioural knock-ons.
+   Remaining research ideas: hidden leverage (leases not commenced, data-centre JVs), speculation
+   gauges (loss-making IPOs, margin debt), Korea chip exports, Anthropic/xAI demand side.
+
 ## Working rules (keep these)
 
 - A number goes in a write-up only if a script in `src/` produces it; simulation and
-  data-handling claims are enforced by `tests/` (78 tests, `pytest -q`).
+  data-handling claims are enforced by `tests/` (82 tests, `pytest -q`).
 - Quarterly SEC figures are derived from year-to-date filings and reconciled to the 10-K
   totals on every run (`circular_funding.reconcile`).
 - "n/t" means not tagged in the SEC data, never zero.

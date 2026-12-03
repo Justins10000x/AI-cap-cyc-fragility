@@ -1,0 +1,21 @@
+item,value,unit,as_of,source,grade
+oracle_rpo,664,USD bn,2026-08-31,"Oracle 10-Q (SEC company facts)",filed
+oracle_openai_share,0.5,share,2026-07,"S&P estimate 'about half' of Oracle's backlog, via tikr.com (Nov 2026)",reported_secondary
+msft_commercial_rpo_fy25,368,USD bn,2025-06-30,"Microsoft FY2025, via Webull/Benzinga",reported_secondary
+msft_commercial_rpo_fy26,678,USD bn,2026-06-30,"Microsoft FY2026 results, via Webull/Benzinga",reported_secondary
+msft_rpo_growth_ex_openai,0.25,share,2026-06-30,"Microsoft CFO Amy Hood: commercial RPO 'increased 25% when excluding OpenAI', via Webull",company_statement
+msft_openai_revenue_q,10.0,USD bn,2026-09-30,"Microsoft 10-Q: revenue from commercial arrangements with OpenAI, via TheNextWeb (29 Oct 2026)",filed_10q_text
+crwv_openai_contracts,22.4,USD bn,2025-09-25,"CoreWeave announcements (2025 total), via tikr.com / Converge Digest",company_statement
+commit_oracle,300,USD bn,2025-11-03,"$60B a year for five years from 2027 (Tunguz tally of public deals)",reported_secondary
+commit_oracle_years,5,years,2025-11-03,"Tunguz tally",reported_secondary
+commit_microsoft,250,USD bn,2025-11-03,"incremental Azure (Tunguz tally)",reported_secondary
+commit_aws,38,USD bn,2025-11-03,"2025-2031 (Tunguz tally)",reported_secondary
+commit_aws_years,7,years,2025-11-03,"Tunguz tally",reported_secondary
+commit_coreweave,22.4,USD bn,2025-11-03,"about 2025-2029 (Tunguz tally)",reported_secondary
+commit_coreweave_years,5,years,2025-11-03,"Tunguz tally",reported_secondary
+commit_nvidia,100,USD bn,2025-11-03,"Nvidia to invest up to $100B; 10GW of Nvidia systems (Tunguz tally)",reported_secondary
+commit_amd,90,USD bn,2025-11-03,"6GW of AMD GPUs (Tunguz tally)",reported_secondary
+commit_broadcom,350,USD bn,2025-11-03,"10GW custom accelerators, estimated (Tunguz tally)",reported_secondary
+openai_round_raised,15,USD bn,2026-11-12,"CNBC: latest round at $15B, about half of a $30B target (via tikr.com)",reported_secondary
+openai_round_target,30,USD bn,2026-11-12,"CNBC via tikr.com",reported_secondary
+openai_op_loss_q,13.5,USD bn,2026-09-30,"WSJ (Berber Jin): quarterly operating loss incl. stock-based pay, via tikr.com",reported_secondary

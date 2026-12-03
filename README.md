@@ -8,7 +8,20 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
-## Latest: testing the lights on 40 years of history (4 Dec 2026)
+## Latest: how a shortfall at OpenAI would spread (4 Dec 2026)
+
+![contagion v1](results/contagion_v1.png)
+
+- **Oracle is the weak joint:** its estimated OpenAI backlog ($332B, S&P) is 4.6x its yearly
+  revenue. If OpenAI raises only half of what its plan needs for two years, it pays the clouds about
+  25% less; Oracle's yearly profit hit equals about a third of its operating income (23-49%).
+- **Microsoft and Amazon absorb it** (3% and 1%); Microsoft's OpenAI backlog is at least $218B,
+  implied by its CFO. CoreWeave's distance to default slips from 0.91 to about 0.88.
+- **Second round:** cancelled capex costs Nvidia about $28B of revenue ($14-42B), before OpenAI's
+  own-site chip purchases. Disclosure: built by Claude (Anthropic, an OpenAI competitor); inputs are
+  reported figures with sources. See [`results/RESULTS_contagion_v1.md`](results/RESULTS_contagion_v1.md).
+
+## Testing the lights on 40 years of history (4 Dec 2026)
 
 ![history v1](results/history_v1.png)
 
@@ -200,7 +213,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 78 tests, ~1 min: every simulation claim above
+pytest -q                                  # 82 tests, ~1 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -219,6 +232,8 @@ python src/market.py                       # breadth, absorption ratio, distance
 python src/make_figure_market.py           # -> results/market_v1.png
 python src/history.py                      # back-test of light analogues since 1986 (~1 min)
 python src/make_figure_history.py          # -> results/history_v1.png
+python src/contagion.py                    # OpenAI shortfall scenarios through the loop
+python src/make_figure_contagion.py        # -> results/contagion_v1.png
 python src/run_v3.py                       # tests, FDR, episodes  -> results/*.csv   (~3 min)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv
@@ -261,6 +276,8 @@ src/
   market.py                breadth, absorption ratio (AI basket), Merton distance to default
   history.py               long-history analogues of the lights, scored against past downturns
   make_figure_history.py
+  contagion.py             exposure map to OpenAI and shortfall scenarios (reported exposures)
+  make_figure_contagion.py
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
 tests/                     the claims, as tests (test_v3.py, test_valuation.py, test_circular.py)
 results/                   RESULTS_v3.md, tables, figure
