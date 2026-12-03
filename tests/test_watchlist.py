@@ -151,3 +151,15 @@ def test_market_lights():
     assert status(e, "M1") == "clear" and status(e, "M2") == "clear"
     e = wl.evaluate(R(BASE), G([]))
     assert status(e, "M1") == "waiting for data" and status(e, "M2") == "waiting for data"
+
+
+# ---- v1.5: long-history analogues
+def test_history_lights():
+    idx = pd.date_range("2026-09-30", periods=2, freq="ME")
+    H = pd.DataFrame({"orders_core": [0, 1], "credit": [0, 0], "capex_decel": [0, None], "earnings_squeeze": [1, 0]}, index=idx)
+    e = wl.evaluate(R(BASE), G([]), hist=H)
+    assert status(e, "H1") == "TRIPPED" and status(e, "H2") == "clear"
+    assert status(e, "H3") == "clear"             # latest available reading (Sep) is off
+    assert status(e, "H4") == "clear"
+    e = wl.evaluate(R(BASE), G([]))
+    assert all(status(e, c) == "waiting for data" for c in ("H1", "H2", "H3", "H4"))

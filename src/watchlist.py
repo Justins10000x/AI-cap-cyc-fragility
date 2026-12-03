@@ -59,6 +59,20 @@ M1_AR_SHIFT = 1.0             # absorption ratio of the 12-name AI basket: stand
                               # shift at or above +1 (the signal level in Kritzman et al. 2011)
 M2_CRWV_DD = 1.0              # CoreWeave Merton distance to default below 1.0
 
+# ---- v1.5, added 4 December 2026 (after history.py). Long-history US analogues, rules IDENTICAL to
+# the back-test in src/history.py (no tuning after scoring). Evidence from that test noted per light.
+V15_ON = "2026-12-04"
+H_LIGHTS = {  # code: (history.py signal, description, evidence)
+    "H1": ("orders_core", "core capital-goods orders below a year earlier (3-month sums)",
+           "robust: 4/4 IT capex downturns, median lead 5.5m, q=0.01"),
+    "H2": ("credit", "Baa spread 1pt above its 12-month low",
+           "borderline: q=0.04-0.09, mostly coincident (lead 2m)"),
+    "H3": ("capex_decel", "IT investment growth below half its 2-year high",
+           "borderline: 4/5 Nasdaq bears, lead 10.5m, q=0.06-0.07"),
+    "H4": ("earnings_squeeze", "corporate profits below a year earlier while IT investment grows",
+           "borderline: 5/5 IT capex downturns, lead 12m, 4 false alarms, q=0.09; open episode Jun 2025"),
+}
+
 
 def load_csv(path):
     return pd.DataFrame(list(csv.DictReader(open(path))))
@@ -219,9 +233,17 @@ def market_readings() -> dict:
     return out
 
 
+def history_readings() -> pd.DataFrame | None:
+    """Latest monthly signals from history.py, if the FRED histories are in data/."""
+    import history as h
+    if not all(os.path.exists(os.path.join(DATA, f)) for f in h.FILES.values()):
+        return None
+    return h.signals({k: h.load(k) for k in h.FILES})
+
+
 def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
              ret: pd.DataFrame | None = None, seller: pd.DataFrame | None = None,
-             mkt: dict | None = None) -> pd.DataFrame:
+             mkt: dict | None = None, hist: pd.DataFrame | None = None) -> pd.DataFrame:
     out = []
     def row(code, name, reading, threshold, tripped, note=""):
         # bool() matters: numpy's True is not Python's True, so "is True" would hide real trips
@@ -341,6 +363,12 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
     dd = mkt.get("crwv_dd")
     row("M2", "CoreWeave distance to default (Merton)", "n/a" if dd is None else f"{dd:.2f} ({mkt['crwv_dd_date']})",
         f"< {M2_CRWV_DD:.1f}", None if dd is None else dd < M2_CRWV_DD, "v1.4; peak 1.67 (Jun 2026)")
+
+    # v1.5 (4 Dec 2026): long-history analogues, tested in history.py
+    for code, (col, desc, evidence) in H_LIGHTS.items():
+        x = hist[col].dropna() if hist is not None and col in hist else pd.Series(dtype=float)
+        row(code, desc, f"{'on' if x.iloc[-1] == 1 else 'off'} ({x.index[-1]:%Y-%m})" if len(x) else "n/a",
+            "on", None if not len(x) else bool(x.iloc[-1] == 1), "v1.5; " + evidence)
     return pd.DataFrame(out)
 
 
@@ -348,10 +376,10 @@ if __name__ == "__main__":
     r = load_csv(os.path.join(ROOT, "reported", "watchlist_readings.csv"))
     r = refresh_filed(r)
     g = load_csv(os.path.join(ROOT, "reported", "capex_guidance.csv"))
-    e = evaluate(r, g, earnings_panel(), returns_combined(), seller_panel(), market_readings())
+    e = evaluate(r, g, earnings_panel(), returns_combined(), seller_panel(), market_readings(), history_readings())
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
-    print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3); M1-M2 added {V14_ON} (v1.4)\n")
+    print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3); M1-M2 added {V14_ON} (v1.4); H1-H4 added {V15_ON} (v1.5)\n")
     print(e.to_string(index=False))
     print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting")

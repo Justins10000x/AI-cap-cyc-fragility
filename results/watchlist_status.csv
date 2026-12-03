@@ -20,3 +20,7 @@ S3,Nvidia supply and capacity commitments,$279B (2026-07-26),lower than the prev
 S4,Nvidia inventory and commitment provisions / revenue,0.8% (2026-07-26),> 6%,clear,v1.3; 2022 downturn up to 8.5%; Apr 2025 export charge 5.2%
 M1,"AI basket absorption ratio, standardised shift",+2.78 (2026-12-01),>= +1.0,TRIPPED,"v1.4; 12 names, k=2 (Kritzman et al. 2011)"
 M2,CoreWeave distance to default (Merton),0.91 (2026-12-01),< 1.0,TRIPPED,v1.4; peak 1.67 (Jun 2026)
+H1,core capital-goods orders below a year earlier (3-month sums),off (2026-10),on,clear,"v1.5; robust: 4/4 IT capex downturns, median lead 5.5m, q=0.01"
+H2,Baa spread 1pt above its 12-month low,off (2026-11),on,clear,"v1.5; borderline: q=0.04-0.09, mostly coincident (lead 2m)"
+H3,IT investment growth below half its 2-year high,off (2026-11),on,clear,"v1.5; borderline: 4/5 Nasdaq bears, lead 10.5m, q=0.06-0.07"
+H4,corporate profits below a year earlier while IT investment grows,off (2026-11),on,clear,"v1.5; borderline: 5/5 IT capex downturns, lead 12m, 4 false alarms, q=0.09; open episode Jun 2025"

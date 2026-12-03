@@ -1,4 +1,4 @@
-# Handoff: where this project stands (3 Dec 2026)
+# Handoff: where this project stands (4 Dec 2026)
 
 Read this first if you are picking the project up in a new session.
 
@@ -87,10 +87,17 @@ Nothing here is investment advice.
    CoreWeave's new debt. `SCORECARD.md` scores every stated probability when it resolves; add
    rows there, never edit the original statements.
 
+17. **History v1** (`RESULTS_history_v1.md`, `src/history.py`): six light analogues tested on US
+   data since 1986 against a circular-shift null with BH correction. Core capital-goods orders are
+   robust (q = 0.01); credit, IT-investment deceleration and the profit squeeze are borderline;
+   the chip-production (T2) analogue has no skill. All were off in the year before the 2000 peak,
+   as now. Watch list v1.5 adds H1-H4 (2 tripped, 21 clear, 2 waiting). Next research: how a shock
+   spreads through the loop (exposure map + OpenAI funding-shortfall simulation).
+
 ## Working rules (keep these)
 
 - A number goes in a write-up only if a script in `src/` produces it; simulation and
-  data-handling claims are enforced by `tests/` (72 tests, `pytest -q`).
+  data-handling claims are enforced by `tests/` (78 tests, `pytest -q`).
 - Quarterly SEC figures are derived from year-to-date filings and reconciled to the 10-K
   totals on every run (`circular_funding.reconcile`).
 - "n/t" means not tagged in the SEC data, never zero.

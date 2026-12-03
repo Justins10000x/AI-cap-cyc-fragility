@@ -188,3 +188,37 @@ lights are unchanged.
 - [TrendForce sees DRAM price growth slowing after Q4 2026 (EconoTimes)](https://econotimes.com/TrendForce-Sees-DRAM-Price-Growth-Slowing-After-2026-Fourth-Quarter-1778815)
 - CoreWeave CDS: S&P Global Market Intelligence via [Reuters (AOL)](https://www.aol.com/articles/ai-data-center-stocks-slip-112314000.html)
 - Backlog, high-yield spread, CoreWeave interest, E1 (operating income, depreciation), E2 (operating income, capital) and S1/S2/S4 (Nvidia): SEC company facts and FRED, refreshed by the script; S3 from Nvidia's 10-K/10-Q text
+
+
+## v1.5: long-history analogues, tested before being added (4 December 2026)
+
+Added after History v1 ([`results/RESULTS_history_v1.md`](results/RESULTS_history_v1.md)). These are
+the only lights on this list with a track record. Their rules are identical to the back-test in
+`src/history.py`: nothing was tuned after scoring. Computed monthly from FRED data. Earlier lights
+are unchanged.
+
+| code | trips when | evidence (1986–2026, vs chance) | now |
+|---|---|---|---|
+| H1 | core capital-goods orders below a year earlier (3-month sums) | **robust**: before all 4 IT capex downturns in its sample, median lead 5.5 months, 3 false alarms in 8, q = 0.01 | off: orders +14% (Oct) |
+| H2 | Baa corporate spread 1 point above its 12-month low | borderline: q = 0.04–0.09; mostly arrives with the downturn (lead 2 months) | off: 1.54%, would need about 2.46% |
+| H3 | IT equipment investment growth below half its 2-year high | borderline: before 4 of 5 Nasdaq bears, lead 10.5 months, q = 0.06–0.07 | off: growth +20% (Q3), would need below about 10% |
+| H4 | corporate profits below a year earlier while IT investment still grows | borderline: before all 5 IT capex downturns, lead 12 months, but 4 false alarms; q = 0.09 | off now; **fired June 2025** (profits −0.8%), window open to mid-2027 |
+
+**What the history test says about the existing lights:**
+- **T2 is weak.** Its analogue, chip-production growth halving, showed no skill against IT capex
+  downturns or Nasdaq bears.
+- **E1 has support.** Its macro analogue (H4) warned before every IT capex downturn.
+
+**The key caution:** in the 12 months before the March 2000 Nasdaq peak, all of these were off.
+They warn of the capex turn by a few months, not of the equity top. An all-clear here is what 1999
+looked like.
+
+**Stated probabilities (written 4 Dec 2026), each for data released by 28 Feb 2027.** These are
+the assistant's judgement. The scorecard so far shows it under-estimating stress, which is noted
+but not adjusted for.
+- **H1: 3%.** Orders would have to swing from +14% to below a year earlier within three releases.
+- **H2: 5%.**
+- **H3: 5%.** Q4 2026 IT investment growth would have to fall below about 10%.
+- **H4: 3%.** Q4 2026 profits would have to fall below a year earlier.
+
+## Status with v1.5: 2 tripped (M1, M2), 21 clear, 2 waiting for data

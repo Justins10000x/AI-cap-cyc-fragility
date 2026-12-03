@@ -8,7 +8,22 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
-## Latest: first market readings, two lights tripped (3 Dec 2026)
+## Latest: testing the lights on 40 years of history (4 Dec 2026)
+
+![history v1](results/history_v1.png)
+
+- Long-history versions of six lights, rules fixed before scoring, tested against IT capex
+  downturns, chip-supplier busts and Nasdaq bears since 1986, and against 2,000 time-shifted
+  copies of each signal.
+- **Robust:** falling core capital-goods orders came before every IT capex downturn in their
+  sample (median lead 5.5 months, q = 0.01). **Borderline:** credit spreads, IT investment growth
+  halving, the profit squeeze. **No skill:** chip-production slowdown (the TSMC light's analogue).
+- **The 2000 lesson:** in the 12 months before the March 2000 Nasdaq peak, all of these were off,
+  as they are now (orders +14%, IT investment +20%, profits +23%). They warn of the capex turn by
+  months, not the equity top. Added as watch-list v1.5 (H1-H4). See
+  [`results/RESULTS_history_v1.md`](results/RESULTS_history_v1.md).
+
+## First market readings, two lights tripped (3 Dec 2026)
 
 ![market v1](results/market_v1.png)
 
@@ -185,7 +200,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 72 tests, ~1 min: every simulation claim above
+pytest -q                                  # 78 tests, ~1 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -202,6 +217,8 @@ python src/dupont.py; python src/accelerator.py; python src/seller_quality.py   
 python src/make_figure_sellers.py          # -> results/sellers_v1.png
 python src/market.py                       # breadth, absorption ratio, distance to default
 python src/make_figure_market.py           # -> results/market_v1.png
+python src/history.py                      # back-test of light analogues since 1986 (~1 min)
+python src/make_figure_history.py          # -> results/history_v1.png
 python src/run_v3.py                       # tests, FDR, episodes  -> results/*.csv   (~3 min)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv
@@ -242,6 +259,8 @@ src/
   seller_quality.py        Nvidia inventory, collection, cash conversion, accruals, commitments
   make_figure_sellers.py
   market.py                breadth, absorption ratio (AI basket), Merton distance to default
+  history.py               long-history analogues of the lights, scored against past downturns
+  make_figure_history.py
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
 tests/                     the claims, as tests (test_v3.py, test_valuation.py, test_circular.py)
 results/                   RESULTS_v3.md, tables, figure
