@@ -62,7 +62,7 @@ def ratio_panel(nvda: pd.Series, capex: pd.Series) -> pd.DataFrame:
     x = pd.DataFrame({"nvda": nvda, "capex": capex}).dropna()
     x["nvda_4q"], x["capex_4q"] = x.nvda.rolling(4).sum(), x.capex.rolling(4).sum()
     x["ratio"] = x.nvda_4q / x.capex_4q
-    x["nvda_yoy"], x["capex_yoy"] = x.nvda.pct_change(4), x.capex.pct_change(4)
+    x["nvda_yoy"], x["capex_yoy"] = x.nvda.pct_change(4, fill_method=None), x.capex.pct_change(4, fill_method=None)
     return x
 
 

@@ -102,6 +102,13 @@ Nothing here is investment advice.
    Remaining research ideas: hidden leverage (leases not commenced, data-centre JVs), speculation
    gauges (loss-making IPOs, margin debt), Korea chip exports, Anthropic/xAI demand side.
 
+19. **Audit (4 Dec 2026)** (`AUDIT_2026-12-04.md`): 82 tests pass on the repo's code; all scripts
+   re-run on the 2 Dec data. Fixed pandas gap-filling (`fill_method=None`). Dated updates added for
+   CoreWeave's September quarter. Lease-inclusive distance to default added. OpenAI Q3 revenue
+   ($10B) added. Gap found: all lights detect stress; add pre-registered easing lights next.
+   To reproduce the audit: copy the repo, create a venv with requirements.txt, run pytest and every
+   `src/*.py`, then compare `results/*.csv`.
+
 ## Working rules (keep these)
 
 - A number goes in a write-up only if a script in `src/` produces it; simulation and

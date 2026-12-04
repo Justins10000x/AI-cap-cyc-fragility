@@ -1,5 +1,11 @@
 # Depreciation v1: are the earnings real? (21 November 2026)
 
+> **Update, 4 December 2026 (audit).** With CoreWeave's September quarter, its last-4-quarter
+> depreciation is $5.2B (was $4.0B). The next four quarters are +72% if capex stopped (was +81%)
+> and +119% at flat capex (was +141%). At a **four-year** life, operating income would be
+> **−$3.4B** (was −$2.8B); at three years, **−$6.8B** (was −$5.3B). The five hyperscalers' figures
+> (+$82B at flat capex, 16% of operating income) are unchanged. See `AUDIT_2026-12-04.md`.
+
 **Question.** The thesis is that the AI build-out breaks when earnings and credit run out of
 steam, not when rates rise. Every dollar of capex comes back later as depreciation, a cost that
 reduces operating profit. Companies choose how many years to spread a server's cost over (its

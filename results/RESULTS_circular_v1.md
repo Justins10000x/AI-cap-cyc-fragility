@@ -1,5 +1,10 @@
 # Circular-funding ratio v1 — 9 November 2026
 
+> **Update, 4 December 2026 (audit).** CoreWeave's September quarter, from its 10-Q filed 12 Nov:
+> revenue $3.7B, capex (cash) $9.4B, operating cash flow $2.0B, **79% of capex funded
+> externally**, debt **$47.5B**, interest 21% of revenue, backlog **$132.3B**. Same pattern, larger.
+> See `AUDIT_2026-12-04.md`.
+
 > **Corrections, 13 Nov 2026** (from the filing notes; see `RESULTS_filing_notes_v1.md`):
 > (1) $105B of the $108.5B guarantees was signed in August 2026, after the quarter, and
 > does not take effect until leases start from fiscal 2029; only $3.5B was live at July 2026.

@@ -1,5 +1,13 @@
 # The demand end, part 1: OpenAI's funding gap — 17 November 2026
 
+> **Update, 4 December 2026 (audit).** OpenAI's September-quarter revenue was about **$10.0B**, up
+> ~49% on the June quarter (WSJ, via Reuters, 11 Nov). That makes $22.4B for 2026 so far. The $36B
+> plan now needs **$13.6B in the December quarter, +36% on September**: on recent momentum, within
+> reach. The operating loss was $13.5B including stock-based pay ($10.9B without). In the same
+> quarter, Microsoft's 10-Q shows **$10.0B of revenue from OpenAI**. If both figures are right,
+> OpenAI paid Microsoft alone about as much as its entire revenue. Section 3 below is the original
+> checkpoint. See `AUDIT_2026-12-04.md`.
+
 **Question.** Nvidia, the hyperscalers and the neoclouds are building for demand that
 ultimately comes from the AI labs. Can the largest of them pay for what it has planned?
 

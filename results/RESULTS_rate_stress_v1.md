@@ -1,5 +1,13 @@
 # Rate stress (a feature on the core thesis) — 20 November 2026
 
+> **Update, 4 December 2026 (audit).** CoreWeave's September-quarter 10-Q (filed 12 Nov) post-dates
+> this write-up. With it, CoreWeave's interest costs are **$3.1B a year** (was $2.2B), debt
+> **$47.5B** (was $35.6B), and **$37.4B, 79% of its debt, is due or newly borrowed within a year**
+> and so priced at current rates (was $27.1B). Interest is 21% of revenue, and 23% after +75bp on
+> all debt. Operating income over four quarters is −$0.1B, so interest is still not covered. The
+> conclusion is unchanged and the exposure larger. The other companies' figures are unchanged.
+> See `AUDIT_2026-12-04.md`.
+
 **Framing.** Rate rises are not the thesis. The thesis is that the AI build-out is fragile
 where earnings and credit run out. Rates matter only to the extent that they tighten that
 squeeze: where operating profit barely covers interest, and where a borrower still needs new

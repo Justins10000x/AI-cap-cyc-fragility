@@ -154,7 +154,7 @@ def quarterly_panel(q: pd.DataFrame) -> pd.DataFrame:
     q = q.dropna(subset=["depreciation", "op_income"]).copy()
     q["dep_share_pre_dep_profit"] = q.depreciation / (q.op_income + q.depreciation)
     q["additions_over_dep"] = q.additions / q.depreciation
-    q["dep_yoy"] = q.depreciation.pct_change(4)
+    q["dep_yoy"] = q.depreciation.pct_change(4, fill_method=None)
     return q
 
 

@@ -55,3 +55,5 @@ def test_funding_need_never_negative(p):
 def test_2026_checkpoint(p):
     c = labs.checkpoint_2026(labs.load(), p)
     assert c["h1_actual"] == pytest.approx(12.4) and c["h2_needed"] == pytest.approx(23.6)
+    assert c["quarters_reported"] == 3 and c["ytd_actual"] == pytest.approx(22.4)
+    assert c["rest_needed"] == pytest.approx(13.6) and c["rest_per_quarter"] == pytest.approx(13.6)

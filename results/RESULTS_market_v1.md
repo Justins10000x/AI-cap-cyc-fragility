@@ -56,7 +56,7 @@ default point (debt due within a year plus half of the rest).
 | default point | $20.9B | $29.2B |
 | **distance to default** | 1.10 | **0.91** (model probability 18% over one year) |
 
-**Warning light M2 tripped (below 1.0).** The trip comes from the balance sheet, not the share
+**Warning light M2 tripped (below 1.0).** Counting leases as debt (audit, 4 Dec: $19.3B of lease liabilities), the distance is **0.82**. M2's registered rule leaves leases out and is unchanged. The trip comes from the balance sheet, not the share
 price: the price rose, but debt grew $12B in one quarter and debt due within a year nearly
 doubled. With June's debt at today's price, the distance would be 1.03.
 
@@ -85,6 +85,7 @@ intensity at 40% recovery. Its shares and its credit price it as a distressed bo
 | equity volatility | 61% |
 | debt / due within 12 months | $124.9B / $7.2B |
 | **distance to default** | **3.30** (simpler variant 2.19) |
+| with leases counted as debt ($43.8B; audit, 4 Dec) | **2.99** |
 
 That is investment-grade territory. Oracle's risk is the return on its new capital (Returns v1),
 not near-term default. Its share count rose 5% in one quarter (2,880M at May to 3,024M at

@@ -102,9 +102,16 @@ def scenarios(p: dict, growths=(0.20, 0.30, 0.40, 0.50, 0.60, 0.70)) -> pd.DataF
 
 
 def checkpoint_2026(d: dict, p: dict) -> dict:
-    h1 = d[("revenue", "2026Q1")] + d[("revenue", "2026Q2")]
-    h2_needed = p["rev_2026"] - h1
-    return dict(h1_actual=h1, h2_needed=h2_needed, h2_vs_h1=h2_needed / h1)
+    """How much of the 2026 plan is still needed, from every 2026 quarter reported so far."""
+    q = {k[1]: v for k, v in d.items() if k[0] == "revenue" and k[1].startswith("2026Q")}
+    ytd = sum(q.values())
+    h1 = q.get("2026Q1", np.nan) + q.get("2026Q2", np.nan)
+    rest = 4 - len(q)
+    needed = p["rev_2026"] - ytd
+    return dict(h1_actual=h1, h2_needed=p["rev_2026"] - h1, h2_vs_h1=(p["rev_2026"] - h1) / h1,
+                quarters_reported=len(q), ytd_actual=ytd, rest_needed=needed,
+                rest_per_quarter=needed / rest if rest else np.nan, latest_quarter=max(q) if q else None,
+                latest_value=q[max(q)] if q else np.nan)
 
 
 if __name__ == "__main__":
@@ -122,5 +129,7 @@ if __name__ == "__main__":
     print("\ncompute not bought vs the $856B plan, if half of compute flexes:",
           ", ".join(f"{g:.0%} growth -> ${v:,.0f}B" for g, v in zip(s.growth, s.compute_cut_half_flex)))
     c = checkpoint_2026(d, p)
-    print(f"\n2026 checkpoint: H1 actual ${c['h1_actual']:.1f}B; the $36B plan needs ${c['h2_needed']:.1f}B in H2 "
-          f"({c['h2_vs_h1']:.1f}x H1)")
+    print(f"\n2026 checkpoint: {c['quarters_reported']} quarters reported, ${c['ytd_actual']:.1f}B so far "
+          f"(latest {c['latest_quarter']} ${c['latest_value']:.1f}B); the ${p['rev_2026']:.0f}B plan needs "
+          f"${c['rest_needed']:.1f}B more (${c['rest_per_quarter']:.1f}B a quarter, "
+          f"{c['rest_per_quarter'] / c['latest_value'] - 1:+.0%} on the latest quarter)")

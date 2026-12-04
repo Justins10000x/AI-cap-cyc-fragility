@@ -8,7 +8,19 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
-## Latest: how a shortfall at OpenAI would spread (4 Dec 2026)
+## Audit (4 Dec 2026)
+
+The whole project was re-run on the repo's own code and the 2 Dec data: 82 tests pass, every
+script runs, and results are now identical across pandas versions after a gap-filling fix. See
+[`AUDIT_2026-12-04.md`](AUDIT_2026-12-04.md):
+- **CoreWeave's September quarter** made four write-ups stale, all worse: debt $47.5B, 79% of it
+  due or newly borrowed within a year. Dated updates were added.
+- **Counting leases as debt** lowers distance to default: CoreWeave 0.82, Oracle 2.99.
+- **OpenAI's September-quarter revenue** was about $10B, up 49%, and its 2026 plan is within reach,
+  which is evidence against the thesis and recorded as such. In the same quarter, Microsoft booked
+  $10.0B of revenue from OpenAI.
+
+## How a shortfall at OpenAI would spread (4 Dec 2026)
 
 ![contagion v1](results/contagion_v1.png)
 

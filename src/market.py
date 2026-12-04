@@ -40,7 +40,7 @@ def breadth(rsp: pd.Series, spy: pd.Series) -> pd.DataFrame:
     x = pd.concat([rsp, spy], axis=1, keys=["rsp", "spy"], sort=True).dropna()
     x["ratio"] = x.rsp / x.spy
     x["ratio_vs_peak"] = x.ratio / x.ratio.cummax() - 1
-    x["ratio_6m"] = x.ratio.pct_change(126)
+    x["ratio_6m"] = x.ratio.pct_change(126, fill_method=None)
     return x
 
 
@@ -132,10 +132,17 @@ def borrower_dd(co: str, ticker: str, r: float, asof=None) -> dict:
         debt = debt + due           # Oracle's notes tag is the non-current part
     F = default_point(due, debt)
     m, nv = merton(E, sigma_E, F, r), naive_dd(E, sigma_E, F, mu)
+    # variant: leases counted as debt (operating + finance lease liabilities, current parts due in 12m)
+    lease = lambda tag: (lambda s: float(s.iloc[-1]) if len(s) else 0.0)(cf.instant(f, tag)[lambda s: s.index <= cutoff])
+    leases = lease("OperatingLeaseLiability") + lease("FinanceLeaseLiability")
+    lease_due = lease("OperatingLeaseLiabilityCurrent") + lease("FinanceLeaseLiabilityCurrent")
+    F_l = default_point(due + lease_due, debt + leases)
+    m_l = merton(E, sigma_E, F_l, r)
     return dict(company=co, price_date=str(px.index[-1].date()), price=px.iloc[-1], shares=n, shares_source=n_src,
                 equity=E, sigma_E=sigma_E, total_debt=debt, due_12m=due, default_point=F, r=r, mu=mu,
                 merton_dd=m["dd"], merton_pd=m["pd"], merton_converged=m["converged"], asset_vol=m["sigma_V"],
-                naive_dd=nv["dd"], naive_pd=nv["pd"])
+                naive_dd=nv["dd"], naive_pd=nv["pd"], leases=leases, default_point_with_leases=F_l,
+                merton_dd_with_leases=m_l["dd"])
 
 
 def cds_implied_hazard(spread_bp: float, recovery: float = 0.4) -> float:
@@ -151,7 +158,7 @@ if __name__ == "__main__":
     last = b.iloc[-1]
     print(f"breadth, equal-weight / cap-weight S&P 500 ({b.index[-1].date()}): {last.ratio_vs_peak:+.1%} vs its peak "
           f"({b.ratio.idxmax().date()}); 6-month change {last.ratio_6m:+.1%}")
-    yr = b.ratio.resample("YE").last().pct_change().dropna()
+    yr = b.ratio.resample("YE").last().pct_change(fill_method=None).dropna()
     print("  yearly change in the ratio, last 8 years:", ", ".join(f"{d.year} {v:+.0%}" for d, v in yr.tail(8).items()))
     dz = b[(b.index >= "1999-01-01") & (b.index <= "2002-12-31")]
     if len(dz):
@@ -175,6 +182,8 @@ if __name__ == "__main__":
                   f"default point ${x.default_point/1e9:.1f}B")
             print(f"  Merton DD {x.merton_dd:.2f} (1-year PD {x.merton_pd:.1%}, asset vol {x.asset_vol:.0%}, "
                   f"converged={x.merton_converged}); naive DD {x.naive_dd:.2f} (PD {x.naive_pd:.1%})")
+            print(f"  with leases as debt (${x.leases/1e9:.1f}B; default point ${x.default_point_with_leases/1e9:.1f}B): "
+                  f"Merton DD {x.merton_dd_with_leases:.2f}")
             print(f"  shares: {x.shares/1e6:,.0f}M ({x.shares_source})")
         # rolling Merton DD for CoreWeave, month-ends, to see the trend
         px = prices("CRWV")

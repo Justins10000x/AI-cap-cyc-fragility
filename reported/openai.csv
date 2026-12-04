@@ -12,3 +12,5 @@ revenue,2026Q1,5.7,actual,"Wall Street Journal (relayed by safeguard.sh)",2026-0
 revenue,2026Q2,6.7,actual,"Wall Street Journal (relayed by safeguard.sh)",2026-08,reported_secondary
 operating_loss,2026Q1,-9.3,actual,"Wall Street Journal, incl. stock-based pay (relayed by safeguard.sh)",2026-08,reported_secondary
 operating_loss,2026Q2,-12.3,actual,"Wall Street Journal, incl. stock-based pay (relayed by safeguard.sh)",2026-08,reported_secondary
+revenue,2026Q3,10.0,actual,"Wall Street Journal, documents reviewed (via Reuters/exchange4media, 11 Nov 2026)",2026-11-11,reported_secondary
+operating_loss,2026Q3,-13.5,actual,"Wall Street Journal (Berber Jin), incl. stock-based pay; $10.9B excl. (via tikr.com)",2026-11-12,reported_secondary

@@ -92,7 +92,7 @@ def first_after_run(cond: pd.Series, run: int) -> list:
 
 # ------------------------------------------------------------------ events
 def capex_events(ipe: pd.Series) -> list:
-    g = ipe.pct_change(4)
+    g = ipe.pct_change(4, fill_method=None)
     c = (g < 0).where(g.notna())
     starts = []
     for i in range(4, len(c)):
@@ -104,7 +104,7 @@ def capex_events(ipe: pd.Series) -> list:
 
 
 def supplier_events(semis: pd.Series) -> list:
-    g = semis.rolling(3).mean().pct_change(12)
+    g = semis.rolling(3).mean().pct_change(12, fill_method=None)
     return list(month_end(first_after_run((g < 0).where(g.notna()), 12)))
 
 
@@ -136,7 +136,7 @@ def signals(d: dict) -> pd.DataFrame:
     for k in ("orders_tech", "orders_core"):
         o = m(d[k]).rolling(3).sum()
         out[k] = (o < o.shift(12)).where(o.notna() & o.shift(12).notna())
-    sg = m(d["semis"]).rolling(3).mean().pct_change(12)
+    sg = m(d["semis"]).rolling(3).mean().pct_change(12, fill_method=None)
     pk = sg.shift(1).rolling(12).max()
     out["supplier_decel"] = ((sg < pk / 2) & (pk > 0)).where(sg.notna() & pk.notna())
     baa = d["baa"].resample("ME").mean().reindex(idx)
@@ -145,7 +145,7 @@ def signals(d: dict) -> pd.DataFrame:
     prof, ipe = d["profits"], d["ipe"]
     sq = ((prof < prof.shift(4)) & (ipe > ipe.shift(4))).where(prof.shift(4).notna() & ipe.shift(4).notna())
     out["earnings_squeeze"] = to_monthly_q(sq.astype(float)).reindex(idx).ffill(limit=2)
-    gi = ipe.pct_change(4)
+    gi = ipe.pct_change(4, fill_method=None)
     pki = gi.shift(1).rolling(8).max()
     dec = ((gi < pki / 2) & (pki > 0)).where(gi.notna() & pki.notna())
     out["capex_decel"] = to_monthly_q(dec.astype(float)).reindex(idx).ffill(limit=2)
