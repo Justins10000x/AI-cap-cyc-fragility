@@ -28,3 +28,6 @@ __pycache__/
 
 # reported (non-filed) source figures are part of the record
 !reported/*.csv
+
+# the experiment log is part of the record (data snapshots stay local under data/)
+!experiments/*.csv

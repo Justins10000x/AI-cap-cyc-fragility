@@ -1,0 +1,53 @@
+{
+ "created": "2026-12-04T11:03:24",
+ "files": {
+  "crwv_companyfacts.json": {
+   "bytes": 501063,
+   "sha256": "c0af16143fd615e9d4d3066226d81722fcbb49de9ee4125f038b1f47e285026f"
+  },
+  "crwv_us_d.csv": {
+   "bytes": 35544,
+   "sha256": "48681a11af75fcd1be42a87657ec7f1fd2b11e1e3ec358c49d6b4aab78ccda1d"
+  },
+  "fedfunds.csv": {
+   "bytes": 13975,
+   "sha256": "06ded1625e05391a1407f1d7d721e482e8b62916c6c5fe9491b76d74285ddd69"
+  },
+  "hy_spread.csv": {
+   "bytes": 12702,
+   "sha256": "067579a8676155b1f12d56317f1e1727bc1a34f71be3102908713a9abda824bd"
+  },
+  "nvda_companyfacts.json": {
+   "bytes": 4092966,
+   "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+  },
+  "nvda_revenue.json": {
+   "bytes": 42315,
+   "sha256": "a110a9c6472ec39a5a7d10c6064e9794f2285a5153ec77215b33736f2ff20a63"
+  },
+  "nvda_revenue_asc606.json": {
+   "bytes": 4975,
+   "sha256": "e9b2ce25e35f73f913d1a8d2f1f8daaf3c49ccab2e02e903f31943bc64447250"
+  },
+  "nvda_us_d.csv": {
+   "bytes": 681085,
+   "sha256": "d445389d32e17616554650239d9040f4a01e4a327fc66e8c72b988bc801e6a39"
+  },
+  "rsp_us_d.csv": {
+   "bytes": 543203,
+   "sha256": "7984f7baa7f1a4bf59fcaa925d342c2b6535738ecdec37f57cdff71c1fe999d2"
+  },
+  "smh_us_d.csv": {
+   "bytes": 621434,
+   "sha256": "86f1cac7463e63da93d68ba47af34a366f1e9dec605f8a2b70c1fe8966d4400f"
+  },
+  "spy_us_d.csv": {
+   "bytes": 788238,
+   "sha256": "d8d1ddc9b24571fb2179fe9a7bd657e6fa03ae4c57dc6ef9426aede65ef2413b"
+  }
+ },
+ "label": "20261109-partial",
+ "n_files": 11,
+ "note": "recovered 2026-12-04 from the research chat's workspace: Nvidia and CoreWeave company facts, Nvidia revenue, NVDA/SMH/SPY/RSP/CRWV prices, FRED fedfunds and HY spread, as downloaded 9 Nov 2026; hyperscaler files not preserved",
+ "total_bytes": 7337500
+}

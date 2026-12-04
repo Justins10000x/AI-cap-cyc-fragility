@@ -4,7 +4,7 @@ fetch_data.py -- download everything the project needs into ./data, in one go.
 Run from the repo root, on your own machine:
     python src/fetch_data.py --sec-contact "Your Name you@example.com"
 
-Writes (overwriting older copies):
+Writes (overwriting older copies; afterwards a frozen dated copy is saved by src/snapshot.py):
     data/<ticker>_us_d.csv                  daily prices (TICKERS below), Stooq-style columns
                                             (Date,Open,High,Low,Close,Volume), split-
                                             and dividend-adjusted, so src/ code reads
@@ -191,6 +191,8 @@ def main() -> int:
     ap.add_argument("--sec-contact", default=os.environ.get("SEC_USER_AGENT"),
                     help='name and email for the SEC, e.g. "Jane Doe jane@example.com"')
     ap.add_argument("--outdir", default="data")
+    ap.add_argument("--no-snapshot", action="store_true",
+                    help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
 
@@ -204,6 +206,14 @@ def main() -> int:
     m = fetch_fred(a.outdir)
 
     print("\nDone." if (p and s and m) else "\nFinished with some failures (see above).")
+    if not a.no_snapshot:
+        # freeze what was just downloaded, so results can name and reproduce their data
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import snapshot
+        note = "fetch_data.py run" + ("" if (p and s and m) else " (some downloads failed; see console)")
+        label = snapshot.make(note=note, data_dir=a.outdir)
+        print(f"Data snapshot {label} saved (data/snapshots/{label}/, manifest in data_manifests/). "
+              f"Cite it in results; commit data_manifests/ with your next push.")
     return 0 if p else 1
 
 

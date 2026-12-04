@@ -380,6 +380,8 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
+    import snapshot
+    print(f"data snapshot: {snapshot.current() or 'none matches data/ (run: python src/snapshot.py make)'}")
     print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3); M1-M2 added {V14_ON} (v1.4); H1-H4 added {V15_ON} (v1.5)\n")
     print(e.to_string(index=False))
     print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting")

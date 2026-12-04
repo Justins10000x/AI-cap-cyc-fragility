@@ -1,0 +1,115 @@
+# Decision log
+
+Newest first. Format: date · **decision** · why · decided by.
+A decision isn't made until it is written here. To change one, add a new entry that replaces it;
+never edit old entries. Entries before 2026-12-04 were backfilled on that day from the git
+history, the write-ups and the conversation, and are dated by the commit that put each rule into
+effect.
+
+- 2026-12-04 · **Independent audit chat joins.** It works in `audit/` (status in
+  `audit/STATUS.md`). It is read-only everywhere else: `data/`, `src/`, `results/`, `reported/`,
+  `WATCHLIST.md`, `PREDICTIONS_*`, `SCORECARD.md`, this log, `experiments/log.csv`, and
+  `handoff/`. It never edits a threshold, a stated probability or another chat's write-up. Its
+  findings bind nothing until recorded here. It does not run git; it ends each session by giving
+  the founder a commit line for its own files. Questions to it go under "Questions for Audit" in
+  `handoff/main.md`; its answers go in `audit/STATUS.md`. · The 2026-12-04 audit was the research
+  chat checking its own work; an independent checker is the stronger test. · founder
+- 2026-12-04 · **Project bookkeeping, adapted from the founder's Quant-research workspace:**
+  - a start-here routine (README)
+  - `HANDOFF.md` as a short index, with status in `handoff/main.md`
+  - this decision log
+  - `experiments/log.csv`: every analysis or test logged before it runs, with trial counts
+  - frozen data snapshots (`src/snapshot.py`; copies in `data/snapshots/`, git-ignored; SHA-256
+    manifests in `data_manifests/`, tracked), made automatically by `fetch_data.py`
+
+  Every write-up names its data snapshot from now on. Anything not written in these files is
+  treated as not having happened. · The 2026-12-04 audit found results computed on a download
+  that had since been overwritten, decisions scattered across a dozen files, and trial counts
+  that were implicit. · founder (approved), research chat (design)
+- 2026-12-04 · **Data snapshot 20261109-partial registered from files recovered from the research
+  chat's workspace.** These are the Nvidia and CoreWeave company facts, Nvidia revenue, prices and
+  FRED series as downloaded 9 Nov 2026. The hyperscalers' 9–10 Nov files were not recovered.
+  · Lets the earliest write-ups (circular v1, filing notes) be re-checked on their own data. ·
+  research chat
+- 2026-12-04 · **Growth rates never fill gaps** (`pct_change(..., fill_method=None)` everywhere).
+  · pandas versions differ in whether they silently carry a value into a missing month; one
+  produced a reading for a month with no data. · research chat (audit)
+- 2026-12-04 · **Distance to default is also reported with leases counted as debt; M2's registered
+  rule (without leases) stays as written.** · Leases are fixed obligations, but changing a
+  registered rule after it has tripped would be editing after the fact. · research chat (audit)
+- 2026-12-04 · **A write-up made stale by new data gets a dated update note at its top; the
+  original text stays.** · Provenance: readers can see what was claimed when. · research chat
+  (audit)
+- 2026-12-03 · **Contagion inputs:**
+  - OpenAI exposures are reported figures, graded in `reported/openai_exposures.csv`.
+  - Microsoft's OpenAI backlog is the lower bound implied by its CFO ("grew 25% excluding
+    OpenAI").
+  - The shock is anchored to OpenAI's own plan (raising half of what it needs = paying clouds
+    25% less).
+  - Built and unbuilt capacity are treated differently.
+
+  · Scenario arithmetic, not a forecast; every assumption is named and varied. · research chat
+- 2026-12-03 · **History test rules fixed in code before any score was computed:**
+  - events defined mechanically
+  - capex downturns dated to the quarter's last month (the code was corrected to match the
+    written rule, not the reverse)
+  - episodes whose 24-month window has not passed are "open", not false alarms
+  - significance from a circular-shift null with Benjamini–Hochberg across all 21
+    signal × event pairs
+
+  H1–H4 were added to the watch list with the identical rules. · The only honest way to test
+  lights whose history the author already knows. · research chat
+- 2026-12-02 · **M1 stays as registered after it tripped**, even though a post-trip back-test
+  showed it follows sell-offs in this basket; the finding is recorded next to it. · Thresholds
+  are never edited after the data is seen. · research chat
+- 2026-12-02 · **Every stated probability is scored in `SCORECARD.md` (Brier) when it resolves;
+  the original statement is never edited.** · A forecaster's record is only worth something if
+  it is kept. · research chat
+- 2026-12-01 · **M1 threshold = the published signal level** (absorption-ratio shift ≥ +1σ,
+  Kritzman et al. 2011), registered before the AI basket's prices were ever downloaded.
+  **M2 = Merton distance to default below 1.0**, with the KMV default point. · Borrowed
+  thresholds can't be fitted to our data. · research chat
+- 2026-11-29 · **Seller lights S1–S4 calibrated on Nvidia's own 2022 downturn and its 2024–25
+  boom**, registered before its October-quarter 10-Q. · The only in-company reference cycle
+  available; the small sample is stated. · research chat
+- 2026-11-23 · **Returns are measured pre-tax against an assumed 10–12% pre-tax hurdle**, shown as
+  a band and labelled an assumption. Return on new capital is read as an upper bound (all profit
+  growth is credited to new capital). · Avoids one-off tax items; a hurdle can't be estimated
+  from these data. · research chat
+- 2026-11-21 · **Watch-list thresholds are written before the next readings and never edited;
+  changes are new dated versions** (v1.1, v1.2, …), each with stated probabilities. ·
+  Pre-registration is what makes a warning light evidence. · founder, research chat
+- 2026-11-21 · **The project's aim:** not to time a top, but to know how close dot-com-style
+  conditions are ("proofing ourselves"), through measured fragility and pre-registered warning
+  lights. · founder
+- 2026-11-21 · **Depreciation:** a vintage straight-line model fitted to reported depreciation;
+  results are reported as ranges over the lags that fit. Meta's reconciliation tolerance is $25M
+  (its quarterly figures are rounded to $10M). · The capex mix is not disclosed; the fit is
+  checked against Oracle's 10-K. · research chat
+- 2026-11-20 · **Rates are a stress setting on the thesis, not the thesis.** The founder's
+  framing: "when earnings and credit start to run out of steam, things start to go". · founder
+- 2026-11-17 · **Reported (non-filed) figures live in `reported/` with source and grade, never
+  mixed with filed data. Analyses of AI labs disclose that the assistant is made by Anthropic.**
+  · Different evidential weight; a real conflict of interest. · research chat, founder
+- 2026-11-17 · **Predictions for Nvidia's Q3 FY2027 10-Q pre-registered before its results**
+  (`PREDICTIONS_nvda_q3fy27.md`); they are scored in a separate file and the original is never
+  edited. · Tests the circular-funding reading out of sample. · research chat
+- 2026-11-12 · **Filing-text extraction fails loudly when the wording changes**, rather than
+  reusing old values. · A silent stale number is worse than a stopped script. · research chat
+- 2026-11-11 · **Git:** the research chat commits locally through the linked shell as
+  Justins10000x, the founder runs `git push`, and stale `.git/*.lock` files are moved aside (the
+  shell cannot delete). No chat ever handles GitHub credentials or tokens. · founder
+- 2026-11-09 · **SEC data rules:**
+  - figures as first reported (point in time)
+  - quarterly flows derived from year-to-date filings and reconciled to the 10-K totals on every
+    run, with an error on any mismatch
+  - "n/t" means not tagged, never zero
+
+  · Look-ahead-free, self-checking data. · research chat
+- 2026-11-06 · **v3 replaces v2:** a wild-bootstrap null, family-wise dating, and valuation ratios
+  rather than prices. v2's results are withdrawn (`docs/REFEREE_REPORT_v2.md`), and the detection
+  code is frozen at v3. · v2's null over-rejected and it tested price, not valuation. · research
+  chat
+- 2026-11-06 · **A number appears in a write-up only if a script in `src/` produces it**;
+  simulation and data-handling claims are enforced by `tests/`. Nothing here is investment
+  advice. · Reproducibility. · research chat

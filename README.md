@@ -8,6 +8,19 @@ The governing thesis is deliberately modest: **you cannot reliably predict the t
 bubble, but you can characterise a regime with a stated error rate.** This repo holds itself
 to that, including when it means retracting its own earlier results.
 
+## Start here (every session, every chat)
+
+1. [`HANDOFF.md`](HANDOFF.md) (index), then your chat's status file: [`handoff/main.md`](handoff/main.md)
+   for research, [`audit/STATUS.md`](audit/STATUS.md) for the audit chat.
+2. The newest entries in [`DECISIONS.md`](DECISIONS.md): every decision and why.
+3. Before running any analysis or test, add it to [`experiments/log.csv`](experiments/log.csv),
+   with the number of variants tried so far.
+4. Every result names its data snapshot (`python src/snapshot.py current`; see
+   [`data_manifests/`](data_manifests/README.md)).
+
+Anything not written in these files is treated as not having happened. Pre-registered lights are
+in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`](SCORECARD.md).
+
 ## Audit (4 Dec 2026)
 
 The whole project was re-run on the repo's own code and the 2 Dec data: 82 tests pass, every
@@ -225,7 +238,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 82 tests, ~1 min: every simulation claim above
+pytest -q                                  # 85 tests, ~1 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -290,19 +303,24 @@ src/
   make_figure_history.py
   contagion.py             exposure map to OpenAI and shortfall scenarios (reported exposures)
   make_figure_contagion.py
+  snapshot.py              frozen, hash-verified data snapshots (run by fetch_data.py)
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
 tests/                     the claims, as tests (test_v3.py, test_valuation.py, test_circular.py)
 results/                   RESULTS_v3.md, tables, figure
 docs/                      roadmap, Sep-2026 addendum, referee report on v2
+HANDOFF.md, handoff/       session index and the research chat's status
+DECISIONS.md               decision log, newest first
+experiments/log.csv        every analysis and test, logged before it runs, with trial counts
+audit/                     the independent audit chat's area (STATUS.md, checks A001, ...)
+data_manifests/            SHA-256 manifests of each frozen data snapshot (data itself stays local)
+reported/                  reported (non-filed) figures, each with source and grade
+WATCHLIST.md, SCORECARD.md pre-registered warning lights; Brier scores of stated probabilities
 ```
 
 ## Next
 
-1. **Circular-funding ratio v2**: add the filing text (who the stakes and guarantees are in,
-   customer concentration), the hyperscalers' capex vs cash flow, and Nvidia's October quarter.
-2. **Replicate PSY (2015)** on Shiller's S&P 500 price–dividend data. Recovering their published
-   dot-com dates is the strongest external validation available.
-3. Add P/E alongside P/S, and the hyperscalers and neoclouds, to the valuation ladder.
+See [`handoff/main.md`](handoff/main.md): scheduled readings, research queue, and questions for
+the audit chat.
 
 ## Caveats
 

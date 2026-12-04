@@ -1,0 +1,161 @@
+{
+ "created": "2026-12-04T11:03:29",
+ "files": {
+  "amat_us_d.csv": {
+   "bytes": 1114897,
+   "sha256": "005b980801729672d35500319aeb257f56d5ef9ebaf1cc7c3c6d2ab7d57f4d1d"
+  },
+  "amd_us_d.csv": {
+   "bytes": 845511,
+   "sha256": "cceb63689e3d876eb2fa104dc6d3630cf39c58373e4d77c53d5f67f9cd903219"
+  },
+  "amzn_companyfacts.json": {
+   "bytes": 4554378,
+   "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+  },
+  "amzn_us_d.csv": {
+   "bytes": 685154,
+   "sha256": "02e132ea20e17dc90b1ecc8458da10e2125034398b1f07fdb9e16c3e0bc289f5"
+  },
+  "asml_us_d.csv": {
+   "bytes": 733932,
+   "sha256": "8ad966b59a4fe2e312ea0c1d6d8b61d97413c5cd40703ba7cbceddabac061cbc"
+  },
+  "avgo_us_d.csv": {
+   "bytes": 407881,
+   "sha256": "f503fdfe7e5b87e7ec63a7de9aaa917468ebc4aa59b5246c70794a997fa3b2c3"
+  },
+  "crwv_companyfacts.json": {
+   "bytes": 569195,
+   "sha256": "db107413ed110bc97796948be9bc14f8ac78ba9601e2c628feef97850e05380f"
+  },
+  "crwv_us_d.csv": {
+   "bytes": 37031,
+   "sha256": "904b6cca7e21bf6ea7ae4ea147d97e5bacb34d909ad879895fca584632a55902"
+  },
+  "fedfunds.csv": {
+   "bytes": 13991,
+   "sha256": "7e5e2231b51b81124cf04ec3b8bb9c0fa789fa61a18d0de72560683ab8c02849"
+  },
+  "filings/crwv_10-K_2026-03-02.htm": {
+   "bytes": 2792140,
+   "sha256": "6d3d6f394a3ef446733ef952283a616a153562f69d65a70e653df380addc5d39"
+  },
+  "filings/crwv_10-Q_2026-08-12.htm": {
+   "bytes": 2197627,
+   "sha256": "10d42fe74cf55cdfa9f93c05eadf401914990aee59bc3b71ceeeba14006e563c"
+  },
+  "filings/nvda_10-K_2026-02-25.htm": {
+   "bytes": 1967924,
+   "sha256": "7dd1a4a422091eb32f2715b1427af54bc64df7b6869298bfae40c4ad5fec3349"
+  },
+  "filings/nvda_10-Q_2026-08-26.htm": {
+   "bytes": 1517155,
+   "sha256": "704372e5482fcadf2c52d3d50400ee2cd71824ec30f688af63b44dbd95a1c5fe"
+  },
+  "googl_companyfacts.json": {
+   "bytes": 3251685,
+   "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+  },
+  "googl_us_d.csv": {
+   "bytes": 527527,
+   "sha256": "0780c1b9a590377dee6ed2f6c908bd56c15cb4b0f4705e91da0a3df1b3a73edd"
+  },
+  "hist_baa_spread.csv": {
+   "bytes": 168992,
+   "sha256": "44c060992f4c72a2408c73926bd6629ab144b472fdcc673d598f736056164543"
+  },
+  "hist_corporate_profits.csv": {
+   "bytes": 6061,
+   "sha256": "f4e22a6541dcf3b99601949e908628c8cc33c51fd349c1c300a515ed0d5cf61b"
+  },
+  "hist_invest_info_equipment.csv": {
+   "bytes": 6042,
+   "sha256": "f46ce879c39799a7ee27d6467924f178718eda62db15caf0fc194c237a2cffe7"
+  },
+  "hist_ip_semiconductors.csv": {
+   "bytes": 12199,
+   "sha256": "2488013d80711a324c3a863bbe006ab3abc569a9d1dbae7534b6465c91679782"
+  },
+  "hist_nasdaq.csv": {
+   "bytes": 281816,
+   "sha256": "b8ca7d9cf794601f75cf7285e0f8d086f76a98f0be7ec2bb8d6a8a7c860cb366"
+  },
+  "hist_orders_computers_electronics.csv": {
+   "bytes": 7113,
+   "sha256": "3d9e9564ac1253c240df4c90e71106833cf448a42a9aec5c284e6d7b5e3c68ec"
+  },
+  "hist_orders_core_capex.csv": {
+   "bytes": 7115,
+   "sha256": "7f173f860eab19935a6b286bc9f60bb432bea354a79f7babca717ff0f1e60e32"
+  },
+  "hy_spread.csv": {
+   "bytes": 12670,
+   "sha256": "25c28661226c22eba12ec02f7f298951dbc868276e21a9b3ab21913f90e7e6b6"
+  },
+  "meta_companyfacts.json": {
+   "bytes": 2810958,
+   "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+  },
+  "meta_us_d.csv": {
+   "bytes": 340927,
+   "sha256": "0d7a21fa8cd53b38437d02039772485cd2b51b4014ca431f509a2803bdf0f13f"
+  },
+  "msft_companyfacts.json": {
+   "bytes": 4938072,
+   "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+  },
+  "msft_us_d.csv": {
+   "bytes": 970226,
+   "sha256": "25cb3ee5c33f882a4ae4587233e3dee8cc3230bb8d04a2e26eb14f4059913149"
+  },
+  "mu_us_d.csv": {
+   "bytes": 998757,
+   "sha256": "daeb5b4750d8a0431919c3a48d72bb68a983fbf89c60f6a94244bb60feaf7b4d"
+  },
+  "nvda_companyfacts.json": {
+   "bytes": 4092966,
+   "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+  },
+  "nvda_revenue.json": {
+   "bytes": 42315,
+   "sha256": "a110a9c6472ec39a5a7d10c6064e9794f2285a5153ec77215b33736f2ff20a63"
+  },
+  "nvda_revenue_asc606.json": {
+   "bytes": 4975,
+   "sha256": "e9b2ce25e35f73f913d1a8d2f1f8daaf3c49ccab2e02e903f31943bc64447250"
+  },
+  "nvda_us_d.csv": {
+   "bytes": 682361,
+   "sha256": "8c56036ae6eeb1505a4daa50baeb25c6c272873569fbc22774d89026a85846f3"
+  },
+  "orcl_companyfacts.json": {
+   "bytes": 3964639,
+   "sha256": "fe93b258bc0ba8f3076ddebb5d8bb91c46deaa1f7b06d2ff2e3eaed85fee8a63"
+  },
+  "orcl_us_d.csv": {
+   "bytes": 968443,
+   "sha256": "2c9c30dda4e97a8b04394a32fdcae9f1e35a3a1d07d550f3f571c45b7fdfd3fe"
+  },
+  "rsp_us_d.csv": {
+   "bytes": 544591,
+   "sha256": "f321f6eae8757471afbb3a71af4bebfbbeaa05a97b63344cd2f2f54029365e41"
+  },
+  "smh_us_d.csv": {
+   "bytes": 622808,
+   "sha256": "e4fb7a30420d7e383dc57d2254732571932a9799ccafef4974759471effec118"
+  },
+  "spy_us_d.csv": {
+   "bytes": 789778,
+   "sha256": "f588331fe4ea88c40283e4cdfd3487b27b82fdc6f9b2e3b46810f3054345cb78"
+  },
+  "tsm_us_d.csv": {
+   "bytes": 678319,
+   "sha256": "e7968d01a7f94445dc8c2d33f882a1024308a98fa36fda8f6e5093535d7bda56"
+  }
+ },
+ "label": "20261202",
+ "n_files": 38,
+ "note": "fetch_data.py run of 2 Dec 2026 (used by Market v1, History v1, Contagion v1, the 2026-12-04 audit)",
+ "total_bytes": 44168171
+}
