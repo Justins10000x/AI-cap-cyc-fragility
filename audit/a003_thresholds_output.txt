@@ -1,0 +1,46 @@
+20:GUIDANCE_CUT = -0.10          # T1b: a standing capex guidance midpoint cut by 10% or more
+21:TSMC_YOY_FLOOR = 20.0         # T2: monthly revenue growth below +20% year on year...
+22:TSMC_MONTHS = 2               # ...in two consecutive monthly reports
+23:GPU_DROP = -0.15              # T3: H100 or B200 rate 15% or more below its level 3 months earlier
+24:DRAM_FLOOR = 0.0              # T4: a forecast or reported quarterly DRAM contract price decline
+25:RPO_DROP = -0.03              # T5: backlog down 3% or more in a quarter, or down two quarters running
+26:CDS_CEILING, HY_CEILING = 1500.0, 5.0   # T6: CoreWeave 5y CDS (bp) / US high-yield spread (%)
+27:DSO_CEILING = 75.0            # T7: Nvidia days sales outstanding
+28:OPENAI_VALUATION = 852.0      # T8: a new OpenAI round below the March 2026 post-money ($bn)
+29:CRWV_INTEREST_CEILING = 0.30  # T9: CoreWeave interest expense above 30% of quarterly revenue
+35:E1_BREADTH = 2                # E1b: this many of the five in the squeeze in the same calendar quarter
+45:E2_FLOOR = 0.12
+50:S1_INVENTORY_DAYS = 150.0     # inventory / quarterly cost of revenue x 91 (2022 downturn: 147 then 212)
+51:S2_CASH_CONVERSION = 0.70     # 4q operating cash flow / 4q net income ex after-tax investment gains
+53:S4_PROVISIONS = 0.06          # inventory and purchase-commitment provisions / quarterly revenue
+58:M1_AR_SHIFT = 1.0             # absorption ratio of the 12-name AI basket: standardised 15-day vs 1-year
+60:M2_CRWV_DD = 1.0              # CoreWeave Merton distance to default below 1.0
+65:H_LIGHTS = {  # code: (history.py signal, description, evidence)
+224:        R = np.log(pd.concat([mk.prices(t) for t in have], axis=1, sort=True)).diff().dropna()
+225:        R = R[R.index >= "2015-01-01"]
+---- WATCHLIST.md 'trips when' cells
+ T1a | any of the five guides next year's capex below this year's 
+ T1b | a guidance midpoint cut by 10% or more 
+ T1c | two or more companies cut in the same earnings round 
+ T2 | growth below +20% year on year for two consecutive months 
+ T3 | H100 or B200 typical on-demand rate 15% or more below three months earlier 
+ T4 | a forecast or actual quarterly DRAM contract price decline 
+ C1 | T3 and T4 trip together 
+ T5 | any of Microsoft, Alphabet, Oracle, CoreWeave down 3% in a quarter, or down two quarters running 
+ T6 | CoreWeave 5-year CDS above 1,500bp, or US high-yield spread above 5.0% 
+ T7 | above 75 days 
+ T8 | a round below $852B post-money, a failed or withdrawn raise, or 2026 revenue reported below $30B 
+ T9 | above 30% in a quarter 
+ E1a | their combined operating income is below the same calendar quarter a year earlier while their combined depreciation is above it (quarters in which all five have reported) 
+ E1b | two or more of the five in the same calendar quarter 
+ E2 | the change in the five's combined 4-quarter operating income ÷ the change in their combined net property and equipment (incl. finance leases) over 4 quarters falls below **12%**, the top of the assumed 10–12% pre-tax hurdle 
+ S1 | above **150** 
+ S2 | below **0.70** 
+ S3 | lower than at the previous quarter-end (orders cut) 
+ S4 | above **6%** 
+ M1 | standardised shift (15-day mean vs 1-year mean, in 1-year standard deviations) at or above **+1.0** 
+ M2 | below **1.0** 
+ H1 | **robust**: before all 4 IT capex downturns in its sample, median lead 5.5 months, 3 false alarms in 8, q = 0.01 
+ H2 | borderline: q = 0.04–0.09; mostly arrives with the downturn (lead 2 months) 
+ H3 | borderline: before 4 of 5 Nasdaq bears, lead 10.5 months, q = 0.06–0.07 
+ H4 | borderline: before all 5 IT capex downturns, lead 12 months, but 4 false alarms; q = 0.09 

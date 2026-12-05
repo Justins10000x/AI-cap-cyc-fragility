@@ -1,0 +1,32 @@
+circular_funding.py | exit 0 | 2s
+make_figure_circular.py | exit 0 | 6s
+hyperscalers.py | exit 0 | 3s
+make_figure_hyperscalers.py | exit 0 | 1s
+runway.py | exit 0 | 4s
+filing_notes.py | exit 0 | 0s
+labs.py | exit 0 | 1s
+make_figure_labs.py | exit 0 | 1s
+rate_stress.py | exit 0 | 3s
+depreciation.py | exit 0 | 3s
+make_figure_depreciation.py | exit 0 | 2s
+returns.py | exit 0 | 2s
+make_figure_returns.py | exit 0 | 2s
+dupont.py | exit 0 | 2s
+accelerator.py | exit 0 | 2s
+seller_quality.py | exit 0 | 2s
+make_figure_sellers.py | exit 0 | 1s
+market.py | exit 0 | 2s
+make_figure_market.py | exit 0 | 2s
+history.py | exit 0 | 5s
+make_figure_history.py | exit 0 | 2s
+contagion.py | exit 0 | 4s
+make_figure_contagion.py | exit 0 | 1s
+watchlist.py | exit 0 | 7s
+nvda_valuation.py | exit 0 | 43s
+boom_vs_bubble.py 300 | exit 0 | 65s
+make_figure_v31.py | exit 0 | 3s
+make_figure_v3.py | exit 1 | 0s
+boom_vs_bubble.py 300 regenerated earlier in this session: identical to committed (cmp)
+size_study.py 400: not completed (exceeds the 3-minute limit of the audit shell)
+run_v3.py: not run (see A002); make_figure_v3.py: exit 1, needs results/v3_results.pkl (git-ignored, not committed)
+oos_realtime.py: re-run via a001_oos_chunk.py in 4 chunks -> a001_oos_regen_csv.txt

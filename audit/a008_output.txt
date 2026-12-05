@@ -1,0 +1,43 @@
+0.82       | CoreWeave DD with leases                                | depreciation.py.log history.py.log market.py.log 
+2.99       | Oracle DD with leases                                   | market.py.log 
+0.91       | CoreWeave DD                                            | accelerator.py.log contagion.py.log depreciation.py.log market.py.log seller_quality.py.log watchlist.py.log 
+3.30       | Oracle DD                                               | contagion.py.log market.py.log seller_quality.py.log 
+2.78       | absorption shift                                        | market.py.log watchlist.py.log 
+$47.5B     | CoreWeave debt                                          | market.py.log rate_stress.py.log 
+79%        | share of CoreWeave debt due/new within a year           | circular_funding.py.log 
+$332B      | Oracle OpenAI backlog                                   | contagion.py.log 
+4.6        | Oracle backlog x revenue                                | contagion.py.log hyperscalers.py.log seller_quality.py.log watchlist.py.log 
+$218B      | Microsoft OpenAI backlog floor                          | contagion.py.log 
+0.88       | CoreWeave DD after shock                                | contagion.py.log seller_quality.py.log 
+$28B       | Nvidia second round                                     | contagion.py.log 
+5.5        | H1 median lead                                          | depreciation.py.log history.py.log hyperscalers.py.log market.py.log rate_stress.py.log watchlist.py.log 
+3.19       | revenue per $ capital 2021                              | contagion.py.log dupont.py.log 
+1.51       | revenue per $ capital now                               | depreciation.py.log dupont.py.log 
+$741B      | Nvidia FY28 guide                                       | accelerator.py.log 
+$1.4T      | capex needed                                            | ABSENT
+0.80       | Nvidia cash conversion                                  | accelerator.py.log contagion.py.log seller_quality.py.log watchlist.py.log 
+$279B      | Nvidia commitments                                      | watchlist.py.log 
+$1,618B    | capital five                                            | returns.py.log 
+$687B      | capital 2y ago                                          | returns.py.log 
+13.2%      | return if profit grows same                             | returns.py.log 
+$82B       | locked-in depreciation                                  | labs.py.log returns.py.log 
++47%       | depreciation growth                                     | depreciation.py.log 
+116%       | capex/OCF                                               | ABSENT
+$563B      | liquid funds                                            | runway.py.log 
+$540B      | long-term debt five                                     | ABSENT
+$856B      | OpenAI compute                                          | labs.py.log 
+$840B      | OpenAI revenue 2026-30                                  | labs.py.log 
+$156B      | OpenAI must raise                                       | labs.py.log 
+$520B      | OpenAI at 50% growth                                    | ABSENT
+$186B      | suppliers sell less                                     | labs.py.log 
+$99B       | Nvidia deployed exposure                                | ABSENT
+66%        | Nvidia exposure share                                   | circular_funding.py.log depreciation.py.log hyperscalers.py.log nvda_valuation.py.log 
+$31B       | Nvidia new money six months                             | ABSENT
+$36B       | AI cloud commitments                                    | labs.py.log 
+$47.9B     | private stakes                                          | ABSENT
+$108.5B    | guarantees                                              | ABSENT
+23%        | investment gains share of pretax                        | circular_funding.py.log contagion.py.log depreciation.py.log dupont.py.log hyperscalers.py.log rate_stress.py.log 
+$35.6B     | CoreWeave debt (Nov)                                    | ABSENT
+0.20       | NVDA P/S GSADF p                                        | history.py.log 
+0.068      | NVDA price same window p                                | ABSENT
+64th       | NVDA P/S percentile                                     | ABSENT

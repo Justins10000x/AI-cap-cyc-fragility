@@ -1,0 +1,47 @@
+accelerator_panel.csv                accelerator.py make_figure_sellers.py 
+accelerator_scenarios.csv            accelerator.py make_figure_sellers.py seller_quality.py 
+boom_vs_bubble.csv                   boom_vs_bubble.py fundamentals.py make_figure_v3.py 
+circular_crwv.csv                    circular_funding.py make_figure_circular.py 
+circular_nvda.csv                    circular_funding.py make_figure_circular.py 
+contagion_exposure.csv               contagion.py make_figure_contagion.py 
+contagion_scenarios.csv              contagion.py make_figure_contagion.py 
+depreciation_fits.csv                depreciation.py make_figure_depreciation.py returns.py 
+depreciation_growth.csv              depreciation.py 
+depreciation_quarterly.csv           depreciation.py make_figure_depreciation.py 
+dupont_combined.csv                  dupont.py make_figure_sellers.py 
+dupont_split.csv                     dupont.py 
+episodes_v3.csv                      nvda_valuation.py run_v3.py 
+filing_notes.csv                     filing_notes.py 
+gsadf_tests_v3.csv                   run_v3.py 
+history_scores.csv                   history.py make_figure_history.py 
+history_signals.csv                  history.py make_figure_history.py 
+hyperscalers.csv                     accelerator.py depreciation.py dupont.py fetch_data.py hyperscalers.py make_figure_hyperscalers.py make_figure_returns.py make_figure_sellers.py rate_stress.py returns.py runway.py watchlist.py 
+labs_openai_scenarios.csv            labs.py make_figure_labs.py 
+market_absorption.csv                make_figure_market.py market.py 
+market_breadth.csv                   market.py 
+market_crwv_dd_trend.csv             make_figure_market.py market.py 
+market_distance_to_default.csv       market.py 
+nvda_episode_decomposition.csv       nvda_valuation.py 
+oos_realtime.csv                     make_figure_v31.py oos_realtime.py 
+oos_realtime_fullhistory.csv         make_figure_v31.py oos_realtime.py 
+rate_stress.csv                      rate_stress.py 
+returns_combined.csv                 make_figure_returns.py returns.py watchlist.py 
+returns_hurdle.csv                   make_figure_returns.py returns.py 
+returns_quarterly.csv                make_figure_returns.py returns.py 
+runway.csv                           rate_stress.py runway.py 
+runway_quarterly.csv                 runway.py 
+seller_quality_nvda.csv              make_figure_sellers.py seller_quality.py 
+size_study.csv                       make_figure_v3.py size_study.py 
+watchlist_status.csv                 watchlist.py 
+window_sensitivity_nvda.csv          NONE
+circular_v1.png                      make_figure_circular.py 
+contagion_v1.png                     make_figure_contagion.py 
+depreciation_v1.png                  make_figure_depreciation.py 
+history_v1.png                       make_figure_history.py 
+hyperscalers_v1.png                  make_figure_hyperscalers.py 
+labs_openai_v1.png                   make_figure_labs.py 
+market_v1.png                        make_figure_market.py 
+returns_v1.png                       make_figure_returns.py 
+sellers_v1.png                       make_figure_sellers.py 
+v31_nov2026.png                      make_figure_v31.py 
+v3_summary.png                       make_figure_v3.py 

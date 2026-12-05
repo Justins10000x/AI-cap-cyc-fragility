@@ -1,0 +1,37 @@
+1. max of each signal, 1999-03 to 2000-03 (0/False = off throughout):
+orders_tech         0.0
+orders_core         0.0
+supplier_decel      0.0
+credit              0.0
+earnings_squeeze    0.0
+capex_decel         0.0
+any3                0.0
+   first month back on after 2000-03:
+orders_tech        2001-01-31
+orders_core        2000-12-31
+supplier_decel     2001-06-30
+credit             2000-12-31
+earnings_squeeze   2000-06-30
+capex_decel        2001-03-31
+any3               2000-12-31
+
+2. q_skill by signal and event (H1 orders_core, H2 credit, H3 capex_decel, H4 earnings_squeeze):
+event             capex  equity  supplier
+signal                                   
+any3              0.075   0.090     0.090
+capex_decel       0.128   0.055     0.136
+credit            0.037   0.090     0.075
+earnings_squeeze  0.090   0.136     0.150
+orders_core       0.010   0.090     0.055
+orders_tech       0.513   0.090     0.724
+supplier_decel    0.513   0.724     0.181
+
+3. latest readings:
+   core orders, 3m sum y/y 2026-10: +14.2%
+   tech orders, 3m sum y/y 2026-10: +16.6%
+   chip production, 3m avg y/y 2026-10: +12.4%
+   IT equipment investment y/y 2026-07: +20.2%
+   corporate profits y/y 2026-07: +23.1%
+   Baa spread, monthly mean 2026-11: 1.54 (12-month low before it 1.46)
+
+4. coupling (from the code): capex events = hist_invest_info_equipment y/y < 0; capex_decel (H3) = the same series' y/y growth below half its 8-quarter high; earnings_squeeze (H4) requires the same series' y/y growth > 0. The circular-shift null moves the signal but not this structural link, so p/q for those two signals against capex events are optimistic.

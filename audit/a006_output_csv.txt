@@ -1,0 +1,7 @@
+shortfall_lands_on,phi,unbuilt,oracle_hit_pct_oi,msft_hit_pct_oi,nvda_second_round_bn
+clouds only (repo),0.253,uniform 50% (repo),32.9,3.1,28.6
+clouds only (repo),0.253,"by cloud: MSFT 0, ORCL 75%",26.3,4.3,26.0
+"pro rata, all compute",0.162,uniform 50% (repo),21.1,2.0,18.3
+"pro rata, all compute",0.162,"by cloud: MSFT 0, ORCL 75%",16.9,2.8,16.7
+"pro rata, all costs",0.124,uniform 50% (repo),16.2,1.5,14.0
+"pro rata, all costs",0.124,"by cloud: MSFT 0, ORCL 75%",12.9,2.1,12.8

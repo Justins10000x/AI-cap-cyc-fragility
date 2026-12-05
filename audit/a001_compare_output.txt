@@ -1,0 +1,36 @@
+accelerator_panel.csv | identical | 
+accelerator_scenarios.csv | identical | 
+boom_vs_bubble.csv | identical | 
+circular_crwv.csv | identical | 
+circular_nvda.csv | identical | 
+contagion_exposure.csv | identical | 
+contagion_scenarios.csv | identical | 
+depreciation_fits.csv | identical | 
+depreciation_growth.csv | identical | 
+depreciation_quarterly.csv | identical | 
+dupont_combined.csv | identical | 
+dupont_split.csv | identical | 
+episodes_v3.csv | identical | 
+filing_notes.csv | identical | 
+gsadf_tests_v3.csv | identical | 
+history_scores.csv | identical | 
+history_signals.csv | identical | 
+hyperscalers.csv | identical | 
+labs_openai_scenarios.csv | equal values (format only) | 
+market_absorption.csv | equal values (format only) | 
+market_breadth.csv | identical | 
+market_crwv_dd_trend.csv | equal values (format only) | 
+market_distance_to_default.csv | equal values (format only) | 
+nvda_episode_decomposition.csv | values differ | price: max|d|=6.29e-07 maxrel=2.08e-06 nan-mismatch=0; multiple: max|d|=5.58e-07 maxrel=3.62e-06 nan-mismatch=0; rev_share: max|d|=8.38e-07 maxrel=4.25 nan-mismatch=0
+oos_realtime.csv | identical | 
+oos_realtime_fullhistory.csv | identical | 
+rate_stress.csv | identical | 
+returns_combined.csv | identical | 
+returns_hurdle.csv | identical | 
+returns_quarterly.csv | identical | 
+runway.csv | identical | 
+runway_quarterly.csv | identical | 
+seller_quality_nvda.csv | identical | 
+size_study.csv | identical | 
+watchlist_status.csv | identical | 
+window_sensitivity_nvda.csv | identical | 

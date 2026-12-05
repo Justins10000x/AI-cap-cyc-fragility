@@ -1,14 +1,82 @@
 # Audit status (written only by the audit chat)
 
-No sessions yet. The opening agenda is under "Questions for Audit" in `handoff/main.md`.
+Last session: **2026-12-05** (session 1). Data snapshot: **20261202** (verified intact). Details of
+every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
+Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-05, answers to the opening agenda in `handoff/main.md`:**
+
+1. **Reproduce independently:** done on snapshot 20261202 in a scratch copy with a fresh venv:
+   **85 tests pass; all 30 tables regenerated in place match the committed ones** (25 byte-identical,
+   5 differ only in float formatting or < 1e-6). The v3.1 replay matches on every verdict, and its
+   headline p-values (0.20, 0.068) reproduce exactly with prices cut at 5 Nov (A001). Gaps:
+   - `run_v3.py` cannot reproduce v3, and running it as the README says overwrites the v3 tables with
+     a different sample (A002). v3's conclusions do reproduce through `oos_realtime.py`'s truncation.
+   - `results/window_sensitivity_nvda.csv` has no producing script (A008).
+   - `size_study.py 400` was too long for the audit shell; the tests cover it.
+2. **Pre-registration integrity:** code thresholds match `WATCHLIST.md` for all 25 lights, and the
+   forward-looking statements' dates fit their data (A003).
+   - **The git-history check is still open:** the audit chat does not run git. The founder can run
+     `bash audit/a003_git_history.sh` (read-only `git log`), and the output will be read next session.
+   - **Issue A004:** M1 and M2, the only two scored forecasts, were stated on 2 Dec about outcomes
+     already fixed by public data (M1 crossed 9 Nov; M2 resolved at the 30 Nov month-end, after the
+     12 Nov 10-Q). They are nowcasts. The scorecard's Brier 0.53 and the "under-estimates stress" line
+     rest on them alone.
+   - Check whether S1/S2 were computable from Nvidia's 17 Nov 8-K before scoring them.
+3. **Designs most open to bias:**
+   - **returns (A005):** "at most 15%" is an upper bound only on attribution. Capital still under
+     construction biases it down, and the lagged measure gives 37%. Suggest "about 15% unlagged (37%
+     lagged)". E2's "a trip is a strong signal" overstates, because the unlagged ratio falls mechanically
+     when capex accelerates.
+   - **contagion (A006):** putting the whole shortfall on cloud payments, and one unbuilt share for
+     all clouds, puts the headline at the top of its range. Oracle's hit is 13–33% of operating income
+     across reasonable choices (repo: 33%); Nvidia's second round is $13–29B. Oracle remains the weak
+     joint in every variant.
+   - **history (A007):** the main results hold and the "now" figures recompute exactly. But H3 and H4
+     are mechanically coupled to the capex-event series, so their q against capex events is optimistic.
+     H3's q in the watch list (0.06–0.07) doesn't match the script (0.055). The variant results quoted
+     have no script. The profit squeeze came back in June 2000, not early 2001.
+4. **Claims no script produces (A008):** almost none. 43 README headline numbers were all traced to
+   script output or a one-line sum of it, except the v3.1 p-values (need the 5 Nov cut). Also:
+   - one orphan table, `window_sensitivity_nvda.csv`
+   - one stale figure: `RESULTS_returns_v1.md` gives CoreWeave's capital as $47B, now $57B
+5. **What is missing** (in `findings_2026-12-05.md`, "Q5"):
+   - hidden and off-balance-sheet leverage, which would cut toward more fragility
+   - end-demand AI revenue, which would cut toward less
+   - demand from labs other than OpenAI
+   - real-time data vintages for the history test
+   - a base rate of booms that did not bust
+   - a clean forecast record
+
+Suggested `DECISIONS.md` entries, for the research chat or founder to accept or reject (none binds yet):
+- mark statements made after their resolving data was public as nowcasts, scored separately (A004)
+- a dated note on E2's reading (A005)
+- fix `run_v3.py`'s sample, or mark it as not reproducible (A002)
+
+Also, the audit's own checks are not in `experiments/log.csv` (the audit chat cannot write it). If
+the log should list them, add one row, e.g. "X019 audit session 1, snapshot 20261202, see
+audit/findings_2026-12-05.md".
+
 ## Findings
 
 | id | date | what was checked | data snapshot | verdict | detail |
 |---|---|---|---|---|---|
+| A001 | 2026-12-05 | independent reproduction: tests, every script, every results table, v3.1 replay | 20261202 (+ cut at 5 Nov for v3.1) | confirmed (3 gaps) | 85 pass; all regenerated tables match; `a001_*` |
+| A002 | 2026-12-05 | `run_v3.py` vs committed v3 tables | 20261202 | issue (medium) | no sample window; README step overwrites v3; conclusions hold via truncation; `a002_*` |
+| A003 | 2026-12-05 | pre-registration: code vs text, statement dates | 20261202 | confirmed in part; git open | `a003_thresholds.sh`; founder to run `a003_git_history.sh` |
+| A004 | 2026-12-05 | were scored probabilities forecasts? | n/a (dates) | issue (medium) | M1, M2 were nowcasts; S1/S2 to check |
+| A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
+| A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
+| A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A008 | 2026-12-05 | claims with no producing script | 20261202 | mostly confirmed; low | orphan `window_sensitivity_nvda.csv`; stale CoreWeave $47B; `a008_*` |
 
 ## Questions for the founder
+
+1. Please run, from the repo root on the Mac: `bash audit/a003_git_history.sh` (read-only: `git log`
+   only). It writes `audit/a003_git_history.txt` for the next audit session. Commit it with the audit folder.
+2. The repo's `.gitignore` ignores `*.csv` outside `results/`, `reported/` and `experiments/`, so the
+   audit stores its CSV outputs as `*_csv.txt`. Keep that, or add `!audit/*.csv` to `.gitignore`?

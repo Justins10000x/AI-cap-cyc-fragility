@@ -1,0 +1,7 @@
+series  T_v3  T_snapshot  p_v3  p_snapshot  episodes_v3  episodes_snapshot
+  NVDA   922         922 0.076       0.076            5                  5
+   SMH   865         865 0.708       0.654            0                  0
+  CRWV    78          78 0.972       0.972            0                  0
+   SPY  1126        1126 0.432       0.508            0                  0
+
+Note: src/run_v3.py itself reads the whole price file (Yahoo NVDA from 1999-01-22) with no sample truncation, so running it on any current snapshot computes a different test and overwrites results/gsadf_tests_v3.csv and episodes_v3.csv.
