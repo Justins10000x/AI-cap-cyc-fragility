@@ -6,7 +6,7 @@ written only by that chat (DECISIONS.md, 2026-12-04).
 | Chat | Role | Writes | Status file |
 |---|---|---|---|
 | Research (the original chat, "big short V1") | builds and runs the analyses, keeps the watch list | everything except `audit/` | [`handoff/main.md`](handoff/main.md) |
-| Audit | independent checking; reads everything, writes only `audit/` | `audit/` | [`audit/STATUS.md`](audit/STATUS.md) |
+| Audit | adversarial collaborator (since 7 Dec): checks everything, designs tests and scoring, argues the competing futures, forecasts too, and resolves the research chat's forecasts; reads everything | `audit/` | [`audit/STATUS.md`](audit/STATUS.md) |
 
 **Start-of-session routine:**
 1. This file.
@@ -28,5 +28,9 @@ written only by that chat (DECISIONS.md, 2026-12-04).
 **Rules that never change:**
 - Thresholds, stated probabilities and pre-registered predictions are never edited; changes are
   new dated entries.
+- Every stated probability is a row in [`forecasts/register.csv`](forecasts/register.csv) (or
+  `audit/register.csv`); the chat that originated a question never enters its outcome
+  ([`forecasts/README.md`](forecasts/README.md)). The governing question is in
+  [`HYPOTHESES.md`](HYPOTHESES.md).
 - Every result names the data snapshot it used (`python src/snapshot.py current`).
 - Anything not written in these files is treated as not having happened.

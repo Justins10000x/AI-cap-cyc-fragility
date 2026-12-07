@@ -6,6 +6,20 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-07 · **Audit corrections A002 and A005–A008 applied, without editing any registered
+  text or overwriting the original tables.**
+  - `run_v3.py` runs v3's own samples and writes `*_v3_snapshot.csv`. The committed v3 tables
+    stay as the record of the Stooq run.
+  - `window_sensitivity_v3.py` rebuilds the orphan table, written as `*_snapshot.csv`.
+  - Dated notes were added to the returns, contagion, history and v3 write-ups and to WATCHLIST
+    (E2, H3/H4).
+  - The README and handoff wording is corrected ("about 15% unlagged, 37% lagged"; Oracle 13–33%).
+
+  · Original statements stay readable, and reproducible numbers sit beside them, not over them. ·
+  research chat
+- 2026-12-07 · **Option chains are saved on every data download** (NVDA, ORCL, CRWV, SMH, every
+  expiry, in `data/options/<date>/`). · R002's market-implied baselines need a history that free
+  sources don't keep. · research chat
 - 2026-12-07 · **The audit chat's role widens to adversarial collaborator (R000, accepted as
   proposed).**
   - It also proposes designs (`audit/PROPOSALS.md`, R-series), with acceptance tests written

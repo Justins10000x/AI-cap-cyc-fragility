@@ -110,6 +110,13 @@ assistant's judgement, not a model output.
 
 ## Status with v1.2: 0 tripped, 13 clear, 2 waiting for data
 
+> **Note added 7 December 2026 (audit finding A005); E2's rule and probabilities are unchanged.**
+> - E2's unlagged ratio falls mechanically whenever capex accelerates, whatever the eventual
+>   return. So "a trip is a strong signal" overstates: a trip while capex is accelerating is weak
+>   evidence on its own.
+> - Measured over two years with capital lagged a year, the return on new capital was 37% in
+>   Jul–Sep 2026, against 14.6% on E2's measure.
+
 ## v1.3: the seller side, Nvidia (added 30 November 2026)
 
 Added after sellers v1 ([`results/RESULTS_sellers_v1.md`](results/RESULTS_sellers_v1.md)), before
@@ -220,5 +227,15 @@ but not adjusted for.
 - **H2: 5%.**
 - **H3: 5%.** Q4 2026 IT investment growth would have to fall below about 10%.
 - **H4: 3%.** Q4 2026 profits would have to fall below a year earlier.
+
+> **Note added 7 December 2026 (audit finding A007); H1–H4's rules and probabilities are
+> unchanged.**
+> - **H3's q values:** the script gives 0.055 against Nasdaq bears, 0.128 against capex downturns
+>   and 0.136 against supplier contractions, not "0.06–0.07".
+> - **H3 and H4 are partly built from the series that defines capex events,** so their scores
+>   against capex downturns are optimistic. "E1 has support" leans on exactly such a pair, so it is
+>   weaker than written. History v2 (R008) will fix this.
+> - **From 7 December, every stated probability is also a row in `forecasts/register.csv`.** The
+>   three futures the lights are now weighed against are in `HYPOTHESES.md`.
 
 ## Status with v1.5: 2 tripped (M1, M2), 21 clear, 2 waiting for data

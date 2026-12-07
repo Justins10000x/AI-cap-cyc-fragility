@@ -1,5 +1,21 @@
 # Returns v1: does the build-out earn its keep? (24 November 2026)
 
+> **Update, 7 December 2026 (audit findings A005 and A008; data snapshot 20261202).** The original
+> text below is unchanged.
+> - **"At most 15%" is not an upper bound overall.** Crediting all profit growth to new capital is
+>   an upper bound on *attribution* only. Capital still under construction earns nothing yet, which
+>   pulls the unlagged measure *down*. Over two years with capital lagged a year, it gives 37%. Read
+>   the headline as **"about 15% on the unlagged measure (37% with capital lagged a year)"**, and
+>   Oracle's "at most 6%" as **about 6% unlagged (18% lagged)**.
+> - **Operating-lease assets are left out of capital.** Many data-centre leases are operating
+>   leases, so the returns here are biased *up* by that omission.
+> - **E2 (registered, not edited)** uses the unlagged ratio, which falls mechanically whenever capex
+>   accelerates. A trip during accelerating capex is weak evidence on its own (dated note in
+>   `WATCHLIST.md`, v1.2).
+> - **Stale figures:** CoreWeave's capital is **$57B** on snapshot 20261202 (the table says $47B,
+>   from the 9 Nov download). Alphabet's construction-in-progress share (30%) is from March 2025,
+>   the last quarter it tagged that figure.
+
 **Question.** Depreciation v1 showed the costs of the build-out arriving on a fixed schedule.
 This asks the other half: how much profit does each dollar of physical capital produce, and
 how much does each **new** dollar produce? In a capex boom that ends badly, the return on new

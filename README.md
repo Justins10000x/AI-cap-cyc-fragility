@@ -21,6 +21,29 @@ to that, including when it means retracting its own earlier results.
 Anything not written in these files is treated as not having happened. Pre-registered lights are
 in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`](SCORECARD.md).
 
+## Three futures, and a forecast record that can't be gamed (7 Dec 2026)
+
+- **The question is now resolvable.** By the end of 2028, did the build-out stay durable (F1),
+  overbuild without a credit crisis (F2), or end in a credit-amplified bust (F3)? It is resolved by
+  three events: a capex turn (C), a credit event at CoreWeave or Oracle (K), and SMH falling 40%
+  from a new peak (E).
+- **Stated probabilities:** C 25%, K 25%, both 12.5%, E 40%, implying F1 62.5%, F2 12.5%, F3 25%.
+  The rules are in [`HYPOTHESES.md`](HYPOTHESES.md). The design is the audit chat's.
+- **The forecast register.** Every stated probability is a row in
+  [`forecasts/register.csv`](forecasts/register.csv): 29 forecasts, none resolved yet, and 6
+  nowcasts, kept apart.
+  - The two probabilities scored so far (M1, M2) turned out to be nowcasts: their outcomes were
+    already in public data (audit A004, A009).
+  - Each chat's questions are scored by the other chat, and both chats forecast.
+  - Rows are hashed and timestamped with OpenTimestamps, so anyone can check that a forecast came
+    before its data.
+- **Corrections from the audit:**
+  - the return on new capital is about 15% unlagged, and 37% with capital lagged a year;
+  - Oracle's contagion hit is 13–33% of operating income across reasonable assumptions;
+  - History v1's H3/H4 scores against capex downturns are optimistic.
+
+  Dated notes are in each write-up.
+
 ## Audit (4 Dec 2026)
 
 The whole project was re-run on the repo's own code and the 2 Dec data: 82 tests pass, every
@@ -40,6 +63,8 @@ script runs, and results are now identical across pandas versions after a gap-fi
 - **Oracle is the weak joint:** its estimated OpenAI backlog ($332B, S&P) is 4.6x its yearly
   revenue. If OpenAI raises only half of what its plan needs for two years, it pays the clouds about
   25% less; Oracle's yearly profit hit equals about a third of its operating income (23-49%).
+  *Corrected 7 Dec (audit A006): that is the top of the range; across reasonable assumptions it is
+  13–33%, and Nvidia's second round $13–29B. Oracle is the weak joint in every variant.*
 - **Microsoft and Amazon absorb it** (3% and 1%); Microsoft's OpenAI backlog is at least $218B,
   implied by its CFO. CoreWeave's distance to default slips from 0.91 to about 0.88.
 - **Second round:** cancelled capex costs Nvidia about $28B of revenue ($14-42B), before OpenAI's
@@ -73,8 +98,8 @@ script runs, and results are now identical across pandas versions after a gap-fi
   20% in the month before this one), and chips did better than average afterwards: it marks
   stress that has arrived, not a top.
 - **Oracle's distance to default is 3.30**: investment-grade territory.
-- Both stated probabilities missed (20% and 35%); the new [`SCORECARD.md`](SCORECARD.md) scores
-  every forecast (Brier 0.53 so far, n = 2). See [`results/RESULTS_market_v1.md`](results/RESULTS_market_v1.md).
+- Both stated probabilities missed (20% and 35%). *Corrected 7 Dec: both were nowcasts, stated
+  after their outcome was in public data (audit A004); the record is in [`SCORECARD.md`](SCORECARD.md).* See [`results/RESULTS_market_v1.md`](results/RESULTS_market_v1.md).
 
 ## The seller side (30 Nov 2026)
 
@@ -96,11 +121,12 @@ script runs, and results are now identical across pandas versions after a gap-fi
 
 - **Capital has more than doubled in two years** ($687B to $1,618B for the five hyperscalers)
   while operating income rose by half. Return on physical capital is 41%, the lowest since 2016.
-- **The return on the last year's new capital is at most 15% pre-tax**, just above a 10-12%
+- **The return on the last year's new capital is about 15% pre-tax** on the unlagged measure (37%
+  with capital lagged a year, because capital under construction earns nothing yet; audit A005), just above a 10-12%
   hurdle, and has fallen in each of the last eight quarters.
 - **Next year at flat capex**, $686B of new capital needs $69-82B of profit growth to earn the
   hurdle; last year's growth was $91B. If profit grows as much again, the new capital earns at
-  most 13.2%. Oracle (at most 6% on new capital) and CoreWeave (negative) are already below it. See
+  most 13.2%. Oracle (about 6% on new capital unlagged, 18% lagged) and CoreWeave (negative) are already below it. See
   [`results/RESULTS_returns_v1.md`](results/RESULTS_returns_v1.md).
 
 ## Are the earnings real? Depreciation (21 Nov 2026)
@@ -238,7 +264,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 85 tests, ~1 min: every simulation claim above
+pytest -q                                  # 92 tests, ~1 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -259,7 +285,11 @@ python src/history.py                      # back-test of light analogues since 
 python src/make_figure_history.py          # -> results/history_v1.png
 python src/contagion.py                    # OpenAI shortfall scenarios through the loop
 python src/make_figure_contagion.py        # -> results/contagion_v1.png
-python src/run_v3.py                       # tests, FDR, episodes  -> results/*.csv   (~3 min)
+python src/run_v3.py                       # v3 on its own samples (to 18 Sep 2026) -> results/*_v3_snapshot.csv (~3 min)
+python src/window_sensitivity_v3.py        # v3 NVDA dating by window -> results/window_sensitivity_nvda_snapshot.csv
+                                           # (the committed v3 tables used Stooq prices in no snapshot: audit A002, A008)
+python src/forecasts.py score              # forecast register: checks and Brier scores -> results/forecast_scores.csv
+python src/stamp.py verify                 # no stamped forecast row has been edited (--ots: check the proofs)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv
 python src/make_figure_v3.py               # -> results/v3_summary.png
@@ -304,6 +334,9 @@ src/
   contagion.py             exposure map to OpenAI and shortfall scenarios (reported exposures)
   make_figure_contagion.py
   snapshot.py              frozen, hash-verified data snapshots (run by fetch_data.py)
+  forecasts.py             forecast register: checks, Brier/log scores, head-to-head (R002)
+  stamp.py                 SHA-256 digests of pre-registrations for OpenTimestamps; edit check
+  window_sensitivity_v3.py v3 NVDA episode dating across family-wise windows
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
 tests/                     the claims, as tests (test_v3.py, test_valuation.py, test_circular.py)
 results/                   RESULTS_v3.md, tables, figure
@@ -314,7 +347,9 @@ experiments/log.csv        every analysis and test, logged before it runs, with 
 audit/                     the independent audit chat's area (STATUS.md, checks A001, ...)
 data_manifests/            SHA-256 manifests of each frozen data snapshot (data itself stays local)
 reported/                  reported (non-filed) figures, each with source and grade
-WATCHLIST.md, SCORECARD.md pre-registered warning lights; Brier scores of stated probabilities
+WATCHLIST.md, SCORECARD.md pre-registered warning lights; summary of the forecast record
+HYPOTHESES.md              the three futures (F1-F3) and the events that resolve them (R001)
+forecasts/                 the forecast register, outcomes, timestamp digests and proofs
 ```
 
 ## Next

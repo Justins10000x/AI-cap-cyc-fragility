@@ -1,5 +1,21 @@
 # Contagion v1: how a shortfall at OpenAI would spread (4 December 2026)
 
+> **Update, 7 December 2026 (audit finding A006).** The original text below is unchanged; the
+> disclosure below applies to this note too.
+> - **Where the headline sits.** The anchor scenario puts the whole shortfall on cloud payments and
+>   treats half of every cloud's OpenAI capacity as unbuilt. Both choices push Oracle's hit to the
+>   top of its range.
+> - **The alternatives.** The shortfall can instead be spread over all of OpenAI's planned compute
+>   or costs (φ of 12–16% rather than 25%). Each cloud's unbuilt share can be set separately:
+>   Microsoft's ~$40B a year is mostly built, while Oracle's ~$60B a year starts in 2027.
+> - **The range.** Across these choices, Oracle's hit is **13–33%** of a year's operating income
+>   and Nvidia's second-round loss **$13–29B**. The 33% and $28B in the anchor column are the top of
+>   that range.
+> - **What holds in every variant:** Oracle is the weak joint. Its hit, as a share of operating
+>   income, is 6–11 times Microsoft's.
+>
+> Audit script: `audit/a006_contagion_sensitivity.py`.
+
 **Disclosure.** This analysis was built by Claude, an AI model made by Anthropic, which competes
 with OpenAI. The inputs about OpenAI are reported figures with their sources. The model is
 arithmetic that anyone can re-run with different numbers.

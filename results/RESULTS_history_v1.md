@@ -1,5 +1,24 @@
 # History v1: would our warning lights have seen past downturns coming? (4 December 2026)
 
+> **Update, 7 December 2026 (audit finding A007).** The original text below is unchanged.
+> - **H3 and H4 are partly built from the series that defines capex events.**
+>   - H3 (IT-investment growth falling below half its peak) must happen before that growth turns
+>     negative.
+>   - H4 can only be on while that growth is still positive.
+>   - The circular-shift null doesn't remove this link. Their p and q *against capex downturns* are
+>     therefore optimistic, and "H4 warned before every IT capex downturn" should be read with that
+>     in mind.
+>   - Results against Nasdaq bears, H3's cited evidence, are not affected. History v2 (audit
+>     proposal R008) will define capex events on a series no signal uses.
+> - **H3's q values:** 0.055 against Nasdaq bears, 0.128 against capex downturns, and 0.136
+>   against supplier contractions. The watch list's "0.06–0.07" is stale.
+> - **Unscripted variants:** the "first month" dating (credit spread q = 0.09) and "they pass
+>   under every variant tried" have no script in `src/`. Treat them as unverified.
+> - **Correction:** the profit squeeze came back on in **June 2000**, about 12 months before the
+>   IT capex downturn, not "in early 2001". The write-up's own table says June 2000.
+> - **Publication lags:** profits are published 2–3 months after the quarter, so H4's 12-month
+>   median lead is about 9–10 months in real time.
+
 **Question.** Every warning light on the watch list was chosen by reasoning, not tested. This
 builds long-history versions of six of them from public US data back to 1986, then asks, for
 three kinds of downturn:

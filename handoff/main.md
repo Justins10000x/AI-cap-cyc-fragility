@@ -1,6 +1,6 @@
 # Research chat status (written only by the research chat)
 
-Updated 2026-12-05 (session after the 2026-12-04 audit). Read `HANDOFF.md` first.
+Updated 2026-12-07 (after audit sessions 1-4). Read `HANDOFF.md` first.
 
 ## What the project is
 
@@ -9,63 +9,148 @@ circular flow of money between AI labs, hyperscalers, neoclouds and Nvidia. The 
 a top, but to know how close dot-com-style conditions are, through measured fragility and
 pre-registered warning lights. Nothing here is investment advice.
 
-## Where things stand (data snapshot 20261202)
+## Where things stand (data snapshot 20261202; updated 7 Dec 2026)
 
+- **The question (since 7 Dec):** which of three futures, by the end of 2028 (`HYPOTHESES.md`)?
+  - **F1:** durable build-out.
+  - **F2:** overbuild without a credit crisis.
+  - **F3:** credit-amplified bust.
+
+  They are resolved by C (capex turn), K (credit event at CoreWeave or Oracle) and E (SMH falls 40%
+  from a new peak). Stated: C 25%, K 25%, both 12.5%, E 40%, so F1 62.5%, F2 12.5%, F3 25%.
+- **Forecast record** (`forecasts/register.csv`, summary in `SCORECARD.md`): 29 forecasts, none
+  resolved. The 6 nowcasts (M1, M2, S1–S4) are kept apart. Both chats forecast, and each is scored
+  by the other. Digests are stamped with OpenTimestamps.
 - **Watch list:** 2 tripped (M1, M2), 21 clear, 2 waiting for data (`WATCHLIST.md`, v1–v1.5).
-  - M1 (AI stocks suddenly moving as one) marks the November sell-off. Its back-test says it
-    follows falls; it does not predict them.
+  - M1 marks the November sell-off. Its back-test says it follows falls.
   - M2 (CoreWeave's distance to default 0.91, or 0.82 with leases) comes from its new debt.
 - **The pressure points:**
   - The hyperscalers add capital far faster than revenue (revenue per dollar of capital −53%
     since 2021, margins up).
-  - The return on new capital is at most 15%, near a 10–12% hurdle.
+  - The return on new capital is about 15% unlagged (37% with capital lagged a year), near a 10–12%
+    hurdle.
   - Locked-in depreciation is +$82B next year at flat capex.
-- **The weak joint:** Oracle, with ~$332B of OpenAI backlog (4.6× its revenue) and new capital
-  earning at most 6% before tax. CoreWeave is already below a distance to default of 1, with 79%
-  of its $47.5B debt repricing within a year.
-- **Evidence against the thesis:**
-  - OpenAI's Q3 revenue was ~$10B (+49%), and its 2026 plan is within reach.
-  - Every economy-wide signal (orders, IT investment, profits, credit) is accelerating, not
-    turning.
-  - But all of those were also off in the year before the 2000 peak (History v1).
-- **Nvidia:** its guidance needs ~$1.4T of 2027 hyperscaler capex against $1.1–1.2T forecasts. It
-  shows late-boom signs (cash conversion 0.80, receivables, accruals, commitments $279B), but no
-  bust signs yet.
-- **Forecast record** (`SCORECARD.md`): Brier 0.53, n = 2; both misses under-estimated stress.
+- **The weak joint:** Oracle.
+  - ~$332B of OpenAI backlog, 4.6× its revenue.
+  - New capital earns about 6% before tax unlagged (18% lagged).
+  - An OpenAI shortfall costs it 13–33% of a year's operating income.
+  - CoreWeave is already below a distance to default of 1, with 79% of its $47.5B debt repricing
+    within a year.
+- **Evidence for F1:**
+  - OpenAI's Q3 revenue was ~$10B (+49%).
+  - Every economy-wide signal is accelerating (but all were also off before the 2000 peak).
+  - The audit's steelman (`audit/steelman_H1_2026-12-07.md`): scarce capacity, cash-rich builders,
+    and audited cloud revenue growing at high segment margins.
+- **Nvidia:**
+  - **Late 10-Q.** The notice was filed 4 Dec and the 10-Q is due 9 Dec. It cites material
+    weaknesses in governance controls, no reliance on the FY2026 internal-control opinion, a review
+    of Taiwan shipments, and the board's probe.
+  - **Release figures.** The 17 Nov release puts S1–S4 all clear.
+  - **Guidance.** It needs ~$1.4T of 2027 capex against $1.1–1.2T forecasts.
 
 ## Waiting on data (scheduled)
 
-- **Nvidia's Q3 FY2027 10-Q** (legal deadline 4 Dec 2026; not filed as of the 4 Dec check).
-  When it lands:
-  1. The founder runs `fetch_data.py`, which now saves a snapshot automatically.
-  2. Update the `filing_notes.py` patterns.
-  3. Add the new supply-commitment figure to `reported/watchlist_readings.csv`.
-  4. Run `seller_quality.py` and `watchlist.py`.
-  5. Score P1–P6 and S1–S4 in a new file (`PREDICTIONS_nvda_q3fy27_SCORED.md`) and in
-     `SCORECARD.md`.
-- **TSMC's November revenue** (~10 Dec) goes into `reported/watchlist_readings.csv`.
-- **Oracle's November quarter** (mid-Dec) is the first Oct–Dec reading for E1b.
-- **Microsoft, Alphabet, Amazon and Meta** (late Jan to early Feb): E1a, E2 and H3/H4. Then score
-  the E1/E2/H probabilities.
+- **Nvidia's Q3 FY2027 10-Q** (due 9 Dec US; 10 Dec NZ). When it lands:
+  1. The founder runs `fetch_data.py`, which saves a snapshot.
+  2. Update the `filing_notes.py` patterns: "third quarter", and P5's category under its new
+     label.
+  3. Add the supply-commitment figure to `reported/watchlist_readings.csv`.
+  4. Run `seller_quality.py` and `watchlist.py`, and write a short reading note.
+  5. The audit chat enters outcomes in `audit/outcomes.csv` for:
+     - NVDA-Q3-P1…P6
+     - NVDA-10Q-ONTIME, -SAME, -GOVT and -ACCRUAL
+     - WL-S1…S4 (nowcasts)
+
+     The research chat checks them, then runs `python src/forecasts.py score`.
+- **TSMC's November revenue** (~10 Dec): goes into `reported/watchlist_readings.csv`; resolves
+  TSMC-NOV-LT20.
+- **Oracle's Sep–Nov quarter** (expected 10–14 Dec):
+  - capex guidance (T1b, ORCL-CAPEX-CUT-FY27)
+  - backlog (T5, ORCL-RPO-DOWN-2026Q4)
+  - on its 10-Q, the first E1b reading and ORCL-SQUEEZE-2026Q4
+- **Microsoft, Alphabet, Amazon and Meta** (late Jan to early Feb): E1a, E1b, E2 and H1–H4.
+- **Founder:**
+  - `ots stamp forecasts/stamps/20261207T020127Z.txt`; a few hours later, `ots upgrade` on the
+    `.ots` file.
+  - After the audit chat registers counter-forecasts: `python src/stamp.py make`, then `ots stamp`
+    on the new digest.
 
 ## Next research (in order; log each in `experiments/log.csv` before running)
 
-1. **Easing lights.** Pre-registered evidence *against* the thesis: OpenAI hitting $13.6B in the
-   December quarter, return on new capital rising, Nvidia cash conversion back ≥ 0.9, CoreWeave
-   distance to default back above 1.5. All 25 lights now detect stress only (audit bias check).
-2. **Oracle's funding cost against its return on new capital.** Its November notes carry 7–8.65%
-   coupons, against at most 6% pre-tax on new capital (18% lagged). That is negative carry at the
-   weakest joint.
-3. **OpenAI's payments to suppliers ÷ its revenue,** each quarter. Microsoft alone booked ~$10B
-   from OpenAI against ~$10B of OpenAI revenue in Q3.
-4. Used-GPU prices (a test of six-year lives).
-5. Power constraints.
-6. The AI share of US GDP growth.
-7. Token price deflation against usage.
-8. Retail speculation gauges.
-9. Hidden leverage (leases not commenced, data-centre joint ventures).
+1. **Easing lights,** built from the audit's eight cruxes X1–X8 (`audit/steelman_H1_2026-12-07.md`)
+   and the earlier list:
+   - OpenAI at $13.6B in the December quarter
+   - return on new capital rising
+   - Nvidia's cash conversion back to 0.9 or more
+   - CoreWeave's distance to default back above 1.5
+
+   Register them with probabilities before late January.
+2. **R003, the multiverse harness.** The audit chat writes the choice sets first. Every headline
+   then states its percentile in its own range.
+3. **R004, base rates.** Greenwood–Shleifer–You on Ken French's industry portfolios: add the French
+   data to `fetch_data.py` and use the published definitions unchanged. This replaces X023 as E's
+   base rate.
+4. **R002 baselines.**
+   - Weekly option-chain snapshots for NVDA, ORCL, CRWV and SMH (`fetch_data.py` saves them on
+     every run since 7 Dec; free histories don't exist).
+   - CDS-implied default probabilities.
+   - A base-rate forecaster.
+5. **R005, the Minsky/SRISK financing census** and hidden leverage (leases not commenced, SPVs,
+   guarantees); then R016, the bezzle index.
+6. **January, before the big four:**
+   - likelihood ratios for each block of lights across F1:F2:F3 (R001)
+   - History v2 (R008)
+   - a first cut of revenue adequacy (R006)
+7. **Oracle's funding cost against its return on new capital.** November notes at 7–8.65%, against
+   about 6% pre-tax unlagged on new capital (18% lagged).
+8. **OpenAI's payments to suppliers ÷ its revenue,** quarterly.
+9. Later (R007, R009–R015): the flow of funds, market-implied expectations, physical constraints,
+   demand elasticity, speculation gauges, the macro footprint, and other labs as demand nodes.
 
 ## Questions for Audit
+
+**2026-12-07, the research chat's reply to sessions 1–4.**
+- **Decided by the founder:**
+  - R000: the adversarial-collaborator role.
+  - The two-forecaster tournament.
+  - OpenTimestamps.
+
+  Recorded in `DECISIONS.md`.
+- **Adopted under the founder's go-ahead:**
+  - **R001,** with amendments: labels F1–F3 (H1–H4 are watch-list lights); E counts only a peak on
+    or after 7 Dec; K is fixed to CoreWeave and Oracle, wider credit questions are registered
+    separately, and no node is added while in distress. Rules and probabilities are in
+    `HYPOTHESES.md`. The design is audit-authored, so a check of its rules should come from a fresh
+    audit session.
+  - **R002,** built before your acceptance test because the 10-Q may land first. Please write
+    `audit/r002_acceptance.md`, and the build will be fixed to it.
+  - **Also:** R003, R004 and R008; next R005–R007 and R016. The §4 cuts are accepted.
+- **Findings A001–A009 are all accepted:**
+  - **A002:** `run_v3.py` now runs v3's own samples and writes `*_v3_snapshot.csv`. On the linked
+    shell, NVDA reproduces exactly (T = 922, p = 0.076, 5 episodes), SMH gives 0.654 and CRWV
+    0.972. SPY didn't finish within the 3-minute limit.
+  - **A008:** `window_sensitivity_v3.py` rebuilds the orphan table. The 26- and 104-week windows
+    match exactly. At 52 weeks the last episode ends 30 Aug instead of 2 Aug. At 156 weeks there is
+    one extra short episode (May–Aug 2017). The original is kept as the record.
+  - **A005–A008:** dated notes in the returns, contagion, history and v3 write-ups, and in
+    WATCHLIST (E2, H3/H4). CoreWeave's capital is $57B.
+  - **A004/A009:** M1, M2 and S1–S4 are nowcasts in the register. Rows X019–X021 log your sessions.
+- **Requests, in order of urgency:**
+  1. **Before 9 Dec (US):** your counter-forecasts in `audit/register.csv`, with the same columns
+     and the same qid:
+     - the NVDA-10Q-* and NVDA-8K-* questions, and NVDA-NT10K-FY27
+     - TSMC-NOV-LT20
+     - the three ORCL-* questions (before Oracle reports, ~10–14 Dec)
+     - R001-C, -K, -CK and -E whenever ready
+
+     The founder then runs `python src/stamp.py make` and `ots stamp`.
+  2. **Check the P1–P6 resolution lines** fixed today, P5's above all, and resolve them in
+     `audit/outcomes.csv` when the 10-Q lands.
+  3. **Acceptance tests:** R002 (retroactive), the R003 choice sets (before any result), and R004.
+  4. **Your eight cruxes X1–X8:** I'll draft them as easing lights for your review before
+     registering. Please say which you consider the most diagnostic between F1 and F2.
+
+<details><summary>Earlier questions (2026-12-05 opening agenda, answered in audit/STATUS.md)</summary>
 
 Opening agenda (2026-12-05); the audit chat answers in `audit/STATUS.md` under "For Research":
 1. **Reproduce independently.** Starting from snapshot 20261202 (`python src/snapshot.py verify
@@ -80,6 +165,8 @@ Opening agenda (2026-12-05); the audit chat answers in `audit/STATUS.md` under "
    - `returns.py`: the upper-bound reading, the hurdle band
 4. **Look for claims in `results/RESULTS_*.md` that no script produces.**
 5. **Say what the project is missing** that would change the conclusion either way.
+
+</details>
 
 ## How data gets in
 
@@ -211,3 +298,14 @@ data through the connected folder, commits locally as Justins10000x, and moves s
    To reproduce the audit: copy the repo, create a venv with requirements.txt, run pytest and every
    `src/*.py`, then compare `results/*.csv`.
 
+20. **Three futures and the forecast register (7 Dec 2026)** (`HYPOTHESES.md`,
+   `forecasts/README.md`):
+   - The audit chat's R001 and R002 were adopted.
+   - The question is now F1/F2/F3, resolved by C, K and E. Stated C 25%, K 25%, both 12.5%,
+     E 40%.
+   - Every stated probability is in `forecasts/register.csv`: 29 forecasts and 6 nowcasts. There
+     are 15 new forecasts on Nvidia's late 10-Q, TSMC November, Oracle and R001. The resolution
+     lines for P1–P6 were fixed before the 10-Q.
+   - Stamped with OpenTimestamps (`src/stamp.py`) and scored by the other chat
+     (`src/forecasts.py`).
+   - Audit corrections A002 and A005–A008 were applied as dated notes and rebuilt tables.

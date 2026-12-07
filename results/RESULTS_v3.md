@@ -38,6 +38,17 @@ of the time. NVDA has three clusters (2016–18, 2021–22, 2024). That is evide
 local explosive *price* episodes. The statistic was chosen after seeing the data, so treat it as
 exploratory, not confirmatory.
 
+> **Note, 7 December 2026 (audit findings A002, A008).**
+> - **The window table.** `window_sensitivity_nvda.csv` had no producing script. It was most likely
+>   computed on v3's Stooq prices, which are in no snapshot. `src/window_sensitivity_v3.py` now
+>   rebuilds it on snapshot 20261202 with v3's setup, writing `window_sensitivity_nvda_snapshot.csv`.
+>   - The 26- and 104-week windows match exactly.
+>   - At 52 weeks, the last 2024 episode ends on 30 Aug instead of 2 Aug.
+>   - At 156 weeks, one extra short episode appears (May–Aug 2017).
+>   - The statements below still hold.
+> - **The main tables.** `run_v3.py` now runs v3's own samples (to 18 Sep 2026) and writes
+>   `*_v3_snapshot.csv`, so the committed v3 tables are no longer overwritten.
+
 **Window sensitivity** (`window_sensitivity_nvda.csv`): the 2016–18 episode is dated under every
 window from 26 to 156 weeks. The 2021–22 and 2024 episodes appear at 26 and 52 weeks only. At
 the most permissive window (26), there is also a 2025-10 → 2026-07 episode, now ended. **"No live

@@ -8,13 +8,18 @@ from psy_v3 import (gaussian_null_bsadf, wild_null_bsadf, gsadf_pvalue, familywi
 
 FILES = {"NVDA": "nvda_us_d.csv", "SMH": "smh_us_d.csv",
          "CRWV": "crwv_us_d.csv", "SPY": "spy_us_d.csv"}
-B = 499
+B = int(os.environ.get("V3_B", 499))            # V3_B=9 for a quick smoke run
 DATA = os.environ.get("DATA_DIR", "data")
+# v3 (Sep 2026) ran on Stooq prices with these first dates, to 18 Sep 2026. That download is in no
+# snapshot. On a snapshot (Yahoo prices), run v3's own samples, as oos_realtime.py does, and write
+# *_v3_snapshot.csv so the committed v3 tables are never overwritten (audit A002).
+SAMPLE_START = {"NVDA": "2009-01-22", "SMH": "2010-02-25", "SPY": "2005-02-25", "CRWV": "2025-03-28"}
+SAMPLE_END = "2026-09-18"
 out, p_v2, p_v3 = {}, {}, {}
 for k, f in FILES.items():
     t0 = time.time()
     px = (pd.read_csv(os.path.join(DATA, f), parse_dates=["Date"]).set_index("Date")
-            .sort_index()["Close"].resample("W-FRI").last().dropna())
+            .sort_index()["Close"].loc[SAMPLE_START[k]:SAMPLE_END].resample("W-FRI").last().dropna())
     y = np.log(px.values); T = len(y)
     bs = bsadf_fast(y, _min_obs_from_r0(T))
     wnull = wild_null_bsadf(y, B, seed=101)
@@ -51,6 +56,6 @@ pd.DataFrame([dict(series=k, T=out[k]["T"], gsadf=float(np.nanmax(out[k]["bsadf"
                    p_gaussian_v2=bh2[k][0], q_gaussian_v2=bh2[k][1],
                    p_wild_v3=bh3[k][0], q_wild_v3=bh3[k][1], significant_v3=bh3[k][2],
                    n_episodes_v3=len(out[k]["eps"])) for k in FILES]
-             ).to_csv("results/gsadf_tests_v3.csv", index=False)
+             ).to_csv("results/gsadf_tests_v3_snapshot.csv", index=False)
 pd.concat([out[k]["table"].assign(series=k) for k in FILES if not out[k]["table"].empty]
-          ).to_csv("results/episodes_v3.csv", index=False)
+          ).to_csv("results/episodes_v3_snapshot.csv", index=False)

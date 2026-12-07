@@ -16,6 +16,10 @@ Writes (overwriting older copies; afterwards a frozen dated copy is saved by src
     data/fedfunds.csv, data/hy_spread.csv   Fed funds rate and high-yield credit
                                             spread, from FRED
     data/hist_*.csv                         long FRED histories for testing the lights on past booms
+    data/options/<date>/<ticker>_options.csv   that day's option chains (every expiry, calls and
+                                            puts) for NVDA, ORCL, CRWV, SMH: market-implied tail
+                                            probabilities (audit R002). Free histories don't
+                                            exist, so each run keeps its own dated copy
 
 The SEC asks every automated client to identify itself with a name and email
 (https://www.sec.gov/os/accessing-edgar-data). Pass yours with --sec-contact;
@@ -92,6 +96,44 @@ def fetch_prices(outdir: str) -> bool:
             df.to_csv(path, date_format="%Y-%m-%d")
             print(f"  {t:5} {len(df):>6} rows  {df.index[0].date()} -> "
                   f"{df.index[-1].date()}  -> {path}")
+        except Exception as e:                       # keep going on one bad ticker
+            ok = False
+            print(f"  {t:5} FAILED: {e}")
+    return ok
+
+
+OPTION_TICKERS = ["NVDA", "ORCL", "CRWV", "SMH"]
+
+
+def fetch_options(outdir: str, yf=None, now=None) -> bool:
+    """Save today's option chains under data/options/<UTC date>/ (a same-day re-run replaces them)."""
+    from datetime import datetime, timezone
+    import pandas as pd
+    if yf is None:
+        try:
+            import yfinance as yf
+        except ImportError:
+            print("  yfinance is not installed:  pip install yfinance pandas")
+            return False
+    now = now or datetime.now(timezone.utc)
+    d = os.path.join(outdir, "options", now.strftime("%Y-%m-%d"))
+    os.makedirs(d, exist_ok=True)
+    ok = True
+    for t in OPTION_TICKERS:
+        try:
+            tk = yf.Ticker(t)
+            frames = []
+            for exp in tk.options:
+                chain = tk.option_chain(exp)
+                frames += [chain.calls.assign(expiration=exp, type="call"),
+                           chain.puts.assign(expiration=exp, type="put")]
+            if not frames:
+                raise RuntimeError("no expiries listed")
+            out = pd.concat(frames, ignore_index=True).assign(
+                underlying=t, fetched_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            path = os.path.join(d, f"{t.lower()}_options.csv")
+            out.to_csv(path, index=False)
+            print(f"  {t:5} {len(out):>6} contracts, {len(frames) // 2} expiries -> {path}")
         except Exception as e:                       # keep going on one bad ticker
             ok = False
             print(f"  {t:5} FAILED: {e}")
@@ -204,6 +246,8 @@ def main() -> int:
     fetch_filings(a.outdir, a.sec_contact)
     print("Macro (FRED):")
     m = fetch_fred(a.outdir)
+    print("Option chains (Yahoo Finance; not needed by any current result):")
+    fetch_options(a.outdir)
 
     print("\nDone." if (p and s and m) else "\nFinished with some failures (see above).")
     if not a.no_snapshot:
