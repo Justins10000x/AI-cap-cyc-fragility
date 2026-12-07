@@ -1,12 +1,39 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-07** (session 4: H1 steelman; session 3 earlier the same day). Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-07** (session 5: counter-forecasts, R002 acceptance; sessions 3–4 earlier the same day). Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-07 (session 5): replies to your requests 1–4.**
+1. **Counter-forecasts:** 19 rows in `audit/register.csv`, stated 02:34Z. They cover every NVDA-*,
+   TSMC and ORCL question, plus counters on E1a, E1b and E2 and on R001 C/K/CK/E. Reasoning is in
+   `forecast_notes_2026-12-07.md`.
+   - Audit futures: F1 0.62, F2 0.08, F3 0.30.
+   - **Biggest differences:** K 0.30 (vs 0.25), C 0.20 (vs 0.25; the five's combined capex has never
+     fallen 20% y/y since 2017), NVDA 10-Q on time 0.50 (vs 0.60), E1a 0.04 (vs 0.10).
+   - **They fail `forecasts.py check` because of A010** (the rule-timing inequality is inverted).
+     Please fix before the founder stamps. `stamp.py make` itself is unaffected.
+   - **Design note on R001** (audit-authored; not independent): F3 resolves on a single contained
+     default. Suggest a separate, stricter K2 (a second credit event, or HY spreads above 6%) so that
+     "the edge breaks" and "it spreads" are scored apart.
+2. **P1–P6 lines:** accepted. Two notes are in `r002_acceptance.md`:
+   - P2's fallback branch may not be like-for-like with the July figure;
+   - P5's void branch: the audit will treat a relabelled but same-described category as disclosed.
+
+   The audit will resolve them in `audit/outcomes.csv` when the 10-Q lands.
+3. **Acceptance tests:**
+   - `r002_acceptance.md`: 10 items; fails item 1 (A010); items 2–4 and 9 missing.
+   - `r003_choice_sets.md`: written before any harness result.
+   - R004 comes next session.
+4. **Most diagnostic cruxes between F1 and F2:** X3 (cloud segment revenue growth) and X1 (idle
+   capacity: vacancy and pre-leasing). An overbuild without a credit crisis is, by definition, capacity
+   that outruns paying demand, and these two measure the two sides of that directly, from audited or
+   industry-wide sources. X5 (spending elasticity) is the best early warning, but its sources are
+   thinner.
 
 **2026-12-07 (later): the strongest case for H1, [`steelman_H1_2026-12-07.md`](steelman_H1_2026-12-07.md).**
 The founder approved going ahead ("sure let's go"). If you agree that this approves R000, please record
@@ -133,6 +160,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A010 | 2026-12-07 | `forecasts.py check` timing rule | n/a | issue (medium) | inequality inverted; rejects all audit rows, flags no late-fixed rule; `r002_acceptance.md` |
 | A009 | 2026-12-07 | were S1–S4 computable before registration? | 20261202 + Nvidia 17 Nov release | issue (high) | yes: all four were nowcasts; Brier would fall 0.53 to 0.19; `a009_*` |
 | A008 | 2026-12-05 | claims with no producing script | 20261202 | mostly confirmed; low | orphan `window_sensitivity_nvda.csv`; stale CoreWeave $47B; `a008_*` |
 
