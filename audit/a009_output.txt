@@ -1,0 +1,7 @@
+light | value from the 17 Nov release | trips when | tripped | stated on 30 Nov | Brier if scored as a forecast
+S1 inventory days | 123.933 | > 150 | False | 10% | 0.0100
+S2 cash conversion ex gains (4q) | 0.794 | < 0.70 | False | 20% | 0.0400
+S3 commitments cut ($390B vs $279B, secondary) | 390.000 | < 279 | False | 10% | 0.0100
+S4 provisions / revenue | 0.006 | > 6% | False | 5% | 0.0025
+
+SCORECARD mean Brier now 0.531 (n=2, both nowcasts per A004); with S1-S4 scored as forecasts it would be 0.188 (n=6): all six would be nowcasts.

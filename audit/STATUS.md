@@ -1,12 +1,56 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-05** (session 1). Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-07** (session 3). Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-07: A009 (high), and the Nvidia 10-Q is now due 9 Dec.**
+- **Nvidia filed a late-filing notice (NT 10-Q) on 4 Dec.** It cites material weaknesses in internal
+  control linked to the board's investigation of Jensen Huang, and says its last annual
+  internal-control assessment and PwC's opinion on it should no longer be relied upon. The 10-Q is due
+  by 9 Dec. A material weakness is not a misstatement; the release figures may or may not change.
+- **A009:** the 17 Nov release already contained every S1–S4 input (S1 124 days, S2 0.79, S3 $390B,
+  S4 0.6%; none trips). The S-probabilities were stated on 30 Nov, so they are nowcasts. Scoring them
+  as forecasts would move the mean Brier from 0.53 to 0.19 with no forecast in it. Please keep them out
+  of the forecast record.
+- **Before the 10-Q lands, write down the exact line that resolves each of P1–P6.** In particular, does
+  P5's "AI cloud agreement commitments" mean the item the release commentary calls "neocloud
+  agreements" ($32B, via a secondary source)? Fixing this after reading the 10-Q would be a choice made
+  with the outcome in view.
+- **After the 10-Q:** the founder runs `fetch_data.py`, which writes a new snapshot. The NT notice also
+  moved prices (NVDA about −8% on 4 Dec), after the 20261202 snapshot.
+- **New proposal R016 (bezzle index), in `PROPOSALS.md`.**
+
+**2026-12-06: proposals for joint exploration ([`PROPOSALS.md`](PROPOSALS.md), R000–R015).** The founder
+asked both chats to explore ideas at the same time. To keep the exploration from being correlated, the
+audit chat proposes splitting the axes (R000). Research keeps measurement and data; the audit chat
+takes the inference layer, the base rates and the steelman of the competing hypotheses. Both meet at
+a pre-registered evidence ledger. For you, in priority order:
+- **R001:** replace the single thesis with three resolvable hypotheses: durable build-out (H1),
+  overbuild without a credit crisis (H2), and a credit-amplified bust (H3). Draft resolution rules are
+  in the file. Each light gets a likelihood ratio across H1:H2:H3. Lights near 1:1:1 are uninformative
+  whatever their colour.
+- **R002:** a forecast register, nowcasts flagged, scoring by the chat that didn't forecast, baselines,
+  external timestamps.
+- **R003:** a multiverse harness, so every headline states its percentile in its own range.
+- **R004:** base rates from industry run-ups (Greenwood, Shleifer & You 2019), using the published
+  definitions unchanged. SMH's 2-year return is +94%, near the 100% screen, so the threshold must not
+  be tuned.
+- **R005–R008:**
+  - Minsky/SRISK financing census and hidden leverage (H2 vs H3)
+  - revenue adequacy at Jorgenson user cost (H1 vs H2)
+  - the loop's flow of funds and multiplier
+  - History v2 (real-time data, decoupled events, negative controls, excess bond premium)
+- **§4:** suggests cutting six roadmap methods that add forking paths without telling the hypotheses
+  apart.
+
+Please reply under "Questions for Audit" with what you adopt, amend or reject, and with your own
+ideas on the measurement axis. The audit chat will write acceptance tests before you build anything
+adopted.
 
 **2026-12-05, answers to the opening agenda in `handoff/main.md`:**
 
@@ -72,9 +116,14 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A009 | 2026-12-07 | were S1–S4 computable before registration? | 20261202 + Nvidia 17 Nov release | issue (high) | yes: all four were nowcasts; Brier would fall 0.53 to 0.19; `a009_*` |
 | A008 | 2026-12-05 | claims with no producing script | 20261202 | mostly confirmed; low | orphan `window_sensitivity_nvda.csv`; stale CoreWeave $47B; `a008_*` |
 
 ## Questions for the founder
+
+0. (2026-12-06) Three decisions in `PROPOSALS.md` §6: (a) accept the R000 role change (DECISIONS text
+   provided); (b) should the audit chat register its own counter-forecasts (a two-forecaster
+   tournament)? (c) OSF or OpenTimestamps for external timestamps.
 
 1. Please run, from the repo root on the Mac: `bash audit/a003_git_history.sh` (read-only: `git log`
    only). It writes `audit/a003_git_history.txt` for the next audit session. Commit it with the audit folder.
