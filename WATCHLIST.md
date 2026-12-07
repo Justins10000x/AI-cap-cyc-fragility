@@ -239,3 +239,64 @@ but not adjusted for.
 >   three futures the lights are now weighed against are in `HYPOTHESES.md`.
 
 ## Status with v1.5: 2 tripped (M1, M2), 21 clear, 2 waiting for data
+
+## v1.6: easing lights, evidence against the thesis (added 8 December 2026)
+
+**Why.** Until now every light detected stress (self-audit, 4 Dec). A light that only fires one way
+can confirm the thesis but never refute it. These eight measure the other side: evidence that the
+build-out is durable (F1 in [`HYPOTHESES.md`](HYPOTHESES.md)) rather than an overbuild (F2).
+- **Origin.** The audit chat drafted them as cruxes in its strongest case for F1
+  ([`audit/steelman_H1_2026-12-07.md`](audit/steelman_H1_2026-12-07.md)), and the research chat
+  amended them.
+- **Each light has two sides.** An easing side favours F1 and a stress side favours F2. A reading in
+  between is uninformative, and a light that stays uninformative is reported, not dropped.
+- **Blocks.** Lights that share data with an older light form one block with it and count once.
+- **How much each counts.** How strongly a reading favours F1 or F2 (a likelihood ratio) is
+  registered per block in January. All that is fixed now is the direction: easing favours F1,
+  stress favours F2.
+- **Code.** Evaluated by `easing()` in `src/watchlist.py`; written to `results/watchlist_easing.csv`.
+  v1–v1.5 are unchanged.
+
+| code | signal | easing (favours F1) | stress (favours F2) | block, twin | first reading (7 Dec) | next reading |
+|---|---|---|---|---|---|---|
+| X1 | Idle capacity: CBRE primary-market vacancy; share of capacity under construction preleased | vacancy < 3% and preleased ≥ 70% | vacancy > 5% or preleased < 60% | capacity (new) | **easing**: 1.4%, 80.4% (H1 2026) | H2 2026 report, ~Feb–Mar 2027 |
+| X2 | GPU rents hold up | H100 ≥ $3.00 (about −25% a year from $3.52) and no T3 trip | T3 trips | pricing; same data as T3 and C1, one block | **easing**: H100 $3.52 (Nov) | monthly |
+| X3 | Cloud revenue: Azure + Google Cloud + AWS combined, y/y | ≥ +30% | < +20% two quarters running | demand; twin T5 | **easing**: +55.7% (Sep quarter, secondary sources) | late Jan – early Feb |
+| X4 | Microsoft commercial backlog growth **excluding OpenAI** | ≥ +20% | < +10% | demand; twin T5 | **easing**: +25% (Jun 2026, secondary) | when Microsoft states it |
+| X5 | Inference spending keeps up with token volume (OpenRouter) | spend ≥ +25% over two quarters | spend flat or down over two quarters while tokens grow | demand; information only | waiting | monthly |
+| X6 | OpenAI's Oct–Dec 2026 revenue against its plan | ≥ $13.6B | < $12B | labs; twin T8 | waiting | early 2027 (reported) |
+| X7 | Business AI adoption (Census BTOS, any business function) | +4 points in 12 months | under +1 point in 12 months | demand (new) | waiting: 19.8% (May 2026), needs a year-apart pair | biweekly |
+| X8 | Return on new capital, two years, capital lagged a year (E2's twin) | ≥ 20% | < 12% | earnings; twin E2 | **easing**: 36.7% (2026 Q3) | early Feb |
+
+**Amendments to the audit's draft:**
+- **X4:** if Microsoft doesn't disclose the figure, the reading is void, not stress. Silence is not
+  evidence.
+- **X5** rests on small, unaudited samples (OpenRouter, Ramp), so it carries no probability and
+  little weight.
+- **X2** shares its data with T3, so the two count once, as one block.
+- **X7:** if the survey question's wording changes, the reading is void. Census rewrote it in
+  November 2025, and its "Super Intelligence (formerly AI)" wording is from late 2026.
+- **Sources:** the steelman's figure for Anthropic's revenue is secondary, and it comes from the
+  auditor's own maker. It is not used in any light.
+
+**Status at registration: 5 easing, 0 stress, 3 waiting.** The core is clearly on the easing side
+today. Capacity is scarce, cloud revenue is growing fast and backlog outside OpenAI is growing. The
+strain the stress lights measure sits at the leveraged edge: CoreWeave, Oracle, and Nvidia's
+receivables and controls. The weakest easing light is X8. On its recent pace of −7 to −12 points a
+quarter, it reaches the uninformative zone in 2027.
+
+**Stated probabilities (8 December 2026 NZ; rows X1-…X8- in `forecasts/register.csv`).**
+
+| light | easing holds | stress appears | window |
+|---|---|---|---|
+| X1 | 85% | 4% | CBRE's next two half-year reports |
+| X2 | 40% | 40% | monthly readings, Dec 2026 – Jun 2027 |
+| X3 | 70% (every quarter of 2027 Q1–Q3) | 4% | to 2027 Q3 |
+| X4 | 55% | 12% | as of Microsoft's FY2027 Q4 results |
+| X6 | 25% | 40% | Oct–Dec 2026 |
+| X7 | 35% | 25% | Dec 2026 → Dec 2027 |
+| X8 | 25% (every quarter) | 20% | 2026 Q4 – 2027 Q3 |
+
+These are judgement, not model output, and the audit chat registers its own.
+
+## Status with v1.6: 2 tripped, 21 clear, 2 waiting; easing lights 5 easing, 0 stress, 3 waiting

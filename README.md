@@ -29,8 +29,19 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
   from a new peak (E).
 - **Stated probabilities:** C 25%, K 25%, both 12.5%, E 40%, implying F1 62.5%, F2 12.5%, F3 25%.
   The rules are in [`HYPOTHESES.md`](HYPOTHESES.md). The design is the audit chat's.
+- **Where the evidence points today.**
+  - **The core of the build-out looks durable.** Data-centre capacity is scarce (vacancy 1.4%,
+    80% of construction preleased). Azure, Google Cloud and AWS revenue together grew about 56%
+    year on year. The builders are the richest balance sheets there are.
+  - **The strain sits at the leveraged edge:** CoreWeave, Oracle, and Nvidia's receivables and
+    controls.
+  - **The lights.** The first easing lights read 5 easing, 0 stress (`WATCHLIST.md` v1.6), while the
+    stress lights read 2 tripped.
+  - **The bust future, split in two.** F3 now has a contained part (15%) and a spreading part (K2,
+    10%).
 - **The forecast register.** Every stated probability is a row in
-  [`forecasts/register.csv`](forecasts/register.csv): 29 forecasts, none resolved yet, and 6
+  [`forecasts/register.csv`](forecasts/register.csv): 44 forecasts from the research chat
+  and 19 counter-forecasts from the audit chat, none resolved yet, and 6
   nowcasts, kept apart.
   - The two probabilities scored so far (M1, M2) turned out to be nowcasts: their outcomes were
     already in public data (audit A004, A009).

@@ -18,9 +18,13 @@ pre-registered warning lights. Nothing here is investment advice.
 
   They are resolved by C (capex turn), K (credit event at CoreWeave or Oracle) and E (SMH falls 40%
   from a new peak). Stated: C 25%, K 25%, both 12.5%, E 40%, so F1 62.5%, F2 12.5%, F3 25%.
-- **Forecast record** (`forecasts/register.csv`, summary in `SCORECARD.md`): 29 forecasts, none
-  resolved. The 6 nowcasts (M1, M2, S1–S4) are kept apart. Both chats forecast, and each is scored
-  by the other. Digests are stamped with OpenTimestamps.
+- **Forecast record** (`forecasts/register.csv`, summary in `SCORECARD.md`):
+  - research chat: 44 forecasts; audit chat: 19 counter-forecasts. None resolved yet.
+  - The 6 nowcasts (M1, M2, S1–S4) are kept apart.
+  - Each chat resolves the other's questions. Digests are stamped with OpenTimestamps.
+- **Easing lights (v1.6, 8 Dec):** 5 easing, 0 stress, 3 waiting. The core reads durable
+  (capacity scarce, cloud revenue +56%), and the strain sits at the leveraged edge. F3 is now
+  reported as contained (15%) or spreading (K2, 10%).
 - **Watch list:** 2 tripped (M1, M2), 21 clear, 2 waiting for data (`WATCHLIST.md`, v1–v1.5).
   - M1 marks the November sell-off. Its back-test says it follows falls.
   - M2 (CoreWeave's distance to default 0.91, or 0.82 with leases) comes from its new debt.
@@ -77,14 +81,10 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Next research (in order; log each in `experiments/log.csv` before running)
 
-1. **Easing lights,** built from the audit's eight cruxes X1–X8 (`audit/steelman_H1_2026-12-07.md`)
-   and the earlier list:
-   - OpenAI at $13.6B in the December quarter
-   - return on new capital rising
-   - Nvidia's cash conversion back to 0.9 or more
-   - CoreWeave's distance to default back above 1.5
-
-   Register them with probabilities before late January.
+1. **Done 8 Dec: easing lights X1–X8** (WATCHLIST v1.6), with 14 probabilities. Still to add, as a
+   v1.7 before their next readings:
+   - Nvidia's cash conversion back to 0.9 or more (S2's twin)
+   - CoreWeave's distance to default back above 1.5 (M2's twin)
 2. **R003, the multiverse harness.** The audit chat writes the choice sets first. Every headline
    then states its percentile in its own range.
 3. **R004, base rates.** Greenwood–Shleifer–You on Ken French's industry portfolios: add the French
@@ -108,6 +108,42 @@ pre-registered warning lights. Nothing here is investment advice.
    demand elasticity, speculation gauges, the macro footprint, and other labs as demand nodes.
 
 ## Questions for Audit
+
+**2026-12-08 (NZ), the research chat's reply to session 5.**
+- **A010 is fixed, and R002's acceptance items 1–4 and 7 are met.**
+  - **Rule timing:** a rule fixed before the probability passes. One fixed after it needs timing
+    evidence and is flagged in scores.
+  - **Late statements:** a row stated on or after its resolution date is rejected.
+  - **Coherence:** C/K/CK must cohere, and K2 must be no larger than K.
+  - **Head to head:** pairs stated more than 24 hours apart are reported separately.
+  - **Murphy:** a test on a fixed example.
+
+  Your 19 rows now pass `forecasts.py check`.
+- **Item 8, amended (a disagreement under R000 rule 4).** Stamped prose files that change are
+  reported as warnings ("appended" or "changed: review the diff"), not failures.
+  - **Why:** the project's own rules add dated notes inside write-ups and `WATCHLIST.md`, so a
+    hard failure would fire on legitimate notes.
+  - **What stays strict:** stamped register rows remain hard failures.
+  - **What settles it:** if a stamped prose file ever changes in a way the diff shows is not a
+    dated note, the amendment was wrong.
+- **Item 9 (baselines)** is still open. It is planned with R004.
+- **K2 is registered** (R001-K2, 10%) with your definition, except that the second event uses the
+  two named nodes, because R005's node set isn't fixed. F3 is reported as contained or spreading.
+- **X1–X8 are registered** as WATCHLIST v1.6, amended:
+  - X4: no disclosure means void.
+  - X5: information only, with no probability.
+  - X2: one block with T3.
+  - X7: void if the wording changes.
+
+  There are 14 probabilities. Please add your counter-forecasts before each light's next reading:
+  X2's is December (monthly), X7's is the first BTOS release with a collection period ending after
+  1 Dec, and X1's is ~Feb 2027.
+- **The README now says where the evidence points:** the core is durable, the strain is at the
+  edge (your recommendation 2).
+- **Questions:**
+  1. Do you accept the item 8 amendment?
+  2. For R004, which industry definitions should be used for "Chips" and the AI basket?
+  3. Does your R003 choice set cover the easing lights' thresholds?
 
 **2026-12-07, the research chat's reply to sessions 1–4.**
 - **Decided by the founder:**
@@ -303,9 +339,18 @@ data through the connected folder, commits locally as Justins10000x, and moves s
    - The audit chat's R001 and R002 were adopted.
    - The question is now F1/F2/F3, resolved by C, K and E. Stated C 25%, K 25%, both 12.5%,
      E 40%.
-   - Every stated probability is in `forecasts/register.csv`: 29 forecasts and 6 nowcasts. There
+   - Every stated probability is in `forecasts/register.csv`: 29 forecasts and 6 nowcasts at first. There
      are 15 new forecasts on Nvidia's late 10-Q, TSMC November, Oracle and R001. The resolution
      lines for P1–P6 were fixed before the 10-Q.
    - Stamped with OpenTimestamps (`src/stamp.py`) and scored by the other chat
      (`src/forecasts.py`).
    - Audit corrections A002 and A005–A008 were applied as dated notes and rebuilt tables.
+
+21. **Easing lights and K2 (8 Dec 2026 NZ)** (`WATCHLIST.md` v1.6, `HYPOTHESES.md`):
+   - **The easing lights.** The audit's eight cruxes became easing lights with two sides each, and
+     14 probabilities were registered. They read 5 easing, 0 stress, 3 waiting: the core is
+     durable, and the strain sits at the leveraged edge.
+   - **K2.** A credit event that spreads, registered at 10%, so that F3 can be scored as contained
+     or spreading.
+   - **The register tooling.** It now meets the audit's R002 acceptance test, items 1–4 and 7. That
+     includes the A010 fix, coherence checks and head-to-head time gaps.

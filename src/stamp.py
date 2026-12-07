@@ -57,7 +57,7 @@ def make(root: str = ".", now: datetime | None = None) -> str:
              "# Check: `python src/stamp.py verify`, then `ots verify` on this file's .ots proof."]
     for pattern in WATCHED:
         for p in sorted(glob.glob(os.path.join(root, pattern))):
-            lines.append(f"file {sha256_file(p)} {os.path.relpath(p, root)}")
+            lines.append(f"file {sha256_file(p)} {os.path.getsize(p)} {os.path.relpath(p, root)}")
     for reg in REGISTERS:
         p = os.path.join(root, reg)
         if not os.path.exists(p):
@@ -78,14 +78,35 @@ def make(root: str = ".", now: datetime | None = None) -> str:
     return path
 
 
-def verify(root: str = ".") -> tuple[list, list]:
-    """(problems, digests). A problem is (digest, register, qid, author, 'edited' | 'deleted')."""
-    problems, digests, cache = [], [], {}
+def file_status(path: str, sha: str, size: int | None) -> str:
+    """'unchanged', 'appended' (the stamped bytes are still the file's start), 'changed' or 'deleted'."""
+    if not os.path.exists(path):
+        return "deleted"
+    data = open(path, "rb").read()
+    if hashlib.sha256(data).hexdigest() == sha:
+        return "unchanged"
+    if size is not None and len(data) >= size and hashlib.sha256(data[:size]).hexdigest() == sha:
+        return "appended"
+    return "changed"
+
+
+def verify(root: str = ".") -> tuple[list, list, list]:
+    """(problems, digests, file_changes).
+    A problem is (digest, register, qid, author, 'edited' | 'deleted'): a stamped row changed.
+    A file change is (digest, path, 'appended' | 'changed' | 'deleted'). Prose files legitimately get
+    dated notes, so these are warnings to review in the git diff, not failures."""
+    problems, digests, files, cache = [], [], [], {}
     for d in sorted(glob.glob(os.path.join(root, STAMPS, "*.txt"))):
         cols = {}
         n_rows = 0
         for line in open(d, encoding="utf-8"):
             parts = line.split()
+            if parts and parts[0] == "file":
+                sha, size, path = (parts[1], int(parts[2]), parts[3]) if len(parts) == 4 else (parts[1], None, parts[2])
+                st = file_status(os.path.join(root, path), sha, size)
+                if st != "unchanged":
+                    files.append((os.path.basename(d), path, st))
+                continue
             if not parts or parts[0] not in ("columns", "row"):
                 continue
             if parts[0] == "columns":
@@ -102,16 +123,17 @@ def verify(root: str = ".") -> tuple[list, list]:
             elif row_hash(r, cols[reg]) != h:
                 problems.append((os.path.basename(d), reg, qid, author, "edited"))
         digests.append((os.path.basename(d), n_rows, os.path.exists(d + ".ots")))
-    return problems, digests
+    return problems, digests, files
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "verify"
     if cmd == "make":
         path = make()
-        print(f"wrote {path}\nnext, on the Mac:  ots stamp {path}   (then commit the .ots file)")
+        rel = os.path.relpath(path)
+        print(f"wrote {rel}\nnext, on the Mac:  ots stamp {rel}   (then commit the .ots file)")
     elif cmd == "verify":
-        problems, digests = verify()
+        problems, digests, files = verify()
         for name, n, has_proof in digests:
             print(f"{name}: {n} rows, proof {'present' if has_proof else 'MISSING (run ots stamp)'}")
             if has_proof and "--ots" in sys.argv:
@@ -119,6 +141,9 @@ if __name__ == "__main__":
                     subprocess.run(["ots", "verify", os.path.join(STAMPS, name + ".ots")])
                 else:
                     print("  `ots` not installed: pip install opentimestamps-client")
+        for name, path, st in files:
+            if st != "appended":
+                print(f"note: {path} {st} since {name}; review the git diff (dated notes only)")
         for p in problems:
             print("STAMPED ROW CHANGED:", *p)
         print("all stamped rows unchanged" if not problems else f"{len(problems)} stamped rows changed")

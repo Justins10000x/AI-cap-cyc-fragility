@@ -29,6 +29,13 @@ REGISTERS = {"research": "forecasts/register.csv", "audit": "audit/register.csv"
 OUTCOMES = {"audit": "audit/outcomes.csv", "research": "forecasts/outcomes.csv"}  # resolver -> file
 QID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 TIME = "%Y-%m-%dT%H:%MZ"
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Linked questions (audit acceptance test r002, item 3). Each author's probabilities must cohere:
+# JOINT (a, b, both): P(both) <= min(P(a), P(b)) and P(a) + P(b) - P(both) <= 1.
+# IMPLIES (a, b): a can only happen if b does, so P(a) <= P(b).
+JOINT = [("R001-C", "R001-K", "R001-CK")]
+IMPLIES = [("R001-K2", "R001-K")]
+GAP_HOURS = 24      # head to head: pairs stated further apart than this are reported separately
 
 
 def read_csv(path: str) -> list:
@@ -66,10 +73,28 @@ def check_register(rows: list, author: str) -> list:
             errs.append(f"{where}: a row is a nowcast exactly when its data was public when stated")
         try:
             stated, fixed = (datetime.strptime(r[c], TIME) for c in ("stated_at_utc", "rule_fixed_at_utc"))
-            if fixed < stated:
-                errs.append(f"{where}: rule fixed before the probability was stated")
+            # A rule fixed before (or with) the probability is the ideal order. A rule fixed after it
+            # is allowed only with a note of what was known by then, and is flagged when scored.
+            if fixed > stated and not r["timing_evidence"]:
+                errs.append(f"{where}: rule fixed after the probability, so timing_evidence must say what was known")
+            if DATE.match(r["resolves_by"]) and stated.date() >= datetime.strptime(r["resolves_by"], "%Y-%m-%d").date():
+                errs.append(f"{where}: stated on or after its resolves_by date")
         except ValueError:
             errs.append(f"{where}: times must look like 2026-12-07T01:54Z")
+    return errs
+
+
+def check_coherence(registers: dict) -> list:
+    errs = []
+    for author, rows in registers.items():
+        p = {r["qid"]: float(r["probability"]) for r in rows}
+        for a, b, both in JOINT:
+            if all(q in p for q in (a, b, both)):
+                if p[both] > min(p[a], p[b]) + 1e-12 or p[a] + p[b] - p[both] > 1 + 1e-12:
+                    errs.append(f"{author}: P({both}) = {p[both]} is incoherent with P({a}) = {p[a]}, P({b}) = {p[b]}")
+        for a, b in IMPLIES:
+            if a in p and b in p and p[a] > p[b] + 1e-12:
+                errs.append(f"{author}: P({a}) = {p[a]} exceeds P({b}) = {p[b]}, which it implies")
     return errs
 
 
@@ -131,6 +156,7 @@ def load(root: str = ".") -> tuple:
 def check(root: str = ".") -> list:
     regs, outs = load(root)
     errs = [e for a, rows in regs.items() for e in check_register(rows, a)]
+    errs += check_coherence(regs)
     origin = originators(regs)
     errs += [e for a, rows in outs.items() for e in check_outcomes(rows, a, origin)]
     return errs
@@ -147,31 +173,40 @@ def score(root: str = ".") -> tuple:
             if o is None or o["outcome"] == "void":
                 continue
             p, y = float(r["probability"]), int(o["outcome"])
+            after = datetime.strptime(r["rule_fixed_at_utc"], TIME) > datetime.strptime(r["stated_at_utc"], TIME)
             scored.append(dict(qid=r["qid"], author=author, kind=r["kind"], probability=p, outcome=y,
                                brier=brier(p, y), log_loss=log_loss(p, y), resolved_on=o["resolved_on"],
-                               resolver=o["resolver"]))
+                               resolver=o["resolver"], rule_fixed_after=after, stated_at_utc=r["stated_at_utc"]))
     summary = []
     for author in REGISTERS:
         for kind in ("forecast", "nowcast"):
             s = [x for x in scored if x["author"] == author and x["kind"] == kind]
             n_open = sum(1 for r in regs[author] if r["kind"] == kind and r["qid"] not in outcome)
             row = dict(author=author, kind=kind, n_scored=len(s), n_open=n_open,
+                       n_rule_fixed_after=sum(x["rule_fixed_after"] for x in s),
                        mean_brier=sum(x["brier"] for x in s) / len(s) if s else float("nan"),
                        mean_log_loss=sum(x["log_loss"] for x in s) / len(s) if s else float("nan"))
             if len(s) >= 20:
                 row.update(murphy([x["probability"] for x in s], [x["outcome"] for x in s]))
             summary.append(row)
-    # head to head: forecasts both chats made on the same question
+    # head to head: forecasts both chats made on the same question. Pairs stated more than
+    # GAP_HOURS apart are reported separately: the later forecaster may have known more.
     both = {}
     for x in scored:
         if x["kind"] == "forecast":
-            both.setdefault(x["qid"], {})[x["author"]] = x["brier"]
-    shared = {q: d for q, d in both.items() if len(d) == 2}
-    if shared:
-        summary.append(dict(author="head-to-head", kind="forecast", n_scored=len(shared), n_open="",
-                            mean_brier=f"research {sum(d['research'] for d in shared.values()) / len(shared):.3f}"
-                                       f" vs audit {sum(d['audit'] for d in shared.values()) / len(shared):.3f}",
-                            mean_log_loss=""))
+            both.setdefault(x["qid"], {})[x["author"]] = x
+    for label, close in (("head-to-head", True), (f"head-to-head, gap > {GAP_HOURS}h", False)):
+        pairs = []
+        for d in both.values():
+            if len(d) == 2:
+                t = [datetime.strptime(d[a]["stated_at_utc"], TIME) for a in ("research", "audit")]
+                if (abs((t[0] - t[1]).total_seconds()) <= GAP_HOURS * 3600) == close:
+                    pairs.append(d)
+        if pairs:
+            summary.append(dict(author=label, kind="forecast", n_scored=len(pairs), n_open="", n_rule_fixed_after="",
+                                mean_brier=f"research {sum(d['research']['brier'] for d in pairs) / len(pairs):.3f}"
+                                           f" vs audit {sum(d['audit']['brier'] for d in pairs) / len(pairs):.3f}",
+                                mean_log_loss=""))
     return scored, summary
 
 
@@ -188,11 +223,13 @@ if __name__ == "__main__":
         scored, summary = score()
         os.makedirs("results", exist_ok=True)
         with open("results/forecast_scores.csv", "w", newline="") as f:
-            cols = ["qid", "author", "kind", "probability", "outcome", "brier", "log_loss", "resolved_on", "resolver"]
+            cols = ["qid", "author", "kind", "probability", "outcome", "brier", "log_loss", "resolved_on", "resolver",
+                    "rule_fixed_after", "stated_at_utc"]
             w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(scored)
         for s in summary:
             extra = "".join(f", {k} {s[k]:.3f}" for k in ("reliability", "resolution", "uncertainty") if k in s)
             mb = s["mean_brier"] if isinstance(s["mean_brier"], str) else f"{s['mean_brier']:.3f}"
+            after = f"  (rule fixed after: {s['n_rule_fixed_after']})" if s.get("n_rule_fixed_after") else ""
             print(f"{s['author']:12} {s['kind']:8} scored {s['n_scored']:>3}  open {s['n_open']!s:>3}  "
-                  f"mean Brier {mb}{extra}")
+                  f"mean Brier {mb}{extra}{after}")
         print("wrote results/forecast_scores.csv")

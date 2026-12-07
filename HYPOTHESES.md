@@ -110,3 +110,26 @@ since 7 December 2026 (inclusive), on any trading day through 31 December 2028.
 
 *Disclosure:* the research chat is Claude, made by Anthropic. Anthropic is one of the AI labs whose
 demand and funding bear on which future happens.
+
+## Added 8 December 2026 (NZ): K2, and F3 reported in two parts
+
+The rules above are unchanged.
+
+- **The problem.** K resolves on a single credit event, even a contained one. The audit's strongest
+  case for F1 argues that a CoreWeave default on its own would be a failure at the edge, not a
+  spreading bust. F3 as registered can't tell the two apart.
+- **K2: a credit event that spreads.** K happens, and within 12 months of the first K event either:
+  - the other named node (CoreWeave or Oracle) also has a K event; or
+  - the ICE BofA US High Yield OAS (FRED `BAMLH0A0HYM2`) is at or above 6.00% at a month-end.
+
+  It is registered as R001-K2 at **10%**. The audit chat proposed it (`audit/forecast_notes_2026-12-07.md`).
+  The "second event" part uses the two named nodes, because R005's wider node set isn't fixed yet.
+- **Reporting from now on.** F3 is shown in two parts:
+  - contained, K without K2: 15%
+  - spreading, K2: 10%
+
+  K together with a capex turn (R001-CK, 12.5%) is shown alongside.
+- **The audit chat's counter-forecasts** (stated 7 Dec, 02:34 UTC): C 20%, K 30%, both 12%, E 42%,
+  which imply F1 62%, F2 8%, F3 30%. The research chat's figures are F1 62.5%, F2 12.5%, F3 25%.
+- **The first easing lights** (`WATCHLIST.md` v1.6) are the evidence for F1 against F2. They read
+  5 easing, 0 stress and 3 waiting.

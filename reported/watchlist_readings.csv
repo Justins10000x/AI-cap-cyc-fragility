@@ -11,3 +11,13 @@ openai_round_valuation_usd_bn,2026-03-31,852,USD bn,"OpenAI March 2026 round, po
 nvda_supply_commitments_usd_bn,2026-01-25,95.2,USD bn,"Nvidia FY2026 10-K, Note 12: inventory purchase and long-term supply and capacity obligations",filed_10k_text
 nvda_supply_commitments_usd_bn,2026-04-26,119,USD bn,"Nvidia 10-Q filed 2026-08-26: 'from $119 billion last quarter'",filed_10q_text
 nvda_supply_commitments_usd_bn,2026-07-26,279,USD bn,"Nvidia 10-Q filed 2026-08-26, Note 10 commitments table",filed_10q_text
+cbre_vacancy_pct,2026-06-30,1.4,%,CBRE North America Data Center Trends H1 2026 (8 Sep 2026): primary-market vacancy,reported_industry
+cbre_preleased_pct,2026-06-30,80.4,%,CBRE North America Data Center Trends H1 2026: share of under-construction capacity preleased,reported_industry
+cloud_azure_rev_usd_bn,2026-09-30,33.2,USD bn,Microsoft FY27 Q1 release (28 Oct 2026) via unite.ai/SiliconANGLE (audit steelman); check against the 10-Q,reported_secondary
+cloud_azure_yoy_pct,2026-09-30,48,%,same,reported_secondary
+cloud_gcloud_rev_usd_bn,2026-09-30,30.7,USD bn,Alphabet Q3 2026 via The Next Web/9to5Google (audit steelman); check against the 10-Q segment note,reported_secondary
+cloud_gcloud_yoy_pct,2026-09-30,103,%,same,reported_secondary
+cloud_aws_rev_usd_bn,2026-09-30,46.0,USD bn,"Amazon Q3 2026 release (aboutamazon.com), via the audit steelman",company_statement
+cloud_aws_yoy_pct,2026-09-30,39.3,%,same,company_statement
+msft_rpo_ex_openai_yoy_pct,2026-06-30,25,%,Tom Tunguz (Jul 2026) via the audit steelman; Microsoft's own statement not yet located,reported_secondary
+btos_ai_use_pct,2026-05-03,19.8,%,"Census BTOS, any business function, collection ending 3 May 2026 (Census, May 2026)",official_survey

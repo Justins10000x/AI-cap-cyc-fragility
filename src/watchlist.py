@@ -73,6 +73,33 @@ H_LIGHTS = {  # code: (history.py signal, description, evidence)
            "borderline: 5/5 IT capex downturns, lead 12m, 4 false alarms, q=0.09; open episode Jun 2025"),
 }
 
+# ---- v1.6, added 8 December 2026: EASING lights. Evidence for a durable build-out (F1) against an
+# overbuild (F2), registered before each light's next reading. Drafted by the audit chat (cruxes
+# X1-X8, audit/steelman_H1_2026-12-07.md) and amended by the research chat. Each light has an easing
+# side (favours F1) and a stress side (favours F2). A reading in between is uninformative. Lights that
+# share data with an older light form one block with it and count once (HYPOTHESES.md).
+V16_ON = "2026-12-08"
+X1_VACANCY = (3.0, 5.0)         # CBRE primary-market vacancy, %: easing below 3, stress above 5
+X1_PRELEASED = (70.0, 60.0)     # share of capacity under construction preleased, %: easing >= 70, stress < 60
+X2_H100_FLOOR = 3.00            # $/GPU-hour: about -25% a year from Nov 2026's $3.52 (easing at or above)
+X3_GROWTH = (30.0, 20.0)        # Azure + Google Cloud + AWS revenue, % y/y: easing >= 30; stress < 20 two quarters running
+X4_GROWTH = (20.0, 10.0)        # Microsoft commercial backlog excluding OpenAI, % y/y: easing >= 20, stress < 10
+X5_SPEND = 25.0                 # OpenRouter spend growth over two quarters, %: easing at or above;
+                                # stress: spend flat or down over two quarters while tokens grow
+X6_REVENUE = (13.6, 12.0)       # OpenAI Oct-Dec 2026 revenue, $bn: easing >= 13.6 (plan), stress < 12
+X7_POINTS = (4.0, 1.0)          # Census BTOS AI-use share, change over 12 months, points: easing >= 4, stress < 1
+X8_RETURN = (0.20, 0.12)        # the five's return on new capital, 2 years with capital lagged a year
+X_LIGHTS = {  # code: (signal, block, stress twin)
+    "X1": ("idle capacity: data-centre vacancy and preleasing (CBRE)", "capacity", "none: new"),
+    "X2": ("GPU rents hold up (H100 level; no T3 trip)", "pricing", "T3, C1 (same data: one block)"),
+    "X3": ("cloud revenue growth: Azure + Google Cloud + AWS", "demand", "T5"),
+    "X4": ("Microsoft backlog growth excluding OpenAI", "demand", "T5"),
+    "X5": ("inference spending keeps up with token volume (OpenRouter)", "demand", "none: thin source, low weight"),
+    "X6": ("OpenAI revenue against its plan, Oct-Dec 2026", "labs", "T8"),
+    "X7": ("business AI adoption (Census BTOS)", "demand", "none: new"),
+    "X8": ("return on new capital, capital lagged a year", "earnings", "E2 (same measure family)"),
+}
+
 
 def load_csv(path):
     return pd.DataFrame(list(csv.DictReader(open(path))))
@@ -372,16 +399,100 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
     return pd.DataFrame(out)
 
 
+def easing(r: pd.DataFrame, ret: pd.DataFrame | None = None, openai: pd.DataFrame | None = None) -> pd.DataFrame:
+    """v1.6 easing lights on the latest readings: 'easing', 'STRESS', 'neither' or 'waiting for data'."""
+    out = []
+    def row(code, latest, ease_if, stress_if, ease, stress, note=""):
+        status = ("waiting for data" if ease is None and stress is None else
+                  "STRESS" if stress else "easing" if ease else "neither")
+        sig, block, twin = X_LIGHTS[code]
+        out.append(dict(code=code, signal=sig, latest=latest, easing_if=ease_if, stress_if=stress_if,
+                        status=status, block=block, stress_twin=twin, note=note))
+
+    v, pr = series(r, "cbre_vacancy_pct"), series(r, "cbre_preleased_pct")
+    if len(v) and len(pr):
+        row("X1", f"vacancy {v.iloc[-1]:.1f}%, preleased {pr.iloc[-1]:.1f}% ({v.index[-1]})",
+            f"vacancy < {X1_VACANCY[0]:.0f}% and preleased >= {X1_PRELEASED[0]:.0f}%",
+            f"vacancy > {X1_VACANCY[1]:.0f}% or preleased < {X1_PRELEASED[1]:.0f}%",
+            v.iloc[-1] < X1_VACANCY[0] and pr.iloc[-1] >= X1_PRELEASED[0],
+            v.iloc[-1] > X1_VACANCY[1] or pr.iloc[-1] < X1_PRELEASED[1], "half-yearly")
+    else:
+        row("X1", "n/a", "", "", None, None)
+
+    h = series(r, "gpu_h100_usd_hr")
+    drops = [s.iloc[-1] / s.iloc[-4] - 1 for s in (h, series(r, "gpu_b200_usd_hr")) if len(s) >= 4]
+    if len(h):
+        trip = bool(drops) and min(drops) <= GPU_DROP
+        row("X2", f"H100 ${h.iloc[-1]:.2f} ({h.index[-1]})", f"H100 >= ${X2_H100_FLOOR:.2f} and no T3 trip",
+            "T3 trips", (h.iloc[-1] >= X2_H100_FLOOR) and not trip, trip,
+            "" if drops else "3-month change needs 4 monthly readings")
+    else:
+        row("X2", "n/a", "", "", None, None)
+
+    comps = ("azure", "gcloud", "aws")
+    rev = {c: series(r, f"cloud_{c}_rev_usd_bn") for c in comps}
+    yoy = {c: series(r, f"cloud_{c}_yoy_pct") for c in comps}
+    dates = sorted(set.intersection(*(set(rev[c].index) & set(yoy[c].index) for c in comps)))
+    g = [(sum(rev[c][d] for c in comps) / sum(rev[c][d] / (1 + yoy[c][d] / 100) for c in comps) - 1) * 100 for d in dates]
+    if g:
+        row("X3", f"{g[-1]:+.1f}% y/y ({dates[-1]})", f">= +{X3_GROWTH[0]:.0f}%",
+            f"< +{X3_GROWTH[1]:.0f}% two quarters running", g[-1] >= X3_GROWTH[0],
+            len(g) >= 2 and g[-1] < X3_GROWTH[1] and g[-2] < X3_GROWTH[1], "prior year = revenue / (1 + reported growth)")
+    else:
+        row("X3", "n/a", "", "", None, None)
+
+    x = series(r, "msft_rpo_ex_openai_yoy_pct")
+    row("X4", f"{x.iloc[-1]:+.0f}% y/y ({x.index[-1]})" if len(x) else "n/a", f">= +{X4_GROWTH[0]:.0f}%",
+        f"< +{X4_GROWTH[1]:.0f}%", (x.iloc[-1] >= X4_GROWTH[0]) if len(x) else None,
+        (x.iloc[-1] < X4_GROWTH[1]) if len(x) else None, "not disclosed: void, not stress")
+
+    sp, tk = series(r, "openrouter_spend_2q_growth_pct"), series(r, "openrouter_tokens_2q_growth_pct")
+    row("X5", f"spend {sp.iloc[-1]:+.0f}%, tokens {tk.iloc[-1]:+.0f}% over 2 quarters ({sp.index[-1]})" if len(sp) and len(tk) else "n/a",
+        f"spend >= +{X5_SPEND:.0f}%", "spend <= 0 while tokens grow",
+        (sp.iloc[-1] >= X5_SPEND) if len(sp) else None,
+        (sp.iloc[-1] <= 0 and tk.iloc[-1] > 0) if len(sp) and len(tk) else None, "information only: thin source")
+
+    q4 = None
+    if openai is not None and len(openai):
+        m = openai[(openai["item"] == "revenue") & (openai["period"] == "2026Q4") & (openai["kind"] == "actual")]
+        q4 = float(m.value_usd_bn.astype(float).iloc[-1]) if len(m) else None
+    row("X6", f"${q4:.1f}B (2026Q4)" if q4 is not None else "n/a (Oct-Dec 2026 not yet reported)",
+        f">= ${X6_REVENUE[0]:.1f}B", f"< ${X6_REVENUE[1]:.1f}B",
+        None if q4 is None else q4 >= X6_REVENUE[0], None if q4 is None else q4 < X6_REVENUE[1])
+
+    a = series(r, "btos_ai_use_pct")
+    a.index = pd.to_datetime(a.index)
+    old = a[a.index <= a.index[-1] - pd.Timedelta(days=350)] if len(a) else a
+    ch = (a.iloc[-1] - old.iloc[-1]) if len(old) else None
+    row("X7", f"{a.iloc[-1]:.1f}% ({a.index[-1].date()})" + (f", {ch:+.1f} pts in a year" if ch is not None else "") if len(a) else "n/a",
+        f"+{X7_POINTS[0]:.0f} pts in 12 months", f"< +{X7_POINTS[1]:.0f} pt in 12 months",
+        None if ch is None else ch >= X7_POINTS[0], None if ch is None else ch < X7_POINTS[1],
+        "" if ch is not None else "needs readings a year apart on the same question wording")
+
+    lag = ret.incremental_8q_lag4.dropna() if ret is not None and "incremental_8q_lag4" in ret else pd.Series(dtype=float)
+    row("X8", f"{lag.iloc[-1]:.1%} ({lag.index[-1]})" if len(lag) else "n/a", f">= {X8_RETURN[0]:.0%}",
+        f"< {X8_RETURN[1]:.0%}", (lag.iloc[-1] >= X8_RETURN[0]) if len(lag) else None,
+        (lag.iloc[-1] < X8_RETURN[1]) if len(lag) else None, "E2's measure with capital lagged a year")
+    return pd.DataFrame(out)
+
+
 if __name__ == "__main__":
     r = load_csv(os.path.join(ROOT, "reported", "watchlist_readings.csv"))
     r = refresh_filed(r)
     g = load_csv(os.path.join(ROOT, "reported", "capex_guidance.csv"))
-    e = evaluate(r, g, earnings_panel(), returns_combined(), seller_panel(), market_readings(), history_readings())
+    ret = returns_combined()
+    e = evaluate(r, g, earnings_panel(), ret, seller_panel(), market_readings(), history_readings())
+    x = easing(r, ret, load_csv(os.path.join(ROOT, "reported", "openai.csv")))
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
+    x.to_csv(os.path.join(ROOT, "results", "watchlist_easing.csv"), index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
     import snapshot
     print(f"data snapshot: {snapshot.current() or 'none matches data/ (run: python src/snapshot.py make)'}")
     print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3); M1-M2 added {V14_ON} (v1.4); H1-H4 added {V15_ON} (v1.5)\n")
     print(e.to_string(index=False))
     print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting")
+    print(f"\nEasing lights (v1.6, {V16_ON}): favour F1 when 'easing', F2 when 'STRESS'\n")
+    print(x.drop(columns=["stress_twin"]).to_string(index=False))
+    print(f"\n{(x.status == 'easing').sum()} easing, {(x.status == 'STRESS').sum()} stress, "
+          f"{(x.status == 'neither').sum()} neither, {(x.status == 'waiting for data').sum()} waiting")

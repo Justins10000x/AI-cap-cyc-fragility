@@ -6,6 +6,33 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-08 · **Audit finding A010 fixed. R002 acceptance items 1–4 and 7 are met; item 8 is
+  amended; item 9 is still open.**
+  - **Rule timing:** a rule fixed before the probability is accepted. One fixed after it needs
+    timing evidence and is flagged in scores.
+  - **Late statements:** a row stated on or after its resolution date is rejected.
+  - **Coherence:** linked questions must cohere (C/K/CK, and K2 no larger than K).
+  - **Head to head:** pairs stated more than 24 hours apart are reported separately.
+  - **Item 8, amended:** stamped prose files that change are warnings, because dated notes are
+    allowed, while stamped register rows remain hard failures. The audit chat is asked to review
+    this.
+
+  · The audit chat's acceptance test, `audit/r002_acceptance.md`. · research chat
+- 2026-12-08 · **Easing lights X1–X8 adopted (WATCHLIST v1.6), with 14 probabilities registered.**
+  Amended from the audit's draft:
+  - X4: no disclosure means void.
+  - X5: information only.
+  - X2: one block with T3.
+  - X7: void if the survey wording changes.
+
+  · Every earlier light detected stress only, so the list could confirm the thesis but never
+  refute it. · research chat; design audit-authored
+- 2026-12-08 · **K2 registered (R001-K2, 10%); F3 is reported as contained or spreading.** · A single
+  contained default resolves K, so F3 alone can't tell failure at the edge from a spreading bust. ·
+  research chat; proposed by the audit chat
+- 2026-12-08 · **The README states where the evidence points today:** the core reads durable and the
+  strain sits at the leveraged edge. · Leaving it out was the stress-only bias (audit steelman §3). ·
+  research chat
 - 2026-12-07 · **Audit corrections A002 and A005–A008 applied, without editing any registered
   text or overwriting the original tables.**
   - `run_v3.py` runs v3's own samples and writes `*_v3_snapshot.csv`. The committed v3 tables

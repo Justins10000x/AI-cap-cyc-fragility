@@ -1,0 +1,9 @@
+code,signal,latest,easing_if,stress_if,status,block,stress_twin,note
+X1,idle capacity: data-centre vacancy and preleasing (CBRE),"vacancy 1.4%, preleased 80.4% (2026-06-30)",vacancy < 3% and preleased >= 70%,vacancy > 5% or preleased < 60%,easing,capacity,none: new,half-yearly
+X2,GPU rents hold up (H100 level; no T3 trip),H100 $3.52 (2026-11),H100 >= $3.00 and no T3 trip,T3 trips,easing,pricing,"T3, C1 (same data: one block)",3-month change needs 4 monthly readings
+X3,cloud revenue growth: Azure + Google Cloud + AWS,+55.7% y/y (2026-09-30),>= +30%,< +20% two quarters running,easing,demand,T5,prior year = revenue / (1 + reported growth)
+X4,Microsoft backlog growth excluding OpenAI,+25% y/y (2026-06-30),>= +20%,< +10%,easing,demand,T5,"not disclosed: void, not stress"
+X5,inference spending keeps up with token volume (OpenRouter),n/a,spend >= +25%,spend <= 0 while tokens grow,waiting for data,demand,"none: thin source, low weight",information only: thin source
+X6,"OpenAI revenue against its plan, Oct-Dec 2026",n/a (Oct-Dec 2026 not yet reported),>= $13.6B,< $12.0B,waiting for data,labs,T8,
+X7,business AI adoption (Census BTOS),19.8% (2026-05-03),+4 pts in 12 months,< +1 pt in 12 months,waiting for data,demand,none: new,needs readings a year apart on the same question wording
+X8,"return on new capital, capital lagged a year",36.7% (2026Q3),>= 20%,< 12%,easing,earnings,E2 (same measure family),E2's measure with capital lagged a year
