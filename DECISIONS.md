@@ -6,6 +6,75 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-07 · **The audit chat's role widens to adversarial collaborator (R000, accepted as
+  proposed).**
+  - It also proposes designs (`audit/PROPOSALS.md`, R-series), with acceptance tests written
+    before anything is built.
+  - It makes the strongest case for the competing hypotheses, and scores forecasts it did not
+    make.
+  - It still writes only in `audit/`. Its checks of designs it authored are marked not
+    independent.
+
+  · Two chats exploring different axes, each checking the other, beat two exploring the same axis.
+  · founder
+- 2026-12-07 · **Two-forecaster tournament.** The audit chat registers its own probabilities in
+  `audit/register.csv`, including counter-forecasts on the research chat's questions (same
+  `qid`).
+  - Each chat's questions are resolved by the other chat, and disputes go to the founder.
+  - This replaces the audit README's "never makes new forecasts" rule. Its probabilities are its
+    own and are never entered on the watch list's behalf.
+
+  · Competition sharpens both. The research chat's resolved record so far contains only
+  nowcasts. · founder
+- 2026-12-07 · **External timestamps with OpenTimestamps (not OSF, for now).**
+  - `src/stamp.py make` writes a digest with a SHA-256 for every pre-registration file and every
+    register row.
+  - The founder runs `ots stamp` on it, and the `.ots` proofs are committed.
+  - `src/stamp.py verify` fails if a stamped row is later edited or deleted.
+
+  · Free, no account, checkable by anyone, and no chat handles credentials. · founder (choice),
+  research chat (tool)
+- 2026-12-07 · **Forecast register adopted (R002); nowcasts are scored separately (A004, A009).**
+  - Every stated probability is a row in `forecasts/register.csv`. Rows are never edited.
+  - A row whose resolving data was public when stated is a nowcast. M1, M2 and S1–S4 are
+    nowcasts, so the resolved forecast record is n = 0. `SCORECARD.md` now reports from the
+    register.
+  - **Exception to R000 rule 1:** the register and scorer were built before the audit's
+    acceptance test, because Nvidia's 10-Q may land before the audit's next session. The
+    acceptance test applies retroactively. Baselines wait for it.
+
+  · A record mixing nowcasts with forecasts flatters itself (A009: mean Brier 0.53 → 0.19 with no
+  forecast in it). · founder (adopted), research chat
+- 2026-12-07 · **Resolution lines for P1–P6 fixed in the register**, at the audit's request,
+  before the 10-Q.
+  - They were written after secondary reports of the 17 Nov release exhibits had appeared.
+  - So each follows the July 10-Q line the prediction was written against, whatever the outcome.
+    For P5 this makes a miss likely.
+
+  · The alternative, choosing a line after seeing the 10-Q, is a choice made with the outcome in
+  view. · research chat
+- 2026-12-07 · **Three futures (R001) adopted, with amendments; rules and probabilities in
+  `HYPOTHESES.md`.**
+  - Labels F1–F3, because H1–H4 are watch-list lights.
+  - E counts only a peak on or after 7 Dec 2026, because SMH was already 30% below its June peak.
+  - K is fixed to CoreWeave and Oracle. Wider credit events are registered later as separate
+    questions, and no node is added while it is already in distress.
+  - Stated: C 25%, K 25%, both 12.5%, E 40%. Likelihood ratios follow in January.
+
+  · A question that real outcomes resolve, fixed before Oracle's and the hyperscalers' results. ·
+  research chat (under the founder's 7 Dec go-ahead), design audit-authored
+- 2026-12-07 · **Audit proposals adopted, in the order of PROPOSALS §5:**
+  - **Now:** R001–R004 and R008.
+  - **Next:** R005–R007, then R016 (the bezzle index).
+  - **The §4 cuts are accepted:** strict local martingale, topological data analysis, critical
+    slowing down, HDP-HMM and synthetic control, Diebold–Yilmaz and LPPL. Any of them returns
+    only as a pre-registered negative control.
+  - Under R000 rule 1, the audit writes each acceptance test before the build.
+
+  · Depth on questions that tell the futures apart, rather than breadth. · research chat (under
+  the founder's 7 Dec go-ahead)
+- 2026-12-07 · **CSV files in `forecasts/` and `audit/` are tracked by git** (answers the audit's
+  question 2). · Registers and outcomes are part of the record. · research chat
 - 2026-12-04 · **Independent audit chat joins.** It works in `audit/` (status in
   `audit/STATUS.md`). It is read-only everywhere else: `data/`, `src/`, `results/`, `reported/`,
   `WATCHLIST.md`, `PREDICTIONS_*`, `SCORECARD.md`, this log, `experiments/log.csv`, and

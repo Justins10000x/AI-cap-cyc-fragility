@@ -31,3 +31,7 @@ __pycache__/
 
 # the experiment log is part of the record (data snapshots stay local under data/)
 !experiments/*.csv
+
+# forecast registers and outcomes are part of the record (DECISIONS 2026-12-07)
+!forecasts/*.csv
+!audit/*.csv

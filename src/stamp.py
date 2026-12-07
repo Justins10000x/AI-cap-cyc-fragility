@@ -1,0 +1,127 @@
+"""stamp.py -- external timestamps for the pre-registration record (OpenTimestamps).
+
+A digest lists a SHA-256 for every pre-registration file, and one for every row of the forecast
+registers. The founder stamps the digest with OpenTimestamps (`ots stamp <digest>`), which anchors
+its hash in the Bitcoin blockchain. Anyone can then check that each file and each row existed by
+that time, without trusting git or GitHub. Rows are hashed one by one, so registers can keep
+growing: `verify` checks that no row in any stamped digest has since been edited or deleted.
+Standard library only.
+
+    python src/stamp.py make      # writes forecasts/stamps/<UTC time>.txt; then run `ots stamp` on it
+    python src/stamp.py verify    # stamped rows unchanged? proofs present? (--ots also runs `ots verify`)
+"""
+import csv
+import glob
+import hashlib
+import os
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+REGISTERS = ["forecasts/register.csv", "audit/register.csv"]
+WATCHED = ["WATCHLIST.md", "HYPOTHESES.md", "PREDICTIONS_*.md", "forecasts/README.md",
+           "forecasts/register.csv", "audit/register.csv"]
+STAMPS = os.path.join("forecasts", "stamps")
+
+
+def sha256_file(path: str) -> str:
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def read_register(path: str) -> tuple[list, dict]:
+    """Columns in file order, and rows keyed by (qid, author). Duplicate keys are an error."""
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        cols, rows = list(reader.fieldnames or []), {}
+        for r in reader:
+            key = (r["qid"].strip(), r["author"].strip())
+            if key in rows:
+                raise SystemExit(f"{path}: duplicate row {key}")
+            rows[key] = r
+    return cols, rows
+
+
+def row_hash(row: dict, cols: list) -> str:
+    """Hash of the fields that existed when the row was stamped. A column added later doesn't
+    change it; any edit to a stamped field does."""
+    canon = "\x1f".join(f"{c}={(row.get(c) or '').strip()}" for c in cols)
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+
+
+def make(root: str = ".", now: datetime | None = None) -> str:
+    now = now or datetime.now(timezone.utc)
+    lines = ["# Pre-registration digest: AI-capital-cycle-fragility",
+             f"made_at_utc {now.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+             "# Check: `python src/stamp.py verify`, then `ots verify` on this file's .ots proof."]
+    for pattern in WATCHED:
+        for p in sorted(glob.glob(os.path.join(root, pattern))):
+            lines.append(f"file {sha256_file(p)} {os.path.relpath(p, root)}")
+    for reg in REGISTERS:
+        p = os.path.join(root, reg)
+        if not os.path.exists(p):
+            continue
+        cols, rows = read_register(p)
+        lines.append(f"columns {reg} {','.join(cols)}")
+        for (qid, author), r in rows.items():
+            if " " in qid or " " in author:
+                raise SystemExit(f"{reg}: spaces are not allowed in qid/author ({qid!r}, {author!r})")
+            lines.append(f"row {row_hash(r, cols)} {reg} {qid} {author}")
+    out = os.path.join(root, STAMPS)
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, now.strftime("%Y%m%dT%H%M%SZ") + ".txt")
+    if os.path.exists(path):
+        raise SystemExit(f"{path} exists; digests are never overwritten")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return path
+
+
+def verify(root: str = ".") -> tuple[list, list]:
+    """(problems, digests). A problem is (digest, register, qid, author, 'edited' | 'deleted')."""
+    problems, digests, cache = [], [], {}
+    for d in sorted(glob.glob(os.path.join(root, STAMPS, "*.txt"))):
+        cols = {}
+        n_rows = 0
+        for line in open(d, encoding="utf-8"):
+            parts = line.split()
+            if not parts or parts[0] not in ("columns", "row"):
+                continue
+            if parts[0] == "columns":
+                cols[parts[1]] = parts[2].split(",")
+                continue
+            _, h, reg, qid, author = parts
+            n_rows += 1
+            if reg not in cache:
+                p = os.path.join(root, reg)
+                cache[reg] = read_register(p)[1] if os.path.exists(p) else {}
+            r = cache[reg].get((qid, author))
+            if r is None:
+                problems.append((os.path.basename(d), reg, qid, author, "deleted"))
+            elif row_hash(r, cols[reg]) != h:
+                problems.append((os.path.basename(d), reg, qid, author, "edited"))
+        digests.append((os.path.basename(d), n_rows, os.path.exists(d + ".ots")))
+    return problems, digests
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "verify"
+    if cmd == "make":
+        path = make()
+        print(f"wrote {path}\nnext, on the Mac:  ots stamp {path}   (then commit the .ots file)")
+    elif cmd == "verify":
+        problems, digests = verify()
+        for name, n, has_proof in digests:
+            print(f"{name}: {n} rows, proof {'present' if has_proof else 'MISSING (run ots stamp)'}")
+            if has_proof and "--ots" in sys.argv:
+                if shutil.which("ots"):
+                    subprocess.run(["ots", "verify", os.path.join(STAMPS, name + ".ots")])
+                else:
+                    print("  `ots` not installed: pip install opentimestamps-client")
+        for p in problems:
+            print("STAMPED ROW CHANGED:", *p)
+        print("all stamped rows unchanged" if not problems else f"{len(problems)} stamped rows changed")
+        sys.exit(1 if problems else 0)
+    else:
+        raise SystemExit(__doc__)
