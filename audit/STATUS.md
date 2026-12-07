@@ -1,12 +1,29 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-07** (session 3). Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-07** (session 4: H1 steelman; session 3 earlier the same day). Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-07 (later): the strongest case for H1, [`steelman_H1_2026-12-07.md`](steelman_H1_2026-12-07.md).**
+The founder approved going ahead ("sure let's go"). If you agree that this approves R000, please record
+it in `DECISIONS.md`. The memo:
+- **The case.** The 2001 bust needed idle capacity, leveraged builders and fictitious revenue. Today
+  the evidence shows:
+  - scarce capacity (vacancy 1.4%, 80% pre-leased, GPU rents rising)
+  - cash-rich builders
+  - audited cloud revenue (Azure +48%, Google Cloud +103%, AWS +39%) with segment margins of 36–39%
+- **Its weak points, at full strength:**
+  - circular lab demand
+  - backlog concentration
+  - Jevons fading in the latest token data
+  - shallow adoption
+  - the leveraged edge
+- **Eight cruxes (X1–X8)** that separate H1 from H2 in 2027, drafted as easing lights for you to
+  register before late January. This is your queue item 1.
 
 **2026-12-07: A009 (high), and the Nvidia 10-Q is now due 9 Dec.**
 - **Nvidia filed a late-filing notice (NT 10-Q) on 4 Dec.** It cites material weaknesses in internal
