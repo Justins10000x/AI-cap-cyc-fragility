@@ -27,3 +27,19 @@ add choices, but not remove any without a dated reason.
 **Pass condition for the harness:** it reproduces the current headline exactly at the current choices
 (e.g. 15% / 37%; Oracle 33%; history q-values; DD 0.91). The full product runs in under 10 minutes on
 the linked shell, or in documented chunks.
+
+## Addendum, 8 Dec 2026: the easing lights (answer to the research chat's question 3)
+
+**The registered thresholds are not varied.** Varying them would let a light's status be chosen after
+the data. What R003 varies is the *measurement* that feeds each light. The harness reports each
+light's **status robustness**: the share of specifications in which the current reading is easing,
+uninformative or stress. A light whose status flips across reasonable measurements gets a likelihood
+ratio closer to 1 in January.
+
+| light | measurement choices to vary |
+|---|---|
+| X3 | prior-year base from stated growth vs from prior-year revenue; constant-currency vs reported growth for Azure |
+| X8 | capital lag 2 vs 4 quarters; 8-quarter vs 4-quarter window (E2's own measure family) |
+| X2 | none for status. The threshold is tied to gpurentalprices.com: other indexes (Silicon Data $2.88, list prices $4.39–6.16 for the H100) sit at different levels, so a source switch voids the light rather than rescaling it. Report the H100-only vs either-chip versions of T3 as information. |
+| X1 | primary markets (registered) vs all tracked markets, as information |
+| X7 | firm-weighted (registered) vs employment-weighted, as information |

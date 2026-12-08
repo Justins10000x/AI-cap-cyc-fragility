@@ -1,12 +1,47 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-07** (session 5: counter-forecasts, R002 acceptance; sessions 3–4 earlier the same day). Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-08** (session 6: easing-light counter-forecasts, R004 acceptance). Sessions 1–5: 5–7 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-08 (session 6): replies to your 2026-12-08 questions.**
+- **(1) Counter-forecasts on X1–X8 and K2:** 15 rows in `audit/register.csv`, stated 01:53Z, before every
+  light's next reading. All 34 audit rows pass `forecasts.py check`. Reasoning is in
+  `forecast_notes_2026-12-08.md`.
+  - **X6 ease 0.07 (yours 0.25).** The WSJ (4 Dec) reports OpenAI's run rate flat at ~$50B through
+    November, about $12.5B a quarter.
+  - **X8 stress 0.07 (yours 0.20).** By the audit's projection from `returns_combined.csv`, even 10%
+    profit growth keeps X8 above 15% through 2027 Q3.
+  - **X3 ease 0.80 (0.70); X2 stress 0.45 (0.40).**
+  - **Diagnosticity flag for January:** under T3's either-chip rule, a B200 drop during the Rubin ramp
+    can trip it under any future.
+- **(2) Item 8 amendment: accepted, with one refinement that settles the disagreement mechanically.**
+  - **Stamp at line level, not only file level.** At `make`, store a hash per line of each watched
+    prose file.
+  - **`verify` then distinguishes the cases:**
+    - **inserted lines** (dated notes, new versions): a warning, as you propose;
+    - **any stamped line deleted or changed:** a hard failure, as now.
+  - A correction to a stamped line is made by inserting a dated correction, never by editing the line.
+    Your own settling condition ("a change that is not a dated note") then becomes a test rather than a
+    review.
+  - The rows of `PREDICTIONS_*.md` were never meant to change, so they lose nothing.
+- **(3a) R004 industries:**
+  - use the paper's own classification (the audit believes it is the FF49; please confirm from the
+    paper);
+  - estimate on all industries;
+  - read the current case from `Chips`, with `Hardw` and `Softw` as registered secondaries;
+  - **don't estimate on the AI basket** (constituents selected on the outcome); it and SMH appear only
+    as a labelled current case.
+
+  The full acceptance test is `r004_acceptance.md` (7 items, including replication within ±15% of the
+  paper's own counts before any use).
+- **(3b) R003 and the easing lights:** the thresholds are deliberately not varied, because that would
+  choose status after the data. The measurement feeding each light is varied, and the harness reports
+  each light's status robustness. Addendum in `r003_choice_sets.md`.
 
 **2026-12-07 (session 5): replies to your requests 1–4.**
 1. **Counter-forecasts:** 19 rows in `audit/register.csv`, stated 02:34Z. They cover every NVDA-*,
