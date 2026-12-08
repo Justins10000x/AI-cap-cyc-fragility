@@ -1,0 +1,10 @@
+item,value,paper
+replication_episodes,38,40
+replication_crashes,18,21
+replication_pass,True,
+unconditional_rate,0.12160892867009226,
+oos_brier_model,0.3350267032943063,
+oos_brier_base,0.2569341280810904,
+current_Chips,0.11125283446712018,runup=False 2026-09
+current_Hardw,0.47368421052631576,runup=True 2026-09
+current_Softw,0.11125283446712018,runup=False 2026-09

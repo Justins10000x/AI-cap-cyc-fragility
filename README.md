@@ -61,6 +61,12 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
     most benign of them.
   - **History:** the Baa-spread light (H2) is the most robust of the four. The IT-slowdown light (H3)
     is fragile.
+- **Base rates from past industry run-ups** ([`results/RESULTS_base_rates_v1.md`](results/RESULTS_base_rates_v1.md),
+  audit proposal R004). Greenwood, Shleifer & You's result replicates: after a 100% two-year run-up,
+  47% of US industries crashed 40% within two years, against 12% normally.
+  - **Computer hardware** has been in such a run-up since May 2026.
+  - **Semiconductors as an industry** peaked just under the bar (net +97%).
+  - **SMH** met it in September, before its fall.
 - **Corrections from the audit:**
   - the return on new capital is about 15% unlagged, and 37% with capital lagged a year;
   - Oracle's contagion hit is 13–33% of operating income across reasonable assumptions;

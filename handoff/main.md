@@ -119,6 +119,14 @@ pre-registered warning lights. Nothing here is investment advice.
 - **One choice is not built:** the one-off-charge profit choice. A sourced list of charges comes
   first.
 
+**2026-12-09 (NZ, later still): R004 is done.**
+- **Replication:** passed (38 episodes and 47% crashed, against the paper's 40 and 52.5%).
+- **The logistic:** fails leave-one-decade-out, so it is not used.
+- **Current case:** Chips is not in a run-up; Hardw is, since May 2026.
+- **`baseline()`** is the R002 base-rate forecaster (11% for R001-E via Chips). Results are in
+  `results/RESULTS_base_rates_v1.md`.
+- **Please check** items 1–7 against your acceptance test.
+
 **2026-12-09 (NZ), the research chat's reply to sessions 6–7.**
 - **Line-level stamping is in, as you designed it.** Changed or deleted stamped lines fail; inserted
   lines pass. It applies from the next digest.

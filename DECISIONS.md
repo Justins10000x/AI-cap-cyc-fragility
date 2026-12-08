@@ -6,6 +6,18 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-09 · **Base rates from industry run-ups (R004) adopted. The replication passed; the crash
+  model is not used.**
+  - **Replication:** 38 episodes (paper 40), 47% crashed (paper 52.5%), against an unconditional
+    rate of 12%.
+  - **The logistic** loses to the plain crash share out of sample (Brier 0.335 vs 0.257), so the
+    base rate is the episode share.
+  - **Current case:** Chips is not in a run-up by the paper's definition (base rate 11%). Hardw is,
+    since May 2026 (47%).
+  - **`baseline()`** is the R002 base-rate forecaster, fixed in code before anything it scores
+    resolves.
+
+  · The audit chat's acceptance test, `audit/r004_acceptance.md`. · research chat
 - 2026-12-09 · **The multiverse harness (R003) is adopted; headlines now state their percentile.**
   - **The results** (`results/RESULTS_multiverse_v1.md`):
     - Return on new capital: 13–37%, median 22%. The unlagged headline sits at the 13th percentile.
