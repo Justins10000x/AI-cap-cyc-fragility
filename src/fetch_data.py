@@ -202,7 +202,9 @@ def fetch_sec(outdir: str, contact: str | None) -> bool:
 
 # Full filing text (the written notes say who the stakes and guarantees are in,
 # and how concentrated customers are -- none of which is in the company-facts data).
-FILING_CIKS = {"nvda": "0001045810", "crwv": "0001769628", "orcl": "0001341439"}
+FILING_CIKS = {"nvda": "0001045810", "crwv": "0001769628", "orcl": "0001341439",
+               # the rest of the five: lease and purchase-obligation notes for the census (R005 v2)
+               "msft": "0000789019", "googl": "0001652044", "amzn": "0001018724", "meta": "0001326801"}
 
 
 def ciks_for(ticker_map: dict, tickers) -> dict:

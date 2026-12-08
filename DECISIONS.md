@@ -6,6 +6,16 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-09 · **Financing census v1 (R005) adopted, for the six rule-(a) nodes.**
+  - **Minsky classes:** CoreWeave is speculative; every other node is hedge, and none is Ponzi.
+    Speculative and Ponzi units hold 6.9% of node debt, up from 0%.
+  - **Node debt** including finance leases rose from $260B to $698B in seven quarters.
+  - **SRISK:** a shortfall only at CoreWeave (+$1.8B). Oracle's surplus is thin.
+  - **Not yet built:** rule-(b) nodes are admitted only on a quoted filing line; hidden leverage and
+    the second debt total are v2; the V-Lab cross-check is pending.
+
+  · The audit chat's acceptance test, `audit/r005_acceptance.md`; the node list was committed before
+  computing. · research chat
 - 2026-12-09 · **Base rates from industry run-ups (R004) adopted. The replication passed; the crash
   model is not used.**
   - **Replication:** 38 episodes (paper 40), 47% crashed (paper 52.5%), against an unconditional

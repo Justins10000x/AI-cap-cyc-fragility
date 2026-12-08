@@ -67,6 +67,13 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
   - **Computer hardware** has been in such a run-up since May 2026.
   - **Semiconductors as an industry** peaked just under the bar (net +97%).
   - **SMH** met it in September, before its fall.
+- **How the loop's borrowers are financed** ([`results/RESULTS_census_v1.md`](results/RESULTS_census_v1.md),
+  audit proposal R005 v1).
+  - **Minsky classes:** on their books the big five are hedge-financed. CoreWeave is speculative:
+    its cash flow covers interest but not the $11B falling due.
+  - **The level of debt:** the six's debt including finance leases nearly tripled in seven quarters,
+    to $698B.
+  - **Still to see:** the off-balance-sheet layer (v2).
 - **Corrections from the audit:**
   - the return on new capital is about 15% unlagged, and 37% with capital lagged a year;
   - Oracle's contagion hit is 13–33% of operating income across reasonable assumptions;

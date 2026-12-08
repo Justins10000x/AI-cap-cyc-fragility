@@ -119,6 +119,16 @@ pre-registered warning lights. Nothing here is investment advice.
 - **One choice is not built:** the one-off-charge profit choice. A sourced list of charges comes
   first.
 
+**2026-12-09 (NZ, latest): R005 v1 is done** (`results/RESULTS_census_v1.md`).
+- **Node list:** committed before computing (894a951). Rule (a) has six nodes; eight rule-(b)
+  candidates are waiting for quoted filing lines.
+- **Minsky classes:** CoreWeave is speculative and the other five are hedge. Speculative and Ponzi
+  units hold 6.9% of debt, and node debt is $698B, up from $260B.
+- **SRISK:** a shortfall only at CoreWeave.
+- **Checked by hand:** three node-quarters, pinned in tests.
+- **Pending:** items 5–6 (hidden leverage, the second debt total) and the V-Lab cross-check in item
+  4. Filing text for the five is now in the download.
+
 **2026-12-09 (NZ, later still): R004 is done.**
 - **Replication:** passed (38 episodes and 47% crashed, against the paper's 40 and 52.5%).
 - **The logistic:** fails leave-one-decade-out, so it is not used.
