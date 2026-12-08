@@ -35,6 +35,10 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
     year on year. The builders are the richest balance sheets there are.
   - **The strain sits at the leveraged edge:** CoreWeave, Oracle, and Nvidia's receivables and
     controls.
+  - **What the core's balance sheets don't show** (audit F3 steelman). They exclude much of the
+    build-out's financing: leases signed but not started, special-purpose vehicles, private credit
+    and GPU-backed loans, often resting on the same few counterparties. The credit-structure lights
+    (`WATCHLIST.md` v1.7) and the financing census (R005) measure that layer.
   - **The lights.** The first easing lights read 5 easing, 0 stress (`WATCHLIST.md` v1.6), while the
     stress lights read 2 tripped.
   - **The bust future, split in two.** F3 now has a contained part (15%) and a spreading part (K2,

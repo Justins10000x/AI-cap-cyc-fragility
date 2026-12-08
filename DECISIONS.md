@@ -6,6 +6,24 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-09 · **Credit-structure lights Y1–Y8 adopted (WATCHLIST v1.7), with 13 probabilities
+  registered.**
+  - **What they separate:** F3 (a credit-amplified bust) from F2 (an overbuild that stays
+    contained).
+  - **Event lights** count only events dated after 8 Dec 2026.
+  - **Y5** names its three BDCs mechanically from filed assets, and uses only NAVs filed by each
+    month-end.
+  - **Y7** waits for R005.
+  - **Changes to the audit's draft:**
+    - Y1 drops "advance rate", which is rarely disclosed.
+    - Y2: a smaller raise at or above $852B is not a failure.
+    - Y8: the list of neoclouds is fixed.
+
+  · The F2/F3 boundary is about financing structure, which no light measured. · research chat;
+  design audit-authored
+- 2026-12-09 · **SEC downloads retry and pause.** BDC company facts fall back to checked CIKs when
+  SEC's ticker map can't be read. · The 9 Dec run got no BDC facts or filing text, while the
+  data.sec.gov requests succeeded. · research chat
 - 2026-12-09 · **Pre-registration prose is stamped line by line (the audit chat's refinement of R002
   item 8, accepted).**
   - New digests store a short hash of every non-blank line of each watched prose file.

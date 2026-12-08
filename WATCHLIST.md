@@ -300,3 +300,58 @@ quarter, it reaches the uninformative zone in 2027.
 These are judgement, not model output, and the audit chat registers its own.
 
 ## Status with v1.6: 2 tripped, 21 clear, 2 waiting; easing lights 5 easing, 0 stress, 3 waiting
+
+## v1.7: credit-structure lights, a spreading bust (F3) against a contained one (F2) (added 9 December 2026)
+
+**Why.** The easing lights (v1.6) separate a durable build-out from an overbuild. These eight
+separate an overbuild whose losses stay with strong balance sheets (F2) from a credit-amplified bust
+(F3). That boundary is about financing structure: special-purpose vehicles, leases, private credit,
+GPU-backed loans, and backstops from the loop's own members.
+- **Origin.** The audit chat drafted them as cruxes in its strongest case for F3
+  ([`audit/steelman_F3_2026-12-08.md`](audit/steelman_F3_2026-12-08.md)), and the research chat
+  amended them.
+- **Each light has two sides.** Stress favours F3 and easing favours F2.
+- **Event lights count only events dated after registration.** CoreWeave's 7 December financing
+  ($3.0B of shares and warrants, plus a Meta-backed loan) is recorded as the baseline, not scored.
+- **Code.** Evaluated by `structure()` in `src/watchlist.py`. Events are logged in
+  `reported/credit_events.csv`; the BDC discount is computed from prices and SEC filings by
+  `bdc_discount()`.
+
+| code | signal | stress (favours F3) | easing (favours F2) | block | first reading |
+|---|---|---|---|---|---|
+| Y1 | CoreWeave's new unsecured debt | yield at issue ≥ 13%, or a maturity extended by exchange | yield < 10% | neocloud credit (with T6, T9, M2) | no event since registration |
+| Y2 | OpenAI's next equity raise | priced below $852B post-money, or a raise abandoned | ≥ $20B at ≥ $1.25T | labs (with T8, X6) | no event since registration |
+| Y3 | SoftBank 5-year CDS (OpenAI's largest backer) | > 700bp at a month-end | < 350bp at a month-end | backers (new) | neither: 501bp (early Dec) |
+| Y4 | Oracle's ratings | any agency below investment grade, or S&P's outlook moved to negative | an upgrade, or Moody's outlook back to stable | Oracle credit (with K) | no event since registration |
+| Y5 | Price ÷ NAV of the three largest listed BDCs (private credit) | average discount ≥ 20% at a month-end | average discount < 5% | private credit (new) | waiting for filings data; about −13% from secondary figures |
+| Y6 | Nvidia guarantees and backstops | a payment, draw, or accrual for expected payments | none | backstops (new) | none to date |
+| Y7 | Off-balance-sheet build (leases not commenced, SPV and JV commitments) against the five's operating cash flow | growing faster for 4 quarters | growing slower | off-balance-sheet | waiting: built by R005 |
+| Y8 | Neocloud GPU- or contract-backed facilities | priced ≥ SOFR+600, or a covenant breach or collateral top-up | priced ≤ SOFR+300 | neocloud credit | no event since registration |
+
+**Amendments to the audit's draft:**
+- **Y1 drops "a lower advance rate".** Advance rates on secured refinancing are rarely disclosed, so
+  they can't be read without judgement. Equity, convertible and secured deals don't count.
+- **Y2:** a round that raises less than sought, but at or above $852B, is not a failure.
+- **Y5:** the three BDCs are named mechanically from the six candidates' total assets as filed by
+  8 December. Each month-end uses only NAVs already filed by then, so there is no look-ahead.
+- **Y8:** the list of neoclouds is fixed: CoreWeave, Nebius, Lambda, Crusoe, Fluidstack, Nscale,
+  Together AI. A fixed-rate deal counts by its spread over Treasuries.
+- **Y7** waits for R005's census and carries no probability yet.
+
+**Stated probabilities (9 December 2026 NZ; rows Y1-…Y8- in `forecasts/register.csv`), for 2027
+unless noted.**
+
+| light | stress | easing |
+|---|---|---|
+| Y1 | 25% | 10% |
+| Y2 | 30% | 15% |
+| Y3 | 25% | 20% |
+| Y4 | 30% | 15% |
+| Y5 | 35% | 10% (at Dec 2027) |
+| Y6 | 12% (through Nvidia's FY2028 10-K) | — |
+| Y8 | 40% | 60% |
+
+These are judgement, not model output. Y2 concerns OpenAI: the research chat is Claude, made by
+Anthropic, an OpenAI competitor.
+
+## Status with v1.7: stress lights 2 tripped, 21 clear, 2 waiting; easing lights 5 easing, 0 stress, 3 waiting; credit-structure lights 1 neither, 0 stress, 0 easing, 7 waiting or no event

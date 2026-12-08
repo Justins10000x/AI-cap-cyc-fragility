@@ -1,5 +1,6 @@
 """v1.6 easing lights in src/watchlist.py, on synthetic readings."""
 import pandas as pd
+import pytest
 
 import watchlist as w
 
@@ -44,3 +45,35 @@ def test_in_between_readings_are_neither():
     x = w.easing(r, ret, None)
     assert _status(x, "X1") == "neither" and _status(x, "X7") == "neither" and _status(x, "X8") == "neither"
     assert _status(x, "X3") == "waiting for data" and _status(x, "X6") == "waiting for data"
+
+
+def _bdc_facts(assets, navs):
+    def pts(vals, unit):
+        return {unit: [dict(end=e, val=v, filed=f, form="10-Q") for e, v, f in vals]}
+    return {"facts": {"us-gaap": {"Assets": {"units": pts(assets, "USD")},
+                                  "NetAssetValuePerShare": {"units": pts(navs, "USD/shares")}}}}
+
+
+def test_bdc_discount_uses_the_three_largest_and_nav_known_at_each_month_end(tmp_path):
+    import json
+    sizes = {"ARCC": 30e9, "OBDC": 18e9, "BXSL": 14e9, "FSK": 13e9}
+    for t, a in sizes.items():
+        json.dump(_bdc_facts([("2026-09-30", a, "2026-11-05")],
+                             [("2026-06-30", 20.0, "2026-08-05"), ("2026-09-30", 25.0, "2026-11-05")]),
+                  open(tmp_path / f"bdc_{t.lower()}_companyfacts.json", "w"))
+        pd.DataFrame({"Date": ["2026-10-30", "2026-11-30"], "Close": [16.0, 20.0]}).to_csv(
+            tmp_path / f"{t.lower()}_us_d.csv", index=False)
+    names, d = w.bdc_discount(str(tmp_path), "2026-12-08")
+    assert names == ["ARCC", "OBDC", "BXSL"]
+    assert d.iloc[0] == pytest.approx(16 / 20 - 1)     # October: the September NAV wasn't filed yet
+    assert d.iloc[-1] == pytest.approx(20 / 25 - 1)    # November: it was
+
+
+def test_event_lights_count_only_events_after_registration():
+    ev = pd.DataFrame([dict(date="2026-12-07", light="Y1", side="stress", description="before"),
+                       dict(date="2027-03-01", light="Y8", side="easing", description="SOFR+250"),
+                       dict(date="2027-05-01", light="Y8", side="stress", description="SOFR+650")])
+    r = _r([("softbank_cds_5y_bp", "2026-12-05", 501)])
+    y = w.structure(r, ev, None).set_index("code").status
+    assert y["Y1"] == "no event yet" and y["Y8"] == "STRESS" and y["Y3"] == "neither"
+    assert y["Y5"] == "waiting for data"

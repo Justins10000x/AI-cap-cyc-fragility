@@ -47,6 +47,10 @@ TICKERS = ["NVDA", "SMH", "SPY", "CRWV", "RSP",
            # three largest by assets"; the three are named from their filings when the light is registered
            "ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN"]
 BDC_TICKERS = ["ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN"]
+# fallback if SEC's ticker map can't be read; each CIK is checked against the filer's name
+BDC_CIKS = {"ARCC": ("0001287750", "ares capital"), "OBDC": ("0001655888", "blue owl capital"),
+            "BXSL": ("0001736035", "blackstone secured lending"), "FSK": ("0001422183", "fs kkr"),
+            "GBDC": ("0001476765", "golub capital"), "MAIN": ("0001396440", "main street capital")}
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_FILES = {"ff49_monthly.zip": "49_Industry_Portfolios_CSV.zip",
                 "ff49_daily.zip": "49_Industry_Portfolios_daily_CSV.zip",
@@ -155,10 +159,23 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
     return ok
 
 
-def _get(url: str, headers: dict) -> bytes:
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+def _get(url: str, headers: dict, tries: int = 3) -> bytes:
+    """GET with a short pause before each SEC request (the SEC asks for under 10 a second) and
+    retries with backoff on rate limits and server errors."""
+    import time
+    import urllib.error
+    for k in range(tries):
+        if "sec.gov" in url:
+            time.sleep(0.15)
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429, 500, 502, 503) and k < tries - 1:
+                time.sleep(2 ** (k + 1))
+                continue
+            raise RuntimeError(f"HTTP {e.code} for {url}") from None
 
 
 def fetch_sec(outdir: str, contact: str | None) -> bool:
@@ -203,15 +220,16 @@ def fetch_bdc(outdir: str, contact: str | None) -> bool:
     try:
         ciks = ciks_for(json.loads(_get("https://www.sec.gov/files/company_tickers.json", hdr)), BDC_TICKERS)
     except Exception as e:
-        print(f"  ticker map FAILED: {e}")
-        return False
+        print(f"  ticker map unavailable ({e}); using the checked fallback CIKs")
+        ciks = {}
     ok = True
     for t in BDC_TICKERS:
         try:
-            if t not in ciks:
-                raise RuntimeError("not in SEC's ticker map")
-            raw = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{ciks[t]}.json", hdr)
+            cik = ciks.get(t) or BDC_CIKS[t][0]
+            raw = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", hdr)
             name = json.loads(raw).get("entityName", "?")
+            if BDC_CIKS[t][1] not in name.lower():
+                raise RuntimeError(f"CIK {cik} belongs to {name!r}, not {t}; not saved")
             path = os.path.join(outdir, f"bdc_{t.lower()}_companyfacts.json")
             with open(path, "wb") as f:
                 f.write(raw)

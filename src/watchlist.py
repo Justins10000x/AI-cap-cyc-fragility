@@ -100,6 +100,105 @@ X_LIGHTS = {  # code: (signal, block, stress twin)
     "X8": ("return on new capital, capital lagged a year", "earnings", "E2 (same measure family)"),
 }
 
+# ---- v1.7, added 9 December 2026: CREDIT-STRUCTURE lights, F3 (a credit-amplified bust) against F2
+# (an overbuild that stays contained). Drafted by the audit chat (cruxes Y1-Y8,
+# audit/steelman_F3_2026-12-08.md) and amended by the research chat. Stress favours F3, easing F2.
+# Event lights count only events dated after V17_ON, so nothing already public is scored.
+V17_ON = "2026-12-08"
+Y3_SOFTBANK_CDS = (350.0, 700.0)     # bp, month-end: easing below 350, stress above 700
+Y5_DISCOUNT = (0.05, 0.20)           # three largest listed BDCs, average discount to NAV: easing < 5%, stress >= 20%
+BDC_CANDIDATES = ("ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN")
+Y_LIGHTS = {  # code: (signal, kind, block)
+    "Y1": ("CoreWeave's new unsecured debt: yield at issue (stress >= 13%, easing < 10%)", "event", "neocloud credit (T6, T9, M2)"),
+    "Y2": ("OpenAI's next equity raise (stress: down round or abandoned raise; easing: >= $20B at >= $1.25T)", "event", "labs (T8, X6)"),
+    "Y3": ("SoftBank 5-year CDS, OpenAI's largest backer", "reading", "backers (new)"),
+    "Y4": ("Oracle's ratings (stress: any agency below investment grade, or S&P outlook cut to negative; easing: upgrade or Moody's outlook to stable)", "event", "Oracle credit (K)"),
+    "Y5": ("price / NAV of the three largest listed BDCs (private credit)", "reading", "private credit (new)"),
+    "Y6": ("Nvidia guarantee or capacity backstop paid, drawn or accrued", "event", "backstops (new)"),
+    "Y7": ("off-balance-sheet build vs the five's operating cash flow (R005)", "reading", "off-balance-sheet (R005)"),
+    "Y8": ("neocloud GPU- or contract-backed facilities (stress >= SOFR+600 or covenant breach; easing <= SOFR+300)", "event", "neocloud credit (T6, T9, M2)"),
+}
+
+
+def _facts_series(facts: dict, tag: str, unit: str, cutoff: str | None = None) -> pd.Series:
+    """First-filed value for each period end of a us-gaap instant tag, optionally only filings up to cutoff."""
+    rows = facts.get("facts", {}).get("us-gaap", {}).get(tag, {}).get("units", {}).get(unit, [])
+    d = {}
+    for x in sorted(rows, key=lambda x: x["filed"]):
+        if cutoff and x["filed"] > cutoff:
+            continue
+        d.setdefault((x["end"], x["filed"]), x["val"])
+    out = {}
+    for (end, filed), v in d.items():          # keep, for each period end, the earliest filing
+        if end not in out or filed < out[end][0]:
+            out[end] = (filed, v)
+    return pd.Series({pd.Timestamp(e): v for e, (f, v) in out.items()}).sort_index(), \
+        pd.Series({pd.Timestamp(e): pd.Timestamp(f) for e, (f, v) in out.items()}).sort_index()
+
+
+def bdc_discount(data_dir: str = None, registered_on: str = V17_ON) -> tuple:
+    """(names, monthly average price/NAV - 1 of the three largest BDCs by assets as filed by registered_on).
+    NAV at each month-end is the latest NAV per share filed by then; price is the month-end close."""
+    import json
+    data_dir = data_dir or DATA
+    assets, nav = {}, {}
+    for t in BDC_CANDIDATES:
+        p = os.path.join(data_dir, f"bdc_{t.lower()}_companyfacts.json")
+        if not os.path.exists(p) or not os.path.exists(os.path.join(data_dir, f"{t.lower()}_us_d.csv")):
+            continue
+        f = json.load(open(p))
+        a, _ = _facts_series(f, "Assets", "USD", registered_on)
+        v, filed = _facts_series(f, "NetAssetValuePerShare", "USD/shares")
+        if len(a) and len(v):
+            assets[t], nav[t] = a.iloc[-1], (v, filed)
+    if len(assets) < 3:
+        return [], pd.Series(dtype=float)
+    top = sorted(assets, key=assets.get, reverse=True)[:3]
+    ratios = []
+    for t in top:
+        px = pd.read_csv(os.path.join(data_dir, f"{t.lower()}_us_d.csv"), parse_dates=["Date"]).set_index("Date")["Close"]
+        m = px.groupby(px.index.to_period("M")).last().dropna()
+        m.index = m.index.to_timestamp(how="end").normalize()
+        v, filed = nav[t]
+        # NAV by the date it became public; if one filing reports several period ends, keep the latest
+        k = pd.DataFrame({"filed": filed.values, "end": v.index, "nav": v.values}).sort_values(["filed", "end"])
+        known = k.drop_duplicates("filed", keep="last").set_index("filed").nav
+        navm = known.reindex(known.index.union(m.index)).ffill().reindex(m.index)
+        ratios.append((m / navm).rename(t))
+    r = pd.concat(ratios, axis=1).dropna()
+    return top, (r.mean(axis=1) - 1)
+
+
+def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | None = None) -> pd.DataFrame:
+    """v1.7 lights on the latest readings and on events dated after V17_ON."""
+    out = []
+    def row(code, latest, status, note=""):
+        sig, kind, block = Y_LIGHTS[code]
+        out.append(dict(code=code, signal=sig, latest=latest, status=status, block=block, note=note))
+    ev = events if events is not None and len(events) else pd.DataFrame(columns=["date", "light", "side", "description"])
+    ev = ev[ev.date > V17_ON]
+    for code in ("Y1", "Y2", "Y4", "Y6", "Y8"):
+        e = ev[ev.light == code]
+        st = "STRESS" if (e.side == "stress").any() else "easing" if (e.side == "easing").any() else "no event yet"
+        row(code, "; ".join(f"{d.date} {d.side}: {d.description}" for d in e.itertuples()) or "none since registration", st)
+    c = series(r, "softbank_cds_5y_bp")
+    if len(c):
+        x = c.iloc[-1]
+        row("Y3", f"{x:.0f}bp ({c.index[-1]})",
+            "STRESS" if x > Y3_SOFTBANK_CDS[1] else "easing" if x < Y3_SOFTBANK_CDS[0] else "neither",
+            "month-end readings resolve; others are indicative")
+    else:
+        row("Y3", "n/a", "waiting for data")
+    names, d = bdc if bdc is not None else ([], pd.Series(dtype=float))
+    if len(d):
+        x = d.iloc[-1]
+        row("Y5", f"average {x:+.1%} vs NAV ({d.index[-1].date()}; {', '.join(names)})",
+            "STRESS" if x <= -Y5_DISCOUNT[1] else "easing" if x > -Y5_DISCOUNT[0] else "neither")
+    else:
+        row("Y5", "n/a", "waiting for data", "needs BDC company facts (fetch_data.py)")
+    row("Y7", "n/a", "waiting for data", "built by R005")
+    return pd.DataFrame(out)
+
 
 def load_csv(path):
     return pd.DataFrame(list(csv.DictReader(open(path))))
@@ -483,9 +582,12 @@ if __name__ == "__main__":
     ret = returns_combined()
     e = evaluate(r, g, earnings_panel(), ret, seller_panel(), market_readings(), history_readings())
     x = easing(r, ret, load_csv(os.path.join(ROOT, "reported", "openai.csv")))
+    ce = os.path.join(ROOT, "reported", "credit_events.csv")
+    y = structure(r, load_csv(ce) if os.path.exists(ce) else None, bdc_discount())
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
     x.to_csv(os.path.join(ROOT, "results", "watchlist_easing.csv"), index=False)
+    y.to_csv(os.path.join(ROOT, "results", "watchlist_structure.csv"), index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
     import snapshot
     print(f"data snapshot: {snapshot.current() or 'none matches data/ (run: python src/snapshot.py make)'}")
@@ -496,3 +598,5 @@ if __name__ == "__main__":
     print(x.drop(columns=["stress_twin"]).to_string(index=False))
     print(f"\n{(x.status == 'easing').sum()} easing, {(x.status == 'STRESS').sum()} stress, "
           f"{(x.status == 'neither').sum()} neither, {(x.status == 'waiting for data').sum()} waiting")
+    print(f"\nCredit-structure lights (v1.7, {V17_ON}): favour F3 when 'STRESS', F2 when 'easing'\n")
+    print(y.to_string(index=False))

@@ -8,8 +8,8 @@ from outcomes entered by the chat that didn't originate the question. The rules 
 
 ## Forecasts: the record (resolving data not public when stated)
 
-**Resolved: 0.** Open: 44 research-chat forecasts and 19 audit-chat counter-forecasts. The record has
-no scored forecast yet.
+**Resolved: 0.** Open: 57 research-chat forecasts and 34 audit-chat counter-forecasts (9 Dec).
+The record has no scored forecast yet.
 
 Next to resolve:
 
@@ -20,6 +20,7 @@ Next to resolve:
 | ~10–14 Dec | Oracle's Sep–Nov quarter | ORCL-RPO-DOWN-2026Q4, ORCL-CAPEX-CUT-FY27; ORCL-SQUEEZE-2026Q4 on its 10-Q |
 | late Jan – Feb | the big four's Oct–Dec quarter; FRED releases | WL-E1a, WL-E1b, WL-E2-2026Q4, WL-H1…H4 |
 | 2027 | easing lights (`WATCHLIST.md` v1.6) | X1…X8 easing and stress sides |
+| 2027 | credit-structure lights (`WATCHLIST.md` v1.7) | Y1…Y8 stress and easing sides |
 | to Mar 2029 (K2: Dec 2029) | the three futures | R001-C, R001-K, R001-CK, R001-K2, R001-E (`HYPOTHESES.md`) |
 
 ## Nowcasts: scored separately, not part of the record
