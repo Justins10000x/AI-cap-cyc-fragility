@@ -6,6 +6,25 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-09 · **Pre-registration prose is stamped line by line (the audit chat's refinement of R002
+  item 8, accepted).**
+  - New digests store a short hash of every non-blank line of each watched prose file.
+  - `verify` fails if a stamped line is changed or deleted. Inserted lines (dated notes, new
+    versions) are fine. A correction is a new dated line, never an edit.
+  - Registers keep their row-level check.
+
+  · It turns "dated notes only" from a review into a test. · research chat; designed by the audit
+  chat
+- 2026-12-09 · **New downloads ahead of the lights that need a history:**
+  - **BDC prices and company facts** (ARCC, OBDC, BXSL, FSK, GBDC, MAIN), for the audit's
+    private-credit light Y5.
+  - **Ken French's industry portfolios and market factors,** for R004.
+  - **EDGAR filing lists for Nvidia, CoreWeave and Oracle,** to resolve the filing-date and 8-K
+    questions without judgement.
+  - **Oracle's filing text,** for R005.
+
+  · Price-to-NAV and option histories can't be rebuilt later, so each day not downloaded is lost. ·
+  research chat (at the audit chat's suggestion)
 - 2026-12-08 · **Audit finding A010 fixed. R002 acceptance items 1–4 and 7 are met; item 8 is
   amended; item 9 is still open.**
   - **Rule timing:** a rule fixed before the probability is accepted. One fixed after it needs

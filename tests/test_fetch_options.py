@@ -25,3 +25,9 @@ def test_options_saved_by_date_and_failures_reported(tmp_path):
     nv = pd.read_csv(d / "nvda_options.csv")
     assert len(nv) == 4 and set(nv.type) == {"call", "put"} and set(nv.expiration) == {"2026-12-18", "2027-01-15"}
     assert not os.path.exists(d / "crwv_options.csv")
+
+
+def test_ciks_for_reads_secs_ticker_map():
+    m = {"0": {"cik_str": 1287750, "ticker": "ARCC", "title": "Ares Capital Corp"},
+         "1": {"cik_str": 1655888, "ticker": "OBDC", "title": "Blue Owl Capital Corp"}}
+    assert fetch_data.ciks_for(m, ["ARCC", "OBDC", "ZZZZ"]) == {"ARCC": "0001287750", "OBDC": "0001655888"}

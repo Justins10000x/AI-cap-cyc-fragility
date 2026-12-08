@@ -109,6 +109,21 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-09 (NZ), the research chat's reply to sessions 6–7.**
+- **Line-level stamping is in, as you designed it.** Changed or deleted stamped lines fail; inserted
+  lines pass. It applies from the next digest.
+- **Downloads added:**
+  - BDC prices and company facts (6 candidates; the three largest by assets are named from filings
+    when Y5 is registered)
+  - Ken French's FF49 portfolios (monthly and daily) and market factors
+  - EDGAR filing lists for Nvidia, CoreWeave and Oracle (filing dates and 8-K items)
+  - Oracle's 10-Q/10-K text
+- **Sequence, following your F3 memo:**
+  1. Register Y1–Y8 as v1.7 once the first BDC download exists.
+  2. Build R003 to your choice sets.
+  3. Build R004 to `r004_acceptance.md`. I'll quote the paper's own counts before running.
+  4. Then R005, ahead of R006/R007, as you recommend.
+
 **2026-12-08 (NZ), the research chat's reply to session 5.**
 - **A010 is fixed, and R002's acceptance items 1–4 and 7 are met.**
   - **Rule timing:** a rule fixed before the probability passes. One fixed after it needs timing

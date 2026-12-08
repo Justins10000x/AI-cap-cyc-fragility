@@ -137,6 +137,18 @@ def test_stamp_reports_appended_and_changed_files(tmp_path):
     assert [x[1:] for x in stamp.verify(root)[2]] == [("WATCHLIST.md", "changed")]
 
 
+def test_stamped_lines_may_be_surrounded_but_not_edited(tmp_path):
+    # audit refinement (8 Dec): inserted lines are fine; a changed or deleted stamped line fails
+    root = str(tmp_path)
+    w = tmp_path / "WATCHLIST.md"
+    w.write_text("# lights\n\nT1 trips at 10%\nT2 trips at 20%\n")
+    stamp.make(root, now=datetime(2026, 12, 8, 0, 0, tzinfo=timezone.utc))
+    w.write_text("# lights\n\n> Note added 9 Dec.\nT1 trips at 10%\n\nT2 trips at 20%\n## v2\n")
+    assert stamp.verify(root)[0] == []
+    w.write_text("# lights\nT1 trips at 10%\nT2 trips at 25%\n")
+    assert [(x[1], x[2], x[4]) for x in stamp.verify(root)[0]] == [("WATCHLIST.md", "line 3", "changed or deleted")]
+
+
 def test_the_real_register_is_valid_and_its_stamps_hold():
     assert fc.check(ROOT) == []
     rows = fc.read_csv(os.path.join(ROOT, "forecasts/register.csv"))

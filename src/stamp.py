@@ -43,6 +43,22 @@ def read_register(path: str) -> tuple[list, dict]:
     return cols, rows
 
 
+def line_hashes(path: str) -> list:
+    """Short hashes of a file's non-blank lines, in order (64 bits each: ample to detect edits)."""
+    with open(path, encoding="utf-8") as f:
+        return [hashlib.sha256(l.rstrip("\r\n").encode("utf-8")).hexdigest()[:16] for l in f if l.strip()]
+
+
+def first_missing(stamped: list, current: list) -> int | None:
+    """Index of the first stamped line not found, in order, among the current lines; None if every
+    stamped line is still there (lines may have been inserted around them)."""
+    it = iter(current)
+    for k, h in enumerate(stamped):
+        if not any(h == c for c in it):
+            return k
+    return None
+
+
 def row_hash(row: dict, cols: list) -> str:
     """Hash of the fields that existed when the row was stamped. A column added later doesn't
     change it; any edit to a stamped field does."""
@@ -57,7 +73,10 @@ def make(root: str = ".", now: datetime | None = None) -> str:
              "# Check: `python src/stamp.py verify`, then `ots verify` on this file's .ots proof."]
     for pattern in WATCHED:
         for p in sorted(glob.glob(os.path.join(root, pattern))):
-            lines.append(f"file {sha256_file(p)} {os.path.getsize(p)} {os.path.relpath(p, root)}")
+            rel = os.path.relpath(p, root)
+            lines.append(f"file {sha256_file(p)} {os.path.getsize(p)} {rel}")
+            if rel not in REGISTERS:            # registers are checked row by row instead
+                lines.append(f"lines {rel} {','.join(line_hashes(p))}")
     for reg in REGISTERS:
         p = os.path.join(root, reg)
         if not os.path.exists(p):
@@ -94,13 +113,25 @@ def verify(root: str = ".") -> tuple[list, list, list]:
     """(problems, digests, file_changes).
     A problem is (digest, register, qid, author, 'edited' | 'deleted'): a stamped row changed.
     A file change is (digest, path, 'appended' | 'changed' | 'deleted'). Prose files legitimately get
-    dated notes, so these are warnings to review in the git diff, not failures."""
+    dated notes, so these are warnings, not failures. But where a digest also stamped the file line by
+    line (audit refinement, 8 Dec), a stamped line that is changed or deleted is a hard problem:
+    (digest, path, 'line N', '', 'changed or deleted'). Inserted lines are fine."""
     problems, digests, files, cache = [], [], [], {}
     for d in sorted(glob.glob(os.path.join(root, STAMPS, "*.txt"))):
         cols = {}
         n_rows = 0
         for line in open(d, encoding="utf-8"):
             parts = line.split()
+            if parts and parts[0] == "lines":
+                path = os.path.join(root, parts[1])
+                stamped = parts[2].split(",") if len(parts) > 2 else []
+                if not os.path.exists(path):
+                    problems.append((os.path.basename(d), parts[1], "file", "", "deleted"))
+                else:
+                    k = first_missing(stamped, line_hashes(path))
+                    if k is not None:
+                        problems.append((os.path.basename(d), parts[1], f"line {k + 1}", "", "changed or deleted"))
+                continue
             if parts and parts[0] == "file":
                 sha, size, path = (parts[1], int(parts[2]), parts[3]) if len(parts) == 4 else (parts[1], None, parts[2])
                 st = file_status(os.path.join(root, path), sha, size)

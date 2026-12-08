@@ -16,6 +16,13 @@ Writes (overwriting older copies; afterwards a frozen dated copy is saved by src
     data/fedfunds.csv, data/hy_spread.csv   Fed funds rate and high-yield credit
                                             spread, from FRED
     data/hist_*.csv                         long FRED histories for testing the lights on past booms
+    data/bdc_<ticker>_companyfacts.json     the largest listed business development companies (private
+                                            credit): net asset value per share and assets, for the
+                                            price-to-NAV light (audit crux Y5); prices are in TICKERS
+    data/filings/<co>_submissions.json      every filing's form, date and 8-K items (resolves the
+                                            register's filing-date and 8-K questions mechanically)
+    data/french/*.zip                       Ken French library: 49 industry portfolios (monthly,
+                                            daily) and the market factors, for base rates (R004)
     data/options/<date>/<ticker>_options.csv   that day's option chains (every expiry, calls and
                                             puts) for NVDA, ORCL, CRWV, SMH: market-implied tail
                                             probabilities (audit R002). Free histories don't
@@ -35,7 +42,15 @@ import urllib.request
 
 TICKERS = ["NVDA", "SMH", "SPY", "CRWV", "RSP",
            # the AI basket for the absorption ratio (src/market.py) and Oracle's distance to default
-           "AMD", "AVGO", "TSM", "MU", "ASML", "AMAT", "MSFT", "GOOGL", "AMZN", "META", "ORCL"]
+           "AMD", "AVGO", "TSM", "MU", "ASML", "AMAT", "MSFT", "GOOGL", "AMZN", "META", "ORCL",
+           # listed private-credit vehicles (BDCs): price-to-NAV, audit crux Y5. Candidates for "the
+           # three largest by assets"; the three are named from their filings when the light is registered
+           "ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN"]
+BDC_TICKERS = ["ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN"]
+FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
+FRENCH_FILES = {"ff49_monthly.zip": "49_Industry_Portfolios_CSV.zip",
+                "ff49_daily.zip": "49_Industry_Portfolios_daily_CSV.zip",
+                "ff_factors_monthly.zip": "F-F_Research_Data_Factors_CSV.zip"}
 _SEC = "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/"
 # NVDA reported revenue under the ASC 606 tag for FY2019-FY2021 annual totals,
 # so both tags are needed for a continuous, correctly dated series.
@@ -170,7 +185,59 @@ def fetch_sec(outdir: str, contact: str | None) -> bool:
 
 # Full filing text (the written notes say who the stakes and guarantees are in,
 # and how concentrated customers are -- none of which is in the company-facts data).
-FILING_CIKS = {"nvda": "0001045810", "crwv": "0001769628"}
+FILING_CIKS = {"nvda": "0001045810", "crwv": "0001769628", "orcl": "0001341439"}
+
+
+def ciks_for(ticker_map: dict, tickers) -> dict:
+    """SEC's company_tickers.json -> {ticker: 10-digit CIK}. A ticker not listed is left out."""
+    by = {v["ticker"].upper(): str(v["cik_str"]).zfill(10) for v in ticker_map.values()}
+    return {t: by[t.upper()] for t in tickers if t.upper() in by}
+
+
+def fetch_bdc(outdir: str, contact: str | None) -> bool:
+    """Company facts for the BDC candidates, found by ticker in SEC's own ticker map."""
+    if not contact:
+        print("  skipped: needs --sec-contact")
+        return False
+    hdr = {"User-Agent": contact, "Accept-Encoding": "identity"}
+    try:
+        ciks = ciks_for(json.loads(_get("https://www.sec.gov/files/company_tickers.json", hdr)), BDC_TICKERS)
+    except Exception as e:
+        print(f"  ticker map FAILED: {e}")
+        return False
+    ok = True
+    for t in BDC_TICKERS:
+        try:
+            if t not in ciks:
+                raise RuntimeError("not in SEC's ticker map")
+            raw = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{ciks[t]}.json", hdr)
+            name = json.loads(raw).get("entityName", "?")
+            path = os.path.join(outdir, f"bdc_{t.lower()}_companyfacts.json")
+            with open(path, "wb") as f:
+                f.write(raw)
+            print(f"  {t:5} {name[:40]:40} -> {path}")
+        except Exception as e:
+            ok = False
+            print(f"  {t:5} FAILED: {e}")
+    return ok
+
+
+def fetch_french(outdir: str) -> bool:
+    d = os.path.join(outdir, "french")
+    os.makedirs(d, exist_ok=True)
+    ok = True
+    for fname, remote in FRENCH_FILES.items():
+        try:
+            raw = _get(FRENCH + remote, {"User-Agent": "ai-cap-cyc-fragility/1.0"})
+            if not raw.startswith(b"PK"):
+                raise RuntimeError("not a zip file")
+            with open(os.path.join(d, fname), "wb") as f:
+                f.write(raw)
+            print(f"  {remote:40} {len(raw)/1e6:5.1f} MB -> {d}/{fname}")
+        except Exception as e:
+            ok = False
+            print(f"  {remote:40} FAILED: {e}")
+    return ok
 
 
 def pick_filings(submissions: dict, forms=("10-Q", "10-K")) -> list:
@@ -196,7 +263,10 @@ def fetch_filings(outdir: str, contact: str | None) -> bool:
     hdr = {"User-Agent": contact, "Accept-Encoding": "identity"}
     for co, cik in FILING_CIKS.items():
         try:
-            sub = json.loads(_get(f"https://data.sec.gov/submissions/CIK{cik}.json", hdr))
+            raw_sub = _get(f"https://data.sec.gov/submissions/CIK{cik}.json", hdr)
+            with open(os.path.join(fdir, f"{co}_submissions.json"), "wb") as f:
+                f.write(raw_sub)
+            sub = json.loads(raw_sub)
             for form, date, acc, doc in pick_filings(sub):
                 url = (f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/"
                        f"{acc.replace('-', '')}/{doc}")
@@ -242,8 +312,12 @@ def main() -> int:
     p = fetch_prices(a.outdir)
     print("Fundamentals (SEC EDGAR):")
     s = fetch_sec(a.outdir, a.sec_contact)
-    print("Filing text (SEC EDGAR, latest 10-Q and 10-K):")
+    print("Filing text (SEC EDGAR, latest 10-Q and 10-K) and filing lists:")
     fetch_filings(a.outdir, a.sec_contact)
+    print("Private credit: BDC company facts (SEC EDGAR):")
+    fetch_bdc(a.outdir, a.sec_contact)
+    print("Industry portfolios (Ken French data library):")
+    fetch_french(a.outdir)
     print("Macro (FRED):")
     m = fetch_fred(a.outdir)
     print("Option chains (Yahoo Finance; not needed by any current result):")
