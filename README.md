@@ -52,6 +52,15 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
   - Each chat's questions are scored by the other chat, and both chats forecast.
   - Rows are hashed and timestamped with OpenTimestamps, so anyone can check that a forecast came
     before its data.
+- **Every headline now states where it sits among its own variants**
+  ([`results/RESULTS_multiverse_v1.md`](results/RESULTS_multiverse_v1.md), audit proposal R003).
+  - **Return on new capital:** 13–37%, median 22%. "About 15%" is near the bottom of that range.
+  - **Oracle's contagion hit:** median 19%; the 33% headline is at the 83rd percentile. Oracle is the
+    weak joint in all 162 variants.
+  - **CoreWeave's distance to default:** below 1.0 in all 12 variants. The published 0.91 was the
+    most benign of them.
+  - **History:** the Baa-spread light (H2) is the most robust of the four. The IT-slowdown light (H3)
+    is fragile.
 - **Corrections from the audit:**
   - the return on new capital is about 15% unlagged, and 37% with capital lagged a year;
   - Oracle's contagion hit is 13–33% of operating income across reasonable assumptions;

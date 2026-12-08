@@ -73,6 +73,13 @@ def month_end(idx) -> pd.DatetimeIndex:
     return pd.DatetimeIndex(idx).to_period("M").to_timestamp("M")
 
 
+def mshift(t, k: int) -> pd.Timestamp:
+    """The month-end k months from t. Month arithmetic, not DateOffset: DateOffset moves a 28th or
+    30th to the 28th or 30th of the target month, which is not its month-end, so a window bound
+    could miss an event dated at a 31st (found by the R003 harness, 9 Dec 2026)."""
+    return (pd.Timestamp(t).to_period("M") + k).to_timestamp("M")
+
+
 def to_monthly_q(s: pd.Series) -> pd.Series:
     """Quarterly series dated at quarter start -> value at the quarter's last month-end."""
     q = s.copy()
@@ -162,19 +169,19 @@ def score(sig: pd.Series, events: list) -> dict:
         return {}
     starts = first_after_run(s.astype(float) == 1, GAP)
     lo, hi = s.index.min(), s.index.max()
-    ev = [e for e in events if lo + pd.DateOffset(months=LEAD_WINDOW) <= e <= hi]
+    ev = [e for e in events if mshift(lo, LEAD_WINDOW) <= e <= hi]
     leads, late, missed = [], [], []
     for e in ev:
-        before = [t for t in starts if e - pd.DateOffset(months=LEAD_WINDOW) <= t <= e]
-        after = [t for t in starts if e < t <= e + pd.DateOffset(months=LATE_WINDOW)]
+        before = [t for t in starts if mshift(e, -LEAD_WINDOW) <= t <= e]
+        after = [t for t in starts if e < t <= mshift(e, LATE_WINDOW)]
         if before:
             leads.append((e, (e.to_period("M") - min(before).to_period("M")).n))
         elif after:
             late.append(e)
         else:
             missed.append(e)
-    near = lambda t: any(t - pd.DateOffset(months=FALSE_BACK) <= e <= t + pd.DateOffset(months=FALSE_FWD) for e in events)
-    closed = lambda t: t + pd.DateOffset(months=FALSE_FWD) <= hi      # its 24-month window has fully passed
+    near = lambda t: any(mshift(t, -FALSE_BACK) <= e <= mshift(t, FALSE_FWD) for e in events)
+    closed = lambda t: mshift(t, FALSE_FWD) <= hi      # its 24-month window has fully passed
     false = [t for t in starts if closed(t) and not near(t)]
     open_ = [t for t in starts if not closed(t) and not near(t)]
     return dict(n_events=len(ev), hits=len(leads), late=len(late), missed=len(missed),
@@ -231,7 +238,7 @@ def null_test(sig: pd.Series, events: list, n: int = 2000, seed: int = 0) -> dic
     pos = lambda e: (e.to_period("M") - per[0]).n
     ev_pos = np.array([pos(e) for e in events])
     lo, hi = s.index.min(), s.index.max()
-    ev_in = np.array([pos(e) for e in events if lo + pd.DateOffset(months=LEAD_WINDOW) <= e <= hi])
+    ev_in = np.array([pos(e) for e in events if mshift(lo, LEAD_WINDOW) <= e <= hi])
     v = (s.values.astype(float) == 1).astype(int)
     f_obs, _ = _fast_skill(v, ev_pos, ev_in)
     assert np.isclose(f_obs, skill(obs), equal_nan=True), "fast scorer disagrees with score()"

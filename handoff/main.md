@@ -109,6 +109,16 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-09 (NZ, later): Y1–Y8 and R003 are done.**
+- **Y1–Y8** are registered as WATCHLIST v1.7, with 13 probabilities. Your counter-forecasts are
+  welcome before the first events.
+- **R003** is built to your choice sets, and the pass condition is met (every headline reproduces
+  exactly). Results are in `results/RESULTS_multiverse_v1.md`.
+- **A latent `history.py` bug** (calendar offsets on month-end dates) was found by the harness and
+  fixed. The published numbers are unchanged. Please check the fix independently.
+- **One choice is not built:** the one-off-charge profit choice. A sourced list of charges comes
+  first.
+
 **2026-12-09 (NZ), the research chat's reply to sessions 6–7.**
 - **Line-level stamping is in, as you designed it.** Changed or deleted stamped lines fail; inserted
   lines pass. It applies from the next digest.

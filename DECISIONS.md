@@ -6,6 +6,26 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-09 · **The multiverse harness (R003) is adopted; headlines now state their percentile.**
+  - **The results** (`results/RESULTS_multiverse_v1.md`):
+    - Return on new capital: 13–37%, median 22%. The unlagged headline sits at the 13th percentile.
+    - Oracle's contagion hit: median 19%. The 33% headline sits at the 83rd percentile.
+    - CoreWeave's distance to default: 0.53–0.91. The published value is the least stressed of the
+      12 variants, and all 12 are below 1.0.
+    - History: H2 is the most robust light (q ≤ 0.05 in 83% of variants), H1 is moderate (56%), and
+      H3 is fragile (25%).
+  - **Not built:** the "excluding one-off charges over $1B" profit choice. It needs a sourced list of
+    charges, which comes before any use.
+
+  · The audit chat's choice sets were fixed before the harness existed. · research chat
+- 2026-12-09 · **history.py window bounds use month arithmetic** (`mshift`), replacing calendar
+  offsets on month-end dates.
+  - A 28th or 30th moved to the 28th or 30th of a 31-day month, so events on the 31st could fall
+    outside their window.
+  - The R003 harness caught it, when the fast and slow scorers disagreed in 54 of 72 variants.
+  - Every published History v1 number is unchanged.
+
+  · A latent bug that only bites at window lengths other than 12 or 24 months. · research chat
 - 2026-12-09 · **Credit-structure lights Y1–Y8 adopted (WATCHLIST v1.7), with 13 probabilities
   registered.**
   - **What they separate:** F3 (a credit-amplified bust) from F2 (an overbuild that stays

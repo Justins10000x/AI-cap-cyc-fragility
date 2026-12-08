@@ -56,3 +56,12 @@ def test_null_rejects_for_a_signal_that_always_warns_ahead():
     for e in (100, 220, 340):
         lead.iloc[e - 8:e] = 1                                         # always warns 8 months ahead, never falsely
     assert h.null_test(lead, events, n=400)["p_skill"] < 0.05
+
+
+def test_window_bounds_use_month_arithmetic():
+    # DateOffset(months=18) from 30 Apr 2001 gives 30 Oct 2002, which would miss an event dated
+    # 31 Oct 2002 that is exactly 18 months later (R003 harness, 9 Dec 2026)
+    import pandas as pd
+    assert h.mshift(pd.Timestamp("2001-04-30"), 18) == pd.Timestamp("2002-10-31")
+    assert h.mshift(pd.Timestamp("1998-02-28"), 24) == pd.Timestamp("2000-02-29")
+    assert h.mshift(pd.Timestamp("2000-03-31"), -1) == pd.Timestamp("2000-02-29")

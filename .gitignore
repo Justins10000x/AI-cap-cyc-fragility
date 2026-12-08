@@ -35,3 +35,4 @@ __pycache__/
 # forecast registers and outcomes are part of the record (DECISIONS 2026-12-07)
 !forecasts/*.csv
 !audit/*.csv
+!results/multiverse/*.csv
