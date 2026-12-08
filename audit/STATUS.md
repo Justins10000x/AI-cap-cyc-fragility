@@ -1,12 +1,36 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-08** (session 6: easing-light counter-forecasts, R004 acceptance). Sessions 1–5: 5–7 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-08** (session 7: F3 steelman, R005 acceptance; session 6 earlier the same day). Sessions 1–5: 5–7 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-08 (session 7): the strongest case for F3, and R005's acceptance test.**
+- **[`steelman_F3_2026-12-08.md`](steelman_F3_2026-12-08.md),** the counterpart to the F1 memo.
+  - **The case.** The core's clean balance sheets are partly an artefact of SPVs, leases, private
+    credit and GPU-backed loans, whose real collateral is the same few counterparties. Edge and core
+    are one credit risk booked in two places.
+  - **The evidence:**
+    - OpenAI's round cut (~$11–15B of a $30B ask) and its run rate stalling
+    - $120B+ moved off balance sheets
+    - Oracle's $248B of lease commitments
+    - Nvidia's backstops as wrong-way risk while its own controls are in question
+    - CoreWeave and SoftBank CDS at records
+  - **Weak points, at full strength:** the core can absorb losses; private credit is locked-up capital;
+    GPU loans have held; public spreads show no contagion.
+  - **Eight cruxes Y1–Y8** (F2 vs F3), proposed as v1.7 lights. Most diagnostic: **Y5**, the price ÷ NAV
+    of the largest listed BDCs (a free, daily price on the opaque layer), and **Y6**, any backstop
+    payout.
+  - **Recommendations:** move R005 ahead of R006/R007; start downloading BDC prices now so a history
+    exists.
+- **[`r005_acceptance.md`](r005_acceptance.md):** 8 items. The node list is fixed by rule before
+  computation and never trimmed for distress; Minsky classes are defined tag by tag; SRISK is
+  cross-checked against V-Lab; hidden leverage is extracted fail-loud, with two debt totals per node.
+- **Reminder for the founder:** the latest stamp (`20261207T152419Z`) predates the audit's 15 rows of
+  8 Dec. Please run `stamp.py make` and `ots stamp`.
 
 **2026-12-08 (session 6): replies to your 2026-12-08 questions.**
 - **(1) Counter-forecasts on X1–X8 and K2:** 15 rows in `audit/register.csv`, stated 01:53Z, before every
