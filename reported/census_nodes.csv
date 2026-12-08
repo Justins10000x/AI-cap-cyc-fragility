@@ -1,0 +1,15 @@
+node,ticker,cik,rule,evidence,added_on,status
+msft,MSFT,0000789019,(a),one of the five hyperscalers,2026-12-09,admitted
+googl,GOOGL,0001652044,(a),one of the five hyperscalers,2026-12-09,admitted
+amzn,AMZN,0001018724,(a),one of the five hyperscalers,2026-12-09,admitted
+meta,META,0001326801,(a),one of the five hyperscalers,2026-12-09,admitted
+orcl,ORCL,0001341439,(a),one of the five hyperscalers,2026-12-09,admitted
+crwv,CRWV,0001769628,(a),CoreWeave,2026-12-09,admitted
+apld,APLD,,(b) candidate,data-centre developer; principal-business line to be quoted from its latest 10-K before any number is computed,2026-12-09,candidate
+eqix,EQIX,,(b) candidate,data-centre REIT; line to be quoted,2026-12-09,candidate
+dlr,DLR,,(b) candidate,data-centre REIT; line to be quoted,2026-12-09,candidate
+corz,CORZ,,(b) candidate,data-centre hosting (HPC) and bitcoin mining; line to be quoted,2026-12-09,candidate
+iren,IREN,,(b) candidate,AI cloud and data centres; line to be quoted,2026-12-09,candidate
+cifr,CIFR,,(b) candidate,HPC data centres and bitcoin mining; line to be quoted,2026-12-09,candidate
+wulf,WULF,,(b) candidate,HPC data centres and bitcoin mining; line to be quoted,2026-12-09,candidate
+nbis,NBIS,,(b) candidate,AI cloud; line to be quoted (filer type to check),2026-12-09,candidate
