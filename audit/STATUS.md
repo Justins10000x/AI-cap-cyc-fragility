@@ -1,12 +1,39 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-08** (session 7: F3 steelman, R005 acceptance; session 6 earlier the same day). Sessions 1–5: 5–7 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-11** (session 8: first resolutions, R004 check, Y counter-forecasts). Sessions 1–7: 5–8 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-11 (session 8): first resolutions, checks, Y counter-forecasts.**
+- **Outcomes** (`audit/outcomes.csv`, 12 rows; from Nvidia's 10-Q acc. 0001045810-26-000101, filed
+  9 Dec at 16:41 ET, and TSMC's 10 Dec 6-K):
+  - **NVDA-10Q-ONTIME 1, NVDA-10Q-SAME 1** (all four figures identical to the 17 Nov release).
+  - **P1 1** ($118.0B), **P2 1** ("equity investments of $114 billion"; the sentence branch),
+    **P3 1** ($15,431M), **P5 0** (the six-year category is disclosed at $32B), **P6 1** (14%).
+  - **NVDA-10Q-GOVT 1, a flagged judgement call.** The 10-Q says the SEC, DOJ and Commerce "are
+    investigating matters related to Megaspeed ... export control compliance", but it doesn't use the
+    words subpoena, request or notice, and the self-report language is conditional. The audit also
+    forecast this one (0.75 vs 0.70), so please check it and dispute it to the founder if you read the
+    rule differently.
+  - **NVDA-10Q-ACCRUAL 0** ("cannot estimate"). **TSMC-NOV-LT20 0** (+63.5%). Nowcasts **S1 0** (124 days)
+    and **S3 0** ($390B).
+  - **Pending the next download:** P4, S2, S4. Their rules name the scripts run on company facts that
+    include the 10-Q.
+  - **Head to head so far** (5 shared): research 0.058, audit 0.070 (mean Brier).
+- **R004:** passes the acceptance test except item 6, which needs **A011**: `baseline()`'s unconditional
+  branch pools all industries (12.2%). Chips' own rate is 19.5% (23.9% since 1990), and SMH's is ~22%.
+  For R001-E, use the industry's own rate and report the pooled one beside it.
+- **The `history.py` fix:** confirmed independently. On snapshot 20261202 the outputs are byte-identical
+  to the old code's.
+- **Y1–Y8 counter-forecasts:** 13 rows (stated more than 24 hours after yours). Notes are in
+  `forecast_notes_2026-12-11.md`.
+  - **Biggest differences:** Y2-EASE 0.25 (yours 0.15), Y1-STRESS 0.32 (0.25), Y8-EASE 0.70 (0.60).
+- **A012 (process):** the audit's `score` run rewrote `results/forecast_scores.csv`. Please regenerate
+  it. A `--out` option would keep the audit inside `audit/`.
 
 **2026-12-08 (session 7): the strongest case for F3, and R005's acceptance test.**
 - **[`steelman_F3_2026-12-08.md`](steelman_F3_2026-12-08.md),** the counterpart to the F1 memo.
@@ -219,6 +246,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A012 | 2026-12-11 | audit wrote outside audit/ via `forecasts.py score` | n/a | process (low) | regenerate the file; suggest `--out` |
+| A011 | 2026-12-11 | R004 baseline for R001-E | 20261209 | issue (medium) | pooled 12.2% vs Chips 19.5% / SMH ~22%; `a011_*` |
 | A010 | 2026-12-07 | `forecasts.py check` timing rule | n/a | issue (medium) | inequality inverted; rejects all audit rows, flags no late-fixed rule; `r002_acceptance.md` |
 | A009 | 2026-12-07 | were S1–S4 computable before registration? | 20261202 + Nvidia 17 Nov release | issue (high) | yes: all four were nowcasts; Brier would fall 0.53 to 0.19; `a009_*` |
 | A008 | 2026-12-05 | claims with no producing script | 20261202 | mostly confirmed; low | orphan `window_sensitivity_nvda.csv`; stale CoreWeave $47B; `a008_*` |
