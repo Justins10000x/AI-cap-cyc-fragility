@@ -22,3 +22,4 @@ cloud_aws_yoy_pct,2026-09-30,39.3,%,same,company_statement
 msft_rpo_ex_openai_yoy_pct,2026-06-30,25,%,Tom Tunguz (Jul 2026) via the audit steelman; Microsoft's own statement not yet located,reported_secondary
 btos_ai_use_pct,2026-05-03,19.8,%,"Census BTOS, any business function, collection ending 3 May 2026 (Census, May 2026)",official_survey
 softbank_cds_5y_bp,2026-12-05,501,bp,"SoftBank Group 5-year CDS, widest since 2022: Reuters via Fourweekmba/Finimize (audit F3 steelman, retrieved 8 Dec 2026)",reported_secondary
+nvda_supply_commitments_usd_bn,2026-10-25,390,USD bn,"Nvidia 10-Q filed 2026-12-09 (acc. 0001045810-26-000101), MD&A: 'increasing supply commitments to $390 billion'",filed_10q_text

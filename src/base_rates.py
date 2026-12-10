@@ -200,7 +200,10 @@ def baseline(t: pd.DataFrame, E: pd.DataFrame, industry: str = "Chips", asof: st
     Fixed on 9 Dec 2026, before any question it scores resolves (R002 item 9, R004 item 6):
       - if the paper's run-up condition holds that month: the crash share of all US episodes to date
         (episodes starting at least 24 months earlier, so their outcome is known);
-      - otherwise: the unconditional share of industry-months with a crash, over the same history.
+      - otherwise: the industry's OWN unconditional share of months followed by a crash, over the
+        same history (amended 11 Dec 2026, audit finding A011, before anything it scores resolved;
+        the first version pooled all 49 industries, which understates a volatile industry's risk).
+        The pooled rate is reported beside it.
     No model, no tuning: the simplest honest base rate."""
     x = t[t.industry == industry].dropna(subset=["raw_2y"])
     row = x.iloc[-1] if asof is None else x[x.month == pd.Period(asof, "M")].iloc[0]
@@ -208,8 +211,10 @@ def baseline(t: pd.DataFrame, E: pd.DataFrame, industry: str = "Chips", asof: st
     if bool(row.runup):
         past = E[E.month <= known].crash.dropna()
         return dict(industry=industry, month=str(row.month), runup=True, probability=float(past.mean()), n=int(len(past)))
-    hist = t[(t.n_firms >= MIN_FIRMS) & (t.month <= known)].crash.dropna()
-    return dict(industry=industry, month=str(row.month), runup=False, probability=float(hist.mean()), n=int(len(hist)))
+    pooled = t[(t.n_firms >= MIN_FIRMS) & (t.month <= known)].crash.dropna()
+    own = x[(x.n_firms >= MIN_FIRMS) & (x.month <= known)].crash.dropna()
+    return dict(industry=industry, month=str(row.month), runup=False, probability=float(own.mean()), n=int(len(own)),
+                pooled_probability=float(pooled.mean()))
 
 
 if __name__ == "__main__":
@@ -250,7 +255,8 @@ if __name__ == "__main__":
             line = (f"  {ind:5} {x.month}: 2-year {x.raw_2y:+.0%} (net of market {x.net_2y:+.0%}), 5-year {x.raw_5y:+.0%}, "
                     f"{int(x.n_firms)} firms -> ")
             if not bool(x.runup):
-                line += f"no run-up by the paper's definition; base rate = unconditional {base['probability']:.1%}"
+                line += (f"no run-up by the paper's definition; base rate = its own unconditional rate "
+                         f"{base['probability']:.1%} (all industries pooled {base['pooled_probability']:.1%})")
             else:
                 xi = ((pd.DataFrame([x])[FEATURES] - mu) / sd).values
                 boots = []

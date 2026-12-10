@@ -31,3 +31,13 @@ def test_ciks_for_reads_secs_ticker_map():
     m = {"0": {"cik_str": 1287750, "ticker": "ARCC", "title": "Ares Capital Corp"},
          "1": {"cik_str": 1655888, "ticker": "OBDC", "title": "Blue Owl Capital Corp"}}
     assert fetch_data.ciks_for(m, ["ARCC", "OBDC", "ZZZZ"]) == {"ARCC": "0001287750", "OBDC": "0001655888"}
+
+
+def test_alfred_skips_without_a_key_and_never_prints_it(capsys, monkeypatch, tmp_path):
+    monkeypatch.delenv("FRED_API_KEY", raising=False)
+    assert fetch_data.fetch_alfred(str(tmp_path)) is False
+    def boom(url, headers, tries=3):
+        raise RuntimeError(f"HTTP 400 for {url}")
+    monkeypatch.setattr(fetch_data, "_get", boom)
+    assert fetch_data.fetch_alfred(str(tmp_path), key="SECRETKEY123") is False
+    assert "SECRETKEY123" not in capsys.readouterr().out

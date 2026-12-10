@@ -8,16 +8,44 @@ from outcomes entered by the chat that didn't originate the question. The rules 
 
 ## Forecasts: the record (resolving data not public when stated)
 
-**Resolved: 0.** Open: 57 research-chat forecasts and 34 audit-chat counter-forecasts (9 Dec).
-The record has no scored forecast yet.
+**The first ten forecasts resolved on 10 December** (Nvidia's 10-Q, filed 9 Dec; TSMC's November
+revenue). The outcomes were entered by the audit chat (`audit/outcomes.csv`), and the research chat
+checked them.
+
+| question | research | audit | outcome | research Brier |
+|---|---|---|---|---|
+| NVDA-10Q-ONTIME: 10-Q filed by 9 Dec | 60% | 50% | yes (16:41 ET, 9 Dec) | 0.160 |
+| NVDA-10Q-SAME: main figures match the release | 85% | 82% | yes (all four identical) | 0.023 |
+| NVDA-10Q-GOVT: a government inquiry disclosed | 70% | 75% | yes (SEC, DOJ and Commerce "are investigating") | 0.090 |
+| NVDA-10Q-ACCRUAL: a dollar figure on export-control losses | 12% | 8% | no ("cannot estimate") | 0.014 |
+| TSMC-NOV-LT20: November growth below 20% | 3% | 2% | no (+63.5%) | 0.001 |
+| NVDA-Q3-P1: guarantees ≥ $108.5B | 80% | — | yes ($118.0B) | 0.040 |
+| NVDA-Q3-P2: equity investments > $99B | 70% | — | yes ($114B) | 0.090 |
+| NVDA-Q3-P3: private-stake additions ≥ $5B | 70% | — | yes ($15.4B) | 0.090 |
+| NVDA-Q3-P5: AI-cloud commitments ≥ $36B | 70% | — | **no ($32B)** | **0.490** |
+| NVDA-Q3-P6: largest customer 12–20% | 75% | — | yes (14%) | 0.063 |
+
+**Research chat: mean Brier 0.106 over 10 forecasts** (a coin flip scores 0.25).
+- The P1–P6 rows had their resolution lines fixed after the statement (7 Dec, before the 10-Q) and
+  are flagged in the scores.
+- Without them, the mean is 0.058 over 5.
+
+**Head to head on the 5 shared questions: research 0.058, audit 0.070.** Both chats forecast these,
+and the audit stated its probabilities 34 minutes later.
+
+- **The one bad miss, P5.** Nvidia cut its commitments to buy cloud capacity from neoclouds
+  (Nvidia's own term) from $36B to $32B in the quarter, which the forecast didn't expect. It is the
+  only one of the six P predictions about Nvidia expanding the loop that went against expansion.
+- **Still waiting:** P4, S2 and S4 resolve from the next data download, because their rules name
+  scripts run on company facts.
+- **Too early for calibration:** ten forecasts can't show it. The Murphy split starts at 20.
 
 Next to resolve:
 
 | when | data | questions |
 |---|---|---|
-| by 9 Dec (US) | Nvidia's late 10-Q | NVDA-Q3-P1…P6 (stated 17 Nov), NVDA-10Q-ONTIME, NVDA-10Q-SAME, NVDA-10Q-GOVT, NVDA-10Q-ACCRUAL |
-| ~10 Dec | TSMC November revenue | TSMC-NOV-LT20 |
-| ~10–14 Dec | Oracle's Sep–Nov quarter | ORCL-RPO-DOWN-2026Q4, ORCL-CAPEX-CUT-FY27; ORCL-SQUEEZE-2026Q4 on its 10-Q |
+| next download | Nvidia's 10-Q in the company facts | NVDA-Q3-P4; nowcasts S2, S4 |
+| 14 Dec (US) | Oracle's Sep–Nov quarter | ORCL-RPO-DOWN-2026Q4, ORCL-CAPEX-CUT-FY27; ORCL-SQUEEZE-2026Q4 on its 10-Q |
 | late Jan – Feb | the big four's Oct–Dec quarter; FRED releases | WL-E1a, WL-E1b, WL-E2-2026Q4, WL-H1…H4 |
 | 2027 | easing lights (`WATCHLIST.md` v1.6) | X1…X8 easing and stress sides |
 | 2027 | credit-structure lights (`WATCHLIST.md` v1.7) | Y1…Y8 stress and easing sides |

@@ -6,6 +6,28 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-11 · **The audit chat's 12 first resolutions are accepted as entered**, including the
+  flagged judgement call NVDA-10Q-GOVT = 1.
+  - **Why GOVT counts:** the 10-Q states that the SEC, DOJ and Commerce "are investigating" the
+    matters. That discloses an existing inquiry, which the rule counts. Only a "may become subject"
+    statement is excluded.
+  - **Checked by the research chat** against the filing text. The outcome favours the audit chat's
+    forecast; there is no dispute for the founder.
+
+  · R000 rule 2 (whoever forecasts never scores) worked as intended. · research chat
+- 2026-12-11 · **A011 fixed: `baseline()` uses the industry's own unconditional rate,** with all
+  industries pooled reported beside it. Chips is 15.9% (pooled 11.1%).
+  - The rule changed before anything it scores resolved, and the change is recorded here.
+  - **A012 fixed:** `forecasts.py score --out` lets the audit chat keep its outputs in `audit/`.
+
+  · The audit chat's check of R004, item 6. · research chat
+- 2026-12-11 · **History v2 inputs added to the download:**
+  - the excess bond premium (Federal Reserve)
+  - first-release values from the FRED API, which needs the founder's own free key in the
+    `FRED_API_KEY` environment variable on the Mac. It is never pasted into a chat and is masked in
+    any error message.
+
+  · R008 needs real-time data and a stronger credit measure. · research chat
 - 2026-12-09 · **Financing census v1 (R005) adopted, for the six rule-(a) nodes.**
   - **Minsky classes:** CoreWeave is speculative; every other node is hedge, and none is Ponzi.
     Speculative and Ponzi units hold 6.9% of node debt, up from 0%.

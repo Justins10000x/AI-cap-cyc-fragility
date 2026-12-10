@@ -23,6 +23,11 @@ Writes (overwriting older copies; afterwards a frozen dated copy is saved by src
                                             register's filing-date and 8-K questions mechanically)
     data/french/*.zip                       Ken French library: 49 industry portfolios (monthly,
                                             daily) and the market factors, for base rates (R004)
+    data/hist_ebp.csv                       the excess bond premium (Gilchrist-Zakrajsek; Federal Reserve),
+                                            the credit analogue for History v2 (R008)
+    data/alfred_*.json                      first-release (real-time) values of the history series, from
+                                            the FRED API; needs a free key in the FRED_API_KEY environment
+                                            variable on the Mac (never pasted anywhere else)
     data/options/<date>/<ticker>_options.csv   that day's option chains (every expiry, calls and
                                             puts) for NVDA, ORCL, CRWV, SMH: market-implied tail
                                             probabilities (audit R002). Free histories don't
@@ -156,6 +161,49 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
         except Exception as e:                       # keep going on one bad ticker
             ok = False
             print(f"  {t:5} FAILED: {e}")
+    return ok
+
+
+EBP_URL = "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv"
+ALFRED = {"alfred_neworder.json": "NEWORDER", "alfred_a34sno.json": "A34SNO", "alfred_cp.json": "CP",
+          "alfred_ipg3344s.json": "IPG3344S", "alfred_ipe.json": "Y033RC1Q027SBEA"}
+
+
+def fetch_ebp(outdir: str) -> bool:
+    try:
+        raw = _get(EBP_URL, {"User-Agent": "ai-cap-cyc-fragility/1.0"})
+        if b"ebp" not in raw[:200].lower():
+            raise RuntimeError("unexpected file (no 'ebp' column)")
+        path = os.path.join(outdir, "hist_ebp.csv")
+        with open(path, "wb") as f:
+            f.write(raw)
+        print(f"  excess bond premium -> {path}")
+        return True
+    except Exception as e:
+        print(f"  excess bond premium FAILED: {e}")
+        return False
+
+
+def fetch_alfred(outdir: str, key: str | None = None) -> bool:
+    """First-release values (FRED API output_type=4, 'initial release only') of the history series."""
+    key = key or os.environ.get("FRED_API_KEY")
+    if not key:
+        print("  skipped: set FRED_API_KEY (a free key from fred.stlouisfed.org) in your shell first")
+        return False
+    ok = True
+    for fname, sid in ALFRED.items():
+        url = (f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={key}&file_type=json"
+               f"&realtime_start=1776-07-04&realtime_end=9999-12-31&output_type=4")
+        try:
+            raw = _get(url, {"User-Agent": "ai-cap-cyc-fragility/1.0"})
+            n = len(json.loads(raw).get("observations", []))
+            path = os.path.join(outdir, fname)
+            with open(path, "wb") as f:
+                f.write(raw)
+            print(f"  {sid:16} {n:>5} first releases -> {path}")
+        except Exception as e:                       # never print the key
+            ok = False
+            print(f"  {sid:16} FAILED: {str(e).replace(key, '***')}")
     return ok
 
 
@@ -338,6 +386,9 @@ def main() -> int:
     fetch_bdc(a.outdir, a.sec_contact)
     print("Industry portfolios (Ken French data library):")
     fetch_french(a.outdir)
+    print("History v2 inputs: excess bond premium (Federal Reserve), first releases (FRED API):")
+    fetch_ebp(a.outdir)
+    fetch_alfred(a.outdir)
     print("Macro (FRED):")
     m = fetch_fred(a.outdir)
     print("Option chains (Yahoo Finance; not needed by any current result):")

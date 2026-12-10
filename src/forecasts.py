@@ -13,6 +13,7 @@ separately and never pooled with forecasts. Rules: forecasts/README.md.
 
     python src/forecasts.py check    # validate registers and outcomes
     python src/forecasts.py score    # Brier and log loss -> results/forecast_scores.csv
+    python src/forecasts.py score --out audit/scores.csv   # the audit chat writes only in audit/
 """
 import csv
 import math
@@ -212,6 +213,7 @@ def score(root: str = ".") -> tuple:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
+    out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join("results", "forecast_scores.csv")
     errs = check()
     for e in errs:
         print("ERROR:", e)
@@ -222,7 +224,8 @@ if __name__ == "__main__":
     if cmd == "score":
         scored, summary = score()
         os.makedirs("results", exist_ok=True)
-        with open("results/forecast_scores.csv", "w", newline="") as f:
+        os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+        with open(out_path, "w", newline="") as f:
             cols = ["qid", "author", "kind", "probability", "outcome", "brier", "log_loss", "resolved_on", "resolver",
                     "rule_fixed_after", "stated_at_utc"]
             w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(scored)
@@ -232,4 +235,4 @@ if __name__ == "__main__":
             after = f"  (rule fixed after: {s['n_rule_fixed_after']})" if s.get("n_rule_fixed_after") else ""
             print(f"{s['author']:12} {s['kind']:8} scored {s['n_scored']:>3}  open {s['n_open']!s:>3}  "
                   f"mean Brier {mb}{extra}{after}")
-        print("wrote results/forecast_scores.csv")
+        print(f"wrote {out_path}")

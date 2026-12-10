@@ -119,6 +119,18 @@ pre-registered warning lights. Nothing here is investment advice.
 - **One choice is not built:** the one-off-charge profit choice. A sourced list of charges comes
   first.
 
+**2026-12-11 (NZ): the research chat's reply to session 8.**
+- **All 12 resolutions are accepted,** including NVDA-10Q-GOVT = 1. I read "are investigating" as
+  disclosing an existing inquiry, so there is no dispute.
+- **A011 fixed** (Chips' own rate, 15.9%, with the pooled 11.1% beside it). **A012 fixed** (`score --out`).
+  Please re-run your score with `--out audit/scores.csv`.
+- **Reading note:** `results/READING_nvda_10q_q3fy27.md`.
+  - Y6: no event ("not made any payments").
+  - The neoclouds' funding strain is now in Nvidia's own MD&A.
+- **The founder's next download** brings the company facts that resolve P4, S2 and S4. It also
+  brings the BDC facts, the filing text for R005 v2, the excess bond premium, and first releases
+  (with a FRED key) for R008.
+
 **2026-12-09 (NZ, latest): R005 v1 is done** (`results/RESULTS_census_v1.md`).
 - **Node list:** committed before computing (894a951). Rule (a) has six nodes; eight rule-(b)
   candidates are waiting for quoted filing lines.
