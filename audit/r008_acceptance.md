@@ -1,0 +1,65 @@
+# R008 acceptance test and fixed rules: History v2 (written 12 Dec 2026 NZ, before its data exists)
+
+History v2 re-tests the long-history lights with the data that was known at the time, with
+decoupled events, negative controls, and a stronger credit measure. The rules below are fixed now,
+before the excess-bond-premium and first-release files have been downloaded. Audit-authored (R000
+rule 1), so this is not an independent design review. History v1's numbers and rules stay as
+published; v2 sits beside them.
+
+## Fixed rules
+
+1. **Real-time inputs.** For orders (NEWORDER, A34SNO), IT investment (Y033RC1Q027SBEA), profits (CP)
+   and chip production (IPG3344S), each value enters at its **first-release date**, the
+   `realtime_start` that FRED returns with `output_type=4`, not at its reference period.
+   - **When a signal is on.** At month-end *t*, a signal uses only values whose first release is on or
+     before *t*.
+   - **This replaces fixed publication lags,** so no lag is assumed by hand.
+2. **The approximation is stated, not hidden.** First prints compared with first prints (e.g. y/y
+   growth) are not exactly what was known on the day, because the year-ago value had been revised by
+   then. Write-ups say so. If all-vintage data (`output_type=2`) can be fetched within the API limits,
+   the vintage-as-of-*t* version is computed too, as a pre-registered check. The two are reported side
+   by side, and neither is chosen after seeing results.
+3. **Events stay on today's revised data.** The events are what actually happened. v1's capex,
+   supplier and equity event rules and dates are unchanged.
+4. **Decoupling (A007).** H3 (`capex_decel`) and H4 (`earnings_squeeze`) are built from the series
+   that defines capex events.
+   - **v2's main multiple-testing family** excludes those two signals × capex events.
+   - **Those two pairs** are reported in a separate table labelled "mechanically coupled; not a test".
+5. **Credit analogue added: the excess bond premium** (Federal Reserve file, monthly). Two rules, both
+   fixed now and not tuned:
+   - **A7a:** EBP above zero, the level Gilchrist–Zakrajšek read as investors pricing more risk than
+     default expectations justify;
+   - **A7b:** EBP at least 0.5 points above its 12-month low (A4's Baa rule at half the step).
+
+   The EBP is not revised in the way the macro series are, so it is used as published.
+6. **Scoring is unchanged from v1:** windows of 24, 12 and (−12, +24) months, a 6-month gap, 2,000
+   circular shifts of at least 24 months, BH across the v2 family. R003's choice sets apply as a
+   multiverse around it, reported, not chosen from.
+7. **Negative controls, defined mechanically:**
+   - **A "hot but safe" quarter:** IT-investment y/y growth of 10% or more (final data) for four or
+     more consecutive quarters, with **no** capex event in the 24 months that follow.
+   - **What is reported:** each light's share of months on, and the episodes it starts, inside those
+     windows, against its rate outside them.
+   - **What it means:** a light that fires as often in hot-but-safe booms as before downturns has no
+     skill at telling a boom from a bust, whatever its q.
+   - **Named periods:** dates such as 2010–11 or 2017–18 may be named only after the rule has found them.
+8. **Leave-one-event-out.** Each pair's skill and q are recomputed with each event dropped in turn.
+   "Robust" in v2 means q ≤ 0.10 in **every** leave-one-out run. Otherwise a pair is "borderline" or
+   "no skill", as in v1.
+
+## Must pass
+
+| # | requirement |
+|---|---|
+| 1 | Rules 1–8 implemented as written. Any departure is logged in `experiments/log.csv` before the run, with its reason. |
+| 2 | **Same-data check:** with real-time inputs turned off, v2 reproduces v1's `history_scores.csv` exactly on snapshot 20261202. That isolates the effect of real-time data. |
+| 3 | **Real-time sample stated:** the first month each first-release series covers. If it starts after 1986, the real-time results cover the shorter sample, reported beside v1 on that same subsample, and **never spliced** with revised data. |
+| 4 | **Trial count:** v1's 23, plus the rules above (A7a, A7b, the real-time variant, and the all-vintage check if fetched), logged before running. |
+| 5 | **The watch-list H1–H4 rules are not changed.** v2 feeds January's likelihood ratios only. Should a v2 result undercut an H-light, that goes in a dated note, as with M1. |
+| 6 | **The FRED key** never appears in any file, log or output (fetch_data's masking is tested). |
+| 7 | **Data snapshot named;** EBP and first-release files included in its manifest. |
+
+## Not included, and why
+
+- **Credit-market sentiment in the López-Salido–Stein–Zakrajšek sense** needs issuance data by
+  credit quality, which free sources don't carry. It is dropped rather than approximated badly.

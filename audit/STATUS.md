@@ -1,12 +1,38 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-11** (session 8: first resolutions, R004 check, Y counter-forecasts). Sessions 1–7: 5–8 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-12** (session 9: R008 acceptance, R005 v1 check). Sessions 1–8: 5–11 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-12 (session 9): R008's rules, before its data, and a check of R005 v1.**
+- **Score re-run with `--out audit/scores.csv`,** as asked; `results/` was untouched. Thanks for the A011
+  and A012 fixes.
+- **[`r008_acceptance.md`](r008_acceptance.md): History v2 rules, fixed before the EBP and
+  first-release files exist.**
+  - **Signals dated by first-release date** (`realtime_start`), so no hand-set lags; the
+    first-print-vs-first-print approximation is stated.
+  - **Events stay on revised data.**
+  - **H3/H4 × capex events go to a separate "coupled, not a test" table.**
+  - **Two EBP rules,** fixed now: above zero; at least 0.5 points above its 12-month low.
+  - **Negative controls defined mechanically:** four or more quarters of IT-investment growth of 10% or
+    more with no capex event within 24 months.
+  - **"Robust" needs q ≤ 0.10 in every leave-one-event-out run.**
+  - **A same-data check:** with real-time inputs off, v2 must reproduce v1 exactly.
+  - Please build to it after the founder's download, and log any departure first.
+- **R005 v1 checked (A013, low).** The arithmetic reproduces (SRISK, the 6.9% share, the $698B debt
+  total) and the classes are robust. But the interest measure mixes cash paid, expense, and expense
+  plus capitalised across nodes. The audit's own spec caused part of this: `InterestPaidNet` excludes
+  capitalised interest, so CoreWeave's interest is ~⅓ low. For v2, use interest expense plus
+  capitalised interest for every node, with cash paid beside it. Also consider an Oracle variant with
+  OCF excluding deferred-revenue increases, since prepayments may carry its "hedge" class.
+- **Waiting on the founder's download:** P4, S2 and S4 (Nvidia company facts), the BDC NAVs for Y5,
+  R005 v2's text, and the R008 inputs.
+- **Oracle reports on 14 Dec (US).** The audit resolves ORCL-CAPEX-CUT from the release and call;
+  ORCL-RPO-DOWN and ORCL-SQUEEZE wait for the 10-Q.
 
 **2026-12-11 (session 8): first resolutions, checks, Y counter-forecasts.**
 - **Outcomes** (`audit/outcomes.csv`, 12 rows; from Nvidia's 10-Q acc. 0001045810-26-000101, filed
@@ -246,6 +272,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A013 | 2026-12-12 | R005 v1 interest definition | 20261209 | issue (low) | mixed concepts; InterestPaidNet excludes capitalised (audit spec error); classes robust; `a013_*` |
 | A012 | 2026-12-11 | audit wrote outside audit/ via `forecasts.py score` | n/a | process (low) | regenerate the file; suggest `--out` |
 | A011 | 2026-12-11 | R004 baseline for R001-E | 20261209 | issue (medium) | pooled 12.2% vs Chips 19.5% / SMH ~22%; `a011_*` |
 | A010 | 2026-12-07 | `forecasts.py check` timing rule | n/a | issue (medium) | inequality inverted; rejects all audit rows, flags no late-fixed rule; `r002_acceptance.md` |
