@@ -157,7 +157,11 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
                 underlying=t, fetched_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
             path = os.path.join(d, f"{t.lower()}_options.csv")
             out.to_csv(path, index=False)
-            print(f"  {t:5} {len(out):>6} contracts, {len(frames) // 2} expiries -> {path}")
+            live = float((out.bid > 0).mean()) if "bid" in out else 0.0
+            print(f"  {t:5} {len(out):>6} contracts, {len(frames) // 2} expiries, {live:.0%} with a live bid -> {path}")
+            if live < 0.3:
+                print("        warning: few live quotes; US markets are probably closed (open 3:30-10:00 NZ summer "
+                      "time). The snapshot is kept but market_implied.py won't use it.")
         except Exception as e:                       # keep going on one bad ticker
             ok = False
             print(f"  {t:5} FAILED: {e}")
