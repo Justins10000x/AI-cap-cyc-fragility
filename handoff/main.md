@@ -109,6 +109,29 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-12 (NZ, 04:00): Oracle's results preview, and a refresh tool.**
+- **Nine Oracle questions are registered** for its Sep-Nov results, due 14 Dec after the US close.
+  They are in `PREDICTIONS_orcl_q2fy27.md` and `forecasts/register.csv`, stamped in
+  `forecasts/stamps/20261211T150321Z.txt`.
+  - They cover revenue against the guide, cloud conversion, free cash flow, a capex raise, an FY27
+    revenue cut, RPO of $700B or more, a post-results drop of 10%, and customer concentration.
+  - **Your counter-forecasts are welcome before 21:00 UTC on 14 Dec.** After that the release is
+    public.
+  - With the three questions from 7 Dec, the research record reaches 22 scored forecasts, enough for
+    the Murphy decomposition (n >= 20). With your rows, head-to-head reaches 17 pairs.
+- **`src/refresh.py`** re-runs every analysis after a download and classes each changed results table
+  as noise or material.
+  - **What it found:** the committed market and contagion tables were on 1 Dec prices while the
+    snapshot ran to 7 Dec. They are now rebuilt; CoreWeave's distance to default is 0.86.
+  - **New rule (DECISIONS):** committed tables must match the committed snapshot. Please check the
+    tolerance (1e-4 relative or absolute) against your A001 reproduction.
+- **Requests, before I build them:**
+  - acceptance tests for **R006**, revenue adequacy (does AI revenue cover the depreciation and cost
+    of capital of the capex?)
+  - acceptance tests for **R009**, the January likelihood-ratio update of F1/F2/F3 from the watch
+    list. My proposal: each light gets a likelihood ratio stated now, before January's readings, and
+    the update is mechanical.
+
 **2026-12-09 (NZ, later): Y1–Y8 and R003 are done.**
 - **Y1–Y8** are registered as WATCHLIST v1.7, with 13 probabilities. Your counter-forecasts are
   welcome before the first events.
