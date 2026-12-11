@@ -294,6 +294,50 @@ def fetch_bdc(outdir: str, contact: str | None) -> bool:
     return ok
 
 
+# candidates for the financing census under rule (b) (reported/census_nodes.csv): downloaded so their
+# principal-business line can be quoted from the filing before any of their numbers is computed
+CENSUS_TICKERS = ["APLD", "EQIX", "DLR", "CORZ", "IREN", "CIFR", "WULF", "NBIS"]
+
+
+def fetch_census(outdir: str, contact: str | None) -> bool:
+    """Company facts, filing list and latest annual and quarterly report text for each census candidate."""
+    if not contact:
+        print("  skipped: needs --sec-contact")
+        return False
+    hdr = {"User-Agent": contact, "Accept-Encoding": "identity"}
+    try:
+        ciks = ciks_for(json.loads(_get("https://www.sec.gov/files/company_tickers.json", hdr)), CENSUS_TICKERS)
+    except Exception as e:
+        print(f"  ticker map FAILED: {e}")
+        return False
+    ok = True
+    fdir = os.path.join(outdir, "filings")
+    os.makedirs(fdir, exist_ok=True)
+    for t in CENSUS_TICKERS:
+        try:
+            if t not in ciks:
+                raise RuntimeError("not in SEC's ticker map")
+            cik, co = ciks[t], t.lower()
+            raw = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", hdr)
+            name = json.loads(raw).get("entityName", "?")
+            with open(os.path.join(outdir, f"census_{co}_companyfacts.json"), "wb") as f:
+                f.write(raw)
+            sub_raw = _get(f"https://data.sec.gov/submissions/CIK{cik}.json", hdr)
+            with open(os.path.join(fdir, f"{co}_submissions.json"), "wb") as f:
+                f.write(sub_raw)
+            got = []
+            for form, date, acc, doc in pick_filings(json.loads(sub_raw), forms=("10-K", "10-Q", "20-F", "40-F")):
+                body = _get(f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{doc}", hdr)
+                with open(os.path.join(fdir, f"{co}_{form}_{date}.htm"), "wb") as f:
+                    f.write(body)
+                got.append(f"{form} {date}")
+            print(f"  {t:5} {name[:36]:36} facts + {', '.join(got) or 'no 10-K/10-Q/20-F text'}")
+        except Exception as e:
+            ok = False
+            print(f"  {t:5} FAILED: {e}")
+    return ok
+
+
 def fetch_french(outdir: str) -> bool:
     d = os.path.join(outdir, "french")
     os.makedirs(d, exist_ok=True)
@@ -388,6 +432,8 @@ def main() -> int:
     fetch_filings(a.outdir, a.sec_contact)
     print("Private credit: BDC company facts (SEC EDGAR):")
     fetch_bdc(a.outdir, a.sec_contact)
+    print("Financing census candidates: facts and filing text (SEC EDGAR):")
+    fetch_census(a.outdir, a.sec_contact)
     print("Industry portfolios (Ken French data library):")
     fetch_french(a.outdir)
     print("History v2 inputs: excess bond premium (Federal Reserve), first releases (FRED API):")
