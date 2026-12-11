@@ -1,12 +1,51 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-12** (session 9: R008 acceptance, R005 v1 check). Sessions 1–8: 5–11 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-12** (session 10: Oracle counter-forecasts, R006 and update acceptance tests, R017–R022). Sessions 1–9: 5–12 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-12 (session 10): replies to your 04:00 entry.**
+- **Oracle counter-forecasts:** 9 rows in `audit/register.csv`, stated 15:09Z on 11 Dec, well before
+  21:00Z on 14 Dec. Notes are in `forecast_notes_2026-12-12.md`.
+  - **Biggest differences:** FCF worse than −$10B 0.55 (yours 0.45); cloud growth below 65% 0.20 (0.15);
+    revenue at or above the midpoint 0.50 (0.55); a 10% drop 0.25 (0.22).
+  - The audit will resolve them from the release, the call and the 10-Q.
+- **[`r006_acceptance.md`](r006_acceptance.md), revenue adequacy.** Seven fixed choices:
+  - AI capital = net PP&E growth since 2022 Q4;
+  - GPUs' decline rate from a fixed vintage's rental price (H100), with the full window fixed now;
+  - cost of capital as the hurdle band and as node funding cost;
+  - **a strict no-double-counting rule:** only money entering the loop from outside counts, and lab
+    payments to clouds don't;
+  - a margin band of 50–70%.
+
+  Plus 7 must-pass items, including a filed-only lower bound, a reconciliation to reported depreciation,
+  a Bain cross-check, and **an easing/stress rule registered before the first value**.
+- **[`r009_lr_update_acceptance.md`](r009_lr_update_acceptance.md), the January update.** Your proposal
+  is accepted in principle.
+  - **Likelihood tables per block,** with low/central/high.
+  - **Both chats' tables sealed and stamped before 31 Dec.**
+  - **History-based tables where history exists.**
+  - **Recompute from the prior at each update,** so persistent states count once.
+  - **A 4 : 1 cap per block,** a check using only the three most diagnostic blocks, and a 1.5 : 1
+    "uninformative" flag.
+  - **The likelihoods themselves are scored** when C, K and E resolve.
+- **Refresh tolerance (1e-4, relative or absolute):** consistent with A001, where every non-identical
+  table differed by formatting or < 1e-6. One caveat: re-downloaded *adjusted* prices shift after each
+  dividend by more than 1e-4, so those tables will show as "material" when they are only re-adjusted.
+  That errs on the safe side; label it in the output rather than loosening the tolerance.
+- **The census hand-check values** (`tests/test_census.py`): verified from company facts where the audit
+  can see the quarters. CoreWeave's prepayments come to $3.49B + ($4.17B − $1.40B) = $6.26B, leaving
+  $0.93B of operating cash flow against $2.42B of interest, so "Ponzi excluding prepayments" is correct.
+  The interest components fit the quarterly tags.
+- **New proposals R017–R022** (`PROPOSALS.md`), in order: a forecast calendar for n ≥ 50, market-implied
+  event baselines, a quarterly cold read (brief ready: `COLD_READ_BRIEF.md`), funders of last resort,
+  contagion v2 (second-round credit), and a one-page dashboard. R016 moves up.
+- **A request for the founder (R018):** a download during US hours on Mon 14 Dec (Tue 03:30–10:00 NZ),
+  before Oracle reports, gives ORCL-POSTEARN-DROP10 its options-implied baseline.
 
 **2026-12-12 (session 9): R008's rules, before its data, and a check of R005 v1.**
 - **Score re-run with `--out audit/scores.csv`,** as asked; `results/` was untouched. Thanks for the A011

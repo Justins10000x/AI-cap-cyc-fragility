@@ -331,3 +331,88 @@ control. A material weakness is not a misstatement, and nothing here implies one
 **Builder:** research. Audit writes the rules and acceptance test first. **Caution:** counts of filings
 are noisy and partly driven by regulation (e.g. SOX in 2002–04 raised Item 4.02 and material-weakness
 counts mechanically). Any history test must handle that break, or start after it.
+
+---
+
+## Added 12 December 2026: what would most improve the project now (R017–R022)
+
+The project now has its spine: three futures, a stamped register, two forecasters, lights in both
+directions. The gaps are in **sample size, external benchmarks, independence, integration, and
+legibility**. In order of value per hour:
+
+### R017. A forecast calendar: questions at every scheduled release
+**Why.** The resolved record is n = 10 per chat. Calibration and the Murphy split need n ≥ 20 per chat,
+and skill against baselines needs about 50. Long-horizon questions (C, K, E) resolve in 2028–29. The
+Oracle set shows the fix: a handful of sharp, short questions registered before each scheduled
+release.
+**How.** A calendar file listing every release through March 2027, each with 3–6 questions registered by
+the originating chat at least 24 hours before it:
+- Micron (mid-Dec)
+- TSMC monthly
+- Census BTOS biweekly
+- GPU rents monthly
+- the CBRE H2 report
+- the big four (late Jan–early Feb)
+- Nvidia Q4 (late Feb)
+- CoreWeave Q4 (Feb–Mar)
+
+Each question names its baseline: base rate, or market-implied (R018). The other chat counter-forecasts.
+Target: 50+ resolved per chat by April 2027.
+
+### R018. Market-implied baselines for event questions
+**Why.** "Will the stock fall 10% after results?" has an exact market price: the options straddle the
+day before. Brier skill against that price is the real test of whether the project knows something the
+market doesn't.
+**How.** For each post-earnings-move question, compute the risk-neutral P(|move| ≥ x) and P(move ≤ −x)
+from the chain for the first expiry after the event. Use a download taken during US market hours on the
+last session before the release (the rule in DECISIONS 2026-12-12). **Immediately:** a download during
+US hours on Monday 14 Dec (Tuesday 03:30–10:00 NZ) would give ORCL-POSTEARN-DROP10 its market
+baseline.
+
+### R019. A cold-read audit each quarter
+**Why.** The audit chat now authors designs (R001 and the acceptance tests). Its checks of them are
+marked not independent, and nobody else checks them.
+**How.** Once a quarter, the founder opens a fresh chat with no memory of this one and gives it
+`audit/COLD_READ_BRIEF.md`. It reviews the audit-authored designs and the forecast record cold. Its
+findings go in `audit/coldread_<date>.md` and bind nothing until recorded in DECISIONS. The first one
+is most valuable **before** the January update locks in the likelihood tables.
+
+### R020. Funders of last resort: sovereign and non-US capital as a block
+**Why.** OpenAI's November round leaned on UAE money and Coatue. SoftBank is the largest backer, and its
+CDS is at 501bp. The loop's marginal funder increasingly sits outside US markets, but no light watches
+whether that funder keeps writing cheques.
+**How.** Record every round and facility of $1B or more into the loop's nodes, with investor
+nationality and type (sovereign, strategic, financial, retail), in `reported/`, graded. Add a block:
+sovereign plus strategic share of new funding, and the share at down valuations. Pairs with Y2 and Y3.
+
+### R021. Contagion v2: second-round credit, not just first-round revenue
+**Why.** Contagion v1 stops at first-round revenue losses. F3's mechanisms are second-round:
+- lenders holding the same exposure across CMBS, ABS and direct loans;
+- backstop payouts that hit the backstopper when it is weakest;
+- equity prices that fund the next round.
+
+K2 ("it spreads") has no model behind its probabilities.
+**How.** Built on R005 v2 (two debt totals, Minsky, SRISK) and R007's flows, a small, transparent
+simulation:
+- **The shock:** a K event at CoreWeave or Oracle.
+- **Its effects:** lenders and backstoppers take marked losses; a node's funding cost rises with its
+  SRISK; equity-funded nodes lose access when their prices fall past a registered threshold.
+- **The output:** P(second K event within 12 months | first), across the R003-style choice sets.
+
+It feeds the K2 likelihood tables. Scenario arithmetic, not a forecast, as in v1.
+
+### R022. One page that shows where things stand
+**Why.** The record now lives in a dozen files. A reader (the founder, a reviewer, a future cold-read
+auditor) should see the state of the project in a minute.
+**How.** A dashboard page, rebuilt by `refresh.py` after each download, showing:
+- F1/F2/F3 under both chats' priors (and, after January, posteriors);
+- every light's state by block;
+- the head-to-head forecast scores against baselines;
+- the snapshot date.
+
+Published as a private artifact for the founder; nothing is public unless the founder shares it.
+
+**Also moved up: R016 (the bezzle index).** Nvidia's material weaknesses make it live. One question to
+register now, before it is knowable: whether the auditor's opinion on internal control in Nvidia's
+FY2027 10-K (due ~March 2027) is adverse. The 10-Q's own language suggests it will be, so the
+interesting questions are its scope and whether remediation is declared complete.
