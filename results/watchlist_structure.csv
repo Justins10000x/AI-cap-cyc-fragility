@@ -4,6 +4,6 @@ Y2,OpenAI's next equity raise (stress: down round or abandoned raise; easing: >=
 Y4,"Oracle's ratings (stress: any agency below investment grade, or S&P outlook cut to negative; easing: upgrade or Moody's outlook to stable)",none since registration,no event yet,Oracle credit (K),
 Y6,"Nvidia guarantee or capacity backstop paid, drawn or accrued",none since registration,no event yet,backstops (new),
 Y8,neocloud GPU- or contract-backed facilities (stress >= SOFR+600 or covenant breach; easing <= SOFR+300),none since registration,no event yet,"neocloud credit (T6, T9, M2)",
-Y3,"SoftBank 5-year CDS, OpenAI's largest backer",n/a,waiting for data,backers (new),
+Y3,"SoftBank 5-year CDS, OpenAI's largest backer",501bp (2026-12-05),neither,backers (new),month-end readings resolve; others are indicative
 Y5,price / NAV of the three largest listed BDCs (private credit),n/a,waiting for data,private credit (new),needs BDC company facts (fetch_data.py)
 Y7,off-balance-sheet build vs the five's operating cash flow (R005),n/a,waiting for data,off-balance-sheet (R005),built by R005

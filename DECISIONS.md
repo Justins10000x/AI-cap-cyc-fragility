@@ -6,6 +6,16 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-12 · **Committed results tables must match the committed data snapshot.** After every
+  download, `python src/refresh.py` re-runs the analyses and classes each changed table as noise
+  (within 1e-4 relative or absolute: re-downloaded adjusted prices move the last digits) or material.
+  The tables are committed together with the snapshot.
+  - **The gap it found:** the market and contagion tables were still on the 1 Dec prices while the
+    snapshot ran to 7 Dec. Every published number carries its date, so none was wrong, only stale.
+  - The history multiverse is left out because it resumes from a cache; it is re-run deliberately.
+
+  · A number that silently lags its data is the failure the snapshot rule was meant to prevent.
+  · research chat
 - 2026-12-12 · **A013 accepted.** The census measures interest as expense plus capitalised interest
   for every node, with cash paid beside it, and adds a variant that excludes customer prepayments
   from operating cash flow.

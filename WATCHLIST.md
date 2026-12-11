@@ -355,3 +355,15 @@ These are judgement, not model output. Y2 concerns OpenAI: the research chat is 
 Anthropic, an OpenAI competitor.
 
 ## Status with v1.7: stress lights 2 tripped, 21 clear, 2 waiting; easing lights 5 easing, 0 stress, 3 waiting; credit-structure lights 1 neither, 0 stress, 0 easing, 7 waiting or no event
+
+## Readings on snapshot 20261209 (12 December 2026; prices to 7 Dec)
+
+- **M2 stays tripped: CoreWeave's distance to default is 0.86** (0.91 at 1 Dec; the stock fell from $51.03
+  to $45.23). Oracle's is 3.12 (3.30). The debt inputs are unchanged; the move is all price.
+- **S3 clear: Nvidia's supply and capacity commitments rose to $390B** at 25 Oct (from $279B), so the light
+  (a fall from the previous quarter-end) did not trip.
+- **Y3 neither: SoftBank's 5-year CDS was 501bp** on 5 Dec, between the 350bp easing and 700bp stress lines;
+  only month-end readings resolve.
+- Until now the committed `results/` tables for the market and contagion analyses were from the 1 Dec prices.
+  `src/refresh.py` now re-runs every analysis after a download and lists which tables changed materially.
+

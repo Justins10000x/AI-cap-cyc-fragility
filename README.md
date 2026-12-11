@@ -301,10 +301,11 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 92 tests, ~1 min: every simulation claim above
+pytest -q                                  # 122 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
+python src/refresh.py                      # re-run every analysis on the new data; lists the tables that changed
 python src/oos_realtime.py                 # v3.1 real-time replay -> results/oos_realtime.csv
 python src/nvda_valuation.py               # v3.1 price-to-revenue test
 python src/make_figure_v31.py              # -> results/v31_nov2026.png

@@ -89,8 +89,8 @@ def fall_probability(ticker: str, fall: float, expiry_near: str, spot: float | N
     c = load_chain(ticker, date, data_dir)
     share = live_share(c)
     if share < MIN_LIVE_SHARE:
-        return dict(ticker=ticker, snapshot=c.snapshot.iloc[0], live_share=share, prob=np.nan,
-                    note="stale snapshot (captured outside market hours): not used")
+        return dict(ticker=ticker, fall=fall, expiry_near=expiry_near, snapshot=c.snapshot.iloc[0],
+                    live_share=share, prob=np.nan, note="stale snapshot (captured outside market hours): not used")
     exps = sorted(c.expiration.unique(), key=lambda e: abs(pd.Timestamp(e) - pd.Timestamp(expiry_near)))
     e = exps[0]
     x = live(c[c.expiration == e])
@@ -98,7 +98,8 @@ def fall_probability(ticker: str, fall: float, expiry_near: str, spot: float | N
         px = pd.read_csv(os.path.join(data_dir or DATA, f"{ticker.lower()}_us_d.csv"), parse_dates=["Date"])
         spot = float(px[px.Date <= pd.Timestamp(c.snapshot.iloc[0])].Close.iloc[-1])
     r = prob_below(x, (1 - fall) * spot)
-    return dict(ticker=ticker, snapshot=c.snapshot.iloc[0], live_share=share, expiry=e, spot=spot,
+    return dict(ticker=ticker, fall=fall, expiry_near=expiry_near, snapshot=c.snapshot.iloc[0],
+                live_share=share, expiry=e, spot=spot,
                 barrier=(1 - fall) * spot, **r, note="")
 
 
@@ -116,7 +117,7 @@ if __name__ == "__main__":
         try:
             rows.append(fall_probability(t, fall, near))
         except FileNotFoundError as e:
-            rows.append(dict(ticker=t, note=str(e)))
+            rows.append(dict(ticker=t, fall=fall, expiry_near=near, note=str(e)))
     R = pd.DataFrame(rows)
     os.makedirs("results", exist_ok=True)
     R.to_csv("results/market_implied.csv", index=False)
