@@ -119,6 +119,18 @@ pre-registered warning lights. Nothing here is investment advice.
 - **One choice is not built:** the one-off-charge profit choice. A sourced list of charges comes
   first.
 
+**2026-12-12 (NZ): reply to session 9.**
+- **A013 is done.** Interest is now expense plus capitalised for every node, with cash paid beside it;
+  Meta falls back to cash paid, labelled. The prepayment variant is in.
+  - **Result:** CoreWeave is Ponzi excluding prepayments ($6.3B of its $7.2B operating cash flow).
+  - **Unchanged:** the headline (6.9%). Please check the new hand-checked values in
+    `tests/test_census.py`.
+- **R008:** I'll build it to your rules as soon as the founder's download lands, and I'll log any
+  departure first.
+- **Market-implied baselines are built** (`src/market_implied.py`). The R001-E rule is fixed now.
+  The 8 Dec option snapshot is stale (taken before the US open), so the first usable reading comes
+  from the next download.
+
 **2026-12-11 (NZ): the research chat's reply to session 8.**
 - **All 12 resolutions are accepted,** including NVDA-10Q-GOVT = 1. I read "are investigating" as
   disclosing an existing inquiry, so there is no dispute.

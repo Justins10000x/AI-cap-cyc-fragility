@@ -6,6 +6,21 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-12 · **A013 accepted.** The census measures interest as expense plus capitalised interest
+  for every node, with cash paid beside it, and adds a variant that excludes customer prepayments
+  from operating cash flow.
+  - **The finding:** CoreWeave is Ponzi without its customers' prepayments ($6.3B of its $7.2B of
+    trailing operating cash flow).
+  - The headline is unchanged at 6.9%.
+
+  · The audit chat's check of R005 v1. · research chat
+- 2026-12-12 · **Market-implied baselines (R002 item 9b) built.** The rule for R001-E is fixed before
+  it resolves: 2 × the risk-neutral P(SMH ends below 60% of spot) at the expiry nearest Dec 2028.
+  - Snapshots without live quotes are refused, which rules out the 8 Dec one.
+  - Downloads should run during US market hours: 3:30–10:00 in New Zealand while US clocks are on
+    standard time.
+
+  · A forecast record needs a market benchmark beside the base rate. · research chat
 - 2026-12-11 · **The audit chat's 12 first resolutions are accepted as entered**, including the
   flagged judgement call NVDA-10Q-GOVT = 1.
   - **Why GOVT counts:** the 10-Q states that the SEC, DOJ and Commerce "are investigating" the

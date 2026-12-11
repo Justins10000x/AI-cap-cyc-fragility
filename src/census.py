@@ -15,9 +15,15 @@ is quoted from a filing, and nodes are never removed for distress. Hidden levera
 (acceptance items 5 and 6) is v2.
 
 Tag rules, fixed before computing (the first tag with a value is used; the one used is recorded):
-  interest      cash paid (InterestPaidNet, InterestPaid) where quarterly; else interest expense
-                (InterestExpenseNonoperating, InterestExpense, InterestExpenseDebt) plus
-                InterestCostsCapitalized where tagged
+  interest      interest expense (InterestExpenseNonoperating, InterestExpense, InterestExpenseDebt)
+                plus InterestCostsCapitalized where tagged, for every node; cash paid (InterestPaidNet,
+                InterestPaid) is reported beside it. (Changed 12 Dec 2026, audit finding A013: v1
+                used cash paid where tagged, which excludes capitalised interest and mixed concepts
+                across nodes.)
+                Where no expense tag covers the four quarters, cash paid is used, labelled.
+  variant       operating cash flow excluding increases in deferred revenue
+                (IncreaseDecreaseInContractWithCustomerLiability), so customer prepayments don't
+                carry a node's class (A013)
   principal due LongTermDebtCurrent, DebtCurrent, NotesPayableCurrent,
                 LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths; plus
                 FinanceLeaseLiabilityCurrent ("n/t" if not tagged)
@@ -69,17 +75,22 @@ def _q4(facts: dict, tag: str, date) -> float:
     return float(q.sum())
 
 
-def interest_4q(facts: dict, date) -> tuple:
+def interest_cash_4q(facts: dict, date) -> tuple:
     for t in INTEREST_CASH:
         v = _q4(facts, t, date)
         if v == v:
             return v, t
+    return np.nan, "n/t"
+
+
+def interest_4q(facts: dict, date) -> tuple:
     for t in INTEREST_EXPENSE:
         v = _q4(facts, t, date)
         if v == v:
             cap = _q4(facts, "InterestCostsCapitalized", date)
             return (v + cap, f"{t} + InterestCostsCapitalized") if cap == cap else (v, f"{t} (capitalised n/t)")
-    return np.nan, "n/t"
+    v, t = interest_cash_4q(facts, date)          # last resort, labelled: expense not tagged for 4 quarters
+    return (v, f"{t} (cash paid; expense n/t)") if v == v else (np.nan, "n/t")
 
 
 def debt_total(facts: dict, date) -> tuple:
@@ -113,19 +124,24 @@ def node_quarters(co: str, n_quarters: int = 8) -> pd.DataFrame:
     for d in ocf_q.index[-n_quarters:]:
         ocf = _q4(f, "NetCashProvidedByUsedInOperatingActivities", d)
         it, it_tag = interest_4q(f, d)
+        ic, ic_tag = interest_cash_4q(f, d)
+        dr = _q4(f, "IncreaseDecreaseInContractWithCustomerLiability", d)
         pr, pr_tag = _at(f, PRINCIPAL, d)
         flc, flc_tag = _at(f, ("FinanceLeaseLiabilityCurrent",), d)
         olc, _ = _at(f, ("OperatingLeaseLiabilityCurrent",), d)
         due = pr + (0.0 if flc != flc else flc)
         debt, debt_tag, fl, fl_ok = debt_total(f, d)
         rows.append(dict(node=co, quarter_end=d.date(), ocf_4q=ocf, interest_4q=it, interest_source=it_tag,
+                         interest_cash_4q=ic, interest_cash_source=ic_tag,
+                         ocf_ex_deferred_revenue_4q=ocf - dr if dr == dr else np.nan,
                          principal_due=pr, principal_source=pr_tag,
                          finance_lease_current="n/t" if flc != flc else flc, principal_plus_leases=due,
                          operating_lease_current="n/t" if olc != olc else olc,
                          debt=debt, debt_source=debt_tag, finance_leases="n/t" if not fl_ok else fl,
                          debt_incl_finance_leases=debt + fl if debt == debt else np.nan,
                          minsky=classify(ocf, it, due),
-                         minsky_with_operating_leases=classify(ocf, it, due + (0.0 if olc != olc else olc))))
+                         minsky_with_operating_leases=classify(ocf, it, due + (0.0 if olc != olc else olc)),
+                         minsky_ex_prepayments=classify(ocf - dr if dr == dr else np.nan, it, due)))
     return pd.DataFrame(rows)
 
 
@@ -178,11 +194,13 @@ if __name__ == "__main__":
     panel = pd.concat([node_quarters(c) for c in N.node])
     H = headline(panel)
     Hv = headline(panel, "minsky_with_operating_leases")
+    Hp = headline(panel, "minsky_ex_prepayments")
     S = pd.DataFrame([srisk(r.node, r.ticker) for r in N.itertuples()])
     os.makedirs("results", exist_ok=True)
     panel.to_csv("results/census_minsky.csv", index=False)
     H.to_csv("results/census_headline.csv", index=False)
     Hv.to_csv("results/census_headline_with_operating_leases.csv", index=False)
+    Hp.to_csv("results/census_headline_ex_prepayments.csv", index=False)
     S.to_csv("results/census_srisk.csv", index=False)
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
     B = lambda x: "n/t" if x != x else f"{x / 1e9:,.1f}"
@@ -192,7 +210,8 @@ if __name__ == "__main__":
         print(f"  {co:5} {r.quarter_end}: OCF {B(r.ocf_4q)}, interest {B(r.interest_4q)} [{r.interest_source}], "
               f"principal due {B(r.principal_plus_leases)} [{r.principal_source}"
               f"{'' if r.finance_lease_current != 'n/t' else '; finance-lease current n/t'}], debt {B(r.debt_incl_finance_leases)} "
-              f"-> {r.minsky} (with operating leases: {r.minsky_with_operating_leases})")
+              f"-> {r.minsky} (with operating leases: {r.minsky_with_operating_leases}; "
+              f"excluding prepayments: {r.minsky_ex_prepayments}); cash interest paid {B(r.interest_cash_4q)}")
     print("\nHEADLINE: share of node debt held by speculative or Ponzi units")
     print(H.round(3).to_string(index=False))
     print("\nVariant with current operating-lease liabilities in fixed charges:")

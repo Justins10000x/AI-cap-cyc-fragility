@@ -1,5 +1,21 @@
 # Financing census v1: how the loop's borrowers are financed (R005)
 
+> **Update, 12 December 2026 (v1.1, audit finding A013).** The tables below are the original v1.
+> - **Interest is now measured one way for every node:** interest expense plus capitalised interest,
+>   with cash paid shown beside it. Where no expense tag covers four quarters (Meta), cash paid is
+>   used and labelled.
+> - **Classes and the headline are unchanged in the latest quarter:** 6.9% of node debt sits in
+>   speculative or Ponzi units, all of it CoreWeave's.
+> - **CoreWeave's interest is $2.4B a year on this measure,** not $1.7B: $2.1B of expense plus $0.3B
+>   capitalised.
+> - **New variant: operating cash flow excluding customer prepayments** (increases in deferred revenue).
+>   - **CoreWeave is Ponzi on this measure** in six of the last seven quarters, including 2026 Q3.
+>   - Its $7.2B of trailing operating cash flow includes **$6.3B of customer prepayments**. Without
+>     them, the $0.9B left doesn't cover its $2.4B of interest.
+>   - So CoreWeave's ability to service its debt rests on customers paying in advance. Those
+>     customers are mainly the large AI buyers.
+>   - Oracle's prepayment tag stops in February 2026, so its variant is n/t in the latest quarter.
+
 Data snapshot **20261209**. Script: `src/census.py`. Acceptance test: `audit/r005_acceptance.md`, written
 by the audit chat before the build. Nothing here is investment advice.
 
