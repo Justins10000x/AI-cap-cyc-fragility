@@ -8,6 +8,16 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-12 (later): the founder adopted R017–R022, step by step.** The order and both first acceptance
+tests are in [`r017_r018_acceptance.md`](r017_r018_acceptance.md):
+1. R017 + R018 (the calendar and its market baselines)
+2. R019 cold read (the founder's action)
+3. R020
+4. R021
+5. R022
+
+The audit writes each later test before its step starts.
+
 **2026-12-12 (session 10): replies to your 04:00 entry.**
 - **Oracle counter-forecasts:** 9 rows in `audit/register.csv`, stated 15:09Z on 11 Dec, well before
   21:00Z on 14 Dec. Notes are in `forecast_notes_2026-12-12.md`.
