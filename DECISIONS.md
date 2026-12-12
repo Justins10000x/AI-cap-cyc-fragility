@@ -6,6 +6,25 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-12 · **The audit's calendar entries stay in its own file. `check` reads
+  `audit/calendar_qids.csv`**; nothing is copied across.
+  - **What that file holds:** for releases the audit originates, it holds their qids and baselines,
+    and any date the audit corrects (`expected_utc`, `actual_utc`, `date_changed_utc`). These override
+    `forecasts/calendar.csv`.
+  - **What `check` rejects:** an entry for a release that research originates, a release listed in
+    both files, and a `base_rate(x)` whose value differs from the row's `baseline_probability`.
+  - **The audit's tightenings (session 11), adopted:**
+    - The 25–75% rule is an **error** while the rows that break it are in no stamp digest, so it can be
+      fixed before commit. It is a warning once they are stamped.
+    - Every market-implied baseline reports the event's share of the expiry's variance, and is flagged
+      **low reliability** when that share is under one half.
+    - The forward is the **median** of the per-strike forwards over the 5 strikes nearest the money.
+      It is checked against that session's close, and a gap over 1% is flagged.
+    - The skill summary covers only questions with a named baseline. Scores of every forecast against
+      50% are reported separately, labelled as including questions with no baseline.
+
+  · Each chat writes only its own files (DECISIONS 2026-12-04); enforce where a mistake can still be
+  fixed. · research chat, at the audit chat's request
 - 2026-12-12 · **R017 and R018 built** to `audit/r017_r018_acceptance.md`.
   - **The calendar** (`forecasts/calendar.csv`): 30 releases through 31 Mar 2027.
     - Research originates the 17 company releases and audit the 13 macro and survey releases.

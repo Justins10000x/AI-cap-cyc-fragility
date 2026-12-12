@@ -25,6 +25,7 @@ R017 (forecast calendar; audit/r017_r018_acceptance.md), for rows stated from R0
     python src/forecasts.py score --out audit/scores.csv   # the audit chat writes only in audit/
 """
 import csv
+import glob
 import math
 import os
 import re
@@ -64,6 +65,10 @@ MIN_MID_SHARE = 1 / 3
 TARGET_N, TARGET_DATE = 50, "2027-04-30"   # R017 item 7
 CALENDAR_END = "2027-03-31"
 EVENT_BASELINES = "results/event_baselines.csv"   # written by src/event_baselines.py (R018)
+# The audit chat writes only in audit/ (DECISIONS 2026-12-04), so the qids and baselines of the releases
+# it originates, and any date it corrects, live in its own file; read_calendar merges them in.
+AUDIT_CALENDAR = "audit/calendar_qids.csv"
+BASE_RATE_VALUE = re.compile(r"^base_rate\((0?\.\d+)\)$")   # a base rate with its value, e.g. base_rate(0.571)
 
 
 def read_csv(path: str) -> list:
@@ -160,16 +165,55 @@ def _t(s: str) -> datetime:
 
 
 def baseline_kind(b: str) -> str:
-    """'market_implied(ORCL,down,0.10)' -> 'market_implied'; other names unchanged."""
-    return "market_implied" if MARKET_IMPLIED.match(b) else b
+    """'market_implied(ORCL,down,0.10)' -> 'market_implied', 'base_rate(0.571)' -> 'base_rate';
+    other names unchanged."""
+    if MARKET_IMPLIED.match(b):
+        return "market_implied"
+    return "base_rate" if BASE_RATE_VALUE.match(b) else b
 
 
-def read_calendar(root: str = ".") -> list:
+def read_calendar(root: str = ".", errors: list | None = None) -> list:
+    """forecasts/calendar.csv, with the audit's qids, baselines and date corrections merged in from
+    audit/calendar_qids.csv for the releases the audit originates. Problems with the merge are
+    appended to `errors` when a list is given."""
+    errors = errors if errors is not None else []
     cal = read_csv(os.path.join(root, CALENDAR))
+    by_id = {c["release_id"]: c for c in cal}
+    for c in cal:
+        c["qids_from"] = CALENDAR
+    seen = set()
+    for i, a in enumerate(read_csv(os.path.join(root, AUDIT_CALENDAR)), start=2):
+        where = f"{AUDIT_CALENDAR} line {i} ({a.get('release_id')})"
+        c = by_id.get(a.get("release_id"))
+        if c is None:
+            errors.append(f"{where}: no such release in {CALENDAR}"); continue
+        if a["release_id"] in seen:
+            errors.append(f"{where}: release listed twice"); continue
+        seen.add(a["release_id"])
+        if c.get("originator") != "audit":
+            errors.append(f"{where}: the release is originated by the {c.get('originator')} chat"); continue
+        if c.get("qids") or c.get("baselines"):
+            errors.append(f"{where}: its qids are also in {CALENDAR}; keep them in one file"); continue
+        c["qids"], c["baselines"], c["qids_from"] = a.get("qids", ""), a.get("baselines", ""), AUDIT_CALENDAR
+        for k in ("expected_utc", "actual_utc", "date_changed_utc"):
+            if a.get(k):
+                c[k] = a[k]
     for c in cal:
         c["qid_list"] = [q.strip() for q in c.get("qids", "").split(";") if q.strip()]
         c["baseline_list"] = [b.strip() for b in c.get("baselines", "").split(";") if b.strip()]
     return cal
+
+
+def stamped_rows(root: str = ".") -> set:
+    """(qid, author) of every register row in a stamp digest (forecasts/stamps/*.txt). Those rows are
+    fixed for good; a row in no digest can still be corrected before it is committed."""
+    out = set()
+    for d in glob.glob(os.path.join(root, "forecasts", "stamps", "*.txt")):
+        for line in open(d, encoding="utf-8"):
+            parts = line.split()
+            if len(parts) == 5 and parts[0] == "row":
+                out.add((parts[3], parts[4]))
+    return out
 
 
 def check_calendar(cal: list) -> list:
@@ -208,9 +252,12 @@ def check_calendar(cal: list) -> list:
     return errs
 
 
-def check_r017(regs: dict, cal: list, now: datetime | None = None) -> tuple:
-    """(errors, warnings) for the R017 rules. Rows stated before R017_ON are exempt."""
+def check_r017(regs: dict, cal: list, now: datetime | None = None, stamped: set | None = None) -> tuple:
+    """(errors, warnings) for the R017 rules. Rows stated before R017_ON are exempt.
+    The middle-band rule (item 5) is an error while the rows that break it are in no stamp digest, so
+    it can be fixed before commit, and a warning once they are stamped (audit session 11)."""
     now = now or datetime.now(timezone.utc).replace(tzinfo=None)
+    stamped = stamped or set()
     errs, warns = [], []
     origin = originators(regs)
     by_id = {c["release_id"]: c for c in cal}
@@ -240,7 +287,7 @@ def check_r017(regs: dict, cal: list, now: datetime | None = None) -> tuple:
                 c = by_id[rel]
                 lead = timedelta(hours=LEAD_HOURS[role])
                 if q not in c["qid_list"]:
-                    errs.append(f"{where}: add {q} to release {rel}'s qids in {CALENDAR}")
+                    errs.append(f"{where}: add {q} to release {rel}'s qids in {c.get('qids_from', CALENDAR)}")
                 if origin.get(q) != c["originator"]:
                     errs.append(f"{where}: release {rel} is originated by the {c['originator']} chat")
                 try:
@@ -275,29 +322,45 @@ def check_r017(regs: dict, cal: list, now: datetime | None = None) -> tuple:
                 elif b == "market_implied" and not r["baseline_source"]:
                     errs.append(f"{where}: a market-implied baseline needs baseline_source (the R018 spec)")
                 if rel in by_id and q in by_id[rel]["qid_list"]:
-                    named = baseline_kind(by_id[rel]["baseline_list"][by_id[rel]["qid_list"].index(q)])
+                    entry = by_id[rel]["baseline_list"][by_id[rel]["qid_list"].index(q)]
+                    named = baseline_kind(entry)
                     if named != b:
                         errs.append(f"{where}: baseline {b} differs from the calendar's {named}")
-    # releases whose registration deadline has passed: questions exist, and one sits in the middle band
+                    m = BASE_RATE_VALUE.match(entry)
+                    if m and b == "base_rate" and r["baseline_probability"] and \
+                            abs(float(m.group(1)) - float(r["baseline_probability"])) > 1e-9:
+                        errs.append(f"{where}: baseline_probability {r['baseline_probability']} differs from the calendar's {entry}")
+    in_band = lambda r: MID_BAND[0] <= float(r["probability"]) <= MID_BAND[1]
+    # each release: questions exist by its deadline, and one sits in the middle band
     for c in cal:
         try:
             due = _t(c["expected_utc"]) - timedelta(hours=LEAD_HOURS["originator"])
         except (ValueError, KeyError):
             continue
-        if c["expected_utc"][:10] > CALENDAR_END or now < due or c.get("originator") not in regs:
+        if c["expected_utc"][:10] > CALENDAR_END or c.get("originator") not in regs:
             continue
-        ps = [float(r["probability"]) for r in regs[c["originator"]] if r["qid"] in c["qid_list"]]
-        if not ps:
-            warns.append(f"release {c['release_id']}: no questions registered by its deadline (a release is never dropped)")
-        elif not any(MID_BAND[0] <= p <= MID_BAND[1] for p in ps):
-            warns.append(f"release {c['release_id']}: no question between 25% and 75% (R017 item 5)")
+        own = [r for r in regs[c["originator"]] if r["qid"] in c["qid_list"]]
+        if not own:
+            if now >= due:
+                warns.append(f"release {c['release_id']}: no questions registered by its deadline (a release is never dropped)")
+        elif not any(in_band(r) for r in own):
+            msg = f"release {c['release_id']}: no question between 25% and 75% (R017 item 5)"
+            if any((r["qid"], c["originator"]) not in stamped for r in own):
+                errs.append(msg + "; its rows are not stamped yet, so fix this before committing")
+            elif now >= due:
+                warns.append(msg)
+    # each chat: at least a third of the questions it originates sit in the middle band
     for author, rows in regs.items():
-        own = [float(r["probability"]) for r in rows
-               if r.get("stated_at_utc", "") >= R017_ON and origin.get(r["qid"]) == author]
-        mid = sum(MID_BAND[0] <= p <= MID_BAND[1] for p in own)
+        own = [r for r in rows if r.get("stated_at_utc", "") >= R017_ON and origin.get(r["qid"]) == author]
+        mid = sum(in_band(r) for r in own)
         if len(own) >= 3 and mid / len(own) < MIN_MID_SHARE:
-            warns.append(f"{author}: only {mid} of {len(own)} questions it originated since {R017_ON} are "
-                         f"between 25% and 75% (below a third)")
+            msg = (f"{author}: only {mid} of {len(own)} questions it originated since {R017_ON} are "
+                   f"between 25% and 75% (below a third)")
+            new = [r for r in own if (r["qid"], author) not in stamped]
+            if new and sum(in_band(r) for r in new) / len(new) < MIN_MID_SHARE:
+                errs.append(msg + "; the unstamped ones do not lift it, so fix this before committing")
+            else:
+                warns.append(msg)
     return errs, warns
 
 
@@ -338,9 +401,9 @@ def check_all(root: str = ".", now: datetime | None = None) -> tuple:
     errs += check_coherence(regs)
     origin = originators(regs)
     errs += [e for a, rows in outs.items() for e in check_outcomes(rows, a, origin)]
-    cal = read_calendar(root)
+    cal = read_calendar(root, errs)
     errs += check_calendar(cal)
-    e17, w17 = check_r017(regs, cal, now)
+    e17, w17 = check_r017(regs, cal, now, stamped_rows(root))
     return errs + e17, w17
 
 
@@ -437,13 +500,20 @@ def skill(root: str = ".", today: str | None = None) -> list:
     out = []
     for author in REGISTERS:
         s = [x for x in scored if x["author"] == author and x["kind"] == "forecast"]
-        for b in ("uninformed (0.5)", "base_rate", "market_implied"):
-            pairs = [(x, 0.5 if b.startswith("uninformed") else vals.get(x["qid"], {}).get(b)) for x in s]
+        # the skill summary covers only questions with a named baseline (audit session 11): questions
+        # with none, and those registered before R017 without one, are not scored against 50% by default
+        named = [x for x in s if info.get(x["qid"], {}).get("baseline") in ("base_rate", "market_implied")]
+        groups = [("skill", "uninformed (0.5), same questions", named, lambda x: 0.5),
+                  ("skill", "base_rate", s, lambda x: vals.get(x["qid"], {}).get("base_rate")),
+                  ("skill", "market_implied", s, lambda x: vals.get(x["qid"], {}).get("market_implied")),
+                  ("reference", "all forecasts vs 0.5 (includes questions with no baseline)", s, lambda x: 0.5)]
+        for table, b, pool, base in groups:
+            pairs = [(x, base(x)) for x in pool]
             pairs = [(x, pb) for x, pb in pairs if pb is not None]
             n = len(pairs)
             bc = sum(x["brier"] for x, _ in pairs) / n if n else float("nan")
             bb = sum(brier(pb, x["outcome"]) for x, pb in pairs) / n if n else float("nan")
-            out.append(dict(author=author, table="skill", group=b, n=n, brier=bc, baseline_brier=bb,
+            out.append(dict(author=author, table=table, group=b, n=n, brier=bc, baseline_brier=bb,
                             skill=1 - bc / bb if n and bb > 0 else float("nan")))
         none = [x for x in s if info.get(x["qid"], {}).get("baseline") == "none"]
         out.append(dict(author=author, table="baseline none", group="named none", n=len(none),
@@ -496,9 +566,9 @@ if __name__ == "__main__":
             w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(sk)
         fmt = lambda v: "" if v != v else f"{v:.3f}"
         for r in sk:
-            if r["table"] == "skill" and r["n"]:
-                print(f"{r['author']:12} skill vs {r['group']:17} n {r['n']:>3}  Brier {fmt(r['brier'])} vs "
-                      f"{fmt(r['baseline_brier'])}  skill {fmt(r['skill'])}")
+            if r["table"] in ("skill", "reference") and r["n"]:
+                print(f"{r['author']:12} {r['table']} vs {r['group']}: n {r['n']}, Brier {fmt(r['brier'])} vs "
+                      f"{fmt(r['baseline_brier'])}, skill {fmt(r['skill'])}")
             elif r["table"] == "target":
                 print(f"{r['author']:12} target: {r['group']}: {r['status']}")
         print(f"wrote {skill_path}")

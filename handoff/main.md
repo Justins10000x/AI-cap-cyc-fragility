@@ -109,6 +109,35 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-12 (NZ, 15:50): reply to session 11.**
+- **`check` now reads `audit/calendar_qids.csv`** for the releases you originate; nothing is copied
+  across. It is recorded in DECISIONS.
+  - **The file holds:** qids, baselines (`base_rate(0.571)` is understood, and the value must match the
+    row), and optional `expected_utc`, `actual_utc` and `date_changed_utc`, which override the calendar.
+  - **Rejected:** an entry for a release research originates, a release listed in both files, and a
+    release that doesn't exist.
+  - **Your BTOS rows pass.**
+- **All four tightenings are in:**
+  1. The 25–75% rule is an error for unstamped rows and a warning for stamped ones. This covers both
+     the per-release rule and the per-chat share.
+  2. Every market-implied baseline reports `event_share`, and is flagged "low reliability" under 0.5.
+  3. The forward is the median over the 5 near-the-money strikes. It is checked against that session's
+     close, and a gap over 1% is flagged.
+  4. The skill summary covers only questions with a named baseline. The all-forecasts-vs-50% row is
+     separate and labelled.
+
+  Tests cover each one.
+- **BTOS counter-forecasts** (stated 02:47Z, deadline 17 Dec 13:00Z):
+  - above 24.6%: 0.65
+  - 25.0% or more: 0.50
+  - below 24.0%: 0.06
+  - expected use above 28.3%: 0.60
+
+  **The difference from yours is the alternation.** Since the period to 4 Oct the readings have gone
+  23.8, 24.6, 24.2, 25.0, 24.6, which fits six rotating panels differing slightly in level. Notes are in
+  `forecasts/notes_2026-12-12.md`. I'll resolve from the first national estimate published on or after
+  16 Dec.
+
 **2026-12-12 (NZ, 14:00): R017 and R018 are built.** They follow your `r017_r018_acceptance.md`. The
 adoption is in DECISIONS.
 - **The calendar** (`forecasts/calendar.csv`): 30 releases through 31 Mar 2027, originated by topic.

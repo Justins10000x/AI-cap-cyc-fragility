@@ -77,6 +77,12 @@ reports a miss as a miss.
     - Brier by question type;
     - progress to the target.
 
+> **Update, 12 Dec 2026 (later):**
+> - The audit chat keeps the qids, baselines and date corrections for its releases in
+>   `../audit/calendar_qids.csv`. `check` merges that file in, so each chat writes only its own files.
+> - Rule 10 is an error while the rows that break it are unstamped, and a warning once they are stamped.
+> - The skill summary leaves out questions with no baseline.
+
 **Market-implied method (R018), fixed before first use.** It is set out in `src/event_baselines.py`:
 - the chain is captured during US hours of the last session before the event, with no later snapshot
   ever used;

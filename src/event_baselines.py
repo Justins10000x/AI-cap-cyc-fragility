@@ -14,7 +14,10 @@ Method, fixed 12 December 2026, before any event it is used on:
   2. Expiry. The first listed expiry on or after the event session (the session whose close settles
      the question).
   3. Quotes. Options with zero bid, or a spread wider than 50% of mid, are excluded. The discount factor
-     D and the forward F come from put-call parity, C - P = D (F - K), fitted across strikes.
+     D comes from put-call parity, C - P = D (F - K), fitted across strikes. The forward F is the median
+     of the per-strike forwards K + (C - P)/D over the 5 strikes nearest the fitted forward (at least 3).
+     F stands in for spot, since a snapshot saves no underlying price. It is checked against that
+     session's close in data/<ticker>_us_d.csv, and a gap over 1% is flagged (audit session 11).
   4. Smile. The Black-76 implied volatility of each out-of-the-money mid (puts below F, calls at or above
      F). At least 8 strikes must remain within +-30% of F; otherwise the baseline is "unavailable", not
      forced.
@@ -30,7 +33,9 @@ Method, fixed 12 December 2026, before any event it is used on:
      the snapshot session by its remaining share, plus the sessions after the event session up to the
      expiry). The remainder, floored at one normal day, is the event variance v_e. The event log-move
      is the expiry log-return rescaled to it, Y = s (X - E[X]) - v_e/2 with s = sqrt(v_e / v). This
-     keeps the curve's skew, and assumes the non-event days add a normal shock.
+     keeps the curve's skew, and assumes the non-event days add a normal shock. The event's share of
+     total variance, v_e / v, is reported with each baseline. Under one half (a long expiry, or a small
+     event) the baseline is flagged "low reliability" (audit session 11).
   8. P(move <= -x) = P(Y <= ln(1 - x)), and P(|move| >= x) adds P(Y >= ln(1 + x)).
 These are risk-neutral probabilities. They include the premium investors pay for protection, so they
 overstate the real-world chance of a fall. They are not adjusted: the baseline is a market price, not
@@ -67,6 +72,9 @@ EARLY_CLOSE = {"2026-11-27": time(13, 0), "2026-12-24": time(13, 0)}
 MIN_STRIKES, BAND = 8, 0.30
 RV_SESSIONS = 21
 MIN_ERR_VOL = 0.002
+FWD_STRIKES, MIN_FWD_STRIKES = 5, 3
+MAX_FWD_GAP = 0.01
+MIN_EVENT_SHARE = 0.5
 
 
 # ---------------------------------------------------------------- sessions
@@ -126,9 +134,16 @@ def implied_vol(price, F, K, T, D, call) -> float:
 def distribution(c: pd.DataFrame, T: float) -> dict:
     """Risk-neutral distribution at one expiry from its quotes (method steps 3-6)."""
     q = live(c)
-    D, F = parity(q)
-    if not (D == D and F == F) or not 0.5 < D <= 1.0 + 1e-6:
+    D, F_fit = parity(q)
+    if not (D == D and F_fit == F_fit) or not 0.5 < D <= 1.0 + 1e-6:
         return dict(status="unavailable: put-call parity gives no forward")
+    calls = q[q.type == "call"].set_index("strike")["mid"]
+    puts = q[q.type == "put"].set_index("strike")["mid"]
+    both = calls.index.intersection(puts.index)
+    near = sorted(both, key=lambda k: abs(k - F_fit))[:FWD_STRIKES]
+    if len(near) < MIN_FWD_STRIKES:
+        return dict(status=f"unavailable: {len(near)} strikes quoted on both sides near the money (need {MIN_FWD_STRIKES})")
+    F = float(np.median([k + (calls[k] - puts[k]) / D for k in near]))
     otm = q[((q.type == "put") & (q.strike < F)) | ((q.type == "call") & (q.strike >= F))].copy()
     otm = otm[(otm.strike >= (1 - BAND) * F) & (otm.strike <= (1 + BAND) * F)]
     otm["iv"] = [implied_vol(m, F, k, T, D, t == "call") for m, k, t in zip(otm["mid"], otm.strike, otm.type)]
@@ -153,7 +168,7 @@ def distribution(c: pd.DataFrame, T: float) -> dict:
     w = np.diff(cdf)
     mean_x = float(np.sum(w * (kg[1:] + kg[:-1]) / 2) + cdf[0] * kg[0] + (1 - cdf[-1]) * kg[-1])
     atm = float(curve(np.array([0.0]))[0])
-    return dict(status="ok", D=float(D), F=float(F), n_strikes=len(otm), atm_iv=atm, v_total=atm ** 2 * T,
+    return dict(status="ok", D=float(D), F=float(F), fwd_strikes=len(near), n_strikes=len(otm), atm_iv=atm, v_total=atm ** 2 * T,
                 k_grid=kg, cdf=cdf, mean_x=mean_x, mass_removed=removed)
 
 
@@ -168,6 +183,12 @@ def event_probabilities(dist: dict, v_event: float, x: float) -> dict:
 
 
 # ---------------------------------------------------------------- one question
+def close_on(ticker: str, day: date, data_dir: str) -> float:
+    px = pd.read_csv(os.path.join(data_dir, f"{ticker.lower()}_us_d.csv"), parse_dates=["Date"])
+    c = px[px.Date.dt.date == day].Close
+    return float(c.iloc[0]) if len(c) else np.nan
+
+
 def realised_daily_var(ticker: str, before: date, data_dir: str) -> float:
     px = pd.read_csv(os.path.join(data_dir, f"{ticker.lower()}_us_d.csv"), parse_dates=["Date"])
     c = px[px.Date.dt.date < before].sort_values("Date").Close.values[-(RV_SESSIONS + 1):]
@@ -210,10 +231,18 @@ def baseline(qid: str, spec: str, release_utc: str, data_dir: str | None = None,
     T = (bounds(e)[1] - fetched).total_seconds() / 86400 / 365
     dist = distribution(c[c.expiration == exps[0]], T)
     row.update(expiry=e.isoformat(), T_days=T * 365, **{k: v for k, v in dist.items()
-                                                       if k in ("D", "F", "n_strikes", "atm_iv", "v_total", "mass_removed")})
+                                                       if k in ("D", "F", "fwd_strikes", "n_strikes", "atm_iv", "v_total", "mass_removed")})
     if dist["status"] != "ok":
         row["status"] = dist["status"]
         return row
+    close = close_on(ticker, snap, d)
+    flags = []
+    if close == close:
+        row["close"], row["forward_gap"] = close, dist["F"] / close - 1
+        if abs(row["forward_gap"]) > MAX_FWD_GAP:
+            flags.append(f"forward {row['forward_gap']:+.1%} from the session's close")
+    else:
+        flags.append("forward not yet checked: no close for the snapshot session in the price file")
     dv = realised_daily_var(ticker, snap, d)
     if dv != dv:
         row["status"] = "unavailable: under 21 sessions of prices before the snapshot"
@@ -224,8 +253,14 @@ def baseline(qid: str, spec: str, release_utc: str, data_dir: str | None = None,
     floored = v_e < dv
     v_e = max(v_e, dv)
     p = event_probabilities(dist, v_e, x)
-    row.update(daily_var=dv, non_event_sessions=non_event, v_event=v_e, event_sd=np.sqrt(v_e), floored=floored, **p,
-               prob=p["p_down"] if direction == "down" else p["p_abs"], status="ok",
+    share = v_e / dist["v_total"]
+    if share < MIN_EVENT_SHARE:
+        flags.append(f"low reliability: the event is {share:.0%} of the expiry's variance")
+    if floored:
+        flags.append("no event premium: event variance floored at one normal day")
+    row.update(daily_var=dv, non_event_sessions=non_event, v_event=v_e, event_sd=np.sqrt(v_e), event_share=share,
+               floored=floored, **p, prob=p["p_down"] if direction == "down" else p["p_abs"], status="ok",
+               flags="; ".join(flags),
                note="risk-neutral: includes the premium paid for protection, so it overstates falls")
     return row
 
@@ -243,7 +278,8 @@ if __name__ == "__main__":
     R = run()
     os.makedirs("results", exist_ok=True)
     R.to_csv(OUT, index=False)
-    cols = [k for k in ("qid", "ticker", "snapshot_session", "expiry", "atm_iv", "event_sd", "prob", "status") if k in R]
+    cols = [k for k in ("qid", "ticker", "snapshot_session", "expiry", "atm_iv", "event_sd", "event_share", "prob",
+                        "status", "flags") if k in R]
     pd.set_option("display.width", 220); pd.set_option("display.max_colwidth", 90)
     print(R[cols].round(4).to_string(index=False) if len(R) else "no market-implied questions in the calendar")
     print(f"wrote {OUT}")

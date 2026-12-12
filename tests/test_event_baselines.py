@@ -97,10 +97,10 @@ def _write_snapshot(root, day, fetched, live=True):
     c.to_csv(os.path.join(root, "options", day, "test_options.csv"), index=False)
 
 
-def _write_prices(root):
+def _write_prices(root, daily_sd=0.02):
     rng = np.random.default_rng(0)
     dates = pd.bdate_range("2026-10-01", "2026-12-14")
-    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.02, len(dates))))
+    close = 100 * np.exp(np.cumsum(rng.normal(0, daily_sd, len(dates))))
     pd.DataFrame({"Date": dates, "Close": close}).to_csv(os.path.join(root, "test_us_d.csv"), index=False)
 
 
@@ -119,4 +119,27 @@ def test_snapshot_rules(tmp_path):
     r = eb.baseline("Q", spec, rel, root, after)
     assert r["status"] == "ok" and r["expiry"] == "2026-12-18" and 0 < r["prob"] < 0.5
     assert r["non_event_sessions"] == pytest.approx(3 / 6.5 + 3)               # 3h of the session left, 16-18 Dec
+    assert 0 < r["event_share"] < 1 and "event_share" in r
+    assert "no close" not in r["flags"] and abs(r["forward_gap"]) < 1        # the price file has 14 Dec
     assert eb.baseline("Q", "market_implied(TEST,abs,0.10)", rel, root, after)["prob"] > r["prob"]
+
+
+def test_flags_low_reliability_and_a_forward_far_from_the_close(tmp_path):
+    root, rel = str(tmp_path), "2026-12-14T21:00Z"
+    _write_prices(root, daily_sd=0.045)                                         # normal days nearly as wild as the event
+    _write_snapshot(root, "2026-12-14", "2026-12-14T18:00:00Z")
+    px = pd.read_csv(os.path.join(root, "test_us_d.csv"))
+    px.loc[px.Date == "2026-12-14", "Close"] = 90.0                           # chain's forward is 100: 11% gap
+    px.to_csv(os.path.join(root, "test_us_d.csv"), index=False)
+    r = eb.baseline("Q", "market_implied(TEST,down,0.10)", rel, root, datetime(2026, 12, 16))
+    assert r["status"] == "ok" and "from the session's close" in r["flags"]
+    # a flat 90% vol over four days against 4.5%-a-day normal moves: the event is under half the variance
+    assert r["event_share"] < 0.5 and "low reliability" in r["flags"]
+
+
+def test_forward_is_the_median_of_near_the_money_strikes():
+    T = 7 / 365
+    c, D = _chain(T=T, sigma=0.6, r=0.04)
+    c.loc[(c.strike == 140) & (c.type == "call"), ["bid", "ask"]] = [0.5, 0.6]   # a bad far quote
+    d = eb.distribution(c, T)
+    assert d["F"] == pytest.approx(100.0, abs=1e-6) and d["fwd_strikes"] == 5
