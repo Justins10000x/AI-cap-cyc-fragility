@@ -1,0 +1,19 @@
+author,table,group,n,brier,baseline_brier,skill,status
+research,skill,uninformed (0.5),10,0.10602999999999999,0.25,0.5758800000000001,
+research,skill,base_rate,0,nan,nan,nan,
+research,skill,market_implied,0,nan,nan,nan,
+research,baseline none,named none,0,nan,nan,nan,
+research,by type,company,0,nan,nan,nan,
+research,by type,macro,0,nan,nan,nan,
+research,by type,market,0,nan,nan,nan,
+research,by type,untyped,10,0.10602999999999999,nan,nan,
+research,target,50 resolved by 2027-04-30,10,nan,nan,nan,open: 10 of 50
+audit,skill,uninformed (0.5),5,0.07034000000000001,0.25,0.71864,
+audit,skill,base_rate,0,nan,nan,nan,
+audit,skill,market_implied,0,nan,nan,nan,
+audit,baseline none,named none,0,nan,nan,nan,
+audit,by type,company,0,nan,nan,nan,
+audit,by type,macro,0,nan,nan,nan,
+audit,by type,market,0,nan,nan,nan,
+audit,by type,untyped,5,0.07034000000000001,nan,nan,
+audit,target,50 resolved by 2027-04-30,5,nan,nan,nan,open: 5 of 50

@@ -28,6 +28,9 @@ import numpy as np
 import pandas as pd
 
 RTOL = ATOL = 1e-4   # yfinance re-downloads move adjusted prices by ~1e-6; derived columns by up to ~3e-5
+# Tables built on dividend-adjusted prices: each dividend re-adjusts past prices by more than the
+# tolerance, so a change there may be a re-adjustment, not new information (audit session 10). Labelled.
+PRICE_TABLES = ("results/market_", "results/contagion_", "results/multiverse_dd")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -48,6 +51,7 @@ FAST = [
     "src/census.py",
     "src/base_rates.py",
     "src/market_implied.py",
+    "src/event_baselines.py",
     "src/watchlist.py",
     "src/forecasts.py score",
     "src/stamp.py verify",
@@ -130,7 +134,8 @@ def changed_tables(root: str = ROOT) -> list:
             out.append((f, "noise only"))
         else:
             cols = ", ".join(f"{k} ({v})" for k, v in list(c["moved"].items())[:6])
-            out.append((f, f"MATERIAL: +{c['added']} rows, -{c['removed']} rows" + (f"; moved: {cols}" if cols else "")))
+            label = " [adjusted prices: a dividend re-adjusts history]" if f.startswith(PRICE_TABLES) else ""
+            out.append((f, f"MATERIAL: +{c['added']} rows, -{c['removed']} rows" + (f"; moved: {cols}" if cols else "") + label))
     return out
 
 

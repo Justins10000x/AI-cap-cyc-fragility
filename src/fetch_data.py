@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -127,6 +128,21 @@ def fetch_prices(outdir: str) -> bool:
 
 
 OPTION_TICKERS = ["NVDA", "ORCL", "CRWV", "SMH"]
+CALENDAR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "forecasts", "calendar.csv")
+
+
+def option_tickers(calendar: str = CALENDAR) -> list:
+    """The core chains plus every ticker that forecasts/calendar.csv names in a market_implied(...)
+    baseline (R018), so the snapshot before each event has the chain it needs."""
+    out = list(OPTION_TICKERS)
+    if os.path.exists(calendar):
+        import csv
+        for r in csv.DictReader(open(calendar, newline="", encoding="utf-8")):
+            for b in (r.get("baselines") or "").split(";"):
+                m = re.match(r"^market_implied\(([A-Z.]+),", b.strip())
+                if m and m.group(1) not in out:
+                    out.append(m.group(1))
+    return out
 
 
 def fetch_options(outdir: str, yf=None, now=None) -> bool:
@@ -143,7 +159,7 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
     d = os.path.join(outdir, "options", now.strftime("%Y-%m-%d"))
     os.makedirs(d, exist_ok=True)
     ok = True
-    for t in OPTION_TICKERS:
+    for t in option_tickers():
         try:
             tk = yf.Ticker(t)
             frames = []

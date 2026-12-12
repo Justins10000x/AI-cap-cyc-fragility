@@ -1,0 +1,4 @@
+qid,ticker,direction,x,release_utc,event_session,snapshot_session,status
+ORCL-POSTEARN-DROP10,ORCL,down,0.1,2026-12-14T21:00Z,2026-12-15,2026-12-14,pending: needs a snapshot during US hours on 2026-12-14
+MU-POSTEARN-DROP10,MU,down,0.1,2026-12-17T21:00Z,2026-12-18,2026-12-17,pending: needs a snapshot during US hours on 2026-12-17
+MU-POSTEARN-ABS10,MU,abs,0.1,2026-12-17T21:00Z,2026-12-18,2026-12-17,pending: needs a snapshot during US hours on 2026-12-17

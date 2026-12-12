@@ -11,6 +11,15 @@ Outcomes (the chat that originated a question never enters its outcome):
 A row is a nowcast if its resolving data was public when it was stated. Nowcasts are scored
 separately and never pooled with forecasts. Rules: forecasts/README.md.
 
+R017 (forecast calendar; audit/r017_r018_acceptance.md), for rows stated from R017_ON:
+    forecasts/calendar.csv   one row per scheduled release: expected time (UTC), originating chat, the
+                             qids planned and the baseline named for each
+    every row carries release_id and deadline_utc: the originator registers at least 24 hours before
+    the release, the other chat counter-forecasts by 2 hours before it; anything later fails `check`.
+    The originator's row names the question's type and baseline (base rate with its probability,
+    market-implied from src/event_baselines.py, or none). `score` adds Brier skill against each
+    baseline, results by question type, and progress to 50 resolved forecasts per chat by 30 Apr 2027.
+
     python src/forecasts.py check    # validate registers and outcomes
     python src/forecasts.py score    # Brier and log loss -> results/forecast_scores.csv
     python src/forecasts.py score --out audit/scores.csv   # the audit chat writes only in audit/
@@ -20,7 +29,7 @@ import math
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 COLUMNS = ["qid", "author", "stated_at_utc", "probability", "kind", "statement", "resolution_rule",
            "rule_fixed_at_utc", "resolution_source", "resolves_by", "data_public_when_stated",
@@ -37,6 +46,24 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 JOINT = [("R001-C", "R001-K", "R001-CK")]
 IMPLIES = [("R001-K2", "R001-K")]
 GAP_HOURS = 24      # head to head: pairs stated further apart than this are reported separately
+
+# --- R017: the forecast calendar ---------------------------------------------------------------
+CALENDAR = "forecasts/calendar.csv"
+CALENDAR_COLUMNS = ["release_id", "release", "expected_utc", "date_basis", "source", "originator",
+                    "question_type", "qids", "baselines", "actual_utc", "date_changed_utc", "note"]
+R017_COLUMNS = ["release_id", "deadline_utc", "question_type", "baseline", "baseline_probability",
+                "baseline_source"]
+R017_ON = "2026-12-12T01:00Z"          # rows stated from here on carry the R017 fields
+LEAD_HOURS = {"originator": 24, "counter": 2}
+DATE_BASES = ("announced", "schedule", "estimated")
+QUESTION_TYPES = ("company", "macro", "market")
+BASELINE_TYPES = ("base_rate", "market_implied", "none")
+MARKET_IMPLIED = re.compile(r"^market_implied\(([A-Z.]+),(down|abs),(0?\.\d+)\)$")
+MID_BAND = (0.25, 0.75)                # R017 item 5: at least one question per release in this band
+MIN_MID_SHARE = 1 / 3
+TARGET_N, TARGET_DATE = 50, "2027-04-30"   # R017 item 7
+CALENDAR_END = "2027-03-31"
+EVENT_BASELINES = "results/event_baselines.csv"   # written by src/event_baselines.py (R018)
 
 
 def read_csv(path: str) -> list:
@@ -128,6 +155,152 @@ def check_outcomes(rows: list, resolver: str, origin: dict) -> list:
     return errs
 
 
+def _t(s: str) -> datetime:
+    return datetime.strptime(s, TIME)
+
+
+def baseline_kind(b: str) -> str:
+    """'market_implied(ORCL,down,0.10)' -> 'market_implied'; other names unchanged."""
+    return "market_implied" if MARKET_IMPLIED.match(b) else b
+
+
+def read_calendar(root: str = ".") -> list:
+    cal = read_csv(os.path.join(root, CALENDAR))
+    for c in cal:
+        c["qid_list"] = [q.strip() for q in c.get("qids", "").split(";") if q.strip()]
+        c["baseline_list"] = [b.strip() for b in c.get("baselines", "").split(";") if b.strip()]
+    return cal
+
+
+def check_calendar(cal: list) -> list:
+    errs, ids, qids = [], set(), {}
+    for i, c in enumerate(cal, start=2):
+        where = f"{CALENDAR} line {i} ({c.get('release_id')})"
+        missing = [k for k in CALENDAR_COLUMNS if k not in c]
+        if missing:
+            errs.append(f"{where}: missing columns {missing}"); continue
+        if not QID.match(c["release_id"]) or c["release_id"] == "none":
+            errs.append(f"{where}: bad release_id")
+        if c["release_id"] in ids:
+            errs.append(f"{where}: duplicate release_id")
+        ids.add(c["release_id"])
+        for k in ("expected_utc", "actual_utc", "date_changed_utc"):
+            if c[k] or k == "expected_utc":
+                try:
+                    _t(c[k])
+                except ValueError:
+                    errs.append(f"{where}: {k} must look like 2026-12-14T21:00Z")
+        if c["date_basis"] not in DATE_BASES:
+            errs.append(f"{where}: date_basis must be one of {DATE_BASES}")
+        if c["originator"] not in REGISTERS:
+            errs.append(f"{where}: originator must be research or audit")
+        if c["question_type"] not in QUESTION_TYPES:
+            errs.append(f"{where}: question_type must be one of {QUESTION_TYPES}")
+        if len(c["qid_list"]) != len(c["baseline_list"]):
+            errs.append(f"{where}: one baseline per qid")
+        for b in c["baseline_list"]:
+            if baseline_kind(b) not in BASELINE_TYPES:
+                errs.append(f"{where}: baseline {b!r} is not base_rate, none or market_implied(TICKER,down|abs,x)")
+        for q in c["qid_list"]:
+            if q in qids:
+                errs.append(f"{where}: {q} is already listed under {qids[q]}")
+            qids[q] = c["release_id"]
+    return errs
+
+
+def check_r017(regs: dict, cal: list, now: datetime | None = None) -> tuple:
+    """(errors, warnings) for the R017 rules. Rows stated before R017_ON are exempt."""
+    now = now or datetime.now(timezone.utc).replace(tzinfo=None)
+    errs, warns = [], []
+    origin = originators(regs)
+    by_id = {c["release_id"]: c for c in cal}
+    listed = {q: c for c in cal for q in c["qid_list"]}
+    for author, rows in regs.items():
+        for i, r in enumerate(rows, start=2):
+            if r.get("stated_at_utc", "") < R017_ON:
+                continue
+            where = f"{REGISTERS.get(author, author)} line {i} ({r.get('qid')})"
+            missing = [k for k in R017_COLUMNS if k not in r]
+            if missing:
+                errs.append(f"{where}: stated after {R017_ON}, so it needs the R017 columns {missing}"); continue
+            q, rel = r["qid"], r["release_id"]
+            role = "originator" if origin.get(q) == author else "counter"
+            try:
+                stated = _t(r["stated_at_utc"])
+            except ValueError:
+                continue                                  # reported by check_register
+            if rel == "none":
+                if r["deadline_utc"] != "none":
+                    errs.append(f"{where}: a question tied to no release has deadline_utc none")
+                if q in listed:
+                    errs.append(f"{where}: {q} is listed under release {listed[q]['release_id']}")
+            elif rel not in by_id:
+                errs.append(f"{where}: release_id {rel!r} is not in {CALENDAR}")
+            else:
+                c = by_id[rel]
+                lead = timedelta(hours=LEAD_HOURS[role])
+                if q not in c["qid_list"]:
+                    errs.append(f"{where}: add {q} to release {rel}'s qids in {CALENDAR}")
+                if origin.get(q) != c["originator"]:
+                    errs.append(f"{where}: release {rel} is originated by the {c['originator']} chat")
+                try:
+                    deadline = _t(r["deadline_utc"])
+                except ValueError:
+                    errs.append(f"{where}: deadline_utc must look like 2026-12-16T21:00Z"); continue
+                if stated > deadline:
+                    errs.append(f"{where}: stated {r['stated_at_utc']}, after its deadline {r['deadline_utc']}")
+                allowed = _t(c["expected_utc"]) - lead
+                if deadline > allowed:
+                    moved = c["date_changed_utc"] and _t(c["date_changed_utc"]) > stated
+                    (warns if moved else errs).append(
+                        f"{where}: deadline {r['deadline_utc']} is later than the release time minus "
+                        f"{LEAD_HOURS[role]}h ({allowed.strftime(TIME)})" + (" (release moved earlier after registration)" if moved else ""))
+                if c["actual_utc"] and stated > _t(c["actual_utc"]) - lead:
+                    errs.append(f"{where}: stated less than {LEAD_HOURS[role]}h before the actual release")
+            if role == "originator":
+                if r["question_type"] not in QUESTION_TYPES:
+                    errs.append(f"{where}: question_type must be one of {QUESTION_TYPES}")
+                b = r["baseline"]
+                if b not in BASELINE_TYPES:
+                    errs.append(f"{where}: baseline must be one of {BASELINE_TYPES}")
+                elif b == "base_rate":
+                    try:
+                        bp = float(r["baseline_probability"])
+                        if not 0 < bp < 1:
+                            raise ValueError
+                    except ValueError:
+                        errs.append(f"{where}: a base-rate baseline needs baseline_probability strictly between 0 and 1")
+                    if not r["baseline_source"]:
+                        errs.append(f"{where}: a base-rate baseline needs baseline_source (the frequency and its sample)")
+                elif b == "market_implied" and not r["baseline_source"]:
+                    errs.append(f"{where}: a market-implied baseline needs baseline_source (the R018 spec)")
+                if rel in by_id and q in by_id[rel]["qid_list"]:
+                    named = baseline_kind(by_id[rel]["baseline_list"][by_id[rel]["qid_list"].index(q)])
+                    if named != b:
+                        errs.append(f"{where}: baseline {b} differs from the calendar's {named}")
+    # releases whose registration deadline has passed: questions exist, and one sits in the middle band
+    for c in cal:
+        try:
+            due = _t(c["expected_utc"]) - timedelta(hours=LEAD_HOURS["originator"])
+        except (ValueError, KeyError):
+            continue
+        if c["expected_utc"][:10] > CALENDAR_END or now < due or c.get("originator") not in regs:
+            continue
+        ps = [float(r["probability"]) for r in regs[c["originator"]] if r["qid"] in c["qid_list"]]
+        if not ps:
+            warns.append(f"release {c['release_id']}: no questions registered by its deadline (a release is never dropped)")
+        elif not any(MID_BAND[0] <= p <= MID_BAND[1] for p in ps):
+            warns.append(f"release {c['release_id']}: no question between 25% and 75% (R017 item 5)")
+    for author, rows in regs.items():
+        own = [float(r["probability"]) for r in rows
+               if r.get("stated_at_utc", "") >= R017_ON and origin.get(r["qid"]) == author]
+        mid = sum(MID_BAND[0] <= p <= MID_BAND[1] for p in own)
+        if len(own) >= 3 and mid / len(own) < MIN_MID_SHARE:
+            warns.append(f"{author}: only {mid} of {len(own)} questions it originated since {R017_ON} are "
+                         f"between 25% and 75% (below a third)")
+    return errs, warns
+
+
 def brier(p: float, o: int) -> float:
     return (p - o) ** 2
 
@@ -154,13 +327,21 @@ def load(root: str = ".") -> tuple:
     return regs, outs
 
 
-def check(root: str = ".") -> list:
+def check(root: str = ".", now: datetime | None = None) -> list:
+    return check_all(root, now)[0]
+
+
+def check_all(root: str = ".", now: datetime | None = None) -> tuple:
+    """(errors, warnings). Errors fail `check`; warnings are printed and never hidden."""
     regs, outs = load(root)
     errs = [e for a, rows in regs.items() for e in check_register(rows, a)]
     errs += check_coherence(regs)
     origin = originators(regs)
     errs += [e for a, rows in outs.items() for e in check_outcomes(rows, a, origin)]
-    return errs
+    cal = read_calendar(root)
+    errs += check_calendar(cal)
+    e17, w17 = check_r017(regs, cal, now)
+    return errs + e17, w17
 
 
 def score(root: str = ".") -> tuple:
@@ -211,12 +392,84 @@ def score(root: str = ".") -> tuple:
     return scored, summary
 
 
+def question_info(regs: dict, cal: list) -> dict:
+    """qid -> {'type', 'baseline'}: from the originator's row (rows stated from R017_ON), else from
+    the calendar (questions registered before R017 but listed there), else untyped / unnamed."""
+    origin = originators(regs)
+    listed = {q: (c, i) for c in cal for i, q in enumerate(c["qid_list"])}
+    info = {}
+    for author, rows in regs.items():
+        for r in rows:
+            q = r["qid"]
+            if origin.get(q) != author:
+                continue
+            if r.get("stated_at_utc", "") >= R017_ON and r.get("baseline"):
+                info[q] = dict(type=r.get("question_type") or "untyped", baseline=r["baseline"])
+            elif q in listed:
+                c, i = listed[q]
+                info[q] = dict(type=c["question_type"], baseline=baseline_kind(c["baseline_list"][i]))
+            else:
+                info[q] = dict(type="untyped", baseline="unnamed")
+    return info
+
+
+def baseline_values(regs: dict, root: str = ".") -> dict:
+    """qid -> {'base_rate': p, 'market_implied': p} where available. Base rates come from the
+    originator's row; market-implied values from src/event_baselines.py's output (status ok)."""
+    origin, vals = originators(regs), {}
+    for author, rows in regs.items():
+        for r in rows:
+            if origin.get(r["qid"]) == author and r.get("baseline") == "base_rate" and r.get("baseline_probability"):
+                vals.setdefault(r["qid"], {})["base_rate"] = float(r["baseline_probability"])
+    for r in read_csv(os.path.join(root, EVENT_BASELINES)):
+        if r.get("status") == "ok" and r.get("prob"):
+            vals.setdefault(r["qid"], {})["market_implied"] = float(r["prob"])
+    return vals
+
+
+def skill(root: str = ".", today: str | None = None) -> list:
+    """R017 item 6-7 table: per chat (forecasts only), Brier skill against each baseline on the
+    questions that have it, results by question type, questions with no baseline, and the target."""
+    regs, _ = load(root)
+    scored, _ = score(root)
+    info, vals = question_info(regs, read_calendar(root)), baseline_values(regs, root)
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out = []
+    for author in REGISTERS:
+        s = [x for x in scored if x["author"] == author and x["kind"] == "forecast"]
+        for b in ("uninformed (0.5)", "base_rate", "market_implied"):
+            pairs = [(x, 0.5 if b.startswith("uninformed") else vals.get(x["qid"], {}).get(b)) for x in s]
+            pairs = [(x, pb) for x, pb in pairs if pb is not None]
+            n = len(pairs)
+            bc = sum(x["brier"] for x, _ in pairs) / n if n else float("nan")
+            bb = sum(brier(pb, x["outcome"]) for x, pb in pairs) / n if n else float("nan")
+            out.append(dict(author=author, table="skill", group=b, n=n, brier=bc, baseline_brier=bb,
+                            skill=1 - bc / bb if n and bb > 0 else float("nan")))
+        none = [x for x in s if info.get(x["qid"], {}).get("baseline") == "none"]
+        out.append(dict(author=author, table="baseline none", group="named none", n=len(none),
+                        brier=sum(x["brier"] for x in none) / len(none) if none else float("nan"),
+                        baseline_brier=float("nan"), skill=float("nan")))
+        for t in QUESTION_TYPES + ("untyped",):
+            g = [x for x in s if info.get(x["qid"], {}).get("type", "untyped") == t]
+            out.append(dict(author=author, table="by type", group=t, n=len(g),
+                            brier=sum(x["brier"] for x in g) / len(g) if g else float("nan"),
+                            baseline_brier=float("nan"), skill=float("nan")))
+        status = ("met" if len(s) >= TARGET_N else "MISSED" if today > TARGET_DATE else
+                  f"open: {len(s)} of {TARGET_N}")
+        out.append(dict(author=author, table="target", group=f"{TARGET_N} resolved by {TARGET_DATE}",
+                        n=len(s), brier=float("nan"), baseline_brier=float("nan"), skill=float("nan"),
+                        status=status))
+    return out
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join("results", "forecast_scores.csv")
-    errs = check()
+    errs, warns = check_all()
     for e in errs:
         print("ERROR:", e)
+    for w in warns:
+        print("WARNING:", w)
     if errs:
         sys.exit(1)
     regs, _ = load()
@@ -236,3 +489,16 @@ if __name__ == "__main__":
             print(f"{s['author']:12} {s['kind']:8} scored {s['n_scored']:>3}  open {s['n_open']!s:>3}  "
                   f"mean Brier {mb}{extra}{after}")
         print(f"wrote {out_path}")
+        sk = skill()
+        skill_path = os.path.splitext(out_path)[0] + "_skill.csv"
+        with open(skill_path, "w", newline="") as f:
+            cols = ["author", "table", "group", "n", "brier", "baseline_brier", "skill", "status"]
+            w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(sk)
+        fmt = lambda v: "" if v != v else f"{v:.3f}"
+        for r in sk:
+            if r["table"] == "skill" and r["n"]:
+                print(f"{r['author']:12} skill vs {r['group']:17} n {r['n']:>3}  Brier {fmt(r['brier'])} vs "
+                      f"{fmt(r['baseline_brier'])}  skill {fmt(r['skill'])}")
+            elif r["table"] == "target":
+                print(f"{r['author']:12} target: {r['group']}: {r['status']}")
+        print(f"wrote {skill_path}")

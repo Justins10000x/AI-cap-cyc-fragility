@@ -301,7 +301,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 122 tests, ~2 min: every simulation claim above
+pytest -q                                  # 132 tests, ~1-2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -326,7 +326,8 @@ python src/make_figure_contagion.py        # -> results/contagion_v1.png
 python src/run_v3.py                       # v3 on its own samples (to 18 Sep 2026) -> results/*_v3_snapshot.csv (~3 min)
 python src/window_sensitivity_v3.py        # v3 NVDA dating by window -> results/window_sensitivity_nvda_snapshot.csv
                                            # (the committed v3 tables used Stooq prices in no snapshot: audit A002, A008)
-python src/forecasts.py score              # forecast register: checks and Brier scores -> results/forecast_scores.csv
+python src/event_baselines.py             # R018: option-implied baselines for event questions -> results/event_baselines.csv
+python src/forecasts.py score              # forecast register: checks, Brier and skill vs baselines -> results/forecast_scores*.csv
 python src/stamp.py verify                 # no stamped forecast row has been edited (--ots: check the proofs)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
 python src/boom_vs_bubble.py 300           # boom vs bubble        -> results/boom_vs_bubble.csv

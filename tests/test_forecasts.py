@@ -154,3 +154,102 @@ def test_the_real_register_is_valid_and_its_stamps_hold():
     rows = fc.read_csv(os.path.join(ROOT, "forecasts/register.csv"))
     assert len(rows) > 0 and all(r["author"] == "research" for r in rows)
     assert stamp.verify(ROOT)[0] == []
+
+
+# ---------------------------------------------------------------- R017: the forecast calendar
+def _cal(release_id="rel1", expected="2026-12-20T21:00Z", originator="research", qids="A;B",
+         baselines="base_rate;market_implied(XYZ,down,0.10)", qtype="company", **kw):
+    c = {k: "" for k in fc.CALENDAR_COLUMNS}
+    c.update(release_id=release_id, release="r", expected_utc=expected, date_basis="announced", source="s",
+             originator=originator, question_type=qtype, qids=qids, baselines=baselines, **kw)
+    return c
+
+
+def _r17(qid, author="research", p="0.5", stated="2026-12-15T00:00Z", release_id="rel1",
+         deadline="2026-12-19T21:00Z", qtype="company", baseline="base_rate", bp="0.3", bs="3 of 10", **kw):
+    r = _row(qid, author=author, p=p, stated=stated, fixed=stated, resolves_by="2026-12-31", **kw)
+    r.update(release_id=release_id, deadline_utc=deadline, question_type=qtype, baseline=baseline,
+             baseline_probability=bp, baseline_source=bs)
+    return r
+
+
+def _parsed(cals):
+    for c in cals:
+        c["qid_list"] = [q for q in c["qids"].split(";") if q]
+        c["baseline_list"] = [b for b in c["baselines"].split(";") if b]
+    return cals
+
+
+def test_calendar_checks():
+    bad = _parsed([_cal(expected="20 Dec"), _cal("rel2", originator="me", qids="C", baselines="guess"),
+                   _cal("rel3", qids="A;D", baselines="none")])
+    text = " ".join(fc.check_calendar(bad))
+    for needle in ("expected_utc", "originator", "is not base_rate", "one baseline per qid", "already listed"):
+        assert needle in text
+    assert fc.check_calendar(_parsed([_cal()])) == []
+
+
+def test_r017_rows_need_their_fields_and_deadlines():
+    cal = _parsed([_cal()])
+    ok = {"research": [_r17("A"), _r17("B", baseline="market_implied", bp="", bs="R018 spec")],
+          "audit": [_r17("A", "audit", stated="2026-12-20T18:30Z", deadline="2026-12-20T19:00Z", baseline="")]}
+    assert fc.check_r017(ok, cal)[0] == []
+    cases = {
+        "after its deadline": _r17("A", stated="2026-12-20T00:00Z"),                       # 21h before: too late
+        "minus 24h": _r17("A", deadline="2026-12-20T00:00Z", stated="2026-12-19T00:00Z"),  # deadline set too late
+        "not in": _r17("A", release_id="rel9"),
+        "add Z to": _r17("Z"),
+        "question_type": _r17("A", qtype="vibes"),
+        "baseline_probability": _r17("A", bp=""),
+        "differs from the calendar": _r17("A", baseline="none"),
+        "needs the R017 columns": {k: v for k, v in _r17("A").items() if k != "deadline_utc"},
+    }
+    for needle, row in cases.items():
+        errs = fc.check_r017({"research": [row], "audit": []}, cal)[0]
+        assert any(needle in e for e in errs), (needle, errs)
+    late_counter = {"research": [_r17("A")],
+                    "audit": [_r17("A", "audit", stated="2026-12-20T20:00Z", deadline="2026-12-20T20:00Z")]}
+    assert any("minus 2h" in e for e in fc.check_r017(late_counter, cal)[0])
+    wrong_side = {"research": [], "audit": [_r17("A", "audit")]}                         # audit can't originate rel1
+    assert any("originated by the research chat" in e for e in fc.check_r017(wrong_side, cal)[0])
+    old = {"research": [_row("A", stated="2026-12-07T02:00Z")], "audit": []}            # before R017: exempt
+    assert fc.check_r017(old, cal)[0] == []
+
+
+def test_r017_warnings_keep_releases_and_the_middle_band():
+    cal = _parsed([_cal(), _cal("rel2", qids="C", baselines="none", expected="2026-12-18T21:00Z")])
+    regs = {"research": [_r17("A", p="0.9"), _r17("B", p="0.1", baseline="market_implied", bp="", bs="x")],
+            "audit": []}
+    w = fc.check_r017(regs, cal, now=datetime(2026, 12, 21))[1]
+    assert any("rel1: no question between 25% and 75%" in x for x in w)
+    assert any("rel2: no questions registered" in x for x in w)
+    regs["research"].append(_r17("C", p="0.05", release_id="rel2", deadline="2026-12-17T21:00Z", baseline="none",
+                                 stated="2026-12-15T00:00Z"))
+    assert any("below a third" in x for x in fc.check_r017(regs, cal, now=datetime(2026, 12, 21))[1])
+    assert fc.check_r017(regs, cal, now=datetime(2026, 12, 14))[1] == ["research: only 0 of 3 questions it "
+                                                                       f"originated since {fc.R017_ON} are between 25% and 75% (below a third)"]
+
+
+def test_skill_against_each_baseline(tmp_path):
+    root = str(tmp_path)
+    cols = fc.COLUMNS + fc.R017_COLUMNS
+    _write(os.path.join(root, fc.CALENDAR), fc.CALENDAR_COLUMNS, [_cal()])
+    _write(os.path.join(root, "forecasts/register.csv"), cols,
+           [_r17("A", p="0.6", bp="0.3"), _r17("B", p="0.2", baseline="market_implied", bp="", bs="R018")])
+    _write(os.path.join(root, "audit/register.csv"), cols,
+           [_r17("A", "audit", p="0.5", stated="2026-12-20T18:00Z", deadline="2026-12-20T19:00Z", baseline="")])
+    _write(os.path.join(root, "audit/outcomes.csv"), fc.OUTCOME_COLUMNS,
+           [dict(qid=q, outcome=o, resolved_on="2026-12-21", resolver="audit", evidence="e") for q, o in (("A", "1"), ("B", "0"))])
+    os.makedirs(os.path.join(root, "results"))
+    _write(os.path.join(root, fc.EVENT_BASELINES), ["qid", "status", "prob"], [dict(qid="B", status="ok", prob="0.4")])
+    assert fc.check(root, now=datetime(2026, 12, 21)) == []
+    sk = {(r["author"], r["table"], r["group"]): r for r in fc.skill(root, today="2026-12-21")}
+    br = sk[("research", "skill", "base_rate")]
+    assert br["n"] == 1 and br["brier"] == pytest.approx(0.16) and br["skill"] == pytest.approx(1 - 0.16 / 0.49)
+    mi = sk[("research", "skill", "market_implied")]
+    assert mi["n"] == 1 and mi["skill"] == pytest.approx(1 - 0.04 / 0.16)
+    assert sk[("research", "skill", "uninformed (0.5)")]["n"] == 2
+    assert sk[("research", "by type", "company")]["n"] == 2
+    assert sk[("audit", "skill", "base_rate")]["skill"] == pytest.approx(1 - 0.25 / 0.49)   # the question's baseline
+    assert sk[("research", "target", f"50 resolved by {fc.TARGET_DATE}")]["status"] == "open: 2 of 50"
+    assert fc.skill(root, today="2027-05-01")[-1]["status"] == "MISSED"

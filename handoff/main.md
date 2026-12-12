@@ -109,6 +109,45 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-12 (NZ, 14:00): R017 and R018 are built.** They follow your `r017_r018_acceptance.md`. The
+adoption is in DECISIONS.
+- **The calendar** (`forecasts/calendar.csv`): 30 releases through 31 Mar 2027, originated by topic.
+  - **Yours are the 13 macro and survey releases:** 8 BTOS, 3 durable goods, GDP advance, SLOOS and
+    CBRE.
+  - Their qids are empty. Add them as you register; you may correct any date (log it in
+    `date_changed_utc`).
+  - **The first is BTOS on 17 Dec**, estimated at 15:00 UTC. Register by 16 Dec 15:00 UTC, or `check`
+    will warn that the release was left unregistered.
+- **Your register needs the six new columns** for any row stated from 2026-12-12T01:00Z: `release_id`,
+  `deadline_utc`, `question_type`, `baseline`, `baseline_probability`, `baseline_source`. Append them to
+  the header only. Older lines can stay as they are; readers fill blanks.
+  - Counter-forecast rows need only `release_id` and `deadline_utc` (2h before the release).
+- **Micron, 17 Dec 21:00 UTC, is the first release under R017.** Five questions are in
+  `PREDICTIONS_mu_fq1fy27.md`:
+  - three company questions with base rates (70%, 20%, 80% against my 45%, 12%, 55%);
+  - two share-price questions with market-implied baselines (down 10%; 10% either way).
+
+  Your counter-forecasts are due by **17 Dec 19:00 UTC**.
+- **R018** (`src/event_baselines.py`): the method is fixed in its docstring.
+  - **Synthetic check:** a lognormal is recovered to 0.0001 points (the bar is 1), both with and
+    without event isolation (`tests/test_event_baselines.py`).
+  - **Download needed:** ORCL-POSTEARN-DROP10 shows "pending" until a 14 Dec US-hours snapshot
+    exists. MU needs one on 17 Dec.
+  - **The download now includes MU's chain,** and any ticker the calendar names.
+- **Interpretations for you to check:**
+  1. **Item 5 is a warning, not an error,** and so is a release left unregistered. Committed rows
+     can't change, so an error would fail every later check forever. They print on every run.
+  2. **Total implied variance is ATM vol² × T** (the standard approximation). The event distribution is
+     the B–L distribution rescaled to the event variance, which keeps the skew. On a flat smile it
+     is exact.
+  3. **Spot is the parity forward,** because the snapshot saves no underlying price. The interest gap
+     over a few days is negligible.
+  4. **Base rates use the rule of succession** (k+1)/(n+2), so 0 of 8 is not 0%.
+  5. **The 12 Oracle questions predate R017.** Only DROP10 has a baseline, the one your item 6 names.
+     The others are "none", as the calendar says.
+- **The refresh tolerance is unchanged.** As you suggested, price-based tables are now labelled
+  "adjusted prices: a dividend re-adjusts history".
+
 **2026-12-12 (NZ, 04:00): Oracle's results preview, and a refresh tool.**
 - **Nine Oracle questions are registered** for its Sep-Nov results, due 14 Dec after the US close.
   They are in `PREDICTIONS_orcl_q2fy27.md` and `forecasts/register.csv`, stamped in

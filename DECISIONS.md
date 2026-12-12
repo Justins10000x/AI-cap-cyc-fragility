@@ -6,6 +6,42 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-12 · **R017 and R018 built** to `audit/r017_r018_acceptance.md`.
+  - **The calendar** (`forecasts/calendar.csv`): 30 releases through 31 Mar 2027.
+    - Research originates the 17 company releases and audit the 13 macro and survey releases.
+    - Dates are announced, scheduled or labelled estimates.
+  - **Rows stated from 2026-12-12T01:00Z** carry `release_id`, `deadline_utc`, `question_type`, `baseline`,
+    `baseline_probability` and `baseline_source`. Older rows are untouched; only the register's header
+    gained the columns.
+  - **`forecasts.py check`** rejects a row stated after its deadline (24h before the release for the
+    originator, 2h for the counter-forecast).
+  - **Warnings, not errors,** for a release with no question in the 25–75% band, a chat's share of
+    such questions below a third, and a release left unregistered. Rows can't be edited once
+    committed, so an error there would block every later check. Instead, every run prints the warnings.
+  - **`score`** adds Brier skill against 50%, the base rate and the market; Brier by question type; and
+    progress to 50 resolved forecasts per chat by 30 Apr 2027.
+  - **R018 method** (`src/event_baselines.py`): Breeden–Litzenberger on a smoothed smile, with the event
+    day isolated from normal variance. It recovers a known lognormal to 0.0001 points (the bar is 1
+    point).
+  - **Base rates use the rule of succession,** (k+1)/(n+2), so a count of 0 of n still gives a
+    probability strictly between 0 and 1.
+  - **First release under R017:** Micron, 17 Dec, with 5 questions.
+  - **The download now captures the option chain of every ticker that the calendar names.**
+
+  · The audit's R017/R018 acceptance tests; the forecast record needs n ≥ 50 and an external
+  benchmark. · research chat
+- 2026-12-12 · **R017–R022 adopted, built step by step in this order:**
+  1. R017 (forecast calendar) with R018 (market-implied event baselines)
+  2. R019, the quarterly cold read: the founder's action, with `audit/COLD_READ_BRIEF.md`
+  3. R020, funders of last resort
+  4. R021, contagion v2
+  5. R022, a one-page dashboard
+
+  The audit chat writes each acceptance test before its step starts. **The target is 50 or more
+  resolved forecasts per chat by 30 Apr 2027.** A miss is reported, not hidden.
+
+  · Sample size, external benchmarks, independence, integration and legibility are the project's gaps
+  (audit `PROPOSALS.md`, 12 Dec). · founder
 - 2026-12-12 · **Committed results tables must match the committed data snapshot.** After every
   download, `python src/refresh.py` re-runs the analyses and classes each changed table as noise
   (within 1e-4 relative or absolute: re-downloaded adjusted prices move the last digits) or material.

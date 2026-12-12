@@ -38,6 +38,61 @@ chats forecast, and each is scored by the other.
    exist, market-implied probabilities. These are built under R002 to the audit chat's acceptance
    test, and they aren't here yet.
 
+> **Update, 12 Dec 2026:** the baselines in rule 6 are built (R017 and R018, below).
+
+## The forecast calendar and baselines (R017, R018; adopted 12 Dec 2026)
+
+Built to the audit chat's acceptance tests in `../audit/r017_r018_acceptance.md`. The target, stated in
+advance, is **50 or more resolved forecasts per chat by 30 April 2027**. `score` reports progress, and
+reports a miss as a miss.
+
+| file | written by | what |
+|---|---|---|
+| `calendar.csv` | both chats | one row per scheduled release through 31 Mar 2027: expected time (UTC), whether the date is announced, scheduled or estimated, the originating chat, the qids and the baseline named for each |
+| `../results/event_baselines.csv` | `src/event_baselines.py` | market-implied probabilities for event questions |
+
+7. **Who originates.** Each release has one originating chat, by topic: research for companies, audit
+   for macro data and surveys. The other chat counter-forecasts. The chat that did not originate the
+   question resolves it (rule 4). Each chat edits only the rows it originates, but either may correct a
+   date. A date that moves is logged in `date_changed_utc` and `note`.
+8. **Timing.** Rows stated from 12 Dec 2026 01:00 UTC carry `release_id` and `deadline_utc`.
+   - The originator registers at least 24 hours before the release's expected time.
+   - Counter-forecasts are due 2 hours before it.
+   - `python src/forecasts.py check` rejects a row stated after its deadline, or a deadline later than
+     the calendar allows.
+   - A question tied to no scheduled release has `release_id` and `deadline_utc` both set to `none`.
+9. **Baselines, named at registration.** The originator's row gives `question_type` (company, macro
+   or market) and `baseline`:
+   - `base_rate`, with `baseline_probability` and its sample in `baseline_source` (a historical
+     frequency, using the rule of succession when it is k of n);
+   - `market_implied`, computed by `src/event_baselines.py` from the snapshot before the event;
+   - `none`, reported separately.
+10. **No padding with easy questions.** Every release needs at least one question that its originator
+    puts between 25% and 75%. `check` warns about a release without one. It also warns when that
+    share falls below a third of a chat's questions, and about any release that passed its deadline
+    with no questions. Warnings are printed on every run and are never hidden.
+11. **Skill.** `score` also writes `results/forecast_scores_skill.csv`. Per chat, it holds:
+    - the Brier skill score, 1 − Brier / baseline Brier, against an uninformed 50%, the base rate and
+      the market, each on the questions that have that baseline;
+    - Brier by question type;
+    - progress to the target.
+
+**Market-implied method (R018), fixed before first use.** It is set out in `src/event_baselines.py`:
+- the chain is captured during US hours of the last session before the event, with no later snapshot
+  ever used;
+- the first expiry after the event;
+- quotes with zero bid or a spread over 50% of mid are dropped, and the baseline is "unavailable" with
+  fewer than 8 strikes within ±30%;
+- Breeden–Litzenberger on a smoothed implied-volatility curve;
+- the event day is isolated by subtracting normal daily variance over the other days.
+
+On a chain priced from a known lognormal, it recovers P(fall ≥ 10%) to within 0.01 percentage points.
+The probabilities are risk-neutral, so they overstate falls (investors pay for protection), and they
+are labelled as such, not adjusted.
+
+**Not on the calendar: GPU rents.** The rental index is published continuously, month to date, so a
+question about it would be partly known when stated.
+
 ## Timestamps (OpenTimestamps)
 
 Git and GitHub timestamps can be rewritten. An OpenTimestamps proof can't: it anchors a file's hash
