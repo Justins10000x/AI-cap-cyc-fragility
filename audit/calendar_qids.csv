@@ -1,0 +1,2 @@
+release_id,qids,baselines,note
+btos-2026-12-17,BTOS-1217-USE-UP;BTOS-1217-USE-GE25;BTOS-1217-USE-LT24;BTOS-1217-EXP-UP,base_rate(0.571);base_rate(0.500);base_rate(0.071);base_rate(0.607),"Registered by the audit 2026-12-12T01:27Z (deadline 2026-12-16T15:00Z). The audit does not write forecasts/calendar.csv (DECISIONS 2026-12-04: audit writes only audit/); research to merge or have check read this file."
