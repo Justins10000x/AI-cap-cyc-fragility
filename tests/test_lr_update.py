@@ -89,3 +89,12 @@ def test_every_light_is_in_exactly_one_block():
     codes = [c for c in codes if c not in ("X5", "T6")] + ["T6a", "T6b"]
     placed = [l for b in bk.read_map() for l in b["light_list"]]
     assert sorted(placed) == sorted(codes)
+
+
+def test_a_block_with_no_new_reading_since_the_start_reads_no_reading(monkeypatch):
+    now = {"M1": ("stress", "+2.93 (2026-12-07)")}
+    monkeypatch.setattr(bk, "light_states", lambda root=None, with_latest=False:
+                        now if with_latest else {k: v[0] for k, v in now.items()})
+    get = lambda **kw: bk.block_states(bk.ROOT, **kw).set_index("block").loc["B9", "state"]
+    assert get(start={"B9": ("stress", 1)}, start_latest={"M1": "+2.93 (2026-12-07)"}) == "no_reading"
+    assert get(start={"B9": ("stress", 1)}, start_latest={"M1": "+2.10 (2026-12-01)"}) == "stress"

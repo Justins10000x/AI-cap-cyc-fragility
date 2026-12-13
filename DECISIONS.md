@@ -6,6 +6,19 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-14 · **Research's January likelihood tables are sealed.** Only their SHA-256 is in the
+  repo (`forecasts/lr_tables_research.sha256`). The file and the script that generates it went to the
+  founder only.
+  - **Timing:** written before Oracle's Q2 results and before any reading after the start.
+  - **Top three blocks** by information, fixed now: B5 cloud demand, B10 neocloud credit and B12
+    Oracle credit.
+  - **Rule 8 made mechanical.** `src/blocks.py` records each light's latest reading with the
+    starting states (`forecasts/block_start_20261213T132336Z_lights.csv`, from the same results as
+    the start). A block none of whose lights has a new reading at the update reads `no_reading`
+    (1 : 1 : 1).
+
+  · Sealed before the other chat's tables and before the readings (R009 must-pass items 1 and 5).
+  · research chat
 - 2026-12-14 · **The January-update block map is final:** `forecasts/block_map.csv`. It is the
   audit's 17-block proposal (`audit/r009_block_map_proposal.md`) with five amendments.
   - **Coverage.** Every registered light sits in exactly one block (a test checks it). X5 is

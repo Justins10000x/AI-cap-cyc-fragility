@@ -1,0 +1,44 @@
+code,state,latest
+C1,no_reading,nan
+E1a,neither,"op. income +20.5%, depreciation +49.9% (2026Q3)"
+E1b,neither,1 of 5 reported (2026Q3)
+E2,neither,14.6% (2026Q3)
+H1,neither,off (2026-10)
+H2,neither,off (2026-11)
+H3,neither,off (2026-11)
+H4,neither,off (2026-11)
+M1,stress,+2.93 (2026-12-07)
+M2,stress,0.86 (2026-12-07)
+S1,neither,119 days (2026-07-26)
+S2,neither,0.80 (2026-07-26)
+S3,neither,$390B (2026-10-25)
+S4,neither,0.8% (2026-07-26)
+T1a,neither,no next-year figures yet
+T1b,neither,worst change -2.9%
+T1c,neither,1 in a round
+T2,neither,+59.7% (2026-10)
+T3,no_reading,"H100 $3.52, B200 $8.38 (2026-11)"
+T4,neither,next quarter +5% or more (2026-11-18)
+T5,neither,"MSFT -0.1%, GOOGL +9.3%, ORCL +4.1%, CRWV +27.6%"
+T6,neither,CoreWeave CDS 1268bp; HY spread 3.55%
+T6a,neither,1267.9 (2026-11-05)
+T6b,neither,3.55 (2026-12-04)
+T7,neither,64 days (2026-10-25)
+T8,neither,last round $852B (2026-03-31)
+T9,neither,21% (2026-09-30)
+X1,easing,"vacancy 1.4%, preleased 80.4% (2026-06-30)"
+X2,easing,H100 $3.52 (2026-11)
+X3,easing,+55.7% y/y (2026-09-30)
+X4,easing,+25% y/y (2026-06-30)
+X5,no_reading,nan
+X6,no_reading,n/a (Oct-Dec 2026 not yet reported)
+X7,no_reading,19.8% (2026-05-03)
+X8,easing,36.7% (2026Q3)
+Y1,neither,none since registration
+Y2,neither,none since registration
+Y3,neither,501bp (2026-12-05)
+Y4,neither,none since registration
+Y5,no_reading,nan
+Y6,neither,none since registration
+Y7,no_reading,nan
+Y8,neither,none since registration
