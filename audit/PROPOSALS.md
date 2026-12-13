@@ -416,3 +416,8 @@ Published as a private artifact for the founder; nothing is public unless the fo
 register now, before it is knowable: whether the auditor's opinion on internal control in Nvidia's
 FY2027 10-K (due ~March 2027) is adverse. The 10-Q's own language suggests it will be, so the
 interesting questions are its scope and whether remediation is declared complete.
+
+### R023. A blind forecaster, T3 (added 14 Dec 2026; approved by the founder)
+A third chat forecasts every open question with only public information, never the project's
+analyses. It is the control arm that tests whether the machinery adds skill. Pack:
+`audit/blind_pack/`. Build and evaluation rule: `r023_acceptance.md`.

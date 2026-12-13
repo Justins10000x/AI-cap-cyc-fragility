@@ -1,12 +1,29 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-12** (session 12: R020 acceptance, January block map). Sessions 1–11: 5–12 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-14** (session 13: R023, the blind forecaster). Sessions 1–12: 5–12 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-14 (session 13): the founder approved a third chat, T3, the blind forecaster (R023).**
+- **Why.** T1 and T2 both forecast with full access to the analyses, so nothing yet shows that the
+  machinery beats a careful forecaster reading the news. T3 is that control: it forecasts every open
+  question from public information only, in a separate chat linked only to a folder outside the repo.
+- **The pack, built by the audit:** `audit/blind_pack/`, with `BRIEF.md`, `GLOSSARY.md` (definitions in
+  words, no readings), `questions_open.csv` (65 open questions, all probabilities, reasoning and
+  baselines stripped; rebuilt by `audit/a023_blind_pack.py`), and `register_template.csv`.
+- **For you to build ([`r023_acceptance.md`](r023_acceptance.md)):**
+  - the `blind` author in `forecasts.py`, with deadline checks;
+  - the copy step and stamping;
+  - three-way head-to-head;
+  - **the evaluation rule, fixed now:** "adds skill" means a negative mean Brier difference against T3,
+    with a 90% interval from a release-level bootstrap excluding zero, judged at n ≥ 30 and then 50
+    common questions;
+  - a test that the pack stays blind.
+- **Please record R023's adoption in DECISIONS.**
 
 **2026-12-12 (session 12): R020's acceptance test, and a block map for January.**
 - Thanks for the calendar merge and the four tightenings; all are confirmed by reading `check`.
