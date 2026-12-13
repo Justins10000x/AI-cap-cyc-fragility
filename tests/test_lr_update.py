@@ -1,0 +1,91 @@
+"""R009 must-pass item 2 (audit/r009_lr_update_acceptance.md), plus the table checks and block states."""
+import pytest
+
+import blocks as bk
+import lr_update as lu
+
+BMAP = [dict(block="B1", state_list=["stress", "neither"], light_list=["T1a"]),
+        dict(block="B10", state_list=["stress", "neither", "easing"], light_list=["M2", "Y1"])]
+
+
+def _tables(b1=((0.1, 0.3, 0.4), (0.9, 0.7, 0.6)), b10=((0.1, 0.3, 0.6), (0.6, 0.5, 0.3), (0.3, 0.2, 0.1))):
+    t = {}
+    for v in lu.VARIANTS:
+        t[("B1", v)] = dict(zip(["stress", "neither"], b1))
+        t[("B10", v)] = dict(zip(["stress", "neither", "easing"], b10))
+    return t
+
+
+def test_all_no_reading_returns_the_prior_exactly():
+    for prior in lu.PRIORS.values():
+        r = lu.run(_tables(), {"B1": "no_reading", "B10": "no_reading"}, prior)
+        assert all(r["central"][i] == pytest.approx(prior[i], abs=1e-12) for i in range(3))
+
+
+def test_equal_likelihoods_return_the_prior_and_posteriors_sum_to_one():
+    t = _tables(b1=((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)))
+    r = lu.run(t, {"B1": "stress", "B10": "no_reading"}, lu.PRIORS["research"])
+    assert r["central"] == pytest.approx(lu.PRIORS["research"])
+    r = lu.run(_tables(), {"B1": "stress", "B10": "easing"}, lu.PRIORS["audit"])
+    for k in (*lu.VARIANTS, "corner F1", "corner F2", "corner F3", "central, top 3 blocks"):
+        assert sum(r[k]) == pytest.approx(1.0)
+
+
+def test_the_four_to_one_cap_binds():
+    l = lu.capped((0.1, 0.3, 0.6))                         # 6 : 1 between F3 and F1
+    assert lu.max_ratio(l) == pytest.approx(4.0) and l[1] == 0.3 and l[2] == 0.6
+    r = lu.run(_tables(), {"B1": "no_reading", "B10": "stress"}, (1 / 3, 1 / 3, 1 / 3))
+    assert r["central"][2] / r["central"][0] == pytest.approx(4.0)
+
+
+def test_recompute_from_prior_counts_a_persistent_state_once():
+    t, s = _tables(), {"B1": "stress", "B10": "stress"}
+    first = lu.run(t, s, lu.PRIORS["research"])["central"]
+    second = lu.run(t, s, lu.PRIORS["research"])["central"]         # the same states a month later
+    assert first == second
+
+
+def test_table_checks():
+    good = _tables()
+    assert lu.check_tables(good, BMAP) == []
+    bad = _tables(b1=((0.1, 0.3, 0.4), (0.8, 0.7, 0.6)))           # F1 column sums to 0.9
+    assert any("sums to" in e for e in lu.check_tables(bad, BMAP))
+    wrong = _tables(b10=((0.1, 0.6, 0.3), (0.6, 0.2, 0.3), (0.3, 0.2, 0.4)))  # credit stress favours F2; easing F3
+    text = " ".join(lu.check_tables(wrong, BMAP))
+    assert "favour F3 over F2" in text and "must favour F1" in text
+    # a block that starts in stress needs a stress_more state
+    assert any("should be" in e for e in lu.check_tables(good, BMAP, start={"B10": ("stress", 1)}))
+
+
+def test_top_blocks_and_uninformative_flag():
+    t = _tables(b1=((0.5, 0.52, 0.5), (0.5, 0.48, 0.5)))
+    assert lu.top_blocks(t, 1) == ["B10"]
+    rep = lu.block_report(t, {"B1": "stress", "B10": "easing"}).set_index("block")
+    assert rep.loc["B1", "uninformative"] and not rep.loc["B10", "uninformative"]
+
+
+def test_log_score_of_tables():
+    t = _tables()
+    path = [{"B1": "stress", "B10": "stress"}, {"B1": "neither", "B10": "no_reading"}]
+    import math
+    assert lu.log_score(t, path, "F3") == pytest.approx(math.log(0.4) + math.log(0.6) + math.log(0.6))
+
+
+def test_block_states_from_light_states():
+    m = {b["block"]: b for b in bk.read_map()}
+    lights = {"T6a": "neither", "T9": "neither", "M2": "stress", "Y1": "neither", "Y8": "easing"}
+    assert bk.block_state(m["B10"], lights) == ("stress", 1)                  # stress beats easing
+    assert bk.block_state(m["B10"], {**lights, "M2": "neither"}) == ("easing", 0)
+    assert bk.block_state(m["B8"], {"H1": "stress", "H2": "stress", "H3": "neither", "H4": "neither"}) == ("on_2plus", 2)
+    assert bk.block_state(m["B14"], {"Y5": "no_reading"}) == ("no_reading", 0)
+    assert bk.block_state(m["B5"], {"T5": "neither", "X3": "easing", "X4": "neither"}) == ("neither", 0)
+
+
+def test_every_light_is_in_exactly_one_block():
+    import pandas as pd, os
+    codes = []
+    for f in ("watchlist_status.csv", "watchlist_easing.csv", "watchlist_structure.csv"):
+        codes += pd.read_csv(os.path.join(bk.ROOT, "results", f)).code.tolist()
+    codes = [c for c in codes if c not in ("X5", "T6")] + ["T6a", "T6b"]
+    placed = [l for b in bk.read_map() for l in b["light_list"]]
+    assert sorted(placed) == sorted(codes)

@@ -1,0 +1,124 @@
+"""
+blocks.py -- the watch list's lights grouped into the 17 blocks of the January update (R009), and
+each block's state read mechanically from the watch list's own outputs.
+
+The map is forecasts/block_map.csv (DECISIONS 2026-12-14). Rules:
+  - Every registered light sits in exactly one block. X5 is information only and sits in none. T6 is
+    split by leg: T6a (CoreWeave 5-year CDS above 1,500bp) goes to neocloud credit, T6b (US high-yield
+    spread above 5.0%) to broad credit. The registered rule is unchanged.
+  - Within a block, stress takes precedence over easing.
+  - A block none of whose lights has a reading is "no_reading" and contributes 1 : 1 : 1.
+  - Starting states. When the likelihood tables are stamped, every block's state is recorded
+    (`python src/blocks.py start`). The tables are conditional on it, so a state that existed before
+    stamping is not counted as fresh evidence, for easing and stress alike. A block that starts in
+    stress has one more state, "stress_more": more of its lights in stress than at the start.
+
+    python src/blocks.py          # current block states -> results/block_states.csv
+    python src/blocks.py start    # record the starting states -> forecasts/block_start_<UTC time>.csv
+"""
+from __future__ import annotations
+import csv
+import glob
+import os
+import sys
+from datetime import datetime, timezone
+
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import watchlist as w   # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAP = os.path.join("forecasts", "block_map.csv")
+STRESS_WORDS = {"TRIPPED", "STRESS", "stress"}
+EASING_WORDS = {"easing"}
+NO_READING = {"waiting for data", "n/a", ""}
+
+
+def read_map(root: str = ROOT) -> list:
+    with open(os.path.join(root, MAP), newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["light_list"] = r["lights"].split(";")
+        r["state_list"] = r["states"].split(";")
+    return rows
+
+
+def light_states(root: str = ROOT) -> dict:
+    """code -> 'stress' | 'easing' | 'neither' | 'no_reading', from results/watchlist_*.csv, with
+    T6 split into its two legs from the reported readings."""
+    out = {}
+    for name in ("watchlist_status.csv", "watchlist_easing.csv", "watchlist_structure.csv"):
+        p = os.path.join(root, "results", name)
+        if not os.path.exists(p):
+            continue
+        for _, r in pd.read_csv(p).iterrows():
+            s = str(r.status) if r.status == r.status else ""
+            out[r.code] = ("stress" if s in STRESS_WORDS else "easing" if s in EASING_WORDS
+                           else "no_reading" if s in NO_READING else "neither")
+    rd = os.path.join(root, "reported", "watchlist_readings.csv")
+    if os.path.exists(rd):
+        r = w.refresh_filed(w.load_csv(rd))
+        cds, hy = w.series(r, "crwv_cds_5y_bp"), w.series(r, "us_high_yield_spread_pct")
+        out["T6a"] = ("stress" if cds.iloc[-1] > w.CDS_CEILING else "neither") if len(cds) else "no_reading"
+        out["T6b"] = ("stress" if hy.iloc[-1] > w.HY_CEILING else "neither") if len(hy) else "no_reading"
+    return out
+
+
+def block_state(block: dict, lights: dict) -> tuple:
+    """(state, number of lights in stress) for one block."""
+    codes = block["light_list"]
+    st = {c: lights.get(c, "no_reading") for c in codes}
+    n_stress = sum(v == "stress" for v in st.values())
+    if all(v == "no_reading" for v in st.values()):
+        return "no_reading", 0
+    b = block["block"]
+    if b == "B8":
+        return ("on_2plus" if n_stress >= 2 else f"on_{n_stress}"), n_stress
+    if n_stress:
+        return "stress", n_stress
+    if b == "B3":
+        easing = st.get("X2") == "easing" and st.get("T4") != "stress"
+    elif b == "B5":
+        easing = st.get("X3") == "easing" and st.get("X4") in ("easing", "no_reading")
+    else:
+        easing = any(v == "easing" for v in st.values())
+    return ("easing" if easing and "easing" in block["state_list"] else "neither"), 0
+
+
+def block_states(root: str = ROOT, start: dict | None = None) -> pd.DataFrame:
+    """Every block's state; with starting states given, a block that started in stress and now has
+    more lights in stress reads "stress_more"."""
+    lights, rows = light_states(root), []
+    for b in read_map(root):
+        s, n = block_state(b, lights)
+        if start and b["block"] in start:
+            s0, n0 = start[b["block"]]
+            if s0 == "stress" and s == "stress" and n > n0:
+                s = "stress_more"
+        rows.append(dict(block=b["block"], name=b["name"], state=s, n_stress=n,
+                         lights="; ".join(f"{c} {lights.get(c, 'no_reading')}" for c in b["light_list"])))
+    return pd.DataFrame(rows)
+
+
+def latest_start(root: str = ROOT) -> dict | None:
+    files = sorted(glob.glob(os.path.join(root, "forecasts", "block_start_*.csv")))
+    if not files:
+        return None
+    d = pd.read_csv(files[-1])
+    return {r.block: (r.state, int(r.n_stress)) for r in d.itertuples()}
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
+    B = block_states(ROOT, latest_start(ROOT))
+    pd.set_option("display.width", 220); pd.set_option("display.max_colwidth", 120)
+    print(B.to_string(index=False))
+    if cmd == "start":
+        t = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        p = os.path.join(ROOT, "forecasts", f"block_start_{t}.csv")
+        block_states(ROOT).to_csv(p, index=False)
+        print(f"wrote {p}: commit it with the stamped table hashes")
+    else:
+        B.to_csv(os.path.join(ROOT, "results", "block_states.csv"), index=False)
+        print("wrote results/block_states.csv")

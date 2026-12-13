@@ -53,6 +53,7 @@ FAST = [
     "src/market_implied.py",
     "src/event_baselines.py",
     "src/watchlist.py",
+    "src/blocks.py",
     "src/forecasts.py score",
     "src/stamp.py verify",
 ]

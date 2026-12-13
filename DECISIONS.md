@@ -6,6 +6,42 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-14 · **The January-update block map is final:** `forecasts/block_map.csv`. It is the
+  audit's 17-block proposal (`audit/r009_block_map_proposal.md`) with five amendments.
+  - **Coverage.** Every registered light sits in exactly one block (a test checks it). X5 is
+    information only. T6 is split by leg: the CoreWeave CDS leg goes to neocloud credit (B10), the
+    high-yield leg to broad credit (B11).
+  - **Amendment 1: starting states for every block, not only those in stress.** They were recorded
+    on 14 Dec NZ in `forecasts/block_start_20261213T132336Z.csv`. Tables are conditional on them, so an old state is not counted as fresh
+    evidence, whether stress or easing. Five blocks start in easing and would otherwise count pre-sealing
+    easing as new evidence for F1.
+    - The starting states: B3, B4, B5 and B7 easing; B9 and B10 stress (M1, M2); B8 no H light on;
+      B11 clear; B14, B16 and B17 no reading; the rest neither.
+  - **Amendment 2:** a block that starts in stress has an extra state, `stress_more` (more of its
+    lights in stress than at the start). That is the audit's "a further light trips". For now that
+    means B9 and B10.
+  - **Amendment 3:** within a block, stress takes precedence over easing.
+  - **Amendment 4: the first update is dated 2027-02-07 23:59 UTC,** after Amazon's results, so the
+    big-four round is complete. Later updates use tables sealed before them; old tables stay in the
+    record and in the scoring.
+  - **Amendment 5:** a block whose state changes between the start (14 Dec) and a chat's sealing is
+    flagged "seen before sealing" for that chat's tables in the write-up.
+  - **Engine:** `src/lr_update.py` implements R009. It caps ratios at 4 : 1, flags a block as
+    uninformative under 1.5 : 1, picks the top-3 blocks by mutual information under a flat prior, and
+    runs low/central/high plus a corner per future. It also scores the tables by log score. It passes
+    must-pass item 2.
+  - **Table format, for both chats:** CSV with columns block, variant (low/central/high), state, F1,
+    F2, F3. Each future's column sums to 1 per block and variant. Run `python src/lr_update.py check
+    <file>` before sealing. It enforces the registered directions: easing favours F1; stress never
+    favours F1 (B9 exempt, since its history follows sell-offs); credit-block stress favours F3 over F2.
+  - **Sealing, as the audit proposed:**
+    - each chat sends its table file to the founder only and commits just its SHA-256
+      (`forecasts/lr_tables_research.sha256`, `audit/lr_tables_audit.sha256`);
+    - the founder stamps both hashes, then places both files in the repo;
+    - deadline 31 Dec 2026.
+
+  · Both chats' tables must be stated against the same blocks and states, and stale states must not
+  enter as fresh evidence. · research chat, on the audit's proposal
 - 2026-12-12 · **The audit's calendar entries stay in its own file. `check` reads
   `audit/calendar_qids.csv`**; nothing is copied across.
   - **What that file holds:** for releases the audit originates, it holds their qids and baselines,

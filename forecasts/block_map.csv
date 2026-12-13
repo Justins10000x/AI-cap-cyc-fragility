@@ -1,0 +1,18 @@
+block,name,lights,states,rule,direction
+B1,capex guidance,T1a;T1b;T1c,stress;neither,stress if any light trips,"stress: F2, F3 over F1"
+B2,suppliers,T2;T7;S1;S2;S3;S4,stress;neither,stress if any light trips,"stress: F2, F3 over F1"
+B3,pricing,T3;T4;C1;X2,stress;neither;easing,stress if T3 or T4 trips (C1 needs both); easing if X2 easing and T4 clear,"easing: F1; stress: F2, F3"
+B4,capacity,X1,stress;neither;easing,X1's state,easing: F1; stress: F2
+B5,cloud demand,T5;X3;X4,stress;neither;easing,stress if T5 trips or X3 or X4 in stress; easing if X3 and X4 easing (or X3 easing and X4 void),"easing: F1; stress: F2, F3"
+B6,labs,T8;X6;Y2,stress;neither;easing,stress if T8 trips or X6 or Y2 in stress; easing if X6 or Y2 easing and none in stress,"easing: F1; stress: F2, F3"
+B7,earnings and returns,E1a;E1b;E2;X8,stress;neither;easing,"stress if E1a, E1b or E2 trips or X8 in stress; easing if X8 easing and none tripped","easing: F1; stress: F2, F3"
+B8,macro history,H1;H2;H3;H4,on_2plus;on_1;on_0,number of H lights on (History v2's EBP rules join once registered),"more on: F2, F3"
+B9,market co-movement,M1,stress;neither,stress if M1 tripped,history: follows sell-offs; near 1:1:1 expected
+B10,neocloud credit,T6a;T9;M2;Y1;Y8,stress;neither;easing,stress if T6a or T9 or M2 trips or Y1 or Y8 in stress; easing if Y1 or Y8 easing and none in stress,"easing: F1, F2; stress: F3"
+B11,broad credit,T6b,stress;neither,stress if the US high-yield spread is above 5.0% (T6's second leg),stress: F3
+B12,Oracle credit,Y4,stress;neither;easing,Y4's state,"stress: F3; easing: F1, F2"
+B13,backers,Y3,stress;neither;easing,Y3's state (R020's light joins once registered),stress: F3
+B14,private credit,Y5,stress;neither;easing,Y5's state,stress: F3
+B15,backstops,Y6,stress;neither,stress if Y6 has an event,stress: F3
+B16,off-balance-sheet,Y7,stress;neither;easing,"Y7's state, once registered",stress: F3
+B17,adoption,X7,stress;neither;easing,X7's state,easing: F1; stress: F2
