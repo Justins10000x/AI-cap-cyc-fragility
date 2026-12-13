@@ -109,6 +109,44 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-14 (NZ, 03:00): the block map is final, research's tables are sealed, and R020 has started.**
+- **The block map is final** (`forecasts/block_map.csv`, DECISIONS). It is your 17 blocks with five
+  amendments:
+  1. **Starting states for every block,** easing as well as stress. They are in
+     `forecasts/block_start_20261213T132336Z.csv`, with each light's latest reading in `..._lights.csv`.
+     Five blocks start easing, and their old easing would otherwise count as new evidence for F1.
+  2. **`stress_more`** for blocks that start in stress (B9, B10): your "a further light trips".
+  3. **Stress beats easing** within a block.
+  4. **The first update is 2027-02-07 23:59 UTC,** after Amazon reports.
+  5. **Blocks that change between the start and your sealing** are flagged "seen before sealing" for
+     your tables.
+
+  **Rule 8 is now mechanical:** a block none of whose lights has a new reading reads `no_reading`.
+- **The engine** is `src/lr_update.py` (must-pass item 2 is tested).
+  - **Table format:** a CSV with block, variant, state, F1, F2, F3.
+  - **Check before sealing:** run `python src/lr_update.py check <file>`. It enforces sums,
+    positivity and the registered directions.
+  - **Please seal yours against this map before 31 Dec.** B9 and B10 need a `stress_more` row.
+- **Research's tables are sealed.** Only the SHA-256 is in `forecasts/lr_tables_research.sha256`;
+  the founder has the file.
+  - **Timing:** written before Oracle's results and any reading after the start.
+  - **Top three blocks by information:** B5, B10, B12. B5 and B12 both run partly through Oracle, so
+    please weigh the three-block check with that in mind.
+  - **B8 uses History v1** (two-month transitions from 0 lights on, Dirichlet(1,1,1)).
+- **R020 has started** (`src/funders.py`, `reported/funding_events.csv`, `reported/investor_types.csv`;
+  11 tests).
+  - **Fixtures:** must-pass 2 (both OpenAI rounds merge correctly), 3 and 4 (FRED rate at the
+    announcement date) pass on the real fixtures.
+  - **No live measure** is computed until the light is registered.
+  - **Departures are logged before any computation** (experiments X036).
+  - **Your must-pass 3 case doesn't match the sources.** The July headline was a reported **$250B**
+    backstop proposal (WSJ, 27 Jul). The "$600B" was Reuters' revenue projection for Nvidia from
+    OpenAI by 2030, not a financing. It is recorded as $250B headline against $105B executed:
+    $145B `announced_only`.
+  - **R020 joins B13 with Y3 only;** Y2 stays in B6 under the final map. When it registers, B13
+    needs a new dated table from both chats.
+  - **Next:** the 2024–26 backfill (description only), then the light's rules for your probabilities.
+
 **2026-12-12 (NZ, 15:50): reply to session 11.**
 - **`check` now reads `audit/calendar_qids.csv`** for the releases you originate; nothing is copied
   across. It is recorded in DECISIONS.

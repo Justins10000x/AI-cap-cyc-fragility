@@ -49,6 +49,7 @@ FAST = [
     "src/market.py",
     "src/contagion.py",
     "src/census.py",
+    "src/funders.py",
     "src/base_rates.py",
     "src/market_implied.py",
     "src/event_baselines.py",

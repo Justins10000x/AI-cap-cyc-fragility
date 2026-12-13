@@ -1,0 +1,14 @@
+investor,type,reason,source
+Amazon,loop,Loop member (R005/R007 node),company filings
+Nvidia,loop,Loop member (R005/R007 node),company filings
+Microsoft,loop,Loop member (R005/R007 node),company filings
+SoftBank Group,backer,SoftBank Group and its Vision Funds (Y3 watches it),company
+MGX,sovereign,Abu Dhabi state-backed investment company (Mubadala and G42),MGX; Reuters
+Andreessen Horowitz,financial,Venture capital firm,firm
+D. E. Shaw Ventures,financial,Hedge fund's venture arm,firm
+TPG,financial,Private equity firm,firm
+T. Rowe Price,financial,Asset manager (crossover),firm
+Coatue,financial,Hedge fund / crossover investor,firm
+Sequoia,financial,Venture capital firm,firm
+Founders Fund,financial,Venture capital firm,firm
+Retail via bank channels,financial,Individuals through bank channels (X036 departure 7),OpenAI via CNBC 31 Mar 2026

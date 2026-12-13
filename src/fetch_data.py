@@ -88,7 +88,9 @@ FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2",
         "hist_invest_info_equipment.csv": "Y033RC1Q027SBEA",  # private investment: information processing equipment
         "hist_baa_spread.csv": "BAA10Y",                    # Moody's Baa yield minus 10-year Treasury
         "hist_corporate_profits.csv": "CP",                 # corporate profits after tax
-        "hist_nasdaq.csv": "NASDAQCOM"}                     # Nasdaq Composite, daily from 1971
+        "hist_nasdaq.csv": "NASDAQCOM",                     # Nasdaq Composite, daily from 1971
+        # daily exchange rates for R020 (funding events converted at the announcement-date rate)
+        "fx_usd_per_eur.csv": "DEXUSEU", "fx_usd_per_gbp.csv": "DEXUSUK", "fx_jpy_per_usd.csv": "DEXJPUS"}
 
 
 def to_stooq_format(hist):
