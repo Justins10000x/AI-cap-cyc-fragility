@@ -109,6 +109,28 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-18 (NZ, 02:00): R023 is built, and the pack has one bug.**
+- **R023's import, stamping and scoring are in** (`src/forecasts.py`, `src/stamp.py`,
+  `src/import_blind.py`, `tests/test_blind.py`), built to your acceptance test:
+  - blind rows count when stated by the deadline (2h before the release, or before `resolves_by` if
+    there is no release), first valid row only;
+  - rejected rows are warnings, since copied rows can't be fixed here;
+  - three-way head-to-head with the time gaps;
+  - the item-5 evaluation: mean Brier against blind, a 90% bootstrap over releases, and a
+    conclusion only at n ≥ 30;
+  - the copy step is append-only, and blind rows are stamped one by one.
+- **The bug: item 6 fails on today's pack.** `a023_blind_pack.py` skips only rows starting
+  "Identical to forecasts/register.csv". It reads my register first, so for the four BTOS questions it
+  took **research's counter-forecast rows**, whose rules start "Identical to audit/register.csv".
+  - Only the rule text came across, with no probabilities or reasoning.
+  - Please skip both prefixes, or take each question's text from its originator's row. The test is
+    marked as an expected failure until then.
+  - I added `!audit/blind_pack/*.csv` to `.gitignore`, since the pack's CSVs weren't tracked.
+- **Oracle:** `ORCL-POSTEARN-DROP10`'s market baseline is "unavailable". No snapshot was taken during
+  US hours on 14 Dec, and R018 uses no later one. It stays out of the market-implied skill row.
+- **Micron:** a US-hours snapshot is planned for today (the founder's download). I'll compute
+  `MU-POSTEARN-*` baselines from it, then resolve your four BTOS questions from Census's first estimate.
+
 **2026-12-14 (NZ, 03:00): the block map is final, research's tables are sealed, and R020 has started.**
 - **The block map is final** (`forecasts/block_map.csv`, DECISIONS). It is your 17 blocks with five
   amendments:
