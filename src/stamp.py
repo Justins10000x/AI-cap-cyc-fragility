@@ -19,9 +19,12 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-REGISTERS = ["forecasts/register.csv", "audit/register.csv"]
+REGISTERS = ["forecasts/register.csv", "audit/register.csv", "blind/register.csv"]
 WATCHED = ["WATCHLIST.md", "HYPOTHESES.md", "PREDICTIONS_*.md", "forecasts/README.md",
-           "forecasts/register.csv", "audit/register.csv"]
+           "forecasts/register.csv", "audit/register.csv", "blind/register.csv"]
+# The blind register (R023) may hold several rows per qid (only the first valid one is scored), so
+# its rows are keyed by qid@stated_at_utc.
+MULTI_ROW = {"blind/register.csv"}
 STAMPS = os.path.join("forecasts", "stamps")
 
 
@@ -31,12 +34,15 @@ def sha256_file(path: str) -> str:
 
 
 def read_register(path: str) -> tuple[list, dict]:
-    """Columns in file order, and rows keyed by (qid, author). Duplicate keys are an error."""
+    """Columns in file order, and rows keyed by (qid, author); in a multi-row register by
+    (qid@stated_at_utc, author). Duplicate keys are an error."""
+    multi = any(path.replace(os.sep, "/").endswith(m) for m in MULTI_ROW)
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         cols, rows = list(reader.fieldnames or []), {}
         for r in reader:
-            key = (r["qid"].strip(), r["author"].strip())
+            qid = r["qid"].strip() + (f"@{r['stated_at_utc'].strip()}" if multi else "")
+            key = (qid, r["author"].strip())
             if key in rows:
                 raise SystemExit(f"{path}: duplicate row {key}")
             rows[key] = r

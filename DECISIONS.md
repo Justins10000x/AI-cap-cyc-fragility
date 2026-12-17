@@ -6,6 +6,25 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-18 · **R023, the blind forecaster's import, is built** to `audit/r023_acceptance.md`.
+  - **The register:** `blind/register.csv` (author `blind`), copied in by `src/import_blind.py`. The
+    copy is append-only: a change to a stamped blind row refuses the copy.
+  - **Stamping:** blind rows are stamped one by one, keyed qid@stated_at_utc.
+  - **What counts:** a blind row counts only if its qid is in a main register and it was stated by
+    the question's deadline. That is 2h before the release, or before `resolves_by` when there is no
+    release. Only the first valid row per qid is scored.
+  - **Rejected rows are warnings, not errors.** Rows copied from the blind chat's folder can't be
+    corrected here, so an error would block every later check.
+  - **The blind chat never originates or resolves.**
+  - **Scoring:** blind is added to every table, with three-way head-to-head and the time gap.
+  - **The evaluation is fixed now (item 5),** before any blind forecast: mean Brier against blind on
+    common questions within 7 days, with a 90% bootstrap over releases. A conclusion is drawn only at
+    n ≥ 30.
+  - **Item 6:** the pack-blindness test is in. It fails on today's pack, so it is marked as an
+    expected failure: `audit/a023_blind_pack.py` takes research's counter-forecast rows for
+    audit-originated questions.
+
+  · A control arm measures whether the machinery adds forecasting skill. · research chat
 - 2026-12-14 · **Research's January likelihood tables are sealed.** Only their SHA-256 is in the
   repo (`forecasts/lr_tables_research.sha256`). The file and the script that generates it went to the
   founder only.

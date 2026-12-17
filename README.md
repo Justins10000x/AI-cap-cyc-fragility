@@ -330,6 +330,7 @@ python src/event_baselines.py             # R018: option-implied baselines for e
 python src/blocks.py                       # R009: the 17 blocks' states -> results/block_states.csv
 python src/lr_update.py check <tables.csv>  # R009: validate a likelihood table before sealing
 python src/funders.py                      # R020: funding events and the 2024-26 baseline -> results/funders_*.csv
+python src/import_blind.py <T3 register>   # R023: append-only copy of the blind forecaster's register
 python src/forecasts.py score              # forecast register: checks, Brier and skill vs baselines -> results/forecast_scores*.csv
 python src/stamp.py verify                 # no stamped forecast row has been edited (--ots: check the proofs)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv

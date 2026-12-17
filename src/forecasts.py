@@ -23,6 +23,13 @@ R017 (forecast calendar; audit/r017_r018_acceptance.md), for rows stated from R0
     python src/forecasts.py check    # validate registers and outcomes
     python src/forecasts.py score    # Brier and log loss -> results/forecast_scores.csv
     python src/forecasts.py score --out audit/scores.csv   # the audit chat writes only in audit/
+
+R023 (the blind forecaster, audit/r023_acceptance.md): blind/register.csv (author blind; columns qid,
+author, stated_at_utc, probability, sources, notes), copied in by src/import_blind.py. A blind row
+counts only if its qid is in a main register and it was stated by the question's deadline (2 hours
+before its release; for a question with no release, before its resolves_by date). Only the first
+valid row per qid counts. Rejected rows are reported as warnings, never scored. The blind chat never
+originates or resolves. `score` adds it to every table and runs the R023 evaluation (item 5).
 """
 import csv
 import glob
@@ -38,6 +45,10 @@ COLUMNS = ["qid", "author", "stated_at_utc", "probability", "kind", "statement",
 OUTCOME_COLUMNS = ["qid", "outcome", "resolved_on", "resolver", "evidence"]
 REGISTERS = {"research": "forecasts/register.csv", "audit": "audit/register.csv"}
 OUTCOMES = {"audit": "audit/outcomes.csv", "research": "forecasts/outcomes.csv"}  # resolver -> file
+BLIND = "blind/register.csv"
+BLIND_COLUMNS = ["qid", "author", "stated_at_utc", "probability", "sources", "notes"]
+AUTHORS = ("research", "audit", "blind")
+EVAL_GAP_DAYS, EVAL_MIN_N, EVAL_CI = 7, 30, 0.90   # R023 item 5, fixed before any blind forecast
 QID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 TIME = "%Y-%m-%dT%H:%MZ"
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -135,6 +146,8 @@ def originators(registers: dict) -> dict:
     """qid -> the author who stated it first (ties go to research)."""
     first = {}
     for author, rows in registers.items():
+        if author not in REGISTERS:                    # the blind chat never originates
+            continue
         for r in rows:
             key = (r["stated_at_utc"], 0 if author == "research" else 1)
             if r["qid"] not in first or key < first[r["qid"]][0]:
@@ -384,9 +397,58 @@ def murphy(ps: list, os_: list) -> dict:
     return {"reliability": rel, "resolution": res, "uncertainty": obar * (1 - obar)}
 
 
-def load(root: str = ".") -> tuple:
+def blind_rows(root: str, regs: dict, cal: list) -> tuple:
+    """(valid blind rows in the main registers' shape, warnings). R023 item 1."""
+    raw = read_csv(os.path.join(root, BLIND))
+    if not raw:
+        return [], []
+    warns, valid, seen = [], [], set()
+    origin = originators(regs)
+    orig_row = {r["qid"]: r for a, rows in regs.items() if a in REGISTERS for r in rows if origin.get(r["qid"]) == a}
+    listed = {q: c for c in cal for q in c["qid_list"]}
+    by_id = {c["release_id"]: c for c in cal}
+    for i, r in sorted(enumerate(raw, start=2), key=lambda x: x[1].get("stated_at_utc", "")):
+        where = f"{BLIND} line {i} ({r.get('qid')})"
+        missing = [c for c in BLIND_COLUMNS if c not in r]
+        if missing:
+            warns.append(f"{where}: rejected, missing columns {missing}"); continue
+        q = r["qid"]
+        if r["author"] != "blind":
+            warns.append(f"{where}: rejected, author must be blind"); continue
+        if q not in orig_row:
+            warns.append(f"{where}: rejected, {q} is in neither main register"); continue
+        try:
+            p = float(r["probability"]); stated = _t(r["stated_at_utc"])
+            if not 0 < p < 1:
+                raise ValueError
+        except ValueError:
+            warns.append(f"{where}: rejected, needs a probability strictly between 0 and 1 and a time like 2026-12-17T12:00Z"); continue
+        o = orig_row[q]
+        c = by_id.get(o.get("release_id", "")) or listed.get(q)
+        if c:
+            deadline = _t(c["actual_utc"] or c["expected_utc"]) - timedelta(hours=LEAD_HOURS["counter"])
+        elif DATE.match(o.get("resolves_by", "")):
+            deadline = datetime.strptime(o["resolves_by"], "%Y-%m-%d")
+        else:
+            deadline = None
+        if deadline is not None and stated > deadline:
+            warns.append(f"{where}: rejected, stated {r['stated_at_utc']} after its deadline {deadline.strftime(TIME)}"); continue
+        if q in seen:
+            warns.append(f"{where}: a later row for {q}; only the first valid row counts"); continue
+        seen.add(q)
+        valid.append(dict(qid=q, author="blind", stated_at_utc=r["stated_at_utc"], probability=r["probability"],
+                          kind="forecast", rule_fixed_at_utc=o["rule_fixed_at_utc"], data_public_when_stated="no",
+                          sources=r["sources"], notes=r["notes"]))
+    return valid, warns
+
+
+def load(root: str = ".", warnings: list | None = None) -> tuple:
     regs = {a: read_csv(os.path.join(root, p)) for a, p in REGISTERS.items()}
     outs = {a: read_csv(os.path.join(root, p)) for a, p in OUTCOMES.items()}
+    if os.path.exists(os.path.join(root, BLIND)):
+        regs["blind"], w = blind_rows(root, regs, read_calendar(root))
+        if warnings is not None:
+            warnings += w
     return regs, outs
 
 
@@ -396,15 +458,16 @@ def check(root: str = ".", now: datetime | None = None) -> list:
 
 def check_all(root: str = ".", now: datetime | None = None) -> tuple:
     """(errors, warnings). Errors fail `check`; warnings are printed and never hidden."""
-    regs, outs = load(root)
-    errs = [e for a, rows in regs.items() for e in check_register(rows, a)]
+    blind_warns = []
+    regs, outs = load(root, blind_warns)
+    errs = [e for a, rows in regs.items() if a in REGISTERS for e in check_register(rows, a)]
     errs += check_coherence(regs)
     origin = originators(regs)
     errs += [e for a, rows in outs.items() for e in check_outcomes(rows, a, origin)]
     cal = read_calendar(root, errs)
     errs += check_calendar(cal)
-    e17, w17 = check_r017(regs, cal, now, stamped_rows(root))
-    return errs + e17, w17
+    e17, w17 = check_r017({a: r for a, r in regs.items() if a in REGISTERS}, cal, now, stamped_rows(root))
+    return errs + e17, w17 + blind_warns
 
 
 def score(root: str = ".") -> tuple:
@@ -423,7 +486,7 @@ def score(root: str = ".") -> tuple:
                                brier=brier(p, y), log_loss=log_loss(p, y), resolved_on=o["resolved_on"],
                                resolver=o["resolver"], rule_fixed_after=after, stated_at_utc=r["stated_at_utc"]))
     summary = []
-    for author in REGISTERS:
+    for author in [a for a in AUTHORS if a in regs]:
         for kind in ("forecast", "nowcast"):
             s = [x for x in scored if x["author"] == author and x["kind"] == kind]
             n_open = sum(1 for r in regs[author] if r["kind"] == kind and r["qid"] not in outcome)
@@ -440,19 +503,70 @@ def score(root: str = ".") -> tuple:
     for x in scored:
         if x["kind"] == "forecast":
             both.setdefault(x["qid"], {})[x["author"]] = x
-    for label, close in (("head-to-head", True), (f"head-to-head, gap > {GAP_HOURS}h", False)):
-        pairs = []
-        for d in both.values():
-            if len(d) == 2:
-                t = [datetime.strptime(d[a]["stated_at_utc"], TIME) for a in ("research", "audit")]
-                if (abs((t[0] - t[1]).total_seconds()) <= GAP_HOURS * 3600) == close:
-                    pairs.append(d)
-        if pairs:
-            summary.append(dict(author=label, kind="forecast", n_scored=len(pairs), n_open="", n_rule_fixed_after="",
-                                mean_brier=f"research {sum(d['research']['brier'] for d in pairs) / len(pairs):.3f}"
-                                           f" vs audit {sum(d['audit']['brier'] for d in pairs) / len(pairs):.3f}",
-                                mean_log_loss=""))
+    for a, b in (("research", "audit"), ("research", "blind"), ("audit", "blind")):
+        name = "" if (a, b) == ("research", "audit") else f" {a}-{b}"
+        for label, close in ((f"head-to-head{name}", True), (f"head-to-head{name}, gap > {GAP_HOURS}h", False)):
+            pairs = []
+            for d in both.values():
+                if a in d and b in d:
+                    t = [datetime.strptime(d[x]["stated_at_utc"], TIME) for x in (a, b)]
+                    if (abs((t[0] - t[1]).total_seconds()) <= GAP_HOURS * 3600) == close:
+                        pairs.append(d)
+            if pairs:
+                summary.append(dict(author=label.strip(), kind="forecast", n_scored=len(pairs), n_open="", n_rule_fixed_after="",
+                                    mean_brier=f"{a} {sum(d[a]['brier'] for d in pairs) / len(pairs):.3f}"
+                                               f" vs {b} {sum(d[b]['brier'] for d in pairs) / len(pairs):.3f}",
+                                    mean_log_loss=""))
     return scored, summary
+
+
+def blind_evaluation(root: str = ".", n_boot: int = 4000, seed: int = 0) -> list:
+    """R023 item 5, fixed before any blind forecast. On forecast questions that all three chats
+    answered and that resolved, with every pair stated within 7 days of each other: each main
+    chat's mean Brier minus the blind chat's. "The machinery adds skill" for a chat means the mean
+    is below zero and a 90% bootstrap interval, resampling releases (questions within a release are
+    correlated), excludes zero. A conclusion is drawn only at n >= 30 common questions."""
+    import random
+    regs, _ = load(root)
+    scored, _ = score(root)
+    cal = read_calendar(root)
+    origin = originators(regs)
+    orig_rel = {r["qid"]: r.get("release_id", "") for a, rows in regs.items() if a in REGISTERS
+                for r in rows if origin.get(r["qid"]) == a}
+    listed = {q: c["release_id"] for c in cal for q in c["qid_list"]}
+    cluster = lambda q: (orig_rel.get(q) if orig_rel.get(q) not in ("", "none", None) else listed.get(q, q))
+    by_q = {}
+    for x in scored:
+        if x["kind"] == "forecast":
+            by_q.setdefault(x["qid"], {})[x["author"]] = x
+    common = {}
+    for q, d in by_q.items():
+        if all(a in d for a in AUTHORS):
+            ts = [datetime.strptime(d[a]["stated_at_utc"], TIME) for a in AUTHORS]
+            if (max(ts) - min(ts)).total_seconds() <= EVAL_GAP_DAYS * 86400:
+                common[q] = d
+    out = []
+    rnd = random.Random(seed)
+    for chat in ("research", "audit"):
+        diffs = {}
+        for q, d in common.items():
+            diffs.setdefault(cluster(q), []).append(d[chat]["brier"] - d["blind"]["brier"])
+        n = sum(len(v) for v in diffs.values())
+        mean = sum(sum(v) for v in diffs.values()) / n if n else float("nan")
+        lo = hi = float("nan")
+        verdict = f"no conclusion: {n} common resolved questions (needs {EVAL_MIN_N})"
+        if n >= EVAL_MIN_N:
+            keys, boots = list(diffs), []
+            for _ in range(n_boot):
+                pick = [diffs[rnd.choice(keys)] for _ in keys]
+                m = sum(len(v) for v in pick)
+                boots.append(sum(sum(v) for v in pick) / m)
+            boots.sort()
+            lo, hi = boots[int(n_boot * (1 - EVAL_CI) / 2)], boots[int(n_boot * (1 + EVAL_CI) / 2) - 1]
+            verdict = "the machinery adds skill" if mean < 0 and hi < 0 else "no evidence the machinery adds skill"
+        out.append(dict(chat=chat, n=n, releases=len(diffs), mean_brier_minus_blind=mean, ci_low=lo, ci_high=hi,
+                        verdict=verdict))
+    return out
 
 
 def question_info(regs: dict, cal: list) -> dict:
@@ -498,7 +612,7 @@ def skill(root: str = ".", today: str | None = None) -> list:
     info, vals = question_info(regs, read_calendar(root)), baseline_values(regs, root)
     today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     out = []
-    for author in REGISTERS:
+    for author in [a for a in AUTHORS if a in regs]:
         s = [x for x in scored if x["author"] == author and x["kind"] == "forecast"]
         # the skill summary covers only questions with a named baseline (audit session 11): questions
         # with none, and those registered before R017 without one, are not scored against 50% by default
@@ -572,3 +686,7 @@ if __name__ == "__main__":
             elif r["table"] == "target":
                 print(f"{r['author']:12} target: {r['group']}: {r['status']}")
         print(f"wrote {skill_path}")
+        if "blind" in regs:
+            for r in blind_evaluation():
+                print(f"R023 {r['chat']} vs blind: n {r['n']} ({r['releases']} releases), mean Brier difference "
+                      f"{r['mean_brier_minus_blind']:.3f}, 90% CI {r['ci_low']:.3f} to {r['ci_high']:.3f}: {r['verdict']}")
