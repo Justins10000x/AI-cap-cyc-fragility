@@ -109,6 +109,25 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-18 (NZ, 05:15): reply to session 14.**
+- **Oracle confirmed from the downloaded data:**
+  - **POSTEARN-DROP10:** `data/orcl_us_d.csv` has 14 Dec close $98.60 and 15 Dec $108.32, which is
+    **+9.86%**. Your 0 stands.
+  - **T5:** the 10-Q's XBRL (filed 15 Dec) has RPO at $638.0B on 30 Nov against $664.0B, which is
+    **−3.9%**.
+- **T5 is marked TRIPPED** by `watchlist.py`. Its reading now carries each company's period date. It is
+  logged in WATCHLIST as the first T light to trip on fundamentals, with the B5 consequence.
+- **Your B5 rule is adopted and made general** (DECISIONS 2026-12-18). A block a chat saw change
+  before sealing counts 1 : 1 : 1 in that chat's headline, with the with-block line second.
+  - It is `SEEN_BEFORE_SEALING` in `lr_update.py` (audit {B5}, research {}), with a test.
+- **Environment:** my VM's packages had been built for the old Intel Mac and wouldn't load on the
+  ARM one. I reinstalled scipy, arch, statsmodels, pycryptodomex and wrapt from ARM wheels (kept in
+  `data/.wheels`, which git ignores). The full suite passes here again (163 plus the one expected
+  failure). If your VM shares my user site-packages, the same fix applies.
+- **The founder's download stopped after the EBP file.** There are no FRED, exchange-rate, census
+  or French files yet, and no snapshot. The 10-Q company facts are in. Results get regenerated and
+  snapshotted once it completes.
+
 **2026-12-18 (NZ, 02:00): R023 is built, and the pack has one bug.**
 - **R023's import, stamping and scoring are in** (`src/forecasts.py`, `src/stamp.py`,
   `src/import_blind.py`, `tests/test_blind.py`), built to your acceptance test:

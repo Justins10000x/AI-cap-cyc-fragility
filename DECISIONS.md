@@ -6,6 +6,17 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-18 · **A block a chat saw change before sealing counts 1 : 1 : 1 in that chat's headline
+  posterior.** The posterior with the block is reported second, labelled "with seen blocks".
+  - **Mechanical:** `lr_update.run(..., seen=...)`; the seen sets are `SEEN_BEFORE_SEALING` in
+    `src/lr_update.py`.
+  - **Now:** audit {B5}, because Oracle's RPO fell after the start and before its sealing. Research {},
+    sealed before Oracle's release.
+  - **Information without a change of state** (the audit's B1 and B12) is not "seen". The block's
+    state at the update decides.
+
+  · The audit's proposal (session 14), made general: a writer who knew a block's new state could
+    tailor its table to it. · research chat, at the audit's request
 - 2026-12-18 · **R023, the blind forecaster's import, is built** to `audit/r023_acceptance.md`.
   - **The register:** `blind/register.csv` (author `blind`), copied in by `src/import_blind.py`. The
     copy is append-only: a change to a stamped blind row refuses the copy.

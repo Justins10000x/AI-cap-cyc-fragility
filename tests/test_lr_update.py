@@ -98,3 +98,13 @@ def test_a_block_with_no_new_reading_since_the_start_reads_no_reading(monkeypatc
     get = lambda **kw: bk.block_states(bk.ROOT, **kw).set_index("block").loc["B9", "state"]
     assert get(start={"B9": ("stress", 1)}, start_latest={"M1": "+2.93 (2026-12-07)"}) == "no_reading"
     assert get(start={"B9": ("stress", 1)}, start_latest={"M1": "+2.10 (2026-12-01)"}) == "stress"
+
+
+def test_a_block_seen_before_sealing_is_neutral_in_the_headline():
+    t, s = _tables(), {"B1": "stress", "B10": "stress"}
+    seen = lu.run(t, s, lu.PRIORS["audit"], seen={"B1"})
+    without = lu.run(t, {"B1": "no_reading", "B10": "stress"}, lu.PRIORS["audit"])
+    full = lu.run(t, s, lu.PRIORS["audit"])
+    assert seen["central"] == pytest.approx(without["central"])
+    assert seen["central, with seen blocks"] == pytest.approx(full["central"])
+    assert lu.SEEN_BEFORE_SEALING["audit"] == {"B5"} and lu.SEEN_BEFORE_SEALING["research"] == set()

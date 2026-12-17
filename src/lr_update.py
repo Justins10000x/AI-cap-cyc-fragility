@@ -19,6 +19,9 @@ The update, at each update date t:
     any reading.
   - Runs: low, central, high, and for each future the corner that picks, block by block, the variant
     most favourable to it.
+  - Seen before sealing (DECISIONS 2026-12-18): a block whose state changed between the start and
+    a chat's sealing, so that chat saw the change, counts 1 : 1 : 1 in that chat's headline
+    posterior. The posterior with the block is reported second, labelled.
 Posteriors are records, not forecasts (HYPOTHESES.md); only C, K, K2 and E are scored.
 
     python src/lr_update.py check <tables.csv>                  # validate a table file before sealing
@@ -43,6 +46,8 @@ UNINFORMATIVE = 1.5
 TOP_K = 3
 CREDIT_BLOCKS = {"B10", "B11", "B12", "B13", "B14", "B15", "B16"}     # Y-type: stress favours F3
 FIRST_UPDATE = "2027-02-07T23:59Z"
+# blocks each chat saw change state between the start (13 Dec 13:23Z) and its sealing
+SEEN_BEFORE_SEALING = {"research": set(), "audit": {"B5"}}   # audit: Oracle's RPO fall (14 Dec), sealed 17 Dec
 TOL = 1e-6
 
 
@@ -121,8 +126,11 @@ def top_blocks(tables: dict, k: int = TOP_K) -> list:
     return sorted(blocks, key=lambda b: -information(tables[(b, "central")]))[:k]
 
 
-def run(tables: dict, states: dict, prior: tuple) -> dict:
-    """Posteriors for one table set at one set of block states {block: state}."""
+def run(tables: dict, states: dict, prior: tuple, seen: set = frozenset()) -> dict:
+    """Posteriors for one table set at one set of block states {block: state}. Blocks in `seen`
+    count 1 : 1 : 1 in every run except "central, with seen blocks"."""
+    full = dict(states)
+    states = {b: ("no_reading" if b in seen else s) for b, s in states.items()}
     out = {}
     for v in VARIANTS:
         out[v] = posterior(prior, [likelihood(tables, b, v, s) for b, s in states.items()])
@@ -134,6 +142,8 @@ def run(tables: dict, states: dict, prior: tuple) -> dict:
         out[f"corner {F}"] = posterior(prior, ls)
     top = top_blocks(tables)
     out["central, top 3 blocks"] = posterior(prior, [likelihood(tables, b, "central", states[b]) for b in top if b in states])
+    out["central, with seen blocks"] = posterior(prior, [likelihood(tables, b, "central", s) for b, s in full.items()])
+    out["seen"] = sorted(seen)
     out["top_blocks"] = top
     gap = max(abs(a - b) for a, b in zip(out["central"], out["central, top 3 blocks"]))
     out["lead_with_top3"] = gap > 0.15
@@ -169,9 +179,11 @@ if __name__ == "__main__":
     states = {r.block: r.state for r in bk.block_states(bk.ROOT, start, bk.latest_start_lights()).itertuples()}
     for p in paths:
         t = read_tables(p)
+        author = "audit" if "audit" in os.path.basename(p) else "research"
         print(f"\n== {p}\n{block_report(t, states).to_string(index=False)}")
         for name, prior in PRIORS.items():
-            r = run(t, states, prior)
+            r = run(t, states, prior, SEEN_BEFORE_SEALING[author])
             print(f"prior {name}: " + "; ".join(f"{k} " + "/".join(f"{x:.2f}" for x in r[k])
-                                                for k in (*VARIANTS, "corner F1", "corner F2", "corner F3", "central, top 3 blocks")))
+                                                for k in (*VARIANTS, "corner F1", "corner F2", "corner F3", "central, top 3 blocks",
+                                                          "central, with seen blocks")))
         print(f"top 3 blocks: {r['top_blocks']}" + ("  ** differs from the full update by > 15 points **" if r["lead_with_top3"] else ""))

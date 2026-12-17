@@ -367,3 +367,21 @@ Anthropic, an OpenAI competitor.
 - Until now the committed `results/` tables for the market and contagion analyses were from the 1 Dec prices.
   `src/refresh.py` now re-runs every analysis after a download and lists which tables changed materially.
 
+## T5 trips: Oracle's backlog falls 3.9% in a quarter (18 December 2026)
+
+- **Oracle's remaining performance obligations fell from $664.0B (31 Aug) to $638.0B (30 Nov):**
+  −3.9% in a quarter, past T5's −3% line.
+  - **Source:** the 10-Q for the quarter to 30 Nov, filed 15 Dec (XBRL
+    `RevenueRemainingPerformanceObligation`). The results release of 14 Dec first showed it.
+  - **The first T light to trip on company fundamentals.** M1 and M2, tripped since 3 Dec, are market
+    lights.
+- **It doesn't mean demand fell.** The release doesn't explain the drop. The audit reads about $42B of new
+  contracts signed in the quarter, so revenue recognised, plus any cancellations or re-scoping,
+  outweighed new bookings.
+  - **Cloud revenue grew about 80%.** That is why B5's other lights (X3, X4) stay easing.
+- **January update:** B5 (cloud demand) moves from easing at the start to **stress**.
+  - **Research's sealed tables** were written before the release. Their central B5 stress likelihoods
+    are 0.08 / 0.16 / 0.30 (F1 / F2 / F3), so on 7 Feb B5 counts toward F3.
+  - **The audit saw the fall before sealing,** so its headline counts B5 as 1 : 1 : 1 (DECISIONS
+    2026-12-18).
+

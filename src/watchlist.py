@@ -414,7 +414,7 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
             c1 = s.iloc[-1] / s.iloc[-2] - 1
             two = len(s) >= 3 and s.iloc[-1] < s.iloc[-2] < s.iloc[-3]
             rpo_trip |= (c1 <= RPO_DROP) or two
-            rpo_notes.append(f"{co.upper()} {c1:+.1%}")
+            rpo_notes.append(f"{co.upper()} {c1:+.1%} ({s.index[-1]})")
     row("T5", "cloud backlog (remaining performance obligations)", ", ".join(rpo_notes) or "n/a", f"{RPO_DROP:.0%} in a quarter or 2 declines",
         rpo_trip if rpo_notes else None)
 
