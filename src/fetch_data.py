@@ -174,8 +174,14 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
             out = pd.concat(frames, ignore_index=True).assign(
                 underlying=t, fetched_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
             path = os.path.join(d, f"{t.lower()}_options.csv")
-            out.to_csv(path, index=False)
             live = float((out.bid > 0).mean()) if "bid" in out else 0.0
+            if os.path.exists(path) and live < 0.3:
+                # never replace a same-day snapshot taken in market hours with a stale one (R018 needs it)
+                old = pd.read_csv(path)
+                if "bid" in old and float((old.bid > 0).mean()) >= 0.3:
+                    print(f"  {t:5} kept this morning's live snapshot ({old.fetched_utc.iloc[0]}); the new one has few live quotes")
+                    continue
+            out.to_csv(path, index=False)
             print(f"  {t:5} {len(out):>6} contracts, {len(frames) // 2} expiries, {live:.0%} with a live bid -> {path}")
             if live < 0.3:
                 print("        warning: few live quotes; US markets are probably closed (open 3:30-10:00 NZ summer "
@@ -439,8 +445,13 @@ def main() -> int:
     ap.add_argument("--outdir", default="data")
     ap.add_argument("--no-snapshot", action="store_true",
                     help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
+    ap.add_argument("--only", choices=["options"],
+                    help="options: just the option chains, fast, for the snapshot before an event (R018)")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
+    if a.only == "options":
+        print("Option chains only (Yahoo Finance), for the market-implied baselines:")
+        return 0 if fetch_options(a.outdir) else 1
 
     print("Prices (Yahoo Finance via yfinance):")
     p = fetch_prices(a.outdir)
@@ -459,7 +470,7 @@ def main() -> int:
     fetch_alfred(a.outdir)
     print("Macro (FRED):")
     m = fetch_fred(a.outdir)
-    print("Option chains (Yahoo Finance; not needed by any current result):")
+    print("Option chains (Yahoo Finance; R018's market-implied baselines):")
     fetch_options(a.outdir)
 
     print("\nDone." if (p and s and m) else "\nFinished with some failures (see above).")

@@ -41,3 +41,22 @@ def test_alfred_skips_without_a_key_and_never_prints_it(capsys, monkeypatch, tmp
     monkeypatch.setattr(fetch_data, "_get", boom)
     assert fetch_data.fetch_alfred(str(tmp_path), key="SECRETKEY123") is False
     assert "SECRETKEY123" not in capsys.readouterr().out
+
+
+def test_a_stale_rerun_never_replaces_a_live_snapshot(tmp_path):
+    import types
+    from datetime import datetime, timezone
+    import pandas as pd
+    import fetch_data as fd
+
+    def fake_yf(bid):
+        chain = types.SimpleNamespace(calls=pd.DataFrame({"strike": [100.0], "bid": [bid], "ask": [1.0]}),
+                                      puts=pd.DataFrame({"strike": [100.0], "bid": [bid], "ask": [1.0]}))
+        tk = types.SimpleNamespace(options=["2026-12-18"], option_chain=lambda e: chain)
+        return types.SimpleNamespace(Ticker=lambda t: tk)
+    morning = datetime(2026, 12, 17, 16, 0, tzinfo=timezone.utc)
+    evening = datetime(2026, 12, 17, 22, 0, tzinfo=timezone.utc)
+    fd.fetch_options(str(tmp_path), yf=fake_yf(0.9), now=morning)
+    fd.fetch_options(str(tmp_path), yf=fake_yf(0.0), now=evening)             # after the close: no bids
+    kept = pd.read_csv(tmp_path / "options" / "2026-12-17" / "mu_options.csv")
+    assert kept.fetched_utc.iloc[0] == "2026-12-17T16:00:00Z"
