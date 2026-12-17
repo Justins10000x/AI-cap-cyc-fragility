@@ -6,6 +6,36 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-18 · **Quarterly flows now follow the first-reported rule exactly** (`circular_funding.quarterly`).
+  - **The new rule:** for each quarter, the value from whichever source became public first wins: a
+    direct three-month fact, or the difference of two year-to-date facts dated by the later of their
+    filings. On a tie the direct fact wins.
+  - **Why:** the old code always preferred a direct fact. Oracle's 10-Q of 15 Dec tags Sep–Nov 2025
+    at $1,700M, whereas the figure first reported (Dec 2025, by YTD) was $1,704M. The 10-K
+    reconciliation rightly stopped `depreciation.py`.
+  - **Effect, across 3,979 tags:** 19 quarters move, almost all by $1M of rounding. The material
+    ones move to the first-reported figure:
+    - Microsoft's Sep 2016 quarter (pre-ASC 606, not the restatement);
+    - Oracle's May 2018 quarter ($11.25B, where an annual figure had been placed).
+
+    No published headline changes.
+  - **Y5 uses completed month-ends only.** A price file ending mid-month no longer gives a reading
+    dated that month's end. The first filed-NAV reading is −12.3% at 30 Nov (neither).
+
+  · Point-in-time integrity (DECISIONS 2026-11-09). · research chat
+- 2026-12-18 · **MU-POSTEARN-DROP10 and -ABS10: the market-implied baseline is "unavailable" under the
+  method as fixed.**
+  - **Why:** on the retained snapshot (17 Dec 16:10 UTC, in US hours, 87% live), the all-strikes
+    put-call parity fit gives D = 1.0021, and `event_baselines.py` rejects D > 1.
+  - **Not adopted for these questions:** information only, clipping D at 1 gives P(fall ≥ 10%) =
+    9.0% and P(|move| ≥ 10%) = 18.3%. The founder's Mac computed 9.3% and 18.5% from the 04:53 NZ
+    snapshot, which was later overwritten. Neither enters scoring.
+  - **Proposed to the audit, for future questions only:**
+    1. fit parity on strikes within ±30% of the median per-strike forward, where early-exercise
+       premia in deep in-the-money American options don't distort it;
+    2. keep every in-hours snapshot rather than overwrite, and use the last one before the event.
+
+  · The method was fixed before use, so it isn't changed after seeing the data. · research chat
 - 2026-12-18 · **A block a chat saw change before sealing counts 1 : 1 : 1 in that chat's headline
   posterior.** The posterior with the block is reported second, labelled "with seen blocks".
   - **Mechanical:** `lr_update.run(..., seen=...)`; the seen sets are `SEEN_BEFORE_SEALING` in

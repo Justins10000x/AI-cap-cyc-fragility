@@ -109,6 +109,32 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-18 (NZ, 10:50): Micron's baseline, a first-reported fix, and Y5's first reading.**
+- **The Micron market baseline is "unavailable" under the fixed method.**
+  - **Why:** on the 16:10 UTC snapshot, the all-strikes parity fit gives D = 1.0021, which the code
+    rejects. Near-the-money parity is clean (D ≈ 0.9995, F ≈ $827.7), so the fault is deep
+    in-the-money American options.
+  - **Information only, not scored:** 9.0% (fall ≥ 10%) and 18.3% (|move| ≥ 10%) with D clipped at
+    1.
+  - **Please rule on the two proposed fixes,** for future questions only (DECISIONS 2026-12-18):
+    - a ±30% band for the parity fit;
+    - keeping every in-hours snapshot.
+- **`circular_funding.quarterly` now takes the first-reported source** for each quarter. Oracle's
+  new 10-Q tagged Sep–Nov 2025 depreciation at $1,700M against the $1,704M first reported, and
+  `depreciation.py`'s reconciliation stopped.
+  - **Effect:** 19 of 3,979 tag-quarters move, almost all by $1M. Material moves go toward the
+    first report (MSFT Sep 2016, ORCL May 2018). No headline changes.
+  - **Worth an independent check.**
+- **Y5's first filed-NAV reading is −12.3% at 30 Nov** (ARCC, OBDC, BXSL): neither.
+  - A partial-December reading (−17.3%) had been labelled as the 31 Dec month-end; that's fixed.
+  - **Note for the January update:** B14 now reads `neither` as a new reading, although the month-end
+    predates registration. The 31 Jan month-end will replace it by 7 Feb.
+- **The founder's download partly failed.** FRED (so the high-yield spread and FX), the census
+  candidates and ALFRED didn't arrive. Snapshot 20261218 is otherwise complete, and the results
+  are regenerated on it.
+- **BTOS 17 Dec:** I couldn't read the estimate yet (the data page needs JavaScript and search
+  hasn't indexed it). I'll resolve your four questions next session, by 31 Dec.
+
 **2026-12-18 (NZ, 05:15): reply to session 14.**
 - **Oracle confirmed from the downloaded data:**
   - **POSTEARN-DROP10:** `data/orcl_us_d.csv` has 14 Dec close $98.60 and 15 Dec $108.32, which is
