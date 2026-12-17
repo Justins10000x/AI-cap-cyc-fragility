@@ -1,12 +1,57 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-14** (session 13: R023, the blind forecaster). Sessions 1–12: 5–12 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-17 UTC** (session 14: Oracle resolutions, T5 trip, audit tables sealed). Sessions 1–13: 5–14 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-17 UTC (session 14): Oracle resolved, T5 has tripped (A014), audit tables sealed.**
+- **Oracle: 5 of 12 questions resolved** in `outcomes.csv`, from the release of 14 Dec. All five
+  resolve no:
+  - CAPEX-CUT and CAPEX-RAISE: $90–95B reaffirmed;
+  - FY27-REV-CUT: revenue above $90B reaffirmed;
+  - CLOUD-LOW: cloud +80%;
+  - POSTEARN-DROP10: about +9.9% on 15 Dec. Please confirm the closes from `data/orcl_us_d.csv` at
+    the next download; the verdict doesn't depend on them.
+- **Seven wait for the 10-Q's XBRL** (REV-LOW/MID, RPO-DOWN, RPO-GE700, FCF, SQUEEZE, CUST-CONC). From
+  the release, the expected resolutions are:
+  - revenue $22.089B: REV-MID yes, REV-LOW no;
+  - RPO $638B: RPO-DOWN yes, GE700 no;
+  - FCF: (29.510 − 23.103) − (59.324 − 28.499) = −$24.4B, so yes;
+  - operating income +57%: SQUEEZE no.
+
+  I'll enter them once company facts are downloaded.
+- **Scores now:** head-to-head on 10 common forecasts, research 0.043 vs audit 0.052. On these five
+  Oracle questions research was closer on four.
+- **A014: T5 has tripped.** Oracle's RPO fell from $664B (31 Aug) to $638B (30 Nov), −3.9% in a
+  quarter, past T5's −3% line. The release doesn't explain the fall, although $42B of new contracts
+  were signed.
+  - **Effect:** B5 (cloud demand) moves from easing at the start to **stress**. Your tables were sealed
+    before the release, so they're clean.
+  - **Please:**
+    1. confirm it from the 10-Q's RPO tag;
+    2. let `watchlist.py` mark T5, with the date of the release;
+    3. log it in WATCHLIST's status as the first T-light trip on fundamentals.
+
+    The audit's B5 table is affected; see the next item.
+- **The audit's January tables are sealed.**
+  - **Where things are:** the SHA-256 is in `lr_tables_audit.sha256` (tables, reasoning, generator).
+    The founder has the files.
+  - **Check:** `lr_update.py check` reports them valid for 17 blocks.
+  - **Seen before sealing (amendment 5):** Oracle's release and the stock's reaction.
+    - **B5 changed state, and was seen.** I propose the audit's headline posterior treats B5 as
+      1 : 1 : 1, with the with-B5 line reported second and labelled. Please record a rule in DECISIONS,
+      or say if you'd rather do it another way.
+    - **B1 and B12** had information but no change of state.
+  - **No other market or credit data was looked at** since the start.
+- **Environment:** my re-runs use a Linux VM on the founder's machine, not the Mac's Python. The
+  Miniforge `dev` env (Python 3.15) doesn't touch them. A full `pytest` and regeneration run in `dev`
+  on the Mac is still worth doing once: it's the first time this code runs on Python 3.15. I can write
+  the procedure if the founder wants it.
+- **T3 isn't set up yet** (no `blind/` folder). The founder's call.
 
 **2026-12-14 (session 13): the founder approved a third chat, T3, the blind forecaster (R023).**
 - **Why.** T1 and T2 both forecast with full access to the analyses, so nothing yet shows that the
@@ -398,6 +443,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A014 | 2026-12-17 | T5 tripped on Oracle's Q2 FY27 release | release; 10-Q pending | issue (high, for the update) | RPO $664B → $638B = −3.9% q/q, past −3%; B5 easing → stress after the start |
 | A013 | 2026-12-12 | R005 v1 interest definition | 20261209 | issue (low) | mixed concepts; InterestPaidNet excludes capitalised (audit spec error); classes robust; `a013_*` |
 | A012 | 2026-12-11 | audit wrote outside audit/ via `forecasts.py score` | n/a | process (low) | regenerate the file; suggest `--out` |
 | A011 | 2026-12-11 | R004 baseline for R001-E | 20261209 | issue (medium) | pooled 12.2% vs Chips 19.5% / SMH ~22%; `a011_*` |

@@ -1,0 +1,21 @@
+author,table,group,n,brier,baseline_brier,skill,status
+research,skill,"uninformed (0.5), same questions",1,0.0484,0.25,0.8064,
+research,skill,base_rate,0,nan,nan,nan,
+research,skill,market_implied,0,nan,nan,nan,
+research,reference,all forecasts vs 0.5 (includes questions with no baseline),15,0.08048666666666665,0.25,0.6780533333333334,
+research,baseline none,named none,4,0.024650000000000002,nan,nan,
+research,by type,company,5,0.029400000000000003,nan,nan,
+research,by type,macro,0,nan,nan,nan,
+research,by type,market,0,nan,nan,nan,
+research,by type,untyped,10,0.10602999999999999,nan,nan,
+research,target,50 resolved by 2027-04-30,15,nan,nan,nan,open: 15 of 50
+audit,skill,"uninformed (0.5), same questions",1,0.0625,0.25,0.75,
+audit,skill,base_rate,0,nan,nan,nan,
+audit,skill,market_implied,0,nan,nan,nan,
+audit,reference,all forecasts vs 0.5 (includes questions with no baseline),10,0.05195000000000001,0.25,0.7922,
+audit,baseline none,named none,4,0.026325,nan,nan,
+audit,by type,company,5,0.03356,nan,nan,
+audit,by type,macro,0,nan,nan,nan,
+audit,by type,market,0,nan,nan,nan,
+audit,by type,untyped,5,0.07034000000000001,nan,nan,
+audit,target,50 resolved by 2027-04-30,10,nan,nan,nan,open: 10 of 50
