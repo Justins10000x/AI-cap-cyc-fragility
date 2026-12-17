@@ -58,24 +58,33 @@ def instant(facts: dict, tag: str) -> pd.Series:
 def quarterly(facts: dict, tag: str) -> pd.Series:
     """Quarterly flow values. 10-Q cash-flow facts are year-to-date (90/180/270 days),
     10-K facts are annual, so a quarter = YTD(k) - YTD(k-1) within a fiscal year.
-    Directly reported ~90-day facts are used as-is where they exist."""
+    Directly reported ~90-day facts are used too. Point in time: for each quarter, the value from
+    whichever source became public first wins: the direct fact's filing date, or the later filing
+    date of the two YTD facts behind the difference. On a tie the direct fact wins. (A comparative
+    quarter tagged a year later, e.g. Oracle's Sep-Nov 2025 in its Dec 2026 10-Q, does not displace
+    the figure first reported.)"""
     df = _frame(facts, tag)
     if df is None or "start" not in df:
         return pd.Series(dtype=float, name=tag)
     df = df.dropna(subset=["start"])
     df = df.sort_values("filed").groupby(["start", "end"], as_index=False).first()
     df["days"] = (df.end - df.start).dt.days
-    out = {}
+    best = {}                                     # end -> (filed, priority, value); lowest wins
+
+    def offer(end, filed, priority, val):
+        if end not in best or (filed, priority) < best[end][:2]:
+            best[end] = (filed, priority, val)
     for r in df[df.days.between(80, 100)].itertuples():
-        out[r.end] = float(r.val)
+        offer(r.end, r.filed, 0, float(r.val))
     for start, g in df.groupby("start"):          # YTD chains share a fiscal-year start
         g = g[g.days > 80].sort_values("end")
-        prev_end, prev_val = None, 0.0
+        prev_end, prev_val, prev_filed = None, 0.0, None
         for r in g.itertuples():
             q_days = (r.end - (prev_end if prev_end is not None else start)).days
-            if 80 <= q_days <= 100 and r.end not in out:
-                out[r.end] = float(r.val) - prev_val
-            prev_end, prev_val = r.end, float(r.val)
+            if 80 <= q_days <= 100 and prev_end is not None:
+                offer(r.end, max(r.filed, prev_filed), 1, float(r.val) - prev_val)
+            prev_end, prev_val, prev_filed = r.end, float(r.val), r.filed
+    out = {e: v for e, (_, _, v) in best.items()}
     return pd.Series(out, name=tag, dtype=float).sort_index()
 
 

@@ -77,3 +77,16 @@ def test_event_lights_count_only_events_after_registration():
     y = w.structure(r, ev, None).set_index("code").status
     assert y["Y1"] == "no event yet" and y["Y8"] == "STRESS" and y["Y3"] == "neither"
     assert y["Y5"] == "waiting for data"
+
+
+
+def test_y5_uses_only_completed_month_ends(tmp_path):
+    # a price file ending mid-month must not give a reading dated that month's end
+    import json
+    for t, a in {"ARCC": 30e9, "OBDC": 18e9, "BXSL": 14e9}.items():
+        json.dump(_bdc_facts([("2026-09-30", a, "2026-11-05")], [("2026-09-30", 25.0, "2026-11-05")]),
+                  open(tmp_path / f"bdc_{t.lower()}_companyfacts.json", "w"))
+        pd.DataFrame({"Date": ["2026-11-30", "2026-12-17"], "Close": [20.0, 15.0]}).to_csv(
+            tmp_path / f"{t.lower()}_us_d.csv", index=False)
+    names, d = w.bdc_discount(str(tmp_path), "2026-12-08")
+    assert list(d.index) == [pd.Timestamp("2026-11-30")] and d.iloc[-1] == pytest.approx(20 / 25 - 1)

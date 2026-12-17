@@ -158,6 +158,9 @@ def bdc_discount(data_dir: str = None, registered_on: str = V17_ON) -> tuple:
     for t in top:
         px = pd.read_csv(os.path.join(data_dir, f"{t.lower()}_us_d.csv"), parse_dates=["Date"]).set_index("Date")["Close"]
         m = px.groupby(px.index.to_period("M")).last().dropna()
+        last = px.dropna().index.max()
+        if last < (last + pd.offsets.BMonthEnd(0)).normalize():
+            m = m[m.index < last.to_period("M")]       # the current month has no month-end close yet
         m.index = m.index.to_timestamp(how="end").normalize()
         v, filed = nav[t]
         # NAV by the date it became public; if one filing reports several period ends, keep the latest

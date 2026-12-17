@@ -100,3 +100,18 @@ def test_runway_pools_dividend_tags_across_a_mid_year_switch(tmp_path, monkeypat
     assert p.payouts_complete.all()
     assert list(p.gap / B) == [5, 5, 5]                    # 10 capex + 1 buyback + 2 dividend - 8 cash flow
     assert p.liquid.iloc[-1] == 50 * B
+
+
+def test_a_comparative_tagged_a_year_later_does_not_displace_the_first_report():
+    # Oracle's Dec 2026 10-Q tags Sep-Nov 2025 as 1,700; first reported (Dec 2025, via YTD) as 3,055 - 1,351 = 1,704
+    import circular_funding as cf
+    facts = {"Dep": {"units": {"USD": [
+        dict(start="2025-06-01", end="2025-08-31", val=1351, filed="2025-09-10"),
+        dict(start="2025-06-01", end="2025-11-30", val=3055, filed="2025-12-11"),
+        dict(start="2025-09-01", end="2025-11-30", val=1700, filed="2026-12-15"),     # the later comparative
+        dict(start="2026-09-01", end="2026-11-30", val=4200, filed="2026-12-15"),     # direct, same day as its YTD
+        dict(start="2026-06-01", end="2026-08-31", val=3156, filed="2026-09-11"),
+        dict(start="2026-06-01", end="2026-11-30", val=7325, filed="2026-12-15")]}}}
+    q = cf.quarterly(facts, "Dep")
+    assert q[pd.Timestamp("2025-11-30")] == 1704                                     # first reported
+    assert q[pd.Timestamp("2026-11-30")] == 4200                                     # a tie: the direct fact

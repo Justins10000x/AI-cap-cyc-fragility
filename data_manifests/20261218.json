@@ -1,0 +1,289 @@
+{
+ "created": "2026-12-18T05:10:44",
+ "files": {
+  "amat_us_d.csv": {
+   "bytes": 1116529,
+   "sha256": "3436da94f7955756ae89d324af735cf44dcfef919277d674e7c741784c68561c"
+  },
+  "amd_us_d.csv": {
+   "bytes": 846569,
+   "sha256": "62a52cc2e60c64e30739948db6cf7f5b02d103d4cee81e5a23b4acedbf074e01"
+  },
+  "amzn_companyfacts.json": {
+   "bytes": 4554378,
+   "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+  },
+  "amzn_us_d.csv": {
+   "bytes": 686272,
+   "sha256": "6ca5d30df0ed521a0e6b6efc925380ee526e1823f67079ad806c48f0d2449eb7"
+  },
+  "arcc_us_d.csv": {
+   "bytes": 515845,
+   "sha256": "0fc88814053ab3e67530c3f52d853e1d5fe4c7b0089ef87eb784063b0e9e3b80"
+  },
+  "asml_us_d.csv": {
+   "bytes": 735084,
+   "sha256": "f54fbc4b9a125795cb2fa7e69d77ac01dc5e88effcf54b23ce1517766c424012"
+  },
+  "avgo_us_d.csv": {
+   "bytes": 408844,
+   "sha256": "843c48a61d7b90db562a57b7110409fe3e5904948ba480f6eb4bf177f717a373"
+  },
+  "bdc_arcc_companyfacts.json": {
+   "bytes": 952528,
+   "sha256": "4f5ec9f8e9dabb99818f7825fa8701428579424a26dfc71aea958fff78505ec7"
+  },
+  "bdc_bxsl_companyfacts.json": {
+   "bytes": 880137,
+   "sha256": "880fd507d265f2c061e72cf916e96b2428f1f8be9652b661da079c043a2f6783"
+  },
+  "bdc_fsk_companyfacts.json": {
+   "bytes": 933946,
+   "sha256": "ded3c383e9cc12233e1cdccdd4102f39569c81ea09b42429a727235be65e079b"
+  },
+  "bdc_gbdc_companyfacts.json": {
+   "bytes": 965421,
+   "sha256": "d44bddce0fa3d8e79fb186a9a55932c13cf5a4650239be9d9e5be3778bfcd7ae"
+  },
+  "bdc_main_companyfacts.json": {
+   "bytes": 718361,
+   "sha256": "6e31ee68c546f466656ea9489cf3295349ab6c66263af980e30e5a3f5ff45d13"
+  },
+  "bdc_obdc_companyfacts.json": {
+   "bytes": 872491,
+   "sha256": "bcdb314930661ab60f29f203c42b71fdeb165c36e7382d5b65da11681f03e357"
+  },
+  "bxsl_us_d.csv": {
+   "bytes": 119719,
+   "sha256": "2e1839cfd60f8f047bdfc11eb3bb8dd3b8611cc059cf5ecb465c29b73ba7673a"
+  },
+  "crwv_companyfacts.json": {
+   "bytes": 570469,
+   "sha256": "02f2e4d850c0d4ca4cf30791d4abbde58dd3459e9eb38bbd7799baa1a840327e"
+  },
+  "crwv_us_d.csv": {
+   "bytes": 38114,
+   "sha256": "d38c573f63e27bf5092526c9016eb7492d2453a7881905c3c1c0ce0e5758e2ce"
+  },
+  "fedfunds.csv": {
+   "bytes": 13991,
+   "sha256": "7e5e2231b51b81124cf04ec3b8bb9c0fa789fa61a18d0de72560683ab8c02849"
+  },
+  "filings/amzn_submissions.json": {
+   "bytes": 159820,
+   "sha256": "718793cf61a484505c028d5d5fa3e0ae623a76f8e30f3b1a095fe36d00119d7b"
+  },
+  "filings/crwv_10-K_2026-03-02.htm": {
+   "bytes": 2792140,
+   "sha256": "6d3d6f394a3ef446733ef952283a616a153562f69d65a70e653df380addc5d39"
+  },
+  "filings/crwv_10-Q_2026-08-12.htm": {
+   "bytes": 2197627,
+   "sha256": "10d42fe74cf55cdfa9f93c05eadf401914990aee59bc3b71ceeeba14006e563c"
+  },
+  "filings/crwv_submissions.json": {
+   "bytes": 157035,
+   "sha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c"
+  },
+  "filings/googl_submissions.json": {
+   "bytes": 151946,
+   "sha256": "003dc50e25c7cd425c910826b55cda35e9c31a93874aecd1c2f812195e263e2b"
+  },
+  "filings/meta_submissions.json": {
+   "bytes": 157050,
+   "sha256": "8db2799292789e7a0c7d4b7f05e44abbe4a2c8053978775bd0993b0edac1c670"
+  },
+  "filings/msft_submissions.json": {
+   "bytes": 186996,
+   "sha256": "79ffac766dceefdf0106ec4152e1b7d401cb804c791cf99c05abe3f59dbf1ff4"
+  },
+  "filings/nvda_10-K_2026-02-25.htm": {
+   "bytes": 1967924,
+   "sha256": "7dd1a4a422091eb32f2715b1427af54bc64df7b6869298bfae40c4ad5fec3349"
+  },
+  "filings/nvda_10-Q_2026-08-26.htm": {
+   "bytes": 1517155,
+   "sha256": "704372e5482fcadf2c52d3d50400ee2cd71824ec30f688af63b44dbd95a1c5fe"
+  },
+  "filings/nvda_submissions.json": {
+   "bytes": 160306,
+   "sha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183"
+  },
+  "filings/orcl_submissions.json": {
+   "bytes": 158819,
+   "sha256": "adaa18e843f9b1c902063816b07e7167392ecfe18b4551c04125ffb8a2525558"
+  },
+  "french/ff49_daily.zip": {
+   "bytes": 4180758,
+   "sha256": "40f34cf571d1f6ae4aed9474ef4445adfdd06a34f6bd826b5830853d50d68353"
+  },
+  "french/ff49_monthly.zip": {
+   "bytes": 490180,
+   "sha256": "13935b0f6e099f8c37561e111a9c4c4e8658b9be53e52db540f96ff3c8c1522e"
+  },
+  "french/ff_factors_monthly.zip": {
+   "bytes": 13094,
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba"
+  },
+  "fsk_us_d.csv": {
+   "bytes": 290323,
+   "sha256": "9a988f1165ea6a2e1816aca637cb47f5d835e36d87810cfe145fc548f00a56df"
+  },
+  "gbdc_us_d.csv": {
+   "bytes": 380193,
+   "sha256": "ede2816a62fac33e2e2173c4c660daeba8091d7b014d0f74ebc82fcad10147a5"
+  },
+  "googl_companyfacts.json": {
+   "bytes": 3251685,
+   "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+  },
+  "googl_us_d.csv": {
+   "bytes": 528633,
+   "sha256": "1bfe1b1dcb0765b9f0f64f73fffd6788306dc51e73a1f19a601dabf0c74881ca"
+  },
+  "hist_baa_spread.csv": {
+   "bytes": 169072,
+   "sha256": "5331b3aa24813fa372b3dcc16b3fa37e934cf736cf57edcb4f747c6e2ae14667"
+  },
+  "hist_corporate_profits.csv": {
+   "bytes": 6061,
+   "sha256": "f4e22a6541dcf3b99601949e908628c8cc33c51fd349c1c300a515ed0d5cf61b"
+  },
+  "hist_ebp.csv": {
+   "bytes": 44772,
+   "sha256": "99de1986c02484dbe21e2918f358a8d1a1d59ae4973ed4584b952575629f8d71"
+  },
+  "hist_invest_info_equipment.csv": {
+   "bytes": 6042,
+   "sha256": "f46ce879c39799a7ee27d6467924f178718eda62db15caf0fc194c237a2cffe7"
+  },
+  "hist_ip_semiconductors.csv": {
+   "bytes": 12199,
+   "sha256": "2488013d80711a324c3a863bbe006ab3abc569a9d1dbae7534b6465c91679782"
+  },
+  "hist_nasdaq.csv": {
+   "bytes": 281900,
+   "sha256": "2a235499e3ad3a76467eff2226224a00027313354be61b90c3b5c4f29be7e1c0"
+  },
+  "hist_orders_computers_electronics.csv": {
+   "bytes": 7113,
+   "sha256": "f5322788275e9264397762cd7c9dd7e841380fc89f833783ffdb58801979355e"
+  },
+  "hist_orders_core_capex.csv": {
+   "bytes": 7115,
+   "sha256": "eaa6e873d7b2c7aa880e49b6b0019d31280d1e8326656dfca340b552aacb19d1"
+  },
+  "hy_spread.csv": {
+   "bytes": 12670,
+   "sha256": "bd23d6fd05053446fc4f1a04aa945337f0e9b124f363266225c186198d3857b0"
+  },
+  "main_us_d.csv": {
+   "bytes": 442742,
+   "sha256": "befa69777a8ff8ab290eaeff8cefaaec13049234bc1017d6386ff1136e88ab39"
+  },
+  "meta_companyfacts.json": {
+   "bytes": 2810958,
+   "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+  },
+  "meta_us_d.csv": {
+   "bytes": 342175,
+   "sha256": "cac156061c40df19f8f02d9d30ed24b3791dc1b3f93e2eb8172fe2d8517b2e16"
+  },
+  "msft_companyfacts.json": {
+   "bytes": 4938072,
+   "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+  },
+  "msft_us_d.csv": {
+   "bytes": 971227,
+   "sha256": "8e5c7afdd69b6987118a2847a1432197a4a4a586845e2244754f96505b556a54"
+  },
+  "mu_us_d.csv": {
+   "bytes": 1000068,
+   "sha256": "a84bba158b63f0bbfa89b42268bfb03de24ad380505659bcf7cbd73e616bb711"
+  },
+  "nvda_companyfacts.json": {
+   "bytes": 4146627,
+   "sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66"
+  },
+  "nvda_revenue.json": {
+   "bytes": 42917,
+   "sha256": "c89f2e65c510a428b153c8cdfb4d75ee49efce2a3bd1315e83ff9a4fed212707"
+  },
+  "nvda_revenue_asc606.json": {
+   "bytes": 4975,
+   "sha256": "e9b2ce25e35f73f913d1a8d2f1f8daaf3c49ccab2e02e903f31943bc64447250"
+  },
+  "nvda_us_d.csv": {
+   "bytes": 683598,
+   "sha256": "0be5a2875663181c5dd0835af2702bbb993167267cdd86ee17f5e4acd2b98c03"
+  },
+  "obdc_us_d.csv": {
+   "bytes": 171529,
+   "sha256": "ff4cae4b555667b21333ba6dd9e12bd4fa65cb841c814cb8df2bbf6821e31b26"
+  },
+  "options/2026-12-08/crwv_options.csv": {
+   "bytes": 292809,
+   "sha256": "0fad519a9668d07401db4f0a31f79aef96138197825ccff16fcd67426bd2f292"
+  },
+  "options/2026-12-08/nvda_options.csv": {
+   "bytes": 648114,
+   "sha256": "0d2b2e70f5fa10eb8be3b4fd21c11d6081fea0b7d5b0d5fcb014ab9079728a4e"
+  },
+  "options/2026-12-08/orcl_options.csv": {
+   "bytes": 301033,
+   "sha256": "8a0ba8088a3e16aedd08899d14eff68ae95faf562bc38560ab29aec7dff6a199"
+  },
+  "options/2026-12-08/smh_options.csv": {
+   "bytes": 814486,
+   "sha256": "53a626135af8c2fcf1dd2f251536c06cffcc12b791f64b9f2726e80e6a09f9a7"
+  },
+  "options/2026-12-17/crwv_options.csv": {
+   "bytes": 300450,
+   "sha256": "20f085c31d054bb9e057e63616e85f663b2adff7a5ac11ce5e330e13de03f3d9"
+  },
+  "options/2026-12-17/mu_options.csv": {
+   "bytes": 1513689,
+   "sha256": "7954441bccd094408a64fe3165b47fdb4e1c070757121a2b3b298ef737dd14ac"
+  },
+  "options/2026-12-17/nvda_options.csv": {
+   "bytes": 675631,
+   "sha256": "3610852f2aa5bc5d4e6cd04147e4958d33c98f543f1c8a4959089d27fde91b6b"
+  },
+  "options/2026-12-17/orcl_options.csv": {
+   "bytes": 340618,
+   "sha256": "4c3c06042870ab7e0b859c97cb18276000f9f8cc0b7d7481aa143d46e75980b9"
+  },
+  "options/2026-12-17/smh_options.csv": {
+   "bytes": 828517,
+   "sha256": "63b1fe194fa363879453169b293b7da3d29e84e7db3ce9ca1144ec1a0b8c2d04"
+  },
+  "orcl_companyfacts.json": {
+   "bytes": 4016780,
+   "sha256": "715c9a7a161d9f14ee25ac532fc037304b9aa56eb9eb51ec609aa89b6e6fc785"
+  },
+  "orcl_us_d.csv": {
+   "bytes": 969585,
+   "sha256": "c972b929aa01b8afd8a8103ebd2e64621d1d8d1cfcdfee5dc43bb86245ea4c07"
+  },
+  "rsp_us_d.csv": {
+   "bytes": 545550,
+   "sha256": "40daa53e25144e62293d6ccce0c590d3cae33e4bf2e61ff1b4126ddbcde4b58d"
+  },
+  "smh_us_d.csv": {
+   "bytes": 623925,
+   "sha256": "b62a1075a58146f7d63ab6de3158ea55584ad23eec327019b8e2d136ce558c45"
+  },
+  "spy_us_d.csv": {
+   "bytes": 790918,
+   "sha256": "b8842643184318cc57b3af66ec783d247d2540bcdbe3a70101955d3cda99d749"
+  },
+  "tsm_us_d.csv": {
+   "bytes": 679737,
+   "sha256": "9b6494fafdf784181f5383a70466ddad669a39f6699842ba5103f450b1189c43"
+  }
+ },
+ "label": "20261218",
+ "n_files": 70,
+ "note": "fetch_data.py run (some downloads failed; see console)",
+ "total_bytes": 63114056
+}
