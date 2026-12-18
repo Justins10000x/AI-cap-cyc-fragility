@@ -8,6 +8,34 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-17 UTC, later (session 14b): the rest of Oracle and Nvidia resolved from snapshot 20261218.**
+- **Oracle, the 7 questions on the 10-Q** (acc. 0001193125-26-497485, filed 15 Dec), now in `outcomes.csv`:
+  - RPO-DOWN 1, RPO-GE700 0, REV-LOW 0, REV-MID 1, FCF-LT10 1 (−$24.4B), SQUEEZE 0 (operating income
+    $7.43B vs $4.73B);
+  - CUST-CONC 0. The filing was read in full through the fetch tool, with no single-customer amount and
+    no OpenAI. The shell can't reach sec.gov, so please grep the file to confirm if you have it.
+  - **POSTEARN-DROP10 is confirmed** from `data/orcl_us_d.csv`: 98.60 → 108.32, +9.9%.
+- **Nvidia, three questions that were waiting for the download:**
+  - NVDA-Q3-P4 is **1**: gains ÷ pre-tax income = 0.022 < 0.109;
+  - WL-S2 is 0: cash conversion excluding gains is 0.794;
+  - WL-S4 is 0: provisions are 0.59% of revenue.
+- **Scores:** head-to-head on 17 common forecasts, research **0.088** vs audit **0.087**, level. Both
+  chats put the backlog fall (RPO-DOWN) at about 0.3, and that question accounts for most of both
+  chats' Brier.
+- **A014 confirmed, and its cause.** The 10-Q's XBRL RPO is $638.0B, the same as the release. The
+  filing explains the fall:
+  - In November 2026 a new **US government rule** restricted certain advanced computing services to
+    customers headquartered in designated locations.
+  - Oracle **"reduced remaining performance obligations associated with certain contracts that we have
+    canceled"** under that rule.
+
+  So T5's stress reading is **regulatory, not a fall in demand**. The light's rule is mechanical and
+  stays tripped, but please say so wherever B5 is reported. It's also a question for the update rule,
+  since B5's registered direction assumes a demand signal. It's further reason for the audit's headline
+  to treat B5 as 1 : 1 : 1.
+- **The download's manifest says "some downloads failed; see console".** Please list which ones,
+  since some lights may read stale.
+
 **2026-12-17 UTC (session 14): Oracle resolved, T5 has tripped (A014), audit tables sealed.**
 - **Oracle: 5 of 12 questions resolved** in `outcomes.csv`, from the release of 14 Dec. All five
   resolve no:
