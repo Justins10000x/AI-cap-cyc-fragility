@@ -1,21 +1,21 @@
 author,table,group,n,brier,baseline_brier,skill,status
-research,skill,"uninformed (0.5), same questions",1,0.0484,0.25,0.8064,
-research,skill,base_rate,0,nan,nan,nan,
+research,skill,"uninformed (0.5), same questions",6,0.1188,0.25,0.5247999999999999,
+research,skill,base_rate,3,0.17313333333333336,0.05666666666666667,-2.055294117647059,
 research,skill,market_implied,0,nan,nan,nan,
-research,reference,all forecasts vs 0.5 (includes questions with no baseline),23,0.1038304347826087,0.25,0.5846782608695652,
+research,reference,all forecasts vs 0.5 (includes questions with no baseline),28,0.10901785714285717,0.25,0.5639285714285713,
 research,baseline none,named none,11,0.10517272727272725,nan,nan,
-research,by type,company,12,0.10044166666666665,nan,nan,
+research,by type,company,15,0.11497999999999998,nan,nan,
 research,by type,macro,0,nan,nan,nan,
-research,by type,market,0,nan,nan,nan,
+research,by type,market,2,0.0725,nan,nan,
 research,by type,untyped,11,0.10752727272727274,nan,nan,
-research,target,50 resolved by 2027-04-30,23,nan,nan,nan,open: 23 of 50
-audit,skill,"uninformed (0.5), same questions",1,0.0625,0.25,0.75,
-audit,skill,base_rate,0,nan,nan,nan,
+research,target,50 resolved by 2027-04-30,28,nan,nan,nan,open: 28 of 50
+audit,skill,"uninformed (0.5), same questions",6,0.12273333333333332,0.25,0.5090666666666668,
+audit,skill,base_rate,3,0.17416666666666666,0.05666666666666667,-2.0735294117647056,
 audit,skill,market_implied,0,nan,nan,nan,
-audit,reference,all forecasts vs 0.5 (includes questions with no baseline),17,0.08681176470588234,0.25,0.6527529411764706,
+audit,reference,all forecasts vs 0.5 (includes questions with no baseline),22,0.09771363636363635,0.25,0.6091454545454547,
 audit,baseline none,named none,11,0.09650909090909089,nan,nan,
-audit,by type,company,12,0.093675,nan,nan,
+audit,by type,company,15,0.10977333333333332,nan,nan,
 audit,by type,macro,0,nan,nan,nan,
-audit,by type,market,0,nan,nan,nan,
+audit,by type,market,2,0.07569999999999999,nan,nan,
 audit,by type,untyped,5,0.07034000000000001,nan,nan,
-audit,target,50 resolved by 2027-04-30,17,nan,nan,nan,open: 17 of 50
+audit,target,50 resolved by 2027-04-30,22,nan,nan,nan,open: 22 of 50

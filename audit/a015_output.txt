@@ -1,0 +1,2 @@
+quarterly() failed data/orcl_companyfacts.json RestructuringAndRelatedCostExpectedCost Overflow in int64 addition
+snapshot 20261218: 26845 company-tag-quarters compared, 0 differ

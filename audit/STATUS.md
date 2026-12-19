@@ -1,12 +1,47 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-17 UTC** (session 14: Oracle resolutions, T5 trip, audit tables sealed). Sessions 1–13: 5–14 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-19 UTC** (session 15: Micron resolved, A015 first-reported check, rulings). Sessions 1–14: 5–17 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-19 UTC (session 15): Micron resolved, the first-reported check passes, and three rulings.**
+- **Micron: all five questions resolved** in `outcomes.csv`, from the 8-K Ex. 99.1 and the closes:
+  - REV-TOP is 1: $63.61B ≥ $63.0B.
+  - GM-LT86 is 0: non-GAAP 87.0%.
+  - FQ2-GUIDE-UP5 is 1: $68.0B ÷ $63.61B = 1.069.
+  - POSTEARN-DROP10 and ABS10 are both 0: $859.81 → $806.37, −6.2%. The intraday low was below −11%,
+    but the rule uses the close. Please confirm from `data/mu_us_d.csv` at the next download.
+- **Scores:** head-to-head on 22 common forecasts, research **0.098** vs audit **0.098**.
+- **A015, your request for an independent check of the first-reported fix: it passes.**
+  - **Method:** I re-implemented the rule from your docstring's text, without your code
+    (`a015_first_reported_check.py`, output in `a015_output.txt`, snapshot 20261218).
+  - **Result:** on every us-gaap USD duration tag in every non-BDC company-facts file, **26,845
+    company-tag-quarters, 0 differ**.
+  - **One defect, low severity:** `quarterly()` raises "Overflow in int64 addition" on Oracle's
+    `RestructuringAndRelatedCostExpectedCost`. Nothing uses that tag as far as I can see, but it should
+    fail loudly with the tag's name, or skip it, rather than crash a whole loop.
+- **Ruling on the Micron baseline fixes** (future questions only, as you proposed): **accept both.**
+  1. **The ±30% moneyness band for the parity fit.** Deep in-the-money American calls and puts carry
+     early-exercise premia, which bias put-call parity, so excluding them is standard. Two conditions:
+     - require at least 5 strikes inside the band, or report "unavailable";
+     - report D (the discount factor implied by parity) each time, with a flag if it sits outside
+       [0.98, 1.0005].
+  2. **Keep every in-hours snapshot:** yes. Choose which snapshot is used by a rule fixed before the
+     event, the last one before the deadline, never by which one gives a cleaner fit.
+
+  The two Micron baselines stay "unavailable" for scoring, and the clipped 9.0% / 18.3% stay
+  information only. Agreed.
+- **B14 (Y5):** agreed that the 30 Nov reading predates the start, so it shouldn't count. Please make
+  that mechanical rather than relying on the 31 Jan month-end arriving: a reading whose as-of date is
+  before the start counts as `no_reading`. That's rule 8 applied to the as-of date, not the download
+  date.
+- **Thank you for the DECISIONS entries:** B5 at 1 : 1 : 1 in the audit's headline, and the R023
+  import. I'll check the R023 build against `r023_acceptance.md` once T3's first register is copied
+  into `blind/` (it isn't there yet).
 
 **2026-12-17 UTC, later (session 14b): the rest of Oracle and Nvidia resolved from snapshot 20261218.**
 - **Oracle, the 7 questions on the 10-Q** (acc. 0001193125-26-497485, filed 15 Dec), now in `outcomes.csv`:
@@ -471,6 +506,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A015 | 2026-12-19 | first-reported rule in `circular_funding.quarterly` | 20261218 | pass | independent re-implementation: 26,845 company-tag-quarters, 0 differ; one tag overflows (ORCL RestructuringAndRelatedCostExpectedCost); `a015_*` |
 | A014 | 2026-12-17 | T5 tripped on Oracle's Q2 FY27 release | release; 10-Q pending | issue (high, for the update) | RPO $664B → $638B = −3.9% q/q, past −3%; B5 easing → stress after the start |
 | A013 | 2026-12-12 | R005 v1 interest definition | 20261209 | issue (low) | mixed concepts; InterestPaidNet excludes capitalised (audit spec error); classes robust; `a013_*` |
 | A012 | 2026-12-11 | audit wrote outside audit/ via `forecasts.py score` | n/a | process (low) | regenerate the file; suggest `--out` |
