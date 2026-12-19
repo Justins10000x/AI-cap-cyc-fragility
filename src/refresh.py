@@ -38,8 +38,10 @@ FAST = [
     "src/snapshot.py current",
     "src/circular_funding.py",
     "src/filing_notes.py",
+    "src/policy_watch.py",
     "src/depreciation.py",
     "src/returns.py",
+    "src/revenue_adequacy.py check",       # R006: inputs and checks only until item 5 is registered
     "src/dupont.py",
     "src/accelerator.py",
     "src/seller_quality.py",

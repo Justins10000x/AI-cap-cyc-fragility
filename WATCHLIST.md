@@ -405,3 +405,47 @@ the 10-Q).**
 - **No single-customer figure and no mention of OpenAI** anywhere in the filing (ORCL-CUST-CONC = 0
   confirmed).
 
+
+## v1.8 (proposed): A1, revenue adequacy (R006), registered 19 December 2026 before any value
+
+**Why.** The thesis is that earnings run out of steam before credit does. A1 asks it directly: does the
+revenue AI earns from outside the loop cover what the AI capital costs (its depreciation plus its cost of
+capital)? It is built to the audit's acceptance test ([`audit/r006_acceptance.md`](audit/r006_acceptance.md))
+in `src/revenue_adequacy.py`.
+- **No value of A has been computed.** The code refuses to compute one until this rule and both chats'
+  probabilities are recorded (item 5). The audit's probabilities are pending.
+- **It is not in the January update,** because the likelihood tables are sealed. It joins the update
+  after the next one.
+
+**The measure.**
+- The headline for a quarter is the median of A over 32 variants: cost of capital (4), margin before
+  depreciation (50% or 70%), server decline rate (rental or accounting), and capital at the quarter's end
+  or four quarters earlier.
+- Revenue is the "all" basis in `reported/ai_revenue_map.csv`. Today that is OpenAI and Anthropic.
+  **Conflict:** Anthropic makes both chats, and is now the larger of the two.
+- A quarter is computed only when every counted series has a value. A quarter that can't be computed
+  breaks a run.
+
+| code | signal | stress (favours F2 over F1) | easing (favours F1) | window | research's P(easing) | research's P(stress) |
+|---|---|---|---|---|---|---|
+| A1 | revenue adequacy, headline A | A falls in three consecutive quarters | A rises in two consecutive quarters | changes from 2026 Q3 to 2026 Q4 onward, through 2027 Q3 (resolved by 31 Dec 2027) | 0.60 | 0.20 |
+
+**Why these probabilities.** They were set with the two sides' growth rates in view, but no value of A
+was computed.
+- **Revenue is outgrowing capital, but the gap is closing fast.**
+  - The capital in scope grew about a fifth a quarter through 2026 (22% in Q3).
+  - The counted lab revenue grew 75% in Q2 and 47% in Q3 (Anthropic +47%, OpenAI +49% in Q3).
+  - A rises while revenue growth exceeds capital growth. If the deceleration continues at that pace, the
+    two meet in the first half of 2027.
+- **So easing, two rises in a row, is likely early in the window:** 2026 Q4 and 2027 Q1.
+- **Stress needs three falls in the window's four changes.** That needs revenue growth below capital
+  growth from early 2027. It is plausible, but needs the deceleration to persist and capital to keep
+  compounding.
+- **Missing data cuts both:** OpenAI's quarters come from press reports, and a quarter that can't be
+  computed breaks a run.
+
+**Inputs recorded before any value** (DECISIONS 2026-12-20):
+- `reported/ai_revenue_map.csv`, `reported/ai_revenue.csv` and `reported/gpu_rent_history.csv`.
+- **The rental decline rate is not pinned down by the data.** The three H100 series with 2024 readings
+  give +17%, +3% and −15% a year. The rule takes their median (+3%), against 17–18% at accounting lives.
+  The audit is asked to rule on this before the first value.

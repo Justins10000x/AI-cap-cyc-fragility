@@ -1,0 +1,84 @@
+"""src/revenue_adequacy.py (R006) on synthetic inputs. The ratio on real data stays locked until item 5."""
+import math
+
+import numpy as np
+import pandas as pd
+import pytest
+
+import revenue_adequacy as ra
+
+
+def _caps():
+    q = pd.period_range("2022Q4", "2026Q3", freq="Q")
+    a = pd.DataFrame({"K": 100e9, "dK": np.linspace(0, 60e9, len(q)), "cip": 0.0, "serv_share": 0.5}, index=q)
+    b = pd.DataFrame({"K": 50e9, "dK": np.linspace(0, 30e9, len(q)), "cip": 5e9, "serv_share": 1.0}, index=q)
+    return {"msft": a, "orcl": b}
+
+
+def test_charge_by_class_and_node_rate():
+    caps, q = _caps(), pd.Period("2026Q3", "Q")
+    d = {"msft": 0.2, "orcl": 0.2}
+    # msft: 60 in service, half servers at r + 0.2, half buildings at r + 0.05; orcl: 25 servers + 5 CIP at r only
+    expect_a10 = 30 * 0.30 + 30 * 0.15 + 25 * 0.30 + 5 * 0.10
+    assert ra.charge(caps, q, "a10", d, 0) == pytest.approx(expect_a10)
+    expect_blow = 30 * 0.30 + 30 * 0.15 + 25 * (0.07 + 0.2) + 5 * 0.07          # Oracle's own funding cost
+    assert ra.charge(caps, q, "b_low", d, 0) == pytest.approx(expect_blow)
+    assert math.isnan(ra.charge(caps, pd.Period("2023Q2", "Q"), "a10", d, 4))   # no capital four quarters before
+
+
+def test_ratio_grid_and_headline():
+    caps = _caps()
+    rev = pd.Series({pd.Period("2026Q3", "Q"): 10.0})
+    g = ra.compute(caps, rev, 0.2, {"msft": 5.0, "orcl": 5.0}, allow=True)
+    assert len(g) == 4 * 2 * 2 * 2
+    row = g[(g.r == "a10") & (g.margin == 0.5) & (g.d == "rental") & (g.lag == 0)].iloc[0]
+    assert row.A == pytest.approx(40 * 0.5 / (30 * 0.30 + 30 * 0.15 + 25 * 0.30 + 5 * 0.10))
+    h = ra.headline(g)
+    assert h.loc["2026Q3", "n_variants"] == 32 and h.loc["2026Q3", "low"] <= h.loc["2026Q3", "median"] <= h.loc["2026Q3", "high"]
+
+
+def test_real_ratio_is_locked_until_registered():
+    assert ra.REGISTERED is None
+    with pytest.raises(RuntimeError, match="item 5"):
+        ra.compute(_caps(), pd.Series({pd.Period("2026Q3", "Q"): 1.0}), 0.1, {"msft": 6.0, "orcl": 6.0})
+
+
+def test_rental_d_is_the_median_across_qualifying_series():
+    h = pd.DataFrame([("a", "2024-01", 4.0), ("a", "2024-12", 4.0), ("a", "2026-07", 2.0),
+                      ("b", "2024-06", 2.0), ("b", "2026-07", 2.0),
+                      ("c", "2024-06", 1.0), ("c", "2026-07", 4.0),
+                      ("short", "2026-07", 3.0), ("stale", "2024-05", 3.0), ("stale", "2025-01", 1.0)],
+                     columns=["series", "date", "usd_per_gpu_hr"])
+    d, per = ra.rental_d(h)
+    yrs = (pd.Timestamp("2026-07-01") - pd.Timestamp("2024-07-01")).days / 365.25
+    assert set(per) == {"a", "b", "c"}                      # no 2024 reading, or nothing recent: left out
+    assert per["a"] == pytest.approx(math.log(2) / yrs) and per["b"] == pytest.approx(0.0)
+    assert d == pytest.approx(0.0)                          # the median, not the mean
+
+
+def test_revenue_counts_only_mapped_items_and_complete_quarters():
+    rmap = pd.DataFrame([("lab1", "yes", "yes", "filed_prospectus"), ("lab2", "yes", "yes", "reported_secondary"),
+                         ("cloud", "no", "no", "filed_10q")], columns=["item", "counts", "series_in_ai_revenue_csv", "grade"])
+    rev = pd.DataFrame([("lab1", "2026Q1", 1.0, "actual"), ("lab1", "2026Q2", 2.0, "actual"), ("lab2", "2026Q2", 3.0, "actual"),
+                        ("cloud", "2026Q2", 100.0, "actual")], columns=["item", "period", "value_usd_bn", "kind"])
+    all_ = ra.revenue(rev, rmap, "all")
+    assert list(all_.index.astype(str)) == ["2026Q2"] and all_.iloc[0] == 5.0      # 2026Q1 lacks lab2
+    filed = ra.revenue(rev, rmap, "filed")
+    assert list(filed.values) == [1.0, 2.0]
+
+
+def test_bain_steady_state_arithmetic():
+    b = ra.bain_check(0.6, life=6.0, rs=(0.10,), margins=(0.5,))
+    d = 0.6 / 6 + 0.4 / 20
+    assert b["implied_capex_to_revenue"] == pytest.approx(0.25)
+    assert b["required_low_bn"] == pytest.approx(500 / d * (0.10 + d) / 0.5)
+
+
+def test_the_real_inputs_are_complete():
+    rmap, rev = ra.read("ai_revenue_map.csv"), ra.read("ai_revenue.csv")
+    assert set(rev.item) <= set(rmap.item)                  # every value is mapped
+    counted = rmap[(rmap.counts == "yes") & (rmap.series_in_ai_revenue_csv == "yes")]
+    assert len(counted) >= 2 and (counted.grade.astype(str) != "").all()     # every counted series is graded
+    assert (rev.grade.astype(str) != "").all() and (rev.source.astype(str) != "").all()
+    hist = ra.read("gpu_rent_history.csv")
+    assert {"virtualized", "coloprice", "lambda_list", "gpurentalprices"} <= set(hist.series)

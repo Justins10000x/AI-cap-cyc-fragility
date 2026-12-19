@@ -293,3 +293,30 @@ def test_skill_against_each_baseline(tmp_path):
     assert sk[("audit", "skill", "base_rate")]["skill"] == pytest.approx(1 - 0.25 / 0.49)   # the question's baseline
     assert sk[("research", "target", f"50 resolved by {fc.TARGET_DATE}")]["status"] == "open: 3 of 50"
     assert fc.skill(root, today="2027-05-01")[-1]["status"] == "MISSED"
+
+
+def test_adjustment_scoring_and_the_notes_warning(tmp_path):
+    root = str(tmp_path)
+    cols = fc.COLUMNS + fc.R017_COLUMNS
+    _write(os.path.join(root, fc.CALENDAR), fc.CALENDAR_COLUMNS, [_cal(qids="A;B", baselines="base_rate;base_rate")])
+    _write(os.path.join(root, "forecasts/register.csv"), cols,
+           [_r17("A", p="0.6", bp="0.3"), _r17("B", p="0.2", bp="0.5")])
+    _write(os.path.join(root, "audit/register.csv"), cols, [])
+    _write(os.path.join(root, "audit/outcomes.csv"), fc.OUTCOME_COLUMNS,
+           [dict(qid=q, outcome="1", resolved_on="2026-12-21", resolver="audit", evidence="e") for q in "AB"])
+    rows, summary = fc.adjustments(root)
+    by = {r["qid"]: r for r in rows}
+    assert by["A"]["adjustment"] == pytest.approx(0.3) and by["A"]["direction"] == "toward the outcome"
+    assert by["B"]["direction"] == "away from the outcome"
+    assert by["A"]["blend_brier"] == pytest.approx(0.3025) and by["B"]["blend_brier"] == pytest.approx(0.4225)
+    s = summary[0]
+    assert s["author"] == "research" and s["n"] == 2 and s["releases"] == 1
+    assert s["w_star"] == pytest.approx((0.3 * 0.7 - 0.3 * 0.5) / 0.18)     # 1/3: shrink the moves
+    assert s["share_toward"] == pytest.approx(0.5) and s["verdict"].startswith("no conclusion")
+    # from ADJ_RULE_ON, a forecast on a baselined question needs a mention in the chat's notes
+    regs = {"research": [_r17("C", stated="2026-12-21T00:00Z", bp="0.4")], "audit": []}
+    cal = _parsed([_cal(qids="C", baselines="base_rate")])
+    assert len(fc.check_adjustment_notes(root, regs, cal)) == 1
+    os.makedirs(os.path.join(root, "forecasts"), exist_ok=True)
+    open(os.path.join(root, "forecasts", "notes_2026-12-21.md"), "w").write("C: base rate 0.40, +0.10 because ...")
+    assert fc.check_adjustment_notes(root, regs, cal) == []

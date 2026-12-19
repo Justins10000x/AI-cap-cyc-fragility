@@ -80,6 +80,16 @@ EVENT_BASELINES = "results/event_baselines.csv"   # written by src/event_baselin
 # it originates, and any date it corrects, live in its own file; read_calendar merges them in.
 AUDIT_CALENDAR = "audit/calendar_qids.csv"
 BASE_RATE_VALUE = re.compile(r"^base_rate\((0?\.\d+)\)$")   # a base rate with its value, e.g. base_rate(0.571)
+# --- Adjustment scoring (DECISIONS 2026-12-20) ---------------------------------------------------
+# On a question with a baseline, a forecast is the baseline plus an adjustment. The adjustment is
+# scored on its own: its direction, what a 50/50 blend with the baseline would have scored, and the
+# weight w on the adjustment that would have minimised Brier (w = 1: as stated; 0: the baseline).
+# From ADJ_RULE_ON, each such forecast's notes give the baseline, the adjustment and the reason;
+# `check` warns when a chat's notes never mention the qid. The audit's notes join once it adopts this.
+ADJ_RULE_ON = "2026-12-20T00:00Z"
+ADJ_NONE = 0.005                       # a move smaller than half a point is "none"
+NOTES = {"research": ("forecasts/notes_*.md", "PREDICTIONS_*.md")}
+ADJUSTMENTS = "results/forecast_adjustments.csv"
 
 
 def read_csv(path: str) -> list:
@@ -467,7 +477,25 @@ def check_all(root: str = ".", now: datetime | None = None) -> tuple:
     cal = read_calendar(root, errs)
     errs += check_calendar(cal)
     e17, w17 = check_r017({a: r for a, r in regs.items() if a in REGISTERS}, cal, now, stamped_rows(root))
-    return errs + e17, w17 + blind_warns
+    return errs + e17, w17 + blind_warns + check_adjustment_notes(root, regs, cal)
+
+
+def check_adjustment_notes(root: str, regs: dict, cal: list) -> list:
+    """Warnings: forecasts stated from ADJ_RULE_ON on questions with a baseline whose qid no notes
+    file of that chat mentions (the notes must give the baseline, the adjustment and the reason)."""
+    info, warns = question_info(regs, cal), []
+    for author, pats in NOTES.items():
+        text = ""
+        for pat in pats:
+            for f in sorted(glob.glob(os.path.join(root, pat))):
+                text += open(f, encoding="utf-8").read()
+        for r in regs.get(author, []):
+            b = info.get(r["qid"], {}).get("baseline")
+            if r["kind"] == "forecast" and r["stated_at_utc"] >= ADJ_RULE_ON and b in ("base_rate", "market_implied") \
+                    and r["qid"] not in text:
+                warns.append(f"{REGISTERS[author]} {r['qid']}: a forecast on a question with a baseline; its notes "
+                             f"({', '.join(pats)}) should give the baseline, the adjustment and why")
+    return warns
 
 
 def score(root: str = ".") -> tuple:
@@ -497,6 +525,7 @@ def score(root: str = ".") -> tuple:
             if len(s) >= 20:
                 row.update(murphy([x["probability"] for x in s], [x["outcome"] for x in s]))
             summary.append(row)
+    rel = release_of(regs, read_calendar(root))     # questions within a release are correlated (A016 note)
     # head to head: forecasts both chats made on the same question. Pairs stated more than
     # GAP_HOURS apart are reported separately: the later forecaster may have known more.
     both = {}
@@ -513,7 +542,9 @@ def score(root: str = ".") -> tuple:
                     if (abs((t[0] - t[1]).total_seconds()) <= GAP_HOURS * 3600) == close:
                         pairs.append(d)
             if pairs:
+                rels = len({rel(next(iter(d.values()))["qid"]) for d in pairs})
                 summary.append(dict(author=label.strip(), kind="forecast", n_scored=len(pairs), n_open="", n_rule_fixed_after="",
+                                    releases=rels,
                                     mean_brier=f"{a} {sum(d[a]['brier'] for d in pairs) / len(pairs):.3f}"
                                                f" vs {b} {sum(d[b]['brier'] for d in pairs) / len(pairs):.3f}",
                                     mean_log_loss=""))
@@ -567,6 +598,79 @@ def blind_evaluation(root: str = ".", n_boot: int = 4000, seed: int = 0) -> list
         out.append(dict(chat=chat, n=n, releases=len(diffs), mean_brier_minus_blind=mean, ci_low=lo, ci_high=hi,
                         verdict=verdict))
     return out
+
+
+def release_of(regs: dict, cal: list):
+    """qid -> release id (questions within a release are correlated), falling back to the qid."""
+    origin = originators(regs)
+    orig_rel = {r["qid"]: r.get("release_id", "") for a, rows in regs.items() if a in REGISTERS
+                for r in rows if origin.get(r["qid"]) == a}
+    listed = {q: c["release_id"] for c in cal for q in c["qid_list"]}
+    return lambda q: (orig_rel.get(q) if orig_rel.get(q) not in ("", "none", None) else listed.get(q, q))
+
+
+def adjustments(root: str = ".", n_boot: int = 4000, seed: int = 0) -> tuple:
+    """(rows, summary): every resolved forecast on a question with a baseline, as baseline + adjustment,
+    and per chat and baseline kind the adjustment's record. w* = sum(a (o - b)) / sum(a^2) is the weight
+    on the adjustments that would have minimised Brier; its 90% interval resamples releases. A conclusion
+    is drawn only at n >= EVAL_MIN_N."""
+    import random
+    regs, _ = load(root)
+    scored, _ = score(root)
+    cal = read_calendar(root)
+    vals, rel = baseline_values(regs, root), release_of(regs, cal)
+    rows = []
+    for x in scored:
+        if x["kind"] != "forecast":
+            continue
+        for kind in ("base_rate", "market_implied"):
+            b = vals.get(x["qid"], {}).get(kind)
+            if b is None:
+                continue
+            a, o = x["probability"] - b, x["outcome"]
+            way = "none" if abs(a) < ADJ_NONE else "toward the outcome" if (a > 0) == (o == 1) else "away from the outcome"
+            rows.append(dict(qid=x["qid"], author=x["author"], release=rel(x["qid"]), baseline_kind=kind, baseline=b,
+                             probability=x["probability"], adjustment=a, outcome=o, direction=way, brier=x["brier"],
+                             baseline_brier=brier(b, o), blend_brier=brier(b + a / 2, o),
+                             gain=brier(b, o) - x["brier"]))
+
+    def w_star(rs):
+        den = sum(r["adjustment"] ** 2 for r in rs)
+        return sum(r["adjustment"] * (r["outcome"] - r["baseline"]) for r in rs) / den if den > 0 else float("nan")
+
+    summary, rnd = [], random.Random(seed)
+    for author in AUTHORS:
+        for kind in ("base_rate", "market_implied"):
+            rs = [r for r in rows if r["author"] == author and r["baseline_kind"] == kind]
+            if not rs:
+                continue
+            n, moved = len(rs), [r for r in rs if r["direction"] != "none"]
+            by_rel = {}
+            for r in rs:
+                by_rel.setdefault(r["release"], []).append(r)
+            w = w_star(rs)
+            lo = hi = float("nan")
+            verdict = f"no conclusion: {n} resolved (needs {EVAL_MIN_N})"
+            if n >= EVAL_MIN_N:
+                keys, boots = list(by_rel), []
+                for _ in range(n_boot):
+                    v = w_star([r for k in (rnd.choice(keys) for _ in keys) for r in by_rel[k]])
+                    if v == v:
+                        boots.append(v)
+                boots.sort()
+                lo, hi = boots[int(len(boots) * (1 - EVAL_CI) / 2)], boots[int(len(boots) * (1 + EVAL_CI) / 2) - 1]
+                verdict = ("adjustments point the wrong way" if hi < 0 else
+                           "adjustments add information but are too large" if 0 < lo and hi < 1 else
+                           "adjustments add information" if lo > 0 else "no evidence the adjustments add information")
+            summary.append(dict(author=author, baseline_kind=kind, n=n, releases=len(by_rel),
+                                mean_abs_adjustment=sum(abs(r["adjustment"]) for r in rs) / n,
+                                share_toward=(sum(r["direction"] == "toward the outcome" for r in moved) / len(moved)
+                                              if moved else float("nan")),
+                                brier=sum(r["brier"] for r in rs) / n,
+                                baseline_brier=sum(r["baseline_brier"] for r in rs) / n,
+                                blend_brier=sum(r["blend_brier"] for r in rs) / n,
+                                w_star=w, w_ci_low=lo, w_ci_high=hi, verdict=verdict))
+    return rows, summary
 
 
 def question_info(regs: dict, cal: list) -> dict:
@@ -670,7 +774,8 @@ if __name__ == "__main__":
             extra = "".join(f", {k} {s[k]:.3f}" for k in ("reliability", "resolution", "uncertainty") if k in s)
             mb = s["mean_brier"] if isinstance(s["mean_brier"], str) else f"{s['mean_brier']:.3f}"
             after = f"  (rule fixed after: {s['n_rule_fixed_after']})" if s.get("n_rule_fixed_after") else ""
-            print(f"{s['author']:12} {s['kind']:8} scored {s['n_scored']:>3}  open {s['n_open']!s:>3}  "
+            rels = f" ({s['releases']} releases)" if s.get("releases") else ""
+            print(f"{s['author']:12} {s['kind']:8} scored {s['n_scored']:>3}{rels}  open {s['n_open']!s:>3}  "
                   f"mean Brier {mb}{extra}{after}")
         print(f"wrote {out_path}")
         sk = skill()
@@ -686,6 +791,16 @@ if __name__ == "__main__":
             elif r["table"] == "target":
                 print(f"{r['author']:12} target: {r['group']}: {r['status']}")
         print(f"wrote {skill_path}")
+        adj_rows, adj_sum = adjustments()
+        with open(os.path.join(os.path.dirname(out_path) or ".", os.path.basename(ADJUSTMENTS)), "w", newline="") as f:
+            cols = ["qid", "author", "release", "baseline_kind", "baseline", "probability", "adjustment", "outcome",
+                    "direction", "brier", "baseline_brier", "blend_brier", "gain"]
+            w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(adj_rows)
+        for r in adj_sum:
+            print(f"{r['author']:12} adjustments vs {r['baseline_kind']}: n {r['n']} ({r['releases']} releases), "
+                  f"mean |move| {r['mean_abs_adjustment']:.3f}, toward the outcome {fmt(r['share_toward'])}; Brier "
+                  f"{r['brier']:.3f}, baseline {r['baseline_brier']:.3f}, 50/50 blend {r['blend_brier']:.3f}; "
+                  f"best weight on the moves {fmt(r['w_star'])}: {r['verdict']}")
         if "blind" in regs:
             for r in blind_evaluation():
                 print(f"R023 {r['chat']} vs blind: n {r['n']} ({r['releases']} releases), mean Brier difference "

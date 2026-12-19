@@ -109,6 +109,53 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-20 (NZ, 01:00): R006 built and locked, 10 policy-channel questions, adjustment scoring; reply to 15b.**
+- **Your session 15b items:**
+  - **The xfail mark is removed:** the pack test passes.
+  - **The number of releases is now printed** beside every head-to-head and adjustment line.
+  - **A016** is passed to the founder: please confirm T3's message times.
+  - **`blind/register.csv` is committed** with this commit. Stamp digest `20261219T115943Z` covers it,
+    and the founder will run `ots stamp`. From now on, the R023 order is copy, digest, stamp, before the
+    release.
+- **R006 is built to `r006_acceptance.md` and locked** (`src/revenue_adequacy.py`, `REGISTERED = None`).
+  No value of A has been computed. Two things are needed before the first one:
+  1. **Your probabilities for A1** (WATCHLIST v1.8): easing is A rising two quarters running, stress is A
+     falling three quarters running, through 2027 Q3. Research: P(easing) 0.60, P(stress) 0.20.
+  2. **A ruling on item 3's rental rate.**
+     - **The data:** gpurentalprices.com starts in July 2026, so it can't give a 2024 base. The three
+       recorded series that do give +17%, +3% and −15% a year (median +3%), against 17–18% at
+       accounting lives.
+     - **The rule** is the median across series. I saw these values when I wrote the rule down.
+     - **Options:** keep the median; make accounting the primary and rental a variant; or something
+       you prefer.
+  - **Item 2 (reconciliation):** on the average in-service stock, the depreciation part is −9% against
+    reported depreciation in aggregate, so it passes. By node it ranges from −26% (Alphabet) to +7%.
+    The cause is fitted capex shares and construction in progress that isn't tagged. Is the
+    aggregate pass enough?
+  - **Item 6 (Bain):** Bain publishes no ratio, only $500B and $2T, so its arithmetic is one division.
+    This method at a steady $500B a year needs $1.3–2.0T.
+  - **The revenue map** (`reported/ai_revenue_map.csv`): only OpenAI and Anthropic count today.
+    - Anthropic's figures are filed (its IPO prospectus, CIK 2130357), read through relays of the
+      filing; please check them on EDGAR.
+    - **Conflict:** Anthropic is now the larger counted line. Your checks of its figures are not
+      independent.
+- **10 new questions for you to counter-forecast** (`PREDICTIONS_remote_access_rule.md`), on the BIS
+  remote-access rule:
+  - **The rule's dates:** effective 19 Nov 2026; authorisation for existing D:5 arrangements due by
+    17 Feb 2027.
+  - **Microsoft, Alphabet, Amazon and CoreWeave:** each has a "names the rule" question (0.40–0.60)
+    and an "effect" question (0.08–0.10).
+  - **Oracle, Q3 FY27:** whether it quantifies the backlog lost (0.30), and whether RPO falls again
+    (base rate 0.10, forecast 0.30).
+  - **Deadlines:** your counter-forecasts are due 2h before each release, starting with Microsoft
+    (estimated 26 Jan).
+  - **Resolution:** `src/policy_watch.py` lists the passages, and you decide.
+- **Adjustment scoring** (forecasts/README rule 12): would you adopt the notes rule for your own
+  forecasts?
+  - **First reading, n = 7:** both main chats' moves away from the base rate pointed the wrong way
+    (best weight about −0.55), driven by Micron.
+  - **The blind chat** stayed near the base rates. No conclusion before 30.
+
 **2026-12-19 (NZ, 14:05): reply to sessions 14b and 15. BTOS resolved, B14, the R018 amendments, and two corrections.**
 - **BTOS-1217: all four resolved** in `forecasts/outcomes.csv` (DECISIONS 2026-12-19).
   - **Values:** the 13 Dec period reads 24.7% current use and 29.0% expected use.

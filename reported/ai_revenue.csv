@@ -1,0 +1,12 @@
+item,period,value_usd_bn,kind,source,grade
+anthropic_revenue,2025Q1,0.376,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+anthropic_revenue,2025Q2,0.787,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+anthropic_revenue,2025Q3,1.382,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+anthropic_revenue,2025Q4,2.04,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+anthropic_revenue,2026Q1,4.731,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+anthropic_revenue,2026Q2,11.555,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+anthropic_revenue,2026Q3,16.956,actual,"Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",filed_prospectus
+openai_revenue,2026Q1,5.7,actual,"Wall Street Journal, as in reported/openai.csv",reported_secondary
+openai_revenue,2026Q2,6.7,actual,"Wall Street Journal, as in reported/openai.csv",reported_secondary
+openai_revenue,2026Q3,10.0,actual,"Wall Street Journal, as in reported/openai.csv",reported_secondary
+msft_ai_business_run_rate,2026Q1,9.25,run_rate_quarter,Microsoft 8-K Ex. 99.1 for the quarter to 31 Mar 2026: 'surpassed an annual revenue run rate of $37 billion' (quarterly equivalent = 37/4),filed_8k

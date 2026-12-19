@@ -83,6 +83,18 @@ reports a miss as a miss.
 > - Rule 10 is an error while the rows that break it are unstamped, and a warning once they are stamped.
 > - The skill summary leaves out questions with no baseline.
 
+12. **Adjustments (from 20 Dec 2026).** On a question with a baseline, a forecast is the baseline plus
+    an adjustment, and the notes must say which, by how much, and why: research's in
+    `notes_*.md` or `../PREDICTIONS_*.md`, and `check` warns when a qid is never mentioned. `score`
+    writes `results/forecast_adjustments.csv` (one row per forecast) and prints, per chat:
+    - how far it moved from the baseline, and how often toward the outcome;
+    - the Brier of the forecast, of the baseline, and of a 50/50 blend;
+    - the weight on its moves that would have minimised Brier (1 means keep them as stated, 0 means use
+      the baseline, below 0 means they pointed the wrong way), with a 90% interval that resamples
+      releases.
+
+    No conclusion is drawn before 30 resolved forecasts.
+
 **Market-implied method (R018), fixed before first use.** It is set out in `src/event_baselines.py`:
 - the chain is captured during US hours of the last session before the event, with no later snapshot
   ever used;

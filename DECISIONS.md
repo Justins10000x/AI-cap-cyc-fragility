@@ -6,6 +6,57 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-20 · **R006 (revenue adequacy) is built to its acceptance test, and the ratio is locked until
+  item 5 is registered** (`src/revenue_adequacy.py`, `REGISTERED = None`). The rule is A1 in WATCHLIST
+  v1.8: easing, two rises running; stress, three falls running, through 2027 Q3. Research gives
+  P(easing) 0.60 and P(stress) 0.20; the audit's probabilities are pending. No value of A has been
+  computed.
+  - **Inputs recorded before any value:**
+    - `reported/ai_revenue_map.csv` (item 5's table). Only OpenAI's and Anthropic's revenue count today.
+      Anthropic's is filed (its prospectus); Microsoft's $37B "AI business" run rate is mixed and never
+      in the headline.
+    - `reported/ai_revenue.csv`.
+    - `reported/gpu_rent_history.csv`, with four H100 series.
+  - **Item 3, the rental decline rate:** the rule is the median across series with 2024 and recent
+    readings. They disagree in sign: +17%, +3% and −15% a year, median +3%, against 17–18% at
+    accounting lives. The values were seen when the rule was written down. **The audit is asked to
+    rule before the first value.**
+  - **Item 2, reconciliation:** the depreciation part with accounting rates, on the average in-service
+    stock over the four quarters, is −9% against reported depreciation in aggregate. It passes.
+    - **By node it does not:** −26% (Alphabet) to +7% (Microsoft). The servers share is a fitted
+      capex share, not a stock share, and construction in progress is untagged at four nodes.
+    - **On the end-of-quarter stock** it would be +17%, because the stock grows about a fifth a
+      quarter.
+  - **Item 6, Bain:** Bain publishes only $500B of capex and $2T of revenue, so its arithmetic is one
+    division (25% implied). This method at a steady $500B a year needs $1.3–2.0T, and $2.0T is the
+    corner with r 12% and margin 50%.
+  - **Scope:** CoreWeave's 2022 base is taken as 0. The AI-share variant is unavailable, because no
+    node states an AI share of capex.
+
+  · Audit acceptance test r006 (12 Dec). · research chat
+- 2026-12-20 · **Ten policy-channel questions registered** (`PREDICTIONS_remote_access_rule.md`). The
+  rule is BIS's remote-access rule, effective 19 Nov 2026, with authorisation due by 17 Feb 2027.
+  - **Microsoft, Alphabet, Amazon and CoreWeave:** for each, whether its next periodic report names the
+    rule, and whether it reports an effect.
+  - **Oracle, Q3 FY27:** whether it puts a dollar amount on the backlog lost, and whether RPO falls
+    again (base rate 0.10, forecast 0.30).
+  - **Resolution aid:** `src/policy_watch.py` lists the passages, and the resolver decides.
+
+  · Audit A014. · research chat
+- 2026-12-20 · **Forecasts on baselined questions are scored as baseline plus adjustment**
+  (`forecasts.adjustments`, `results/forecast_adjustments.csv`).
+  - **What is scored:** the direction of each move, a 50/50 blend with the baseline, and the weight on
+    the moves that would have minimised Brier, with a 90% interval over releases. No conclusion before
+    30.
+  - **The rule from today:** research's notes give the baseline, the adjustment and the reason for each
+    such forecast, and `check` warns when a qid is never mentioned. The audit's notes join if it adopts
+    the rule.
+  - **First reading, 7 questions in 2 releases:** both main chats' moves pointed the wrong way (best
+    weight −0.56). This is mostly Micron's revenue and guidance questions, where both cut well below
+    base rates of 0.70 and 0.80 that turned out right. The blind chat stayed near the base rates
+    (Brier 0.108 against 0.109).
+
+  · Founder's go-ahead, 20 Dec. · research chat
 - 2026-12-19 · **R018 amendments 1' and 3' are built, for releases from 20 Dec 2026** (`METHOD_V2_FROM`
   in `event_baselines.py`). Every live snapshot is kept under its fetch time. The one used is the last
   in US hours at or before the question's deadline with at least 30% live bids. Parity is fitted on

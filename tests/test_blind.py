@@ -129,8 +129,6 @@ PACK = os.path.join(ROOT, "audit", "blind_pack", "questions_open.csv")
 
 
 @pytest.mark.skipif(not os.path.exists(PACK), reason="the audit's pack is not built here")
-@pytest.mark.xfail(strict=True, reason="audit/a023_blind_pack.py takes research's counter-forecast rows for "
-                                       "audit-originated questions (reported 18 Dec); remove this mark once fixed")
 def test_the_pack_is_blind():
     with open(PACK, newline="", encoding="utf-8") as f:
         pack = list(csv.DictReader(f))

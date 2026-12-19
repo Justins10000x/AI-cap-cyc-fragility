@@ -19,3 +19,13 @@ audit,by type,macro,4,0.13390000000000002,nan,nan,
 audit,by type,market,2,0.07569999999999999,nan,nan,
 audit,by type,untyped,5,0.07034000000000001,nan,nan,
 audit,target,50 resolved by 2027-04-30,26,nan,nan,nan,open: 26 of 50
+blind,skill,"uninformed (0.5), same questions",10,0.09822,0.25,0.60712,
+blind,skill,base_rate,7,0.10754285714285715,0.10907585714285717,0.014054439177977218,
+blind,skill,market_implied,0,nan,nan,nan,
+blind,reference,all forecasts vs 0.5 (includes questions with no baseline),22,0.09448636363636363,0.25,0.6220545454545454,
+blind,baseline none,named none,11,0.09935454545454546,nan,nan,
+blind,by type,company,15,0.09020666666666667,nan,nan,
+blind,by type,macro,4,0.138775,nan,nan,
+blind,by type,market,2,0.08345,nan,nan,
+blind,by type,untyped,1,0.0036000000000000064,nan,nan,
+blind,target,50 resolved by 2027-04-30,22,nan,nan,nan,open: 22 of 50
