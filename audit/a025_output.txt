@@ -1,0 +1,16 @@
+Implied 10-year growth in operating profit (reverse DCF; assumptions in the docstring)
+
+co               close    EV $B  TTM OI $B  trail g  implied g  grid r8/9/10 x RONIC15/25
+msft   2026-12-17  437.96     3232      163.2     +20%       +16%  >RONIC +11% >RONIC +14% >RONIC +17%   (OI to 2026-09-30, debt 35 [LongTermDebt], cash 65)
+googl  2026-12-17  277.18     3289      157.0     +27%       +17%  >RONIC +12% >RONIC +15% >RONIC +18%   (OI to 2026-09-30, debt 126 [LongTermDebtNoncurrent+LongTermDebtCurrent], cash 265)
+amzn   2026-12-17  257.73     2883      104.4     +37%     >RONIC  >RONIC +17% >RONIC +20% >RONIC +23%   (OI to 2026-09-30, debt 181 [LongTermDebt], cash 114)
+meta   2026-12-17  699.51     1801       79.4      -3%       +19%  >RONIC +14% >RONIC +17% >RONIC +20%   (OI to 2026-09-30, debt 84 [LongTermDebtNoncurrent+LongTermDebtCurrent], cash 82)
+orcl   2026-12-17  118.22      466       25.8     +39%       +14%  +13% +10% >RONIC +13% >RONIC +16%   (OI to 2026-11-30, debt 135 [LongTermNotesAndLoans+NotesPayableCurrent], cash 35)
+nvda   2026-12-17  133.90     3242      239.1    +117%        +8%  +7% +5% +11% +8% >RONIC +10%   (OI to 2026-10-25, debt 32 [LongTermDebt], cash 29)
+crwv   2026-12-17   51.72       72       -0.1    -148%        n/a  n/a n/a n/a n/a n/a n/a   (OI to 2026-09-30, debt 48 [DebtInstrumentCarryingAmount], cash 4)
+
+The five combined: EV $11.67T, TTM operating income $530B, trailing growth +21%, implied 10-year growth +18.0% a year
+
+Reading: 'implied g' is the yearly operating-profit growth for 10 years that the price needs at a 9% cost
+of capital and a 20% return on new capital. Where implied growth is far above what the business can plausibly
+deliver, a beat can still disappoint (expectations, not results, set the price).

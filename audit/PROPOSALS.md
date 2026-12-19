@@ -421,3 +421,16 @@ interesting questions are its scope and whether remediation is declared complete
 A third chat forecasts every open question with only public information, never the project's
 analyses. It is the control arm that tests whether the machinery adds skill. Pack:
 `audit/blind_pack/`. Build and evaluation rule: `r023_acceptance.md`.
+
+### R024–R029 (added 20 Dec 2026; detail and acceptance tests in [`r024_r029_proposals.md`](r024_r029_proposals.md))
+- **R024 Policy channel and trip causes.** A trips log with a cause for each trip, a registered policy light P1, and a
+  policy-neutral line in the update. Builds on research's `policy_watch.py`.
+- **R025 What's priced in.** A reverse DCF of implied operating-profit growth. Audit prototype: `a025_implied_growth.py`.
+- **R026 Mid-horizon questions.** **Done by the audit:** 15 MH-* questions registered on 19 Dec. Research to
+  counter-forecast them and originate its own.
+- **R027 Private-credit loan books.** A BDC schedule-of-investments scan. Audit prototype: `bdc/`, awaiting the
+  founder's download.
+- **R028 Stale inputs.** As-of dates and a `stale` state. Audit prototype: `a028_staleness.py`.
+- **R029 Calibration review at n = 30.** Reliability diagrams, largest misses, shared misses.
+
+Audit-built prototypes are not independent checks of themselves: research or a cold read checks them.

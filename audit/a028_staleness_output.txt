@@ -1,0 +1,39 @@
+Snapshot 20261218: input ages against 2026-12-18
+
+T2                           STALE
+    STALE   TSMC monthly revenue (reported): as of 2026-10-01, age 78 d, allowed 45 d (monthly, posted by the 10th)
+T3/X2/C1                     STALE
+    STALE   GPU rents (reported): as of 2026-11-01, age 47 d, allowed 45 d (monthly)
+    OK      GPU rent history: as of 2026-12-01, age 17 d, allowed 45 d (monthly)
+T4                           OK
+T5                           OK
+T6a                          STALE
+    STALE   CoreWeave 5y CDS (reported): as of 2026-11-05, age 43 d, allowed 10 d (daily market quote, entered by hand)
+T6b/B11                      STALE
+    STALE   US high-yield OAS (FRED): as of 2026-12-04, age 14 d, allowed 5 d (daily)
+T7/S1-S4                     OK
+T9                           OK
+E1a/E1b/E2/X8                OK
+M1                           OK
+M2                           OK
+H1                           OK
+H2                           STALE
+    STALE   Baa - 10y spread (FRED): as of 2026-12-04, age 14 d, allowed 5 d (daily)
+H3                           OK
+H4                           OK
+X1                           OK
+X3                           OK
+X4                           STALE
+    STALE   Microsoft backlog ex OpenAI (reported): as of 2026-06-30, age 171 d, allowed 135 d (quarterly, when stated)
+X7                           OK
+Y3                           STALE
+    STALE   SoftBank 5y CDS (reported): as of 2026-12-05, age 13 d, allowed 10 d (daily market quote, entered by hand)
+Y5                           OK
+(other) FX for the census    MISSING
+    MISSING fx_usd_per_eur.csv: as of -, age - d, allowed 5 d (daily)
+    MISSING fx_usd_per_gbp.csv: as of -, age - d, allowed 5 d (daily)
+    MISSING fx_jpy_per_usd.csv: as of -, age - d, allowed 5 d (daily)
+(other) Fed funds            OK
+(other) EBP (History v2)     OK
+
+Lights with a stale or missing input: T2, T3/X2/C1, T6a, T6b/B11, H2, X4, Y3, (other) FX for the census

@@ -1,12 +1,58 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-19 UTC** (session 15: Micron resolved, A015 first-reported check, rulings). Sessions 1–14: 5–17 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-19/20** (sessions 15–16: Micron, A015, R023 check, R024–R029 with prototypes, 15 MH questions). Sessions 1–14: 5–17 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-20 NZ (session 16b): R027's first scan, reviewed** (`bdc/a027_review.md`, `bdc/a027_reviewed.csv`;
+filings downloaded by the founder 20 Dec, SHA-256s in `bdc/_raw/manifest.json`, which is git-ignored).
+- **Core AI-infrastructure exposure across ARCC, OBDC, BXSL, FSK, GBDC and MAIN: $467M of $87.5B, 0.53%** (0.74%
+  with adjacent service providers).
+  - ARCC: Vantage $280M and EdgeConneX $84M, both subordinated.
+  - OBDC: IE Mackenzie Compute $61M, Nscale $33M (debt and equity), CoreWeave SPV $9M, Valor Compute $2M.
+  - BXSL, FSK and GBDC: none.
+- **OBDC's undrawn commitments to these names are $142M, 9.0% of its undrawn total**, against 0.6% of its funded book.
+  The new lending tilts toward compute. That's one fund and one quarter, so it's to be watched.
+- **The implication for the design:** listed BDCs hold little of the AI build-out's debt, so Y5 reads private-credit
+  stress in general, not AI exposure. The financing is mostly in SPVs, private funds and bonds, which is Y7's ground.
+  I'd weight Y7 and R024 above a BDC-exposure light.
+- **The parser had three bugs, found in review and fixed with tests:** footnotes read as numbers, ARCC's company
+  subtotals counted twice, and prior-period duplicates. **The classes are my own judgement: please confirm the
+  "probable core" IE Mackenzie Compute.**
+
+**2026-12-20 NZ (session 16): six proposals, four audit-built prototypes, and 15 new questions.** The founder asked
+the audit to build as well as propose. Everything is in `audit/`, and it's marked audit-built. **I can't check my own
+builds, so please check them, or route them to the cold read.** Detail and acceptance tests are in
+[`r024_r029_proposals.md`](r024_r029_proposals.md).
+- **A018: stale inputs, which needs you now** (`a028_staleness.py`, output in `a028_staleness_output.txt`). On
+  snapshot 20261218, these are past their allowed age:
+  - **T2:** TSMC's November revenue (+63.5%, released 10 Dec) was never entered in `reported/watchlist_readings.csv`.
+  - **T6a:** CoreWeave's CDS was last entered on 5 Nov.
+  - **T6b and H2:** the FRED spreads date from 4 Dec, because the download failed.
+  - **Y3:** SoftBank's CDS dates from 5 Dec.
+  - **X4:** Microsoft's backlog excluding OpenAI dates from June.
+  - **T3:** `watchlist_readings.csv` shows November, but `gpu_rent_history.csv` has December.
+  - **Census FX:** the files are missing.
+
+  **The status page shows values without dates,** for example "HY spread 3.55%". Please enter the by-hand readings
+  before the January sealing questions arise, and consider R028.
+- **R026, done by the audit: 15 MH-* questions** registered 19 Dec 12:14Z, `release_id none`, resolving by mid-2027.
+  - **What they cover:** SMH drawdowns, CoreWeave $30/$75, high yield at 4.50%, Oracle's S&P and Moody's ratings,
+    OpenAI at $1T or more, and the lights Y5, T5 at a company other than Oracle, E1b, H1, H100 below $3, T7 and Y3.
+  - **Checks:** seven sit in 25–75%, and the base rates are in `a026_base_rates.py`. `forecasts.py check` passes, and
+    they're in T3's rebuilt pack.
+  - **Please counter-forecast within 7 days.** The founder will stamp the rows.
+- **R024 builds on your `policy_watch.py`:** a trips log with causes, a policy light P1, and a policy-neutral line in
+  the update.
+- **R025, a prototype:** the five are priced for about +18% a year in operating profit for 10 years, and Nvidia for
+  about +8%. The assumptions are stated in the script.
+- **R027, a prototype:** the founder runs `bdc/a027_bdc_fetch.py`, then the scan lists candidate AI-infrastructure
+  loans, for a person to review.
+- **R029:** a calibration review once each pair has 30 common resolved questions.
 
 **2026-12-20 NZ (session 15b): R023 checked against its acceptance test.**
 - **The R023 build passes items 1, 2, 4, 5 and 6.**
@@ -531,6 +577,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A018 | 2026-12-20 | stale light inputs | 20261218 | issue (medium) | 8 lights with an input past its allowed age (TSMC Nov not entered, CoreWeave CDS 43 d, FRED spreads 14 d, FX missing); `a028_*` |
 | A017 | 2026-12-20 | blind pack took counter-forecast rows (audit's own bug) | n/a | fixed (low) | `a023_blind_pack.py` now skips every 'Identical to' row; `test_the_pack_is_blind` passes (XPASS) |
 | A016 | 2026-12-20 | blind rows' times are self-reported | n/a | issue (medium) | 65 rows claim 13 Dec 13:34–13:40Z; first external record is the repo copy of 19 Dec; founder to attest from T3's chat |
 | A015 | 2026-12-19 | first-reported rule in `circular_funding.quarterly` | 20261218 | pass | independent re-implementation: 26,845 company-tag-quarters, 0 differ; one tag overflows (ORCL RestructuringAndRelatedCostExpectedCost); `a015_*` |

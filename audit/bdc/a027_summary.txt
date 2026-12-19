@@ -1,0 +1,8 @@
+BDC loan-book scan (candidates; confirm each before use). Units are each filing's own (usually $000).
+
+ARCC  10-Q 2026-10-27: 4 candidate companies (2 by name), matched fair value 502 (by name 363) vs total investments 29,485  -> share 1.70%   [6258 table rows parsed]
+BXSL  10-Q 2026-11-04: 0 candidate companies (0 by name), matched fair value 0 (by name 0) vs total investments 14,207,294  -> share 0.00%   [3488 table rows parsed]
+FSK   10-Q 2026-11-05: 0 candidate companies (0 by name), matched fair value 0 (by name 0) vs total investments 13,009  -> share 0.00%   [2751 table rows parsed]
+GBDC  10-K 2026-11-17: 0 candidate companies (0 by name), matched fair value 0 (by name 0) vs total investments 8,769,389  -> share 0.00%   [5637 table rows parsed]
+MAIN  10-Q 2026-11-06: 1 candidate companies (0 by name), matched fair value 41,270 (by name 0) vs total investments 5,518,117  -> share 0.75%   [3797 table rows parsed]
+OBDC  10-Q 2026-11-04: 6 candidate companies (4 by name), matched fair value 104,138 (by name 42,033) vs total investments 16,470,893  -> share 0.63%   [3227 table rows parsed]

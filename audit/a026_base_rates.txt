@@ -1,0 +1,9 @@
+R026 base rates, computed by the audit chat 2026-12-19 UTC on snapshot 20261218 (code in this session's
+log, reproduced in audit/a026_base_rates.py):
+SMH (data/smh_us_d.csv, 2000-06-05 to 2026-12-17): 130-trading-day windows starting every 5 days, n 1,309:
+  a close >= 25% below the window's running peak: 0.231;  >= 40%: 0.086
+US HY OAS (data/hy_spread.csv, FRED BAMLH0A0HYM2, 2023-12-08 to 2026-12-04): windows of 130 trading days
+  starting below 4.0%, every 5 days, n 128: maximum >= 4.5%: 0.195;  >= 5.0%: 0.000
+CRWV (data/crwv_us_d.csv): 6-month realised volatility 111% (annualised). Zero-drift touch probabilities
+  over 134 trading days (reflection principle): $30: 0.50, $75: 0.65 at 111%; 0.41 and 0.57 at 90%.
+  Information only: not a registered baseline.
