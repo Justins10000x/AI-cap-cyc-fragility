@@ -23,3 +23,4 @@ msft_rpo_ex_openai_yoy_pct,2026-06-30,25,%,Tom Tunguz (Jul 2026) via the audit s
 btos_ai_use_pct,2026-05-03,19.8,%,"Census BTOS, any business function, collection ending 3 May 2026 (Census, May 2026)",official_survey
 softbank_cds_5y_bp,2026-12-05,501,bp,"SoftBank Group 5-year CDS, widest since 2022: Reuters via Fourweekmba/Finimize (audit F3 steelman, retrieved 8 Dec 2026)",reported_secondary
 nvda_supply_commitments_usd_bn,2026-10-25,390,USD bn,"Nvidia 10-Q filed 2026-12-09 (acc. 0001045810-26-000101), MD&A: 'increasing supply commitments to $390 billion'",filed_10q_text
+btos_ai_use_pct,2026-12-13,24.7,%,"Census BTOS national, current use in any business function (labelled 'SI (formerly AI)'), period ending 13 Dec 2026, released 17 Dec 2026; read from census.gov/hfp/btos/data (its ai_national.json) 2026-12-19. Wording updated from the 19 Oct 2026 collection (EO 14434)",official_survey

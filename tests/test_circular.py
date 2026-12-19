@@ -115,3 +115,14 @@ def test_a_comparative_tagged_a_year_later_does_not_displace_the_first_report():
     q = cf.quarterly(facts, "Dep")
     assert q[pd.Timestamp("2025-11-30")] == 1704                                     # first reported
     assert q[pd.Timestamp("2026-11-30")] == 4200                                     # a tie: the direct fact
+
+
+def test_sentinel_open_ended_period_is_skipped_not_a_crash():
+    # Oracle tags RestructuringAndRelatedCostExpectedCost once with 1900-01-01..2199-12-31 (A015):
+    # the span overflows int64 nanoseconds; quarterly() must skip that fact and keep the rest
+    facts = {"T": {"units": {"USD": [
+        {"start": "1900-01-01", "end": "2199-12-31", "val": 5, "filed": "2010-09-29"},
+        {"start": "2012-06-01", "end": "2012-08-31", "val": 10, "filed": "2012-09-24"},
+        {"start": "2012-06-01", "end": "2012-11-30", "val": 25, "filed": "2012-12-21"}]}}}
+    q = cf.quarterly(facts, "T")
+    assert list(q.values) == [10.0, 15.0]

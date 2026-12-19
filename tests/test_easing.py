@@ -22,7 +22,7 @@ def test_easing_and_stress_sides():
             ("msft_rpo_ex_openai_yoy_pct", "2026-06-30", 8),
             ("gpu_h100_usd_hr", "2026-08", 4.2), ("gpu_h100_usd_hr", "2026-09", 3.9),
             ("gpu_h100_usd_hr", "2026-10", 3.6), ("gpu_h100_usd_hr", "2026-11", 3.5),   # -16.7% in 3 months
-            ("btos_ai_use_pct", "2025-11-30", 17.0), ("btos_ai_use_pct", "2026-12-01", 21.5)])
+            ("btos_ai_use_pct", "2026-11-15", 17.0), ("btos_ai_use_pct", "2027-11-20", 21.5)])
     ret = pd.DataFrame({"incremental_8q_lag4": [0.40, 0.25]}, index=pd.PeriodIndex(["2026Q2", "2026Q3"], freq="Q"))
     oa = pd.DataFrame([dict(item="revenue", period="2026Q4", value_usd_bn="11.0", kind="actual")])
     x = w.easing(r, ret, oa)
@@ -36,6 +36,12 @@ def test_easing_and_stress_sides():
     assert _status(x, "X6") == "STRESS"                      # $11.0B < $12B
     assert _status(x, "X7") == "easing"                      # +4.5 points in a year
     assert _status(x, "X8") == "easing"                      # 25% >= 20%
+
+
+def test_x7_never_pairs_readings_across_the_wording_change():
+    # Census changed the AI questions' wording from the 19 Oct 2026 collection (period ending 1 Nov)
+    x = w.easing(_r([("btos_ai_use_pct", "2025-11-30", 17.0), ("btos_ai_use_pct", "2026-12-13", 24.7)]))
+    assert _status(x, "X7") == "waiting for data"
 
 
 def test_in_between_readings_are_neither():

@@ -42,6 +42,11 @@ def _frame(facts: dict, tag: str) -> pd.DataFrame | None:
     for c in ("start", "end", "filed"):
         if c in df:
             df[c] = pd.to_datetime(df[c])
+    if "start" in df:
+        # Some filers tag an open-ended period with sentinel dates (Oracle: 1900-01-01 to 2199-12-31).
+        # Its length overflows pandas' nanosecond arithmetic, and it is never a quarter, a year-to-date
+        # or an annual figure, so it is dropped here (by the difference in years, which cannot overflow).
+        df = df[~((df.end.dt.year - df.start.dt.year) > 50)]
     return df
 
 

@@ -15,6 +15,11 @@ The map is forecasts/block_map.csv (DECISIONS 2026-12-14). Rules:
   - Only readings after the start count (R009 rule 8). Each light's latest reading (the watch list's
     "latest" text) is recorded with the starting states. A block none of whose lights has a different
     latest reading at the update is "no_reading" and contributes 1 : 1 : 1.
+  - Rule 8 on dates (DECISIONS 2026-12-19, B14). For the lights read from market prices (MARKET_DATED),
+    the date in the reading is the day the price was public, so a reading dated before the start's UTC
+    day was knowable before sealing and counts as no_reading, whatever its text. For lights read from
+    filings and releases the date is the period described, which is public later, so the date test does
+    not apply to them (T5's 30 Nov quarter was published after the start); the text test above does.
 
     python src/blocks.py          # current block states -> results/block_states.csv
     python src/blocks.py start    # record the starting states -> forecasts/block_start_<UTC time>.csv
@@ -23,6 +28,7 @@ from __future__ import annotations
 import csv
 import glob
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -36,6 +42,15 @@ MAP = os.path.join("forecasts", "block_map.csv")
 STRESS_WORDS = {"TRIPPED", "STRESS", "stress"}
 EASING_WORDS = {"easing"}
 NO_READING = {"waiting for data", "n/a", ""}
+# lights whose reading is a market price (or a ratio of prices) on the date it shows
+MARKET_DATED = {"M1", "M2", "T6a", "T6b", "Y3", "Y5"}
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def predates(latest: str, start_day: str) -> bool:
+    """True if the reading's text carries a date and its latest date is before start_day (YYYY-MM-DD)."""
+    d = DATE.findall(str(latest))
+    return bool(d) and max(d) < start_day
 
 
 def read_map(root: str = ROOT) -> list:
@@ -92,16 +107,21 @@ def block_state(block: dict, lights: dict) -> tuple:
     return ("easing" if easing and "easing" in block["state_list"] else "neither"), 0
 
 
-def block_states(root: str = ROOT, start: dict | None = None, start_latest: dict | None = None) -> pd.DataFrame:
+def block_states(root: str = ROOT, start: dict | None = None, start_latest: dict | None = None,
+                 start_day: str | None = None) -> pd.DataFrame:
     """Every block's state. With starting states given, a block that started in stress and now has
     more lights in stress reads "stress_more". With the start's latest readings given, a block none of
-    whose lights has a new reading reads "no_reading"."""
+    whose lights has a new reading reads "no_reading". With the start's UTC day given, a market-dated
+    light whose reading is dated before it reads no_reading and is not a new reading."""
     both = light_states(root, with_latest=True)
     lights = {k: v[0] for k, v in both.items()}
+    stale = {c for c in MARKET_DATED if c in both and predates(both[c][1], start_day)} if start_day else set()
+    for c in stale:
+        lights[c] = "no_reading"
     rows = []
     for b in read_map(root):
         s, n = block_state(b, lights)
-        if start_latest is not None and all(both.get(c, ("", ""))[1] == start_latest.get(c, "")
+        if start_latest is not None and all(c in stale or both.get(c, ("", ""))[1] == start_latest.get(c, "")
                                             for c in b["light_list"]):
             s, n = "no_reading", 0
         elif start and b["block"] in start:
@@ -121,6 +141,15 @@ def latest_start(root: str = ROOT) -> dict | None:
     return {r.block: (r.state, int(r.n_stress)) for r in d.itertuples()}
 
 
+def latest_start_day(root: str = ROOT) -> str | None:
+    """The UTC day (YYYY-MM-DD) of the latest recorded start, from its file name."""
+    files = sorted(f for f in glob.glob(os.path.join(root, "forecasts", "block_start_*.csv")) if "_lights" not in f)
+    if not files:
+        return None
+    t = os.path.basename(files[-1])[len("block_start_"):][:8]
+    return f"{t[:4]}-{t[4:6]}-{t[6:8]}"
+
+
 def latest_start_lights(root: str = ROOT) -> dict | None:
     files = sorted(glob.glob(os.path.join(root, "forecasts", "block_start_*_lights.csv")))
     if not files:
@@ -136,7 +165,7 @@ def write_start_lights(path: str, root: str = ROOT) -> None:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
-    B = block_states(ROOT, latest_start(ROOT), latest_start_lights(ROOT))
+    B = block_states(ROOT, latest_start(ROOT), latest_start_lights(ROOT), latest_start_day(ROOT))
     pd.set_option("display.width", 220); pd.set_option("display.max_colwidth", 120)
     print(B.to_string(index=False))
     if cmd == "start":

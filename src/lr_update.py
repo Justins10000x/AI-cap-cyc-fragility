@@ -176,7 +176,7 @@ if __name__ == "__main__":
         errs = check_tables(read_tables(paths[0]), bmap, start)
         print("\n".join(errs) if errs else f"{paths[0]}: valid for {len(bmap)} blocks")
         sys.exit(1 if errs else 0)
-    states = {r.block: r.state for r in bk.block_states(bk.ROOT, start, bk.latest_start_lights()).itertuples()}
+    states = {r.block: r.state for r in bk.block_states(bk.ROOT, start, bk.latest_start_lights(), bk.latest_start_day()).itertuples()}
     for p in paths:
         t = read_tables(p)
         author = "audit" if "audit" in os.path.basename(p) else "research"

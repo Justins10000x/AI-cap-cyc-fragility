@@ -148,7 +148,9 @@ def option_tickers(calendar: str = CALENDAR) -> list:
 
 
 def fetch_options(outdir: str, yf=None, now=None) -> bool:
-    """Save today's option chains under data/options/<UTC date>/ (a same-day re-run replaces them)."""
+    """Save today's option chains under data/options/<UTC date>/. A same-day re-run replaces the main
+    file (unless that would put a stale chain over a live one); every live chain is also kept under its
+    fetch time, <ticker>_options_<HHMMSS>Z.csv."""
     from datetime import datetime, timezone
     import pandas as pd
     if yf is None:
@@ -182,6 +184,9 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
                     print(f"  {t:5} kept this morning's live snapshot ({old.fetched_utc.iloc[0]}); the new one has few live quotes")
                     continue
             out.to_csv(path, index=False)
+            if live >= 0.3:
+                # keep every live snapshot too (R018 amendment 1': the one used is fixed by rule, not by fit)
+                out.to_csv(path.replace(".csv", now.strftime("_%H%M%SZ.csv")), index=False)
             print(f"  {t:5} {len(out):>6} contracts, {len(frames) // 2} expiries, {live:.0%} with a live bid -> {path}")
             if live < 0.3:
                 print("        warning: few live quotes; US markets are probably closed (open 3:30-10:00 NZ summer "
@@ -321,6 +326,12 @@ def fetch_bdc(outdir: str, contact: str | None) -> bool:
 # candidates for the financing census under rule (b) (reported/census_nodes.csv): downloaded so their
 # principal-business line can be quoted from the filing before any of their numbers is computed
 CENSUS_TICKERS = ["APLD", "EQIX", "DLR", "CORZ", "IREN", "CIFR", "WULF", "NBIS"]
+# fallback if www.sec.gov's ticker map can't be read (it is refused on some networks while data.sec.gov
+# works); each CIK is checked against the filer's name before anything is saved
+CENSUS_CIKS = {"APLD": ("0001144879", "applied digital"), "EQIX": ("0001101239", "equinix"),
+               "DLR": ("0001297996", "digital realty"), "CORZ": ("0001839341", "core scientific"),
+               "IREN": ("0001878848", "iren"), "CIFR": ("0001819989", "cipher"),
+               "WULF": ("0001083301", "terawulf"), "NBIS": ("0001513845", "nebius")}
 
 
 def fetch_census(outdir: str, contact: str | None) -> bool:
@@ -332,18 +343,18 @@ def fetch_census(outdir: str, contact: str | None) -> bool:
     try:
         ciks = ciks_for(json.loads(_get("https://www.sec.gov/files/company_tickers.json", hdr)), CENSUS_TICKERS)
     except Exception as e:
-        print(f"  ticker map FAILED: {e}")
-        return False
+        print(f"  ticker map unavailable ({e}); using the checked fallback CIKs")
+        ciks = {}
     ok = True
     fdir = os.path.join(outdir, "filings")
     os.makedirs(fdir, exist_ok=True)
     for t in CENSUS_TICKERS:
         try:
-            if t not in ciks:
-                raise RuntimeError("not in SEC's ticker map")
-            cik, co = ciks[t], t.lower()
+            cik, co = ciks.get(t) or CENSUS_CIKS[t][0], t.lower()
             raw = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json", hdr)
             name = json.loads(raw).get("entityName", "?")
+            if t not in ciks and CENSUS_CIKS[t][1] not in name.lower():
+                raise RuntimeError(f"fallback CIK {cik} belongs to {name!r}, not {t}; not saved")
             with open(os.path.join(outdir, f"census_{co}_companyfacts.json"), "wb") as f:
                 f.write(raw)
             sub_raw = _get(f"https://data.sec.gov/submissions/CIK{cik}.json", hdr)
@@ -453,32 +464,37 @@ def main() -> int:
         print("Option chains only (Yahoo Finance), for the market-implied baselines:")
         return 0 if fetch_options(a.outdir) else 1
 
-    print("Prices (Yahoo Finance via yfinance):")
-    p = fetch_prices(a.outdir)
-    print("Fundamentals (SEC EDGAR):")
-    s = fetch_sec(a.outdir, a.sec_contact)
-    print("Filing text (SEC EDGAR, latest 10-Q and 10-K) and filing lists:")
-    fetch_filings(a.outdir, a.sec_contact)
-    print("Private credit: BDC company facts (SEC EDGAR):")
-    fetch_bdc(a.outdir, a.sec_contact)
-    print("Financing census candidates: facts and filing text (SEC EDGAR):")
-    fetch_census(a.outdir, a.sec_contact)
-    print("Industry portfolios (Ken French data library):")
-    fetch_french(a.outdir)
-    print("History v2 inputs: excess bond premium (Federal Reserve), first releases (FRED API):")
-    fetch_ebp(a.outdir)
-    fetch_alfred(a.outdir)
-    print("Macro (FRED):")
-    m = fetch_fred(a.outdir)
-    print("Option chains (Yahoo Finance; R018's market-implied baselines):")
-    fetch_options(a.outdir)
-
-    print("\nDone." if (p and s and m) else "\nFinished with some failures (see above).")
+    steps = [("prices", "Prices (Yahoo Finance via yfinance):", lambda: fetch_prices(a.outdir)),
+             ("SEC company facts", "Fundamentals (SEC EDGAR):", lambda: fetch_sec(a.outdir, a.sec_contact)),
+             ("SEC filing text", "Filing text (SEC EDGAR, latest 10-Q and 10-K) and filing lists:",
+              lambda: fetch_filings(a.outdir, a.sec_contact)),
+             ("BDC facts", "Private credit: BDC company facts (SEC EDGAR):", lambda: fetch_bdc(a.outdir, a.sec_contact)),
+             ("census candidates", "Financing census candidates: facts and filing text (SEC EDGAR):",
+              lambda: fetch_census(a.outdir, a.sec_contact)),
+             ("French portfolios", "Industry portfolios (Ken French data library):", lambda: fetch_french(a.outdir)),
+             ("EBP", "History v2 inputs: excess bond premium (Federal Reserve), first releases (FRED API):",
+              lambda: fetch_ebp(a.outdir)),
+             ("ALFRED first releases", None, lambda: fetch_alfred(a.outdir)),
+             ("FRED macro", "Macro (FRED):", lambda: fetch_fred(a.outdir)),
+             ("option chains", "Option chains (Yahoo Finance; R018's market-implied baselines):",
+              lambda: fetch_options(a.outdir))]
+    ok = {}
+    for name, title, fn in steps:
+        if title:
+            print(title)
+        try:
+            ok[name] = bool(fn())
+        except Exception as e:                       # one step's crash never stops the others
+            ok[name] = False
+            print(f"  {name} CRASHED: {e}")
+    failed = [n for n, v in ok.items() if not v]
+    p, s, m = ok["prices"], ok["SEC company facts"], ok["FRED macro"]
+    print("\nDone." if not failed else f"\nFinished. These steps had failures (see above): {', '.join(failed)}")
     if not a.no_snapshot:
         # freeze what was just downloaded, so results can name and reproduce their data
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import snapshot
-        note = "fetch_data.py run" + ("" if (p and s and m) else " (some downloads failed; see console)")
+        note = "fetch_data.py run" + (f" (failed: {', '.join(failed)})" if failed else "")
         label = snapshot.make(note=note, data_dir=a.outdir)
         print(f"Data snapshot {label} saved (data/snapshots/{label}/, manifest in data_manifests/). "
               f"Cite it in results; commit data_manifests/ with your next push.")

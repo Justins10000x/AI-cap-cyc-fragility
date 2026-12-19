@@ -101,7 +101,9 @@ def shares(facts: dict, cutoff=None) -> tuple[float, str]:
             df = pd.DataFrame(facts[tag]["units"]["shares"])
             df["end"] = pd.to_datetime(df.end)
             if "start" in df:
-                df = df[(df.end - pd.to_datetime(df.start)).dt.days.fillna(0) < 100]
+                st = pd.to_datetime(df.start)
+                df = df[~((df.end.dt.year - st.dt.year) > 50)]          # sentinel open-ended periods
+                df = df[(df.end - st[df.index]).dt.days.fillna(0) < 100]
             if cutoff is not None:
                 df = df[df.end <= pd.Timestamp(cutoff)]
             if len(df):

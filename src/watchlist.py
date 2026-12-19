@@ -88,6 +88,10 @@ X5_SPEND = 25.0                 # OpenRouter spend growth over two quarters, %: 
                                 # stress: spend flat or down over two quarters while tokens grow
 X6_REVENUE = (13.6, 12.0)       # OpenAI Oct-Dec 2026 revenue, $bn: easing >= 13.6 (plan), stress < 12
 X7_POINTS = (4.0, 1.0)          # Census BTOS AI-use share, change over 12 months, points: easing >= 4, stress < 1
+# first BTOS period on the current question wording: Census updated the instrument from the 19 Oct 2026
+# collection (Executive Order 14434; the period ending 1 Nov 2026). Readings before it never pair with
+# readings after it, so X7 waits until a year of the current wording exists.
+X7_WORDING_SINCE = "2026-11-01"
 X8_RETURN = (0.20, 0.12)        # the five's return on new capital, 2 years with capital lagged a year
 X_LIGHTS = {  # code: (signal, block, stress twin)
     "X1": ("idle capacity: data-centre vacancy and preleasing (CBRE)", "capacity", "none: new"),
@@ -564,7 +568,8 @@ def easing(r: pd.DataFrame, ret: pd.DataFrame | None = None, openai: pd.DataFram
 
     a = series(r, "btos_ai_use_pct")
     a.index = pd.to_datetime(a.index)
-    old = a[a.index <= a.index[-1] - pd.Timedelta(days=350)] if len(a) else a
+    same = a[a.index >= pd.Timestamp(X7_WORDING_SINCE)] if len(a) and a.index[-1] >= pd.Timestamp(X7_WORDING_SINCE) else a
+    old = same[same.index <= a.index[-1] - pd.Timedelta(days=350)] if len(a) else a
     ch = (a.iloc[-1] - old.iloc[-1]) if len(old) else None
     row("X7", f"{a.iloc[-1]:.1f}% ({a.index[-1].date()})" + (f", {ch:+.1f} pts in a year" if ch is not None else "") if len(a) else "n/a",
         f"+{X7_POINTS[0]:.0f} pts in 12 months", f"< +{X7_POINTS[1]:.0f} pt in 12 months",

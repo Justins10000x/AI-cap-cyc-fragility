@@ -100,6 +100,20 @@ def test_a_block_with_no_new_reading_since_the_start_reads_no_reading(monkeypatc
     assert get(start={"B9": ("stress", 1)}, start_latest={"M1": "+2.10 (2026-12-01)"}) == "stress"
 
 
+def test_a_market_reading_dated_before_the_start_is_no_reading(monkeypatch):
+    # B14 (audit session 15): Y5's first reading, the 30 Nov month-end, predates the 13 Dec start
+    now = {"Y5": ("neither", "average -12.3% vs NAV (2026-11-30; ARCC, OBDC, BXSL)"),
+           "T5": ("stress", "ORCL -3.9% (2026-11-30)"), "X3": ("easing", "x"), "X4": ("easing", "y")}
+    monkeypatch.setattr(bk, "light_states", lambda root=None, with_latest=False:
+                        now if with_latest else {k: v[0] for k, v in now.items()})
+    get = lambda day, blk: bk.block_states(bk.ROOT, start={}, start_latest={"Y5": "nan", "T5": "ORCL +1.0% (2026-08-31)"},
+                                           start_day=day).set_index("block").loc[blk, "state"]
+    assert get("2026-12-13", "B14") == "no_reading"
+    assert get("2026-11-15", "B14") == "neither"          # dated after the start: counts
+    assert get("2026-12-13", "B5") == "stress"            # a filing-based light: the date test does not apply
+    assert bk.latest_start_day() == "2026-12-13"
+
+
 def test_a_block_seen_before_sealing_is_neutral_in_the_headline():
     t, s = _tables(), {"B1": "stress", "B10": "stress"}
     seen = lu.run(t, s, lu.PRIORS["audit"], seen={"B1"})

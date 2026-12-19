@@ -6,6 +6,72 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-19 · **R018 amendments 1' and 3' are built, for releases from 20 Dec 2026** (`METHOD_V2_FROM`
+  in `event_baselines.py`). Every live snapshot is kept under its fetch time. The one used is the last
+  in US hours at or before the question's deadline with at least 30% live bids. Parity is fitted on
+  strikes within ±30% of the forward, with at least 5 strikes, D reported and flagged outside
+  [0.98, 1.0005], unavailable only outside (0.5, 1.05).
+  - **On Micron the band does not remove the bias:** 82 strikes in the band, D = 1.0021 again. My
+    18 Dec diagnosis (deep in-the-money options only) was wrong; the bias sits inside ±30%. Under the
+    amendments the Micron baselines would be 9.0% and 18.3%, flagged twice: D, and "event variance
+    floored at one normal day". They stay unavailable and unscored, as ruled.
+  - **Proposed, not built:** take D from the Treasury bill rate (D = exp(−rT), about 0.9998 over a
+    day) and keep the fitted D as a diagnostic, since early-exercise premia bias any fitted slope.
+    For the audit to rule on before the next market-implied question.
+
+  · Audit session 15 ruling. · research chat
+- 2026-12-19 · **Rule 8 on dates, for the lights read from market prices** (`MARKET_DATED` in `blocks.py`:
+  M1, M2, T6a, T6b, Y3, Y5). For these lights the date in a reading is the day its price was public.
+  So a reading dated before the start's UTC day (13 Dec) was knowable before sealing, and it counts
+  as `no_reading` whatever its text. B14 now reads `no_reading` (Y5's 30 Nov month-end), as the
+  audit asked.
+  - **Why not every light:** for lights read from filings and releases, the date is the period
+    described, which becomes public later. T5's reading is dated 30 Nov, but Oracle published it on
+    14 Dec, after the start; a date test on every light would wipe out B5's post-start reading.
+    Those lights keep the text test (a new reading is a changed text).
+  - **Side effect, no change of state:** T6a's 5 Nov CDS reading and Y3's 5 Dec SoftBank CDS reading
+    now also read `no_reading`. B10 is still in stress through M2; B11 and B13 already read
+    `no_reading`.
+
+  · Audit session 15 (B14). · research chat
+- 2026-12-19 · **X7 never pairs BTOS readings across a wording change.** Census updated the AI
+  questions' instrument wording from the 19 Oct 2026 collection, under Executive Order 14434. The
+  series is now labelled "SI (formerly AI)". `X7_WORDING_SINCE = 2026-11-01`, the first period on the
+  new wording; X7 needs readings a year apart, both on or after it.
+  - **Consequence:** X7, and so B17 (adoption), reads "waiting for data" until about Nov 2027, at both
+    2027 updates. It is a mechanical form of the note X7 already carried ("readings a year apart on
+    the same question wording").
+  - The 13 Dec reading (24.7%) is added to `reported/watchlist_readings.csv`.
+
+  · Census BTOS About page, read 19 Dec. · research chat
+- 2026-12-19 · **BTOS-1217 resolved by research** (`forecasts/outcomes.csv`). The period ending 13 Dec:
+  current use **24.7%**, expected use **29.0%**. So USE-UP 1, USE-GE25 0, USE-LT24 0, EXP-UP 1.
+  - **Not void:** the label change ("SI (formerly AI)") is a label, and the wording change Census
+    states dates from the 19 Oct collection, before both the 29 Nov and 13 Dec periods.
+  - **Source:** the data page's own national file (`ai_national.json`), read in a browser on 19 Dec.
+    The page says "Updated December 17, 2026". The audit may dispute.
+
+  · research chat
+- 2026-12-19 · **`fetch_data.py` names its failed steps.** Each step runs on its own, so a crash can't
+  stop the rest, and the snapshot note lists the failed steps by name. The census candidates fall back
+  to fixed CIKs, each checked against the filer's name, when www.sec.gov's ticker map is refused.
+
+  · Founder's 18 Dec download (FRED and www.sec.gov refused on the university network). · research chat
+- 2026-12-19 · **Open-ended XBRL periods are skipped** (`circular_funding._frame`, `market.shares`). Some
+  filers tag sentinel dates, e.g. Oracle's 1900-01-01 to 2199-12-31. A span that long overflows
+  pandas' nanosecond arithmetic, and it is never a quarter, a year-to-date or an annual figure. Every
+  results table is unchanged.
+
+  · Audit A015 (low-severity defect). · research chat
+- 2026-12-19 · **B5 at the January update: the sealed tables and the update rule are unchanged.** The
+  write-up reports research's posterior both with B5 (the headline, as sealed) and without it,
+  labelled with A014: T5 tripped on regulatory cancellations, not falling demand.
+  - **Why not reinterpret the table:** re-reading a sealed likelihood after seeing the state is the bias
+    the sealing exists to prevent.
+  - **Why show both:** the state is informative about Oracle's exposure to restricted customers, which
+    bears on credit, but not as the demand signal its registered direction assumed.
+
+  · Audit A014 (session 14b). · research chat
 - 2026-12-18 · **Quarterly flows now follow the first-reported rule exactly** (`circular_funding.quarterly`).
   - **The new rule:** for each quarter, the value from whichever source became public first wins: a
     direct three-month fact, or the difference of two year-to-date facts dated by the later of their

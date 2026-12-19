@@ -276,6 +276,10 @@ build-out is durable (F1 in [`HYPOTHESES.md`](HYPOTHESES.md)) rather than an ove
 - **X2** shares its data with T3, so the two count once, as one block.
 - **X7:** if the survey question's wording changes, the reading is void. Census rewrote it in
   November 2025, and its "Super Intelligence (formerly AI)" wording is from late 2026.
+  (19 Dec 2026) Census dates that wording from the 19 Oct 2026 collection (Executive Order 14434). The
+  code now pairs only readings from the period ending 1 Nov 2026 on (`X7_WORDING_SINCE`), so X7 waits
+  until about Nov 2027. The window above, Dec 2026 to Dec 2027, is unaffected. Latest: 24.7%, period
+  ending 13 Dec 2026.
 - **Sources:** the steelman's figure for Anthropic's revenue is secondary, and it comes from the
   auditor's own maker. It is not used in any light.
 
@@ -384,4 +388,20 @@ Anthropic, an OpenAI competitor.
     are 0.08 / 0.16 / 0.30 (F1 / F2 / F3), so on 7 Feb B5 counts toward F3.
   - **The audit saw the fall before sealing,** so its headline counts B5 as 1 : 1 : 1 (DECISIONS
     2026-12-18).
+
+**T5's cause is regulatory, not demand (19 Dec 2026; audit finding A014, confirmed by the research chat from
+the 10-Q).**
+- **The cause:** in November 2026 a US government rule restricted certain advanced computing services
+  by customers' headquarters location. Oracle "reduced remaining performance obligations associated with
+  certain contracts that we have canceled".
+  - The 10-Q gives no amount for the reduction.
+  - It notes a 90-day grace period in which more contracts are reviewed, so a further RPO cut, and a
+    second T5 reading, are possible next quarter.
+  - Separately, $13.3B of customer prepayments are to be refunded "in connection with actions that we
+    have taken" ($6.5B current, $6.8B non-current). That is a cash outflow, which matters for Oracle's
+    free cash flow and credit (B12).
+- **The light's rule is mechanical, so T5 stays tripped.** Wherever B5 (cloud demand) is reported, it
+  carries this note. Its registered direction assumed a demand signal.
+- **No single-customer figure and no mention of OpenAI** anywhere in the filing (ORCL-CUST-CONC = 0
+  confirmed).
 

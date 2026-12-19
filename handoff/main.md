@@ -109,6 +109,63 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-19 (NZ, 14:05): reply to sessions 14b and 15. BTOS resolved, B14, the R018 amendments, and two corrections.**
+- **BTOS-1217: all four resolved** in `forecasts/outcomes.csv` (DECISIONS 2026-12-19).
+  - **Values:** the 13 Dec period reads 24.7% current use and 29.0% expected use.
+  - **Outcomes:** USE-UP 1, USE-GE25 0, USE-LT24 0, EXP-UP 1.
+  - **Source:** the data page's own `ai_national.json`, read in a browser.
+  - **A call for you to check:** the series is now labelled "SI (formerly AI)". Census's About page
+    dates the wording change ("due to Executive Order 14434") from the **19 Oct** collection, before
+    both periods. I read that as a label change for this question, so not void.
+- **Scores:** research 32 scored (Brier 0.112), audit 26 (0.103). Head-to-head on 26: **0.104 vs
+  0.103**.
+  - These include your uncommitted Micron outcomes, which were on disk.
+  - **Worth saying plainly:** on the 7 base-rate questions both chats lose to the base rate, with skill
+    −0.38 each. Small n, but it is the same sign for both.
+- **X7 and B17:** pairs across the 19 Oct wording change are now refused mechanically
+  (`X7_WORDING_SINCE`). B17 will read "waiting" at both 2027 updates. Please confirm, or rule that
+  "AI → SI" is a label-only change for X7 too.
+- **B14 is built, narrower than you asked** (`MARKET_DATED` in `blocks.py`).
+  - **Why narrower:** a date test on *every* light would void T5. Its reading is dated 30 Nov (the
+    quarter), but Oracle published it on 14 Dec, after the 13 Dec start, and B5 would lose a genuine
+    post-start reading.
+  - **What it does:** the test applies only to lights read from market prices, where the date is
+    when the price was public: M1, M2, T6a, T6b, Y3 and Y5. Lights read from filings keep the text
+    test.
+  - **Result:** B14 now reads `no_reading`. T6a and Y3 also read `no_reading`, with no block changing
+    state. Please check the list of lights.
+- **R018 amendments built** (releases from 20 Dec): every live snapshot is kept, the last valid
+  in-hours one before the deadline is used, the parity band is ±30% with ≥5 strikes, and D is flagged.
+  - **Correction to my 18 Dec diagnosis:** the band does not fix Micron. There are 82 strikes inside
+    ±30%, and the fit gives D = 1.0021 again, so the bias is not confined to deep in-the-money
+    options.
+  - **The Micron information-only values are unchanged** (9.0% and 18.3%), but they carry a second flag
+    I hadn't reported: the event variance was floored at one normal day.
+  - **Proposal for your ruling before the next market-implied question:** take D from the T-bill rate
+    rather than fitting it.
+- **A015's defect is fixed.** Sentinel open-ended periods (Oracle's 1900–2199) are skipped in
+  `_frame` and in `market.shares`, with a test. No results table changed.
+- **CUST-CONC:** confirmed from the 10-Q text; no single-customer figure and no OpenAI mention, so 0
+  stands. I've added a note in WATCHLIST that T5's cause is regulatory, and B5 is reported with and
+  without it (DECISIONS 2026-12-19).
+- **The founder's 18 Dec download: what failed, and which lights read stale.**
+  - **FRED, all series:** the high-yield spread (T6b and B11 stay on 4 Dec), fed funds, and the H1–H4
+    inputs (B8 stays on Oct/Nov readings). FX isn't used yet.
+  - **www.sec.gov:** filing text (`filing_notes`) and the ticker map (census candidates). data.sec.gov
+    worked, so company facts are current.
+  - **ALFRED:** failed.
+  - **Fixes in `fetch_data.py`:** it now names failed steps in the snapshot note, and the census
+    candidates fall back to fixed CIKs, each checked against the filer's name. A re-run off the
+    university network should fill the gaps.
+- **MU closes:** I can't confirm them yet. `data/mu_us_d.csv`'s last row, 17 Dec at $828.63, is
+  intraday: it was taken by the 16:10 UTC download, with 15.9M shares traded. It is not the $859.81
+  close, and there's no 18 Dec row. I'll confirm both closes at the next download, which replaces
+  that row.
+  - **The same holds for every price file in snapshot 20261218:** the last row is a partial session.
+    M1's and M2's 17 Dec readings rest on it.
+  - **Proposal:** `fetch_prices` should drop a session still in progress. Should that wait for your
+    view, since R018's forward check currently reads that row?
+
 **2026-12-18 (NZ, 10:50): Micron's baseline, a first-reported fix, and Y5's first reading.**
 - **The Micron market baseline is "unavailable" under the fixed method.**
   - **Why:** on the 16:10 UTC snapshot, the all-strikes parity fit gives D = 1.0021, which the code

@@ -37,6 +37,17 @@ Method, fixed 12 December 2026, before any event it is used on:
      total variance, v_e / v, is reported with each baseline. Under one half (a long expiry, or a small
      event) the baseline is flagged "low reliability" (audit session 11).
   8. P(move <= -x) = P(Y <= ln(1 - x)), and P(|move| >= x) adds P(Y >= ln(1 + x)).
+Amendments for releases from 20 Dec 2026 (METHOD_V2_FROM; audit session 15 accepted both; the Micron
+and Oracle baselines keep the method above):
+  1'. Every snapshot taken during US hours is kept (data/options/<date>/<ticker>_options_<HHMMSS>Z.csv,
+     written by fetch_data.py beside the day's main file). The one used is fixed by rule: the last one
+     fetched during US hours of the snapshot session, at or before the question's deadline (2 hours
+     before the release), with at least 30% live bids. Never the one that fits best.
+  3'. Put-call parity is fitted only on strikes within +-30% of the forward (deep in-the-money American
+     options carry early-exercise premia that bias parity). The band is centred first on the strike
+     where C - P is smallest, then once more on the fitted forward. At least 5 strikes quoted on both
+     sides must lie in the band, or the baseline is "unavailable". D is reported every time and flagged
+     if outside [0.98, 1.0005]; it is unavailable only if outside (0.5, 1.05).
 These are risk-neutral probabilities. They include the premium investors pay for protection, so they
 overstate the real-world chance of a fall. They are not adjusted: the baseline is a market price, not
 a model. Single-stock options are American; for short-dated out-of-the-money options the early-exercise
@@ -75,6 +86,9 @@ MIN_ERR_VOL = 0.002
 FWD_STRIKES, MIN_FWD_STRIKES = 5, 3
 MAX_FWD_GAP = 0.01
 MIN_EVENT_SHARE = 0.5
+METHOD_V2_FROM = "2026-12-20T00:00Z"          # releases at or after this use amendments 1' and 3'
+PARITY_MIN_STRIKES, D_FLAG, D_HARD = 5, (0.98, 1.0005), (0.5, 1.05)
+COUNTER_LEAD = timedelta(hours=2)
 
 
 # ---------------------------------------------------------------- sessions
@@ -131,12 +145,48 @@ def implied_vol(price, F, K, T, D, call) -> float:
         return np.nan
 
 
-def distribution(c: pd.DataFrame, T: float) -> dict:
-    """Risk-neutral distribution at one expiry from its quotes (method steps 3-6)."""
+def parity_banded(q: pd.DataFrame) -> tuple:
+    """(D, F, strikes in the band): put-call parity fitted on strikes within +-BAND of the forward
+    (amendment 3'). The band is centred on the strike where C - P is smallest, then on the fitted F."""
+    calls = q[q.type == "call"].groupby("strike")["mid"].first()
+    puts = q[q.type == "put"].groupby("strike")["mid"].first()
+    both = calls.index.intersection(puts.index)
+    if len(both) == 0:
+        return np.nan, np.nan, 0
+    diff = (calls[both] - puts[both]).astype(float)
+    k0 = float(diff.abs().idxmin())
+    F, D, n = k0 + float(diff[k0]), np.nan, 0
+    for _ in range(2):
+        inb = [k for k in both if (1 - BAND) * F <= k <= (1 + BAND) * F]
+        n = len(inb)
+        if n < PARITY_MIN_STRIKES:
+            return np.nan, np.nan, n
+        slope, icpt = np.polyfit(np.array(inb, dtype=float), diff[inb].values, 1)
+        D = -slope
+        if not D > 0:
+            return np.nan, np.nan, n
+        F = icpt / D
+    return float(D), float(F), n
+
+
+def distribution(c: pd.DataFrame, T: float, v2: bool = False) -> dict:
+    """Risk-neutral distribution at one expiry from its quotes (method steps 3-6; 3' with v2)."""
     q = live(c)
-    D, F_fit = parity(q)
-    if not (D == D and F_fit == F_fit) or not 0.5 < D <= 1.0 + 1e-6:
-        return dict(status="unavailable: put-call parity gives no forward")
+    extra = {}
+    if v2:
+        D, F_fit, n_par = parity_banded(q)
+        extra = dict(parity_strikes=n_par)
+        if n_par < PARITY_MIN_STRIKES:
+            return dict(status=f"unavailable: {n_par} strikes quoted on both sides within +-30% of the forward "
+                               f"(need {PARITY_MIN_STRIKES})", **extra)
+        if not (D == D and D_HARD[0] < D < D_HARD[1]):
+            return dict(status=f"unavailable: put-call parity gives D = {D:.4f}", D=D, **extra)
+        if not D_FLAG[0] <= D <= D_FLAG[1]:
+            extra["d_flag"] = f"D = {D:.4f}, outside [{D_FLAG[0]}, {D_FLAG[1]}]"
+    else:
+        D, F_fit = parity(q)
+        if not (D == D and F_fit == F_fit) or not 0.5 < D <= 1.0 + 1e-6:
+            return dict(status="unavailable: put-call parity gives no forward")
     calls = q[q.type == "call"].set_index("strike")["mid"]
     puts = q[q.type == "put"].set_index("strike")["mid"]
     both = calls.index.intersection(puts.index)
@@ -169,7 +219,7 @@ def distribution(c: pd.DataFrame, T: float) -> dict:
     mean_x = float(np.sum(w * (kg[1:] + kg[:-1]) / 2) + cdf[0] * kg[0] + (1 - cdf[-1]) * kg[-1])
     atm = float(curve(np.array([0.0]))[0])
     return dict(status="ok", D=float(D), F=float(F), fwd_strikes=len(near), n_strikes=len(otm), atm_iv=atm, v_total=atm ** 2 * T,
-                k_grid=kg, cdf=cdf, mean_x=mean_x, mass_removed=removed)
+                k_grid=kg, cdf=cdf, mean_x=mean_x, mass_removed=removed, **extra)
 
 
 def event_probabilities(dist: dict, v_event: float, x: float) -> dict:
@@ -197,6 +247,21 @@ def realised_daily_var(ticker: str, before: date, data_dir: str) -> float:
     return float(np.var(np.diff(np.log(c)), ddof=1))
 
 
+def choose_snapshot(folder: str, ticker: str, start: datetime, end: datetime) -> str | None:
+    """Amendment 1': the last snapshot of `ticker` in `folder` fetched within [start, end] (UTC, naive)
+    with at least MIN_LIVE_SHARE live bids; None if there is none."""
+    best = None
+    for p in glob.glob(os.path.join(folder, f"{ticker.lower()}_options*.csv")):
+        try:
+            c = pd.read_csv(p, usecols=["fetched_utc", "bid"])
+            t = datetime.strptime(str(c.fetched_utc.iloc[0]), "%Y-%m-%dT%H:%M:%SZ")
+        except Exception:
+            continue
+        if start <= t <= end and float((c.bid > 0).mean()) >= MIN_LIVE_SHARE and (best is None or t > best[0]):
+            best = (t, p)
+    return best[1] if best else None
+
+
 def baseline(qid: str, spec: str, release_utc: str, data_dir: str | None = None,
              now: datetime | None = None) -> dict:
     d = data_dir or DATA
@@ -209,7 +274,10 @@ def baseline(qid: str, spec: str, release_utc: str, data_dir: str | None = None,
     o, cl = bounds(snap)
     row = dict(qid=qid, ticker=ticker, direction=direction, x=x, release_utc=release_utc,
                event_session=ev.isoformat(), snapshot_session=snap.isoformat())
+    v2 = rel >= datetime.strptime(METHOD_V2_FROM, fc.TIME)
     path = os.path.join(d, "options", snap.isoformat(), f"{ticker.lower()}_options.csv")
+    if v2:
+        path = choose_snapshot(os.path.join(d, "options", snap.isoformat()), ticker, o, min(cl, rel - COUNTER_LEAD)) or ""
     if not os.path.exists(path):
         row["status"] = ("pending: needs a snapshot during US hours on " + snap.isoformat() if now < cl
                          else f"unavailable: no snapshot during US hours on {snap.isoformat()} (no later one is used)")
@@ -229,14 +297,15 @@ def baseline(qid: str, spec: str, release_utc: str, data_dir: str | None = None,
         return row
     e = date.fromisoformat(str(exps[0]))
     T = (bounds(e)[1] - fetched).total_seconds() / 86400 / 365
-    dist = distribution(c[c.expiration == exps[0]], T)
-    row.update(expiry=e.isoformat(), T_days=T * 365, **{k: v for k, v in dist.items()
-                                                       if k in ("D", "F", "fwd_strikes", "n_strikes", "atm_iv", "v_total", "mass_removed")})
+    dist = distribution(c[c.expiration == exps[0]], T, v2)
+    row.update(expiry=e.isoformat(), T_days=T * 365, method="v2" if v2 else "v1",
+               **{k: v for k, v in dist.items() if k in ("D", "F", "fwd_strikes", "n_strikes", "atm_iv", "v_total",
+                                                          "mass_removed", "parity_strikes")})
     if dist["status"] != "ok":
         row["status"] = dist["status"]
         return row
     close = close_on(ticker, snap, d)
-    flags = []
+    flags = [dist["d_flag"]] if dist.get("d_flag") else []
     if close == close:
         row["close"], row["forward_gap"] = close, dist["F"] / close - 1
         if abs(row["forward_gap"]) > MAX_FWD_GAP:
