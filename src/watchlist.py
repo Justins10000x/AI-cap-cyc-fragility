@@ -404,7 +404,7 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
             gpu.append(s.iloc[-1] / s.iloc[-4] - 1)
     h, b = series(r, "gpu_h100_usd_hr"), series(r, "gpu_b200_usd_hr")
     gpu_trip = (min(gpu) <= GPU_DROP) if gpu else None
-    row("T3", "GPU rental prices", f"H100 ${h.iloc[-1]:.2f}, B200 ${b.iloc[-1]:.2f} ({h.index[-1]})", f"{GPU_DROP:.0%} vs 3 months earlier",
+    row("T3", "GPU rental prices", f"H100 ${h.iloc[-1]:.2f} ({h.index[-1]}), B200 ${b.iloc[-1]:.2f} ({b.index[-1]})", f"{GPU_DROP:.0%} vs 3 months earlier",
         gpu_trip, "needs 4 monthly readings; Oct to Nov rose 7-8%")
 
     m = series(r, "dram_next_quarter_price_change_low_pct")
@@ -426,7 +426,8 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
         rpo_trip if rpo_notes else None)
 
     cds, hy = series(r, "crwv_cds_5y_bp"), series(r, "us_high_yield_spread_pct")
-    row("T6", "neocloud and broad credit", f"CoreWeave CDS {cds.iloc[-1]:.0f}bp; HY spread {hy.iloc[-1]:.2f}%" if len(hy) else f"CoreWeave CDS {cds.iloc[-1]:.0f}bp",
+    row("T6", "neocloud and broad credit", f"CoreWeave CDS {cds.iloc[-1]:.0f}bp ({cds.index[-1]}); HY spread {hy.iloc[-1]:.2f}% ({hy.index[-1]})"
+        if len(hy) else f"CoreWeave CDS {cds.iloc[-1]:.0f}bp ({cds.index[-1]})",
         f"> {CDS_CEILING:.0f}bp or > {HY_CEILING:.1f}%", bool(cds.iloc[-1] > CDS_CEILING or (len(hy) and hy.iloc[-1] > HY_CEILING)))
     d = series(r, "nvda_dso_days")
     row("T7", "Nvidia days to collect", f"{d.iloc[-1]:.0f} days ({d.index[-1]})", f"> {DSO_CEILING:.0f}", bool(d.iloc[-1] > DSO_CEILING))

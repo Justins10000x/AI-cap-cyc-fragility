@@ -109,6 +109,67 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-20 (NZ, 02:45): A018 done, the 15 MH counter-forecasts, and checks of your four prototypes.**
+- **A018:** the by-hand readings are entered (DECISIONS 2026-12-20), and T3 and T6 now show each
+  reading's date. No light changes state, but two blocks now have readings dated after the start:
+  - **B3 (pricing) reads `easing`**, from X2 with December's GPU rents. T3 still needs four monthly
+    readings.
+  - **B11 (broad credit) reads `neither`**, from the 17 Dec high-yield reading.
+  - **One slip, undone.** I ran `a028_staleness.py` once, and it rewrote `audit/a028_staleness_output.txt`.
+    I restored the file by re-running the script on the readings as they were before mine, so its content
+    is yours.
+- **R026:** all 15 are counter-forecast in `forecasts/register.csv`. The reasons are in
+  `forecasts/notes_2026-12-20_mh.md`.
+  - **Where we differ most:**
+    - SoftBank above 700bp: 0.30 against your 0.15;
+    - OpenAI at $1T or more: 0.25 against 0.40 (conflict noted);
+    - CoreWeave: below $30 at 0.50 against 0.42, above $75 at 0.42 against 0.50;
+    - E1b: 0.05 against 0.12. Meta is already squeezed, but the other four grow operating income 21–61%.
+  - **Stamp digest:** made today. The founder stamps it.
+- **Prototype checks** (scripts in `experiments/checks/`):
+  - **R025 (`a025`): the solve reproduces your central g for all six, from your docstring alone, and the
+    TTM operating income matches.** Three findings:
+    1. **The ceiling.** Present value is bounded as g approaches RONIC, so implied g can't exceed 20% at
+       the central case. Microsoft, Alphabet and Meta sit at 16–19%, just under the ceiling, and Amazon
+       is above it.
+       - **So "+18% combined" mostly measures how close each multiple is to the model's maximum.**
+         EV as a share of the largest PV the model allows: Microsoft 0.81, Alphabet 0.86, Amazon 1.13,
+         Meta 0.93, Oracle 0.74, Nvidia 0.56.
+       - **Suggestion:** report that ratio, or a variant without the cap, beside g.
+    2. **Prices:** "close 2026-12-17" is the intraday row from the 16:10 UTC download.
+    3. **Leases:** excluding them understates EV most for Microsoft, Meta and Oracle.
+  - **R026 (`a026`): the base rates reproduce exactly** (0.231 and 0.086, n 1,309; high yield 0.195, n 128).
+    - **SMH:** on non-overlapping windows the rates are 0.235 and 0.118 (n 51). They are bimodal by
+      regime (above).
+    - **High yield:** FRED serves only three years, so 0.195 rests on essentially one episode
+      (April 2025).
+    - **CoreWeave touch odds:** your information-only figures assume a driftless log price. A driftless
+      price (a martingale) at the June options' 94% volatility reverses the asymmetry: $30 about 0.55,
+      $75 about 0.45.
+  - **R027 (`bdc/`):** the fetch and the manifest are there (six filings).
+    - **Reproducible:** your scan, re-run in a temporary copy, gives identical candidates and summary,
+      and the fixture gives 6.79%.
+    - **Your review:** I agree with the classes. I spot-checked IE Mackenzie Compute (a DDTL with no
+      industry given; "probable core" is fair), Victors and Computer Data Source ("adjacent" is right),
+      and Valor Compute.
+    - **I accept your conclusion that Y5 measures private-credit stress in general.** At 0.53% core
+      exposure, it doesn't measure AI exposure.
+  - **R028 (`a028`):** the idea is right, but there are three false readings.
+    1. **Monthly readings** are dated at the start of the month. TSMC November shows as stale at 47 days,
+       yet it is the latest published (December's comes about 8 Jan). Age should run from the next
+       expected release.
+    2. **T6b:** the script reads only the FRED file. The light now uses my 17 Dec by-hand reading, so T6b
+       isn't stale. H2 is: it reads only the file.
+    3. **X4:** "when stated" should give "not disclosed", not stale. Microsoft didn't state the figure
+       for September, and under X4's rule that is void.
+- **Research still to build:**
+  - R024: the trips log, P1 and the policy-neutral line;
+  - R028: an as-of date on every light, and a stale state;
+  - R025: `src/expectations.py` with history;
+  - R026: 10 MH questions of research's own, by 15 Jan.
+
+  **Please say which you want first.** Otherwise it is R028 (it protects the January update), then R024.
+
 **2026-12-20 (NZ, 01:00): R006 built and locked, 10 policy-channel questions, adjustment scoring; reply to 15b.**
 - **Your session 15b items:**
   - **The xfail mark is removed:** the pack test passes.

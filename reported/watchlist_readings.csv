@@ -24,3 +24,9 @@ btos_ai_use_pct,2026-05-03,19.8,%,"Census BTOS, any business function, collectio
 softbank_cds_5y_bp,2026-12-05,501,bp,"SoftBank Group 5-year CDS, widest since 2022: Reuters via Fourweekmba/Finimize (audit F3 steelman, retrieved 8 Dec 2026)",reported_secondary
 nvda_supply_commitments_usd_bn,2026-10-25,390,USD bn,"Nvidia 10-Q filed 2026-12-09 (acc. 0001045810-26-000101), MD&A: 'increasing supply commitments to $390 billion'",filed_10q_text
 btos_ai_use_pct,2026-12-13,24.7,%,"Census BTOS national, current use in any business function (labelled 'SI (formerly AI)'), period ending 13 Dec 2026, released 17 Dec 2026; read from census.gov/hfp/btos/data (its ai_national.json) 2026-12-19. Wording updated from the 19 Oct 2026 collection (EO 14434)",official_survey
+tsmc_revenue_yoy_pct,2026-11,63.5,%,"TSMC November revenue release, SEC 6-K (2026-12-10): NT$561,907M vs NT$343,614M",filed_6k
+gpu_h100_usd_hr,2026-12,3.74,USD per GPU-hour,"gpurentalprices.com provider median (23 providers), month to date to 18 Dec",reported_secondary
+gpu_b200_usd_hr,2026-12,8.50,USD per GPU-hour,"gpurentalprices.com provider median (11 providers), month to date to 18 Dec",reported_secondary
+crwv_cds_5y_bp,2026-12-17,1180,bp,"Bloomberg data relayed by NewsBytes and flipit.money (17 Dec: down 105bp to 1,180; 1,294 on 15 Dec); the DTCC swap tape printed 1,229 on 15 Dec (irates.today)",reported_secondary
+softbank_cds_5y_bp,2026-12-08,600,bp,"passed 600bp on 8 Dec (globaleye24, Global Markets Investor; relays, a lower bound); Bloomberg via several relays: about 585 on 5 Dec, against the 501 recorded for that date",reported_secondary
+us_high_yield_spread_pct,2026-12-17,3.71,%,"FRED BAMLH0A0HYM2 series page, read by hand on 19 Dec (the 18 Dec FRED download failed); 3.89 on 16 Dec",official_by_hand

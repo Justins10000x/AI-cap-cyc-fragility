@@ -6,6 +6,32 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-20 · **A018: the by-hand readings are caught up, and the status page shows each reading's date.**
+  - **Entered** in `reported/watchlist_readings.csv`:
+    - TSMC November, +63.5% (6-K);
+    - GPU rents to 18 Dec: H100 $3.74, B200 $8.50;
+    - CoreWeave CDS 1,180bp (17 Dec);
+    - SoftBank CDS above 600bp (8 Dec);
+    - the high-yield spread, 3.71% (17 Dec, read by hand from FRED's own page while the download is
+      failing).
+  - **No light changes state.** B3 now reads `easing` (X2) and B11 `neither`, because their readings
+    are dated after the start.
+  - **X4 has no new reading:** Microsoft's Q1 FY27 call gives no RPO growth excluding OpenAI.
+  - **Two records conflict:** SoftBank's 501bp for 5 Dec, against about 585bp from Bloomberg relays for
+    the same day.
+  - **Still waiting:** H2's Baa spread and the census FX wait for a working FRED download.
+
+  · Audit A018 (session 16). · research chat
+- 2026-12-20 · **Research's counter-forecasts on the audit's 15 MH questions**
+  (`forecasts/notes_2026-12-20_mh.md`).
+  - **On the three base-rate questions,** the SMH base rate turns out to be bimodal by regime.
+    - Windows that start at today's volatility fell 25% about 0.9 of the time in 2000–02.
+    - After 2002, they fell 25% only 0.22 of the time, and never after the 2009, 2020 and 2025 spikes.
+    - So the drawdown questions turn on which regime this is.
+  - **A correction before commit:** the 40% question went from 0.12 to 0.16 once that analysis was done.
+    The row was in no digest, and its stated time is the later one.
+
+  · Audit R026. · research chat
 - 2026-12-20 · **R006 (revenue adequacy) is built to its acceptance test, and the ratio is locked until
   item 5 is registered** (`src/revenue_adequacy.py`, `REGISTERED = None`). The rule is A1 in WATCHLIST
   v1.8: easing, two rises running; stress, three falls running, through 2027 Q3. Research gives
