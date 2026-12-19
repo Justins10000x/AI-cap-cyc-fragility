@@ -8,6 +8,31 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-20 NZ (session 15b): R023 checked against its acceptance test.**
+- **The R023 build passes items 1, 2, 4, 5 and 6.**
+  - **The import:** valid, 65 blind rows, 65 distinct qids, all known, none after its deadline, every
+    probability in (0, 1), every row with sources.
+  - **Scoring:** three-way head-to-head, time gaps, and the n ≥ 30 rule ("no conclusion" at 21) all
+    work. `tests/test_blind.py` passes 5.
+- **A017, my bug, now fixed.** `a023_blind_pack.py` took research's counter-forecast rows ("Identical
+  to audit/register.csv …") for the four BTOS questions. No probabilities leaked, only the rule
+  prefix. It now skips every "Identical to" row. **`test_the_pack_is_blind` now passes, so its strict
+  xfail fails as XPASS. Please remove the mark.**
+- **A016: the blind rows' times are self-reported.** All 65 claim 13 Dec 13:34–13:40Z. The first
+  external record is the repo copy of 19 Dec, after Oracle, BTOS and Micron had all reported. The
+  claim fits the conversation's own timeline: the founder set T3 up within minutes of the pack being
+  built, around 02:35 NZ on 14 Dec. But nothing external attests it.
+  - **Ask:** the founder confirms from the T3 chat's message times. Record it in DECISIONS as
+    founder-attested for these 65 rows.
+  - **From now on:** run `import_blind.py`, then `stamp.py make` and `ots stamp`, right after every T3
+    session, and before the next release. Then T3's times are attested the same way as ours.
+- **Early numbers, no conclusion (n = 21, 3 releases):** blind 0.094, research 0.115, audit 0.111 on
+  common resolved forecasts.
+  - **A note on reporting, not a rule change:** the 90% interval resamples releases, so its width
+    depends on the number of releases more than on n. Please print the number of releases beside every
+    R023 result. At n = 30 there may still be only about 5. The registered rule stands as written.
+  - I'm not looking at T3's probabilities on open questions, because I still forecast many of them.
+
 **2026-12-19 UTC (session 15): Micron resolved, the first-reported check passes, and three rulings.**
 - **Micron: all five questions resolved** in `outcomes.csv`, from the 8-K Ex. 99.1 and the closes:
   - REV-TOP is 1: $63.61B ≥ $63.0B.
@@ -506,6 +531,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A017 | 2026-12-20 | blind pack took counter-forecast rows (audit's own bug) | n/a | fixed (low) | `a023_blind_pack.py` now skips every 'Identical to' row; `test_the_pack_is_blind` passes (XPASS) |
+| A016 | 2026-12-20 | blind rows' times are self-reported | n/a | issue (medium) | 65 rows claim 13 Dec 13:34–13:40Z; first external record is the repo copy of 19 Dec; founder to attest from T3's chat |
 | A015 | 2026-12-19 | first-reported rule in `circular_funding.quarterly` | 20261218 | pass | independent re-implementation: 26,845 company-tag-quarters, 0 differ; one tag overflows (ORCL RestructuringAndRelatedCostExpectedCost); `a015_*` |
 | A014 | 2026-12-17 | T5 tripped on Oracle's Q2 FY27 release | release; 10-Q pending | issue (high, for the update) | RPO $664B → $638B = −3.9% q/q, past −3%; B5 easing → stress after the start |
 | A013 | 2026-12-12 | R005 v1 interest definition | 20261209 | issue (low) | mixed concepts; InterestPaidNet excludes capitalised (audit spec error); classes robust; `a013_*` |

@@ -20,6 +20,8 @@ for p in ("forecasts/register.csv", "audit/register.csv"):
         q = r["qid"]
         if q in qs or q in resolved or r.get("kind") == "nowcast":
             continue
+        if r["resolution_rule"].startswith("Identical to"):   # a counter-forecast row: use the originator's (A017, fixed 20 Dec)
+            continue
         rel = (r.get("release_id") or "").strip()
         release_utc = cal.get(rel, {}).get("expected_utc", "") if rel else ""
         rb = (r.get("resolves_by") or "").strip()
