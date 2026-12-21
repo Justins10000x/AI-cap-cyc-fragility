@@ -41,7 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP = os.path.join("forecasts", "block_map.csv")
 STRESS_WORDS = {"TRIPPED", "STRESS", "stress"}
 EASING_WORDS = {"easing"}
-NO_READING = {"waiting for data", "n/a", ""}
+NO_READING = {"waiting for data", "n/a", "", "stale", "not disclosed"}   # R028: stale counts as no_reading
 # lights whose reading is a market price (or a ratio of prices) on the date it shows
 MARKET_DATED = {"M1", "M2", "T6a", "T6b", "Y3", "Y5"}
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -81,6 +81,14 @@ def light_states(root: str = ROOT, with_latest: bool = False) -> dict:
         cds, hy = w.series(r, "crwv_cds_5y_bp"), w.series(r, "us_high_yield_spread_pct")
         out["T6a"] = ("stress" if cds.iloc[-1] > w.CDS_CEILING else "neither") if len(cds) else "no_reading"
         out["T6b"] = ("stress" if hy.iloc[-1] > w.HY_CEILING else "neither") if len(hy) else "no_reading"
+        try:                                     # R028: a leg whose input is stale counts as no_reading
+            import staleness
+            _, legs, _ = staleness.run(root)
+            for leg in ("T6a", "T6b"):
+                if legs.get(leg, ("", "ok"))[1] != "ok":
+                    out[leg] = "no_reading"
+        except Exception:
+            pass
         latest["T6a"] = f"{cds.iloc[-1]} ({cds.index[-1]})" if len(cds) else ""
         latest["T6b"] = f"{hy.iloc[-1]} ({hy.index[-1]})" if len(hy) else ""
     return {k: (v, latest.get(k, "")) for k, v in out.items()} if with_latest else out
@@ -115,13 +123,14 @@ def block_states(root: str = ROOT, start: dict | None = None, start_latest: dict
     light whose reading is dated before it reads no_reading and is not a new reading."""
     both = light_states(root, with_latest=True)
     lights = {k: v[0] for k, v in both.items()}
-    stale = {c for c in MARKET_DATED if c in both and predates(both[c][1], start_day)} if start_day else set()
-    for c in stale:
+    stale = stale_lights(root)
+    predated = {c for c in MARKET_DATED if c in both and predates(both[c][1], start_day)} if start_day else set()
+    for c in predated:
         lights[c] = "no_reading"
     rows = []
     for b in read_map(root):
         s, n = block_state(b, lights)
-        if start_latest is not None and all(c in stale or both.get(c, ("", ""))[1] == start_latest.get(c, "")
+        if start_latest is not None and all(c in predated or both.get(c, ("", ""))[1] == start_latest.get(c, "")
                                             for c in b["light_list"]):
             s, n = "no_reading", 0
         elif start and b["block"] in start:
@@ -129,8 +138,27 @@ def block_states(root: str = ROOT, start: dict | None = None, start_latest: dict
             if s0 == "stress" and s == "stress" and n > n0:
                 s = "stress_more"
         rows.append(dict(block=b["block"], name=b["name"], state=s, n_stress=n,
-                         lights="; ".join(f"{c} {lights.get(c, 'no_reading')}" for c in b["light_list"])))
+                         lights="; ".join(f"{c} {lights.get(c, 'no_reading')}" for c in b["light_list"]),
+                         stale_lights="; ".join(c for c in b["light_list"] if stale.get(c))))
     return pd.DataFrame(rows)
+
+
+def stale_lights(root: str = ROOT) -> dict:
+    """code -> True for lights the watch list marks stale or not disclosed (R028), with T6's legs."""
+    out = {}
+    for name in ("watchlist_status.csv", "watchlist_easing.csv", "watchlist_structure.csv"):
+        p = os.path.join(root, "results", name)
+        if os.path.exists(p):
+            for _, r in pd.read_csv(p).iterrows():
+                out[r.code] = str(r.status) in ("stale", "not disclosed")
+    try:
+        import staleness
+        _, legs, _ = staleness.run(root)
+        for leg in ("T6a", "T6b"):
+            out[leg] = legs.get(leg, ("", "ok"))[1] != "ok"
+    except Exception:
+        pass
+    return out
 
 
 def latest_start(root: str = ROOT) -> dict | None:

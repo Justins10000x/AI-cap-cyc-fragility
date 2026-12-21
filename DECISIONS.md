@@ -6,6 +6,32 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **R028 is built: every watch-list row carries `as_of`, and a light whose input is too old
+  reads "stale"** (`src/staleness.py`, `results/staleness.csv`). Its computed status moves to
+  `status_if_current`.
+  - **In the update,** stale and "not disclosed" count as no_reading (`blocks.NO_READING`), and
+    `block_states.csv` lists the stale lights of each block.
+  - **Ages run from the period end to when the next reading is due, plus grace.** That corrects three
+    false readings in the prototype:
+    - TSMC November is current until about 10 Jan;
+    - T6b reads the newer of the FRED file and a by-hand reading;
+    - H2 reads monthly means, so a file to 4 Dec makes November current.
+  - **X4 reads "not disclosed"** when Microsoft has filed a later quarter without stating it. Under X4's
+    rule that is void.
+  - **On snapshot 20261218:** X4 is not disclosed, and no light is stale.
+
+  · Audit R028 (session 16). · research chat
+- 2026-12-22 · **R024 items 1, 2 and 4 are built.**
+  - **The trips log** is `reported/trips.csv`. It records M1 and M2 as market, and T5 as policy, with
+    Oracle's 10-Q quote. `src/trips.py` checks that every light in stress has a row, and the other chat
+    checks each cause within 7 days.
+  - **The update** prints "central, policy-neutral" (`lr_update.run`) whenever a block's change has the
+    cause policy. For research on 7 Feb, that is B5 at 1:1:1, which is the "without B5" line promised
+    on 19 Dec.
+  - **Item 3, P1,** is registered in WATCHLIST v1.9 with research's probabilities (stress 0.45, easing
+    0.25). The audit's probabilities are pending, and events go in `reported/policy_events.csv`.
+
+  · Audit R024 (session 16). · research chat
 - 2026-12-20 · **A018: the by-hand readings are caught up, and the status page shows each reading's date.**
   - **Entered** in `reported/watchlist_readings.csv`:
     - TSMC November, +63.5% (6-K);

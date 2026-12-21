@@ -449,3 +449,30 @@ was computed.
 - **The rental decline rate is not pinned down by the data.** The three H100 series with 2024 readings
   give +17%, +3% and −15% a year. The rule takes their median (+3%), against 17–18% at accounting lives.
   The audit is asked to rule on this before the first value.
+
+## v1.9 (proposed): P1, the policy channel (R024), registered 22 December 2026 before any reading
+
+**Why.** The first T light to trip on fundamentals (T5) was set off by policy: Oracle cancelled contracts
+under the US remote-access rule. None of F1–F3 names policy as a mechanism. P1 measures the channel
+directly, and the trips log (`reported/trips.csv`) records the cause of every trip, so a policy-caused
+change is shown both ways in the update ("central, policy-neutral" in `lr_update.py`).
+- **Not in the January update,** because the tables are sealed. Like A1, it joins the update after the
+  next one, as its own block.
+- **Events** are logged in `reported/policy_events.csv`, each with a quote and its citation.
+  `src/policy_watch.py` lists the candidate passages, and the chat that logs an event decides.
+
+| code | signal | stress (favours F2) | easing (favours F1) | window | research's P(stress) | research's P(easing) |
+|---|---|---|---|---|---|---|
+| P1 | AI revenue or backlog lost to US policy | a 10-Q or 10-K filed by Microsoft, Alphabet, Amazon, Meta, Oracle, Nvidia or CoreWeave from 22 Dec 2026 states an amount of at least $1B of revenue, RPO or bookings lost, cancelled or reduced because of the remote-access rule (BIS, effective 19 Nov 2026) or a US export rule first effective after 22 Dec 2026 | BIS withdraws or suspends the remote-access rule, or one of the seven states in a filing or release that it has received authorisation to keep providing the services the rule covers | 22 Dec 2026 to 30 Sep 2027 | 0.45 | 0.25 |
+
+**What doesn't count:** losses from earlier rules (such as Nvidia's 2025 H20 charges), and refundable
+prepayments alone (Oracle's $13.3B).
+
+**Why these probabilities.**
+- **Stress: Oracle has three filings in the window** (the Q3 FY27 10-Q, the FY27 10-K and the Q1 FY28
+  10-Q). Research gives 0.30 that the first states the amount (ORCL-RAR-QUANT). If it does, the amount
+  is very likely above $1B, since its backlog fell $26B in the quarter of the cancellations. The others
+  add little: none has reported comparable exposure.
+- **Easing:** an outright withdrawal is unlikely, because BIS asked for comments by 19 Jan to revise the
+  rule, not to drop it. A provider announcing that it has been authorised is more plausible after the
+  17 Feb deadline.

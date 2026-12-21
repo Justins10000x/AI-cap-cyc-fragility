@@ -593,6 +593,9 @@ if __name__ == "__main__":
     x = easing(r, ret, load_csv(os.path.join(ROOT, "reported", "openai.csv")))
     ce = os.path.join(ROOT, "reported", "credit_events.csv")
     y = structure(r, load_csv(ce) if os.path.exists(ce) else None, bdc_discount())
+    import staleness                              # R028: as-of dates, and "stale" for inputs too old to count
+    _, fresh, ref_day = staleness.run(ROOT)
+    e, x, y = (staleness.annotate(t, fresh) for t in (e, x, y))
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     e.to_csv(os.path.join(ROOT, "results", "watchlist_status.csv"), index=False)
     x.to_csv(os.path.join(ROOT, "results", "watchlist_easing.csv"), index=False)
@@ -602,7 +605,8 @@ if __name__ == "__main__":
     print(f"data snapshot: {snapshot.current() or 'none matches data/ (run: python src/snapshot.py make)'}")
     print(f"thresholds pre-registered {PREREGISTERED_ON} (v1); E1a/E1b added {V11_ON} (v1.1); E2 added {V12_ON} (v1.2); S1-S4 added {V13_ON} (v1.3); M1-M2 added {V14_ON} (v1.4); H1-H4 added {V15_ON} (v1.5)\n")
     print(e.to_string(index=False))
-    print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting")
+    print(f"\n{(e.status == 'TRIPPED').sum()} tripped, {(e.status == 'clear').sum()} clear, {(e.status == 'waiting for data').sum()} waiting, "
+          f"{(e.status == 'stale').sum()} stale (inputs older than allowed on {ref_day}; see results/staleness.csv)")
     print(f"\nEasing lights (v1.6, {V16_ON}): favour F1 when 'easing', F2 when 'STRESS'\n")
     print(x.drop(columns=["stress_twin"]).to_string(index=False))
     print(f"\n{(x.status == 'easing').sum()} easing, {(x.status == 'STRESS').sum()} stress, "

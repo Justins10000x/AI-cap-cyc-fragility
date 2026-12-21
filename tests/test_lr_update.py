@@ -122,3 +122,19 @@ def test_a_block_seen_before_sealing_is_neutral_in_the_headline():
     assert seen["central"] == pytest.approx(without["central"])
     assert seen["central, with seen blocks"] == pytest.approx(full["central"])
     assert lu.SEEN_BEFORE_SEALING["audit"] == {"B5"} and lu.SEEN_BEFORE_SEALING["research"] == set()
+
+
+def test_a_policy_caused_change_adds_a_policy_neutral_line(tmp_path):
+    t, s = _tables(), {"B1": "stress", "B10": "stress"}
+    r = lu.run(t, s, lu.PRIORS["research"], policy={"B1"})
+    without = lu.run(t, {"B1": "no_reading", "B10": "stress"}, lu.PRIORS["research"])
+    assert r["central, policy-neutral"] == pytest.approx(without["central"])
+    assert r["central"] == pytest.approx(lu.run(t, s, lu.PRIORS["research"])["central"])     # the headline is unchanged
+    assert "central, policy-neutral" not in lu.run(t, s, lu.PRIORS["research"])
+    import trips
+    (tmp_path / "reported").mkdir()
+    (tmp_path / "reported" / "trips.csv").write_text(
+        ",".join(trips.COLUMNS) + "\n2026-12-18,T5,r,policy,q,c,research,2026-12-22,,,\n2026-12-03,M1,r,market,q,c,research,2026-12-22,,,\n")
+    bmap = bk.read_map()
+    assert trips.policy_blocks(bmap, "2026-12-13", str(tmp_path)) == {"B5"}
+    assert trips.policy_blocks(bmap, "2026-12-20", str(tmp_path)) == set()          # before the start: not a change

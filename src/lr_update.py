@@ -126,9 +126,10 @@ def top_blocks(tables: dict, k: int = TOP_K) -> list:
     return sorted(blocks, key=lambda b: -information(tables[(b, "central")]))[:k]
 
 
-def run(tables: dict, states: dict, prior: tuple, seen: set = frozenset()) -> dict:
+def run(tables: dict, states: dict, prior: tuple, seen: set = frozenset(), policy: set = frozenset()) -> dict:
     """Posteriors for one table set at one set of block states {block: state}. Blocks in `seen`
-    count 1 : 1 : 1 in every run except "central, with seen blocks"."""
+    count 1 : 1 : 1 in every run except "central, with seen blocks". Blocks in `policy` (a change whose
+    logged cause is policy, R024) add "central, policy-neutral": the central run with them at 1 : 1 : 1."""
     full = dict(states)
     states = {b: ("no_reading" if b in seen else s) for b, s in states.items()}
     out = {}
@@ -144,6 +145,10 @@ def run(tables: dict, states: dict, prior: tuple, seen: set = frozenset()) -> di
     out["central, top 3 blocks"] = posterior(prior, [likelihood(tables, b, "central", states[b]) for b in top if b in states])
     out["central, with seen blocks"] = posterior(prior, [likelihood(tables, b, "central", s) for b, s in full.items()])
     out["seen"] = sorted(seen)
+    out["policy"] = sorted(policy)
+    if policy:
+        out["central, policy-neutral"] = posterior(prior, [likelihood(tables, b, "central", "no_reading" if b in policy else s)
+                                                           for b, s in states.items()])
     out["top_blocks"] = top
     gap = max(abs(a - b) for a, b in zip(out["central"], out["central, top 3 blocks"]))
     out["lead_with_top3"] = gap > 0.15
@@ -177,13 +182,18 @@ if __name__ == "__main__":
         print("\n".join(errs) if errs else f"{paths[0]}: valid for {len(bmap)} blocks")
         sys.exit(1 if errs else 0)
     states = {r.block: r.state for r in bk.block_states(bk.ROOT, start, bk.latest_start_lights(), bk.latest_start_day()).itertuples()}
+    import trips
+    pol = trips.policy_blocks(bmap, bk.latest_start_day() or "0000")
     for p in paths:
         t = read_tables(p)
         author = "audit" if "audit" in os.path.basename(p) else "research"
         print(f"\n== {p}\n{block_report(t, states).to_string(index=False)}")
         for name, prior in PRIORS.items():
-            r = run(t, states, prior, SEEN_BEFORE_SEALING[author])
+            r = run(t, states, prior, SEEN_BEFORE_SEALING[author], pol)
             print(f"prior {name}: " + "; ".join(f"{k} " + "/".join(f"{x:.2f}" for x in r[k])
                                                 for k in (*VARIANTS, "corner F1", "corner F2", "corner F3", "central, top 3 blocks",
                                                           "central, with seen blocks")))
+            if r["policy"]:
+                print(f"  central, policy-neutral ({', '.join(r['policy'])} at 1:1:1; R024, causes in reported/trips.csv): "
+                      + "/".join(f"{x:.2f}" for x in r["central, policy-neutral"]))
         print(f"top 3 blocks: {r['top_blocks']}" + ("  ** differs from the full update by > 15 points **" if r["lead_with_top3"] else ""))

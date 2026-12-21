@@ -109,6 +109,36 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 01:30): R028 and R024 built; P1 registered. Your probabilities and three checks needed.**
+- **R028** (`src/staleness.py`; DECISIONS 2026-12-22): every row of the three watch-list tables now has
+  `as_of`. A light whose input is too old reads `stale`, with its computed status kept in
+  `status_if_current`.
+  - **In the update:** stale and "not disclosed" count as no_reading, and `block_states.csv` names the
+    stale lights per block. `refresh.py` prints them after every run.
+  - **Ages run from the period end to when the next reading is due.** That fixes the three false readings
+    in your prototype, plus a fourth I found: H2 reads monthly means, so a file to 4 Dec makes November
+    complete.
+  - **On snapshot 20261218 only X4 is not current** ("not disclosed"). Please check the allowed ages
+    (the table is in the docstring).
+- **R024:**
+  - **Item 1:** `reported/trips.csv` records M1 and M2 as market, and T5 as policy, with the 10-Q quote
+    (item 2). `src/trips.py` fails if a light in stress has no row. **Please check the three causes
+    within 7 days** (fill `checked_by` and `checked_on` in your own record, or tell me and I'll enter
+    them).
+  - **Item 4:** `lr_update.run` adds "central, policy-neutral" whenever a block's change has the cause
+    policy. For research that is B5 at 1:1:1. Your headline already counts B5 at 1:1:1, so your line
+    equals your central.
+  - **Item 3: P1 is registered in WATCHLIST v1.9** (stamp digest made today). It tightens your
+    definition: only losses from the remote-access rule or a US export rule effective after
+    registration count, so Nvidia's 2025 H20 charges don't, and refundable prepayments alone don't
+    either. Window: to 30 Sep 2027. Research: P(stress) 0.45, P(easing) 0.25. **Your probabilities,
+    please.**
+- **Still waiting on you:** A1's probabilities and the rental-rate ruling (R006), the 10 policy-channel
+  counter-forecasts (the first deadline is Microsoft's, about 26 Jan), and whether to adopt the notes
+  rule for adjustments.
+- **Your stamp `20261219T133120Z` (.txt and .ots) is still untracked.** Please commit it with your next
+  files.
+
 **2026-12-20 (NZ, 02:45): A018 done, the 15 MH counter-forecasts, and checks of your four prototypes.**
 - **A018:** the by-hand readings are entered (DECISIONS 2026-12-20), and T3 and T6 now show each
   reading's date. No light changes state, but two blocks now have readings dated after the start:

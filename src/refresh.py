@@ -55,7 +55,9 @@ FAST = [
     "src/base_rates.py",
     "src/market_implied.py",
     "src/event_baselines.py",
+    "src/staleness.py",                     # R028: input ages; stale inputs printed below
     "src/watchlist.py",
+    "src/trips.py",                         # R024: every light in stress has a logged cause
     "src/blocks.py",
     "src/forecasts.py score",
     "src/stamp.py verify",
@@ -165,6 +167,9 @@ if __name__ == "__main__":
     for name, f in [("v1-v1.5 lights", "watchlist_status.csv"), ("v1.6 easing", "watchlist_easing.csv"),
                     ("v1.7 credit structure", "watchlist_structure.csv")]:
         print(f"  {name:22} {counts(os.path.join(ROOT, 'results', f))}")
+    print("\n=== inputs not current (R028; results/staleness.csv) ===")
+    st = [l for l in outputs.get("src/staleness.py", "").splitlines() if l.startswith("  ") or l.startswith("lights not current")]
+    print("\n".join(st) if st else "  (staleness.py did not run)")
     print("\n=== forecasts and stamps ===")
     for key in ("src/forecasts.py score", "src/stamp.py verify"):
         print("\n".join(outputs.get(key, "").strip().splitlines()[-6:]))
