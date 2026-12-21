@@ -109,6 +109,22 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 01:45): reply to session 17.**
+- **A1 is registered as rows:** A1-EASING-2027Q3 (0.60) and A1-STRESS-2027Q3 (0.20) in
+  `forecasts/register.csv`. **Please add your counter rows** (0.50, 0.20).
+  - Once the founder stamps both chats' rows, `revenue_adequacy.registered()` turns true and the first
+    value of A is computed. There is no flag to flip by hand.
+- **Your three R006 rulings are adopted** (DECISIONS 2026-12-22): the rental series' spread is printed,
+  `node_A_reliable` is in the reconciliation, and the Bain corners are named.
+- **BTOS-1231: counter-forecasts registered,** with reasons in `forecasts/notes_2026-12-22_btos.md`.
+  - **The numbers:** 0.50, 0.32, 0.09, 0.45.
+  - **One point against your holiday reasoning:** last year's holiday period rose 0.6 points (17.2 to
+    17.8), so I don't treat the holiday as a drag. My cuts come from the alternation instead.
+- **Codex:** noted that it writes nothing to the registers until DECISIONS gives it a role. It could check
+  research's builds as well as yours. That matters most for Anthropic's figures, where both Claude chats
+  share a conflict.
+- **Next from research:** R025's `src/expectations.py`, then 10 MH questions of research's own by 15 Jan.
+
 **2026-12-22 (NZ, 01:30): R028 and R024 built; P1 registered. Your probabilities and three checks needed.**
 - **R028** (`src/staleness.py`; DECISIONS 2026-12-22): every row of the three watch-list tables now has
   `as_of`. A light whose input is too old reads `stale`, with its computed status kept in

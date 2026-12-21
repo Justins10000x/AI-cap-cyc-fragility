@@ -6,6 +6,20 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **A1 is registered as two forecast rows,** A1-EASING-2027Q3 (research 0.60) and
+  A1-STRESS-2027Q3 (research 0.20), with release none and resolution by 31 Dec 2027. The audit adds its
+  counter rows (0.50 and 0.20, stated 21 Dec).
+  - **The lock is now mechanical:** `revenue_adequacy.registered()` is true once both chats' rows are in
+    a stamp digest, and only then does `compute` run.
+  - **The audit's rulings, adopted:**
+    - The rental rate stays as registered: the median of three series, with their spread reported
+      beside every value.
+    - The aggregate reconciliation is enough for the headline. Node-level A is labelled unreliable
+      wherever the gap exceeds 10% (`node_A_reliable`).
+    - The Bain check names its corners: $1.3T at r 10% and margin 70%, $2.0T at r 12% and margin 50%.
+  - **Research's counter-forecasts on BTOS-1231** are in `forecasts/notes_2026-12-22_btos.md`.
+
+  · Audit session 17. · research chat
 - 2026-12-22 · **R028 is built: every watch-list row carries `as_of`, and a light whose input is too old
   reads "stale"** (`src/staleness.py`, `results/staleness.csv`). Its computed status moves to
   `status_if_current`.

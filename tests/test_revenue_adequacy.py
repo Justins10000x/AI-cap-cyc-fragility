@@ -37,10 +37,15 @@ def test_ratio_grid_and_headline():
     assert h.loc["2026Q3", "n_variants"] == 32 and h.loc["2026Q3", "low"] <= h.loc["2026Q3", "median"] <= h.loc["2026Q3", "high"]
 
 
-def test_real_ratio_is_locked_until_registered():
+def test_real_ratio_is_locked_until_both_chats_rows_are_stamped(monkeypatch):
+    import forecasts as fc
     assert ra.REGISTERED is None
+    monkeypatch.setattr(fc, "stamped_rows", lambda root=".": {(q, "research") for q in ra.A1_QIDS})
+    assert not ra.registered()
     with pytest.raises(RuntimeError, match="item 5"):
         ra.compute(_caps(), pd.Series({pd.Period("2026Q3", "Q"): 1.0}), 0.1, {"msft": 6.0, "orcl": 6.0})
+    monkeypatch.setattr(fc, "stamped_rows", lambda root=".": {(q, a) for q in ra.A1_QIDS for a in ("research", "audit")})
+    assert ra.registered()
 
 
 def test_rental_d_is_the_median_across_qualifying_series():

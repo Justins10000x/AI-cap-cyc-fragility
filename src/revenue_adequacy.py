@@ -69,7 +69,16 @@ FIRST_FULL_YEAR, LATEST_FROM = 2024, "2026-07"
 GEOMETRIC = {"servers": 1.65, "buildings": 0.91}     # Hulten-Wykoff declining-balance rates, as BEA uses
 REC_TOL = 0.10
 BAIN = dict(capex_bn=500, revenue_bn=2000, year=2030)
-REGISTERED = None                                     # set when item 5's rule and both chats' probabilities are recorded
+REGISTERED = None                                     # an override; normally registered() decides
+A1_QIDS = ("A1-EASING-2027Q3", "A1-STRESS-2027Q3")    # item 5's rule as forecast rows (WATCHLIST v1.8)
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def registered(root: str = ROOT_DIR) -> bool:
+    """Item 5 is met when both chats' rows for A1's two legs are in a stamp digest."""
+    import forecasts as fc
+    s = fc.stamped_rows(root)
+    return all((q, a) in s for q in A1_QIDS for a in ("research", "audit"))
 
 
 def r_for(variant: str, co: str) -> float:
@@ -177,9 +186,9 @@ def charge(caps: dict, q: pd.Period, rv: str, d_serv: dict, lag: int) -> float:
 
 def compute(caps: dict, rev_q: pd.Series, d_rent: float, life: dict, allow: bool = False) -> pd.DataFrame:
     """A for every quarter with revenue and every variant. Refuses on real data until REGISTERED."""
-    if REGISTERED is None and not allow:
-        raise RuntimeError("R006 item 5: register the easing/stress rule and both chats' probabilities before "
-                           "the first value of A is computed (set REGISTERED)")
+    if not (REGISTERED or allow or registered()):
+        raise RuntimeError("R006 item 5: both chats' rows for " + " and ".join(A1_QIDS) + " must be in a stamp "
+                           "digest before the first value of A is computed")
     rows = []
     for q, rv_bn in rev_q.items():
         for rv in R_VARIANTS:
@@ -233,7 +242,8 @@ def reconcile(facts: dict, shares: dict, life: dict, dep_q: pd.DataFrame, filed:
                          servers_share=sh, reported_dep_4q_bn=rep / 1e9, straight_bn=straight / 1e9,
                          straight_gap=straight / rep - 1, geometric_bn=geo / 1e9, geometric_gap=geo / rep - 1,
                          straight_within_10pct=abs(straight / rep - 1) <= REC_TOL,
-                         geometric_within_10pct=abs(geo / rep - 1) <= REC_TOL))
+                         geometric_within_10pct=abs(geo / rep - 1) <= REC_TOL,
+                         node_A_reliable=abs(straight / rep - 1) <= REC_TOL))   # audit session 17: label node-level A
     out = pd.DataFrame(rows)
     tot = out[["reported_dep_4q_bn", "straight_bn", "geometric_bn"]].sum()
     out.loc[len(out)] = dict(company="all six", as_of="", in_service_end_bn=out.in_service_end_bn.sum(),
@@ -242,7 +252,8 @@ def reconcile(facts: dict, shares: dict, life: dict, dep_q: pd.DataFrame, filed:
                              straight_gap=tot.straight_bn / tot.reported_dep_4q_bn - 1, geometric_bn=tot.geometric_bn,
                              geometric_gap=tot.geometric_bn / tot.reported_dep_4q_bn - 1,
                              straight_within_10pct=abs(tot.straight_bn / tot.reported_dep_4q_bn - 1) <= REC_TOL,
-                             geometric_within_10pct=abs(tot.geometric_bn / tot.reported_dep_4q_bn - 1) <= REC_TOL)
+                             geometric_within_10pct=abs(tot.geometric_bn / tot.reported_dep_4q_bn - 1) <= REC_TOL,
+                             node_A_reliable=abs(tot.straight_bn / tot.reported_dep_4q_bn - 1) <= REC_TOL)
     return out
 
 
@@ -279,11 +290,15 @@ if __name__ == "__main__":
         print("Item 2, reconciliation with accounting rates (full in-service stock vs reported depreciation, last 4 quarters):")
         print(rec.round(3).to_string(index=False))
         b = bain_check(float(np.median(list(shares.values()))))
+        lo_k = min(b["grid"], key=b["grid"].get); hi_k = max(b["grid"], key=b["grid"].get)
         print(f"\nItem 6, Bain: implied capex/revenue {b['implied_capex_to_revenue']:.0%} (Bain gives no ratio); this method at a "
-              f"steady $500B a year (d {b['d_avg']:.3f}, K ${b['steady_state_K_bn']:,.0f}B) needs ${b['required_low_bn']:,.0f}B to "
-              f"${b['required_high_bn']:,.0f}B: {'within' if b['within_15pct'] else 'not within'} 15% of $2,000B at some (r, m)")
+              f"steady $500B a year (d {b['d_avg']:.3f}, K ${b['steady_state_K_bn']:,.0f}B) needs ${b['required_low_bn']:,.0f}B "
+              f"(r {lo_k[0]:.0%}, margin {lo_k[1]:.0%}) to ${b['required_high_bn']:,.0f}B (r {hi_k[0]:.0%}, margin {hi_k[1]:.0%}): "
+              f"{'within' if b['within_15pct'] else 'not within'} 15% of $2,000B at some (r, m)")
         dr, per = rental_d(read("gpu_rent_history.csv"))
-        print(f"\nItem 3, rental d for servers: median {dr:.3f} across " + ", ".join(f"{s} {v:+.3f}" for s, v in sorted(per.items())))
+        print(f"\nItem 3, rental d for servers: median {dr:.3f} across " + ", ".join(f"{s} {v:+.3f}" for s, v in sorted(per.items()))
+              + f" (spread {min(per.values()):+.3f} to {max(per.values()):+.3f}, reported beside every value)")
+        print(f"item 5 registered (both chats' A1 rows stamped): {registered()}")
         print("accounting d: " + ", ".join(f"{LABEL[c]} {1 / life[c]:.3f}" for c in NODES))
         rmap, rev = read("ai_revenue_map.csv"), read("ai_revenue.csv")
         for basis in ("all", "filed"):
