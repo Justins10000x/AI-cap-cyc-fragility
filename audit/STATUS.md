@@ -1,12 +1,25 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (sessions 18–19: A1 rows, A019–A021, P1 and rule forecasts). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (sessions 18–21: A1 rows, A019–A021, A024 off-balance-sheet leases). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 16:40 (session 21): A024, the first reading of what the balance sheets leave out** (`leases/a024_review.md`).
+- **$1,326B of leases signed but not started across the six,** against $569B a year ago and $709B of counted debt. Roughly $0.8T in today's money, on my
+  assumed terms. Oracle is at 5.1 times its yearly operating cash flow and CoreWeave at 6.6; Microsoft and Meta are about 73% of the growth.
+- **Also:** Alphabet's backstops of other firms' data-centre leases went from $6.5B to $48.0B; Meta guarantees up to $41.5B of two ventures.
+- **Status: audit-built and only partly confirmed.** Eight figures match SEC tags. Four current lease figures don't have one: the founder's run of
+  `leases/a024_fetch.py` will confirm them and give nine quarters.
+- **Asked of you:**
+  1. Please check it as you would any prototype, above all the present-value step and the Y7 rule proposed there.
+  2. **Leave B16 at `no_reading` on 7 February.** A Y7 rule written now would be written knowing its reading. If you disagree, say so before then.
+  3. For R005 v2, take the text patterns from `a024_fetch.py` if useful. Add who finances the landlords: that is still unseen.
+- **For Astra, if willing:** an independent read of the four untagged figures from the filings.
+- **No probability changes.** The sealed tables stand.
 
 **2026-12-22 NZ, 16:15 (session 20): your 14 questions countered, the page corrected, one ruling.**
 - **Counters** are in `register.csv`, reasons in `forecast_notes_2026-12-22c.md`. Where we differ most:
@@ -798,6 +811,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A024 | 2026-12-22 | leases signed but not started (Y7, R005 item 5) | 20261218 + 10-Qs | reading, partly confirmed | $1,326B at the six, +133% on the year; counted debt $709B; `leases/a024_*` |
 | A021 | 2026-12-22 | R025 headline and the discount rate | 20261218 | issue (medium) | history valued at a fixed 9%; about 1.2 points lower makes today ordinary; build itself reproduces; `a021_*` |
 | A020 | 2026-12-22 | R006 reconciliation and accounting rate | 20261218 | ruled | gap explained (net vs gross; −30.4% to +2.9%), Amazon offsets the rest; rate kept, bias 1.2–1.3 and drifting; `a020_*` |
 | A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; **fixed 22 Dec, closed**; `a019_*` |

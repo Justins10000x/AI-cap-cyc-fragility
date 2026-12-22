@@ -1,0 +1,24 @@
+1. Cross-check against SEC tags, where one exists
+   Meta      leases_not_commenced   2026-09-30  read   355.7  tag 355.7  ok
+   Meta      leases_not_commenced   2025-09-30  read    58.1  tag 58.1  ok
+   Alphabet  leases_not_commenced   2025-09-30  read    42.6  tag 42.6  ok
+   Meta      purchase_commitments   2026-09-30  read   454.5  tag 454.5  ok
+   Meta      purchase_commitments   2025-09-30  read    81.2  tag 81.2  ok
+   Oracle    purchase_commitments   2026-11-30  read    62.2  tag 62.2  ok
+   Oracle    purchase_commitments   2025-11-30  read    10.0  tag 10.0  ok
+   CoreWeave purchase_commitments   2026-09-30  read     2.1  tag 2.1  ok
+   Amazon's table rows sum to 883.6; its tagged total is 883.6
+
+2. Leases signed but not started, against cash flow and the debt already counted ($B)
+              year ago     now  growth x cash flow    debt  rough PV
+   Microsoft     106.2   364.6   +243%         1.9   106.5       223
+   Alphabet       42.6   130.5   +206%         0.7   129.8        82
+   Amazon         75.0   164.9   +120%         1.0   195.4       111
+   Meta           58.1   355.7   +512%         2.7    83.7       189
+   Oracle        248.0   263.0     +6%         5.1   145.4       142
+   CoreWeave      39.1    47.4    +21%         6.6    48.2        24
+   all six       569.1  1326.2   +133%         1.8   708.8       771   (PV range 582 to 937 on longer/later/dearer and shorter/sooner/cheaper terms)
+   the five: leases +141% on the year, operating cash flow +30% (4 quarters to the latest)
+
+3. Promises to cover others' data-centre obligations: Alphabet 6.5 -> 48.0 (plus 22.8 of other guarantees); Meta residual value guarantees 28.1 (Dec 2025) -> 41.5. All maxima, not expected losses.
+4. Purchase commitments (spending promised, not debt): Alphabet 802; Meta 455; Amazon 254; Oracle 62; CoreWeave 2. Microsoft's was not found in the part read.

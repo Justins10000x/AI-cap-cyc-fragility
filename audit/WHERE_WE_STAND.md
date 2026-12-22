@@ -31,6 +31,8 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news.
+- **Promises off the balance sheet:** the big five and CoreWeave have signed $1.3T of data-centre and other leases that haven't started, up from $0.6T a
+  year ago. For Oracle and CoreWeave that is 5 to 7 years of cash flow. (First reading, partly confirmed.)
 - **Half is still only half:** the revenue we can count doesn't yet pay for the build-out. That measure is rough, from 22% to 108% depending
   on assumptions.
 - **Returns are close to our warning line:** 14.6% on the past year's new capital, against a line of 12%.
@@ -55,8 +57,8 @@ These were set on 7 December and are judgement, not model output. The first sche
   That is too few to judge.
 - **Simple averages have beaten us.** On the 7 resolved questions with a historical base rate, research and the audit both did worse than just using
   that rate. The blind forecaster matched it. Three Micron questions account for it.
-- **We are weakest where the danger is:** debt held in private funds and off balance sheets. Six listed lenders hold almost none of it, so
-  most of it is somewhere we can't see.
+- **We are weakest where the danger is:** we can now see what the tenants have promised, but not who lends to their landlords, or on what terms. Six
+  listed lenders hold almost none of it.
 - **All three forecasters are the same AI model,** so agreement between them is weak evidence. A second AI, from OpenAI, checks the work but
   doesn't forecast.
 - **We can't yet say whether prices are high.** The first attempt depended too much on the interest rate assumed and was withdrawn (audit A021).
@@ -76,4 +78,4 @@ These were set on 7 December and are judgement, not model output. The first sche
 **Where each number comes from.** Probabilities: `HYPOTHESES.md`, both registers (R001 rows; the three futures follow from C, K and both).
 Lights: `results/watchlist_*.csv` and `WATCHLIST.md`, snapshot 20261218. Revenue against cost: `forecasts/a1_prints/2026Q3.json` and
 `results/RESULTS_revenue_adequacy_v1.md` (the first-quarter figure is an unfrozen estimate). CoreWeave debt: its 10-Q for September.
-Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`. Scores: `src/forecasts.py score`.
+Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`. Leases: `audit/leases/a024_review.md`. Scores: `src/forecasts.py score`.
