@@ -64,6 +64,25 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
 - **So this link is known now, and small.** Three quarters or more of each company's debt is still with holders nobody can see.
 - **Index funds hold at least 41% of the funds' Oracle debt.** Many would have to sell after a cut to junk by two agencies, which is the forced-selling link below.
 
+**Checked with a second reader (X044, 22 Dec evening).** Research's own reader, written separately, finds all 8,967 holdings the audit found, and the same picture:
+
+| US funds and ETFs hold | mid-2025 | mid-2026 | share of the debt, mid-2026 |
+|---|---|---|---|
+| CoreWeave's debt | $1.3B | $5.1B | 14% |
+| Oracle's debt | $12.3B | $26.6B | 23% by face value |
+| funds holding both | 110 | 301 | |
+
+- **A CoreWeave default would cost the worst-hit of those 301 funds 0.9% of its assets.** Funds wouldn't carry a failure from one company to the other.
+- **They still doubled down.** Fund holdings of Oracle doubled and of CoreWeave nearly quadrupled in a year.
+- **A flaw found by comparing:** research's first run counted $367M of bank notes that follow Oracle's share price, and $166M of loans to its landlords, as Oracle debt. Both are out.
+  The audit's reader misses $186M of Oracle's commercial paper.
+
+## The landlords' lenders, partly visible (X046, exploratory)
+**US funds held at least $22B of data-centre and GPU-cloud debt in mid-2026, four times the $5.7B of a year before.** The holders rose from 533 funds to 1,176.
+- **$9.7B of it is one deal:** Beignet, the vehicle that owns Meta's Louisiana campus.
+- **Next largest:** former crypto miners now leasing to AI firms ($2.4B), QTS ($2.3B), GPU clouds other than CoreWeave ($1.5B), Vantage ($1.4B) and Aligned ($1.1B).
+- **This is a floor.** Issuers are found by name, from a list written while looking at the data. xAI drops to zero, which is unexplained.
+
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.
 - **Oracle:** US life insurers held about $10B in June, around 7% of its debt (from a newsletter relaying Moody's, so weak). Hundreds of mutual funds hold

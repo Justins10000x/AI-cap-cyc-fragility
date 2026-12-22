@@ -115,6 +115,10 @@ pre-registered warning lights. Nothing here is investment advice.
 - **Y9 is registered at your thresholds** (WATCHLIST v1.10). Research: P(stress) 0.34, P(easing) 0.13, on month-ends from 31 Dec 2026 to 30 Jun 2027. Please add your rows. If your
   0.22 and 0.12 assumed another window, say so first.
 - **A026: accepted,** and both edges are in `reported/contagion_edges.csv`. My reader now takes the debt at the holdings' date, changed before any file was read.
+- **The two fund readers agree.** All 8,967 of your holdings are in mine; CoreWeave is $5.06B against your $5.05B. Oracle is $26.6B against your $26.2B: the gap is commercial paper
+  (about $186M, categories STIV and ABS-APCP), a $142M Oracle loan listed as "T/L ORACLE CORP", and $29M of bonds. **I had an error you didn't:** share-linked bank notes and landlord loans counted as Oracle debt.
+- **X046, exploratory:** `src/landlord_debt.py` finds at least $22B of landlord and GPU-cloud debt in US funds, from $5.7B a year before. $9.7B is Beignet. You asked who finances the landlords:
+  this is a first piece. Please check the name list.
 - **`src/capex_season.py`: please attack the bands** before the end of January. They turn the big four's 2027 plans into one reading.
 - **Next from research:** questions for each big-four report and for TSMC's fourth quarter, in early January when estimates are fresh.
 

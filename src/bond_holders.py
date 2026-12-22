@@ -11,7 +11,11 @@ What it sees: registered funds only. Not insurers, banks, hedge funds, private f
 Rules, fixed before any real file was read (experiments/log.csv X044)
   match      the issuer's CUSIP begins 68389X (Oracle) or 21873S (CoreWeave), or its name contains the word;
              Oracle's listed subsidiaries in Japan and India are left out
-  kept       debt, loans, structured notes and asset-backed notes. Shares are left out; derivatives counted apart
+  kept       debt, loans, commercial paper and asset-backed notes. Shares are left out; derivatives counted apart
+  CORRECTED after the first run (22 Dec), once the audit's reader disagreed by $0.9B on Oracle:
+             bank notes that pay out on Oracle's share price (category SN) are not Oracle's debt: left out;
+             loans to landlords who rent to Oracle ("Vantage Oracle TX") are not either: kept apart as "linked";
+             a holding named only in its title ("CoreWeave Financing DDTL V") is matched too
   one report per fund: the latest report date in the quarter's file, then the latest filing (amendments replace)
   value      CURRENCY_VALUE, US dollars at the fund's own mark. Short positions count as negative
   principal  BALANCE where the unit is principal, turned into dollars at the fund's own exchange rate
@@ -37,7 +41,8 @@ import pandas as pd
 
 URL = "https://www.sec.gov/files/dera/data/form-n-port-data-sets/{q}_nport.zip"
 FOLDER = os.path.join(os.environ.get("DATA_DIR", "data"), "nport")
-CUSIP = {"68389X": "orcl", "21873S": "crwv"}
+CUSIP = {"68389X": "orcl", "6840C3": "orcl", "21873S": "crwv"}      # 6840C3 is Oracle's commercial paper
+DIRECT = {"orcl": re.compile(r"^\s*oracle\b|\boracle corp", re.I), "crwv": re.compile(r"core\s?weave", re.I)}
 NAME = [(re.compile(r"\boracle\b(?!.*(japan|financial services software))", re.I), "orcl"), (re.compile(r"core\s?weave", re.I), "crwv")]
 RECOVERY = 0.40
 NEED = {"SUBMISSION": ["ACCESSION_NUMBER", "FILING_DATE", "REPORT_DATE"], "REGISTRANT": ["ACCESSION_NUMBER", "CIK", "REGISTRANT_NAME"],
@@ -55,7 +60,7 @@ FAMILIES = [("Vanguard", r"vanguard"), ("BlackRock / iShares", r"blackrock|ishar
             ("Metropolitan West / TCW", r"metropolitan west|\btcw\b"), ("DoubleLine", r"doubleline"), ("MFS", r"\bmfs\b"), ("Columbia Threadneedle", r"columbia"),
             ("Principal", r"principal (funds|exchange|variable)"), ("Voya", r"\bvoya\b"), ("Northern Trust", r"northern (funds|lights)|flexshares")]
 FAMILIES = [(n, re.compile(p, re.I)) for n, p in FAMILIES]
-SKIP = ("EC", "EP")                   # shares, common and preferred
+SKIP = ("EC", "EP", "SN")             # shares, common and preferred; notes linked to a share price
 csv.field_size_limit(10 ** 8)
 
 
@@ -171,15 +176,16 @@ def holdings(path: str) -> pd.DataFrame:
         for r in rows(z, "FUND_REPORTED_HOLDING"):
             if r["ACCESSION_NUMBER"] not in chosen:
                 continue
-            n = node_of(r["ISSUER_NAME"], r["ISSUER_CUSIP"])
+            n = node_of(r["ISSUER_NAME"], r["ISSUER_CUSIP"]) or ("crwv" if DIRECT["crwv"].search(r["ISSUER_TITLE"]) else None)
             if n is None or r["ASSET_CAT"].upper() in SKIP:
                 continue
+            direct = r["ISSUER_CUSIP"][:6].upper() in CUSIP or any(DIRECT[n].search(r[c]) for c in ("ISSUER_NAME", "ISSUER_TITLE"))
             sign = -1 if r["PAYOFF_PROFILE"].lower() == "short" else 1
             fx = number(r["EXCHANGE_RATE"])
             face = number(r["BALANCE"]) if r["UNIT"].upper() in ("PA", "PRINCIPAL AMOUNT") else float("nan")
             usd = r["CURRENCY_CODE"].upper() in ("USD", "")
             out.append(dict(info[r["ACCESSION_NUMBER"]], node=n, holding_id=r["HOLDING_ID"], issuer=r["ISSUER_NAME"], title=r["ISSUER_TITLE"],
-                            cusip=r["ISSUER_CUSIP"], category=r["ASSET_CAT"].upper(), usd=usd, value=sign * number(r["CURRENCY_VALUE"]),
+                            cusip=r["ISSUER_CUSIP"], category=r["ASSET_CAT"].upper(), usd=usd, linked=not direct, value=sign * number(r["CURRENCY_VALUE"]),
                             principal=sign * (face if usd else face / fx if fx == fx and fx > 0 else float("nan"))))
         d = pd.DataFrame(out)
         if d.empty:
@@ -212,7 +218,7 @@ def outstanding(node: str, quarter: str) -> float:
 
 def summarise(d: pd.DataFrame, quarter: str) -> tuple:
     """(one row per issuer, holdings by family, funds holding both)."""
-    x = d[~d.derivative]
+    x = d[~d.derivative & ~d.linked]
     S, by = [], []
     funds = x.pivot_table(index=["fund_id", "fund", "family", "style", "net_assets"], columns="node", values=["value", "principal"], aggfunc="sum")
     for n, g in x.groupby("node"):
@@ -223,7 +229,7 @@ def summarise(d: pd.DataFrame, quarter: str) -> tuple:
                       share_of_debt=g.principal.sum() / 1e9 / outstanding(n, quarter), top5_families=f.value.head(5).sum() / f.value.sum(),
                       price_cents=100 * p.value.sum() / p.principal.sum() if len(p) else float("nan"),
                       **{f"share_{s.replace(' ', '_')}": g[g["style"] == s].value.sum() / g.value.sum() for s in ("index", "high yield", "convertible", "other")},
-                      first_report=g.report_date.min(), last_report=g.report_date.max(), derivative_rows=int(d[d.derivative & (d.node == n)].shape[0])))
+                      first_report=g.report_date.min(), last_report=g.report_date.max(), linked_mn=d[d.linked & (d.node == n)].value.sum() / 1e6, derivative_rows=int(d[d.derivative & (d.node == n)].shape[0])))
     nodes = {"crwv", "orcl"} <= set(x.node)
     both = funds[(funds[("value", "crwv")] > 0) & (funds[("value", "orcl")] > 0)] if nodes else funds.iloc[0:0]
     if len(both):

@@ -19,6 +19,8 @@ T = {
    "B1\t5\tORACLE CORP\tOracle 7% \"new\"\t000000000\t20\tPA\tUSD\t18\t\tLong\tDBT\n"
    "B1\t6\tCoreWeave Inc\tCRWV EUR 8.5%\t000000000\t10\tPA\tEUR\t11\t0.8\tLong\tDBT\n"
    "B1\t7\tOracle Corp Japan\tbond\t000000000\t10\tPA\tJPY\t9\t150\tLong\tDBT\n"
+   "B1\t9\tVANTAGE ORACLE TX\tVANTAGE ORACLE TX\t000000000\t30\tPA\tUSD\t29\t\tLong\tLON\n"
+   "B1\t10\tRoyal Bank of Canada into Oracle Corp.\tnote\t78017W437\t7\tNS\tUSD\t700\t\tLong\tSN\n"
    "C1\t8\tOracle Corp\tcredit default swap\tN/A\t1\tNC\tUSD\t2\t\tN/A\tDCR\n",
  "DEBT_SECURITY": "HOLDING_ID\tMATURITY_DATE\tANNUALIZED_RATE\n2\t01-JAN-2036\t5\n4\t01-FEB-2031\t9\n",
 }
@@ -33,8 +35,8 @@ def make(path, tables=T):
 
 def test_the_amendment_replaces_the_original_and_shares_are_left_out(tmp_path):
     d = b.holdings(make(tmp_path / "x.zip"))
-    assert sorted(d.holding_id) == ["2", "4", "5", "6", "8"]
-    assert d[(d.node == "orcl") & ~d.derivative].value.sum() == 98
+    assert sorted(d.holding_id) == ["2", "4", "5", "6", "8", "9"]
+    assert d[(d.node == "orcl") & ~d.derivative & ~d.linked].value.sum() == 98
 
 
 def test_sums_prices_and_foreign_principal(tmp_path):
@@ -44,6 +46,7 @@ def test_sums_prices_and_foreign_principal(tmp_path):
     assert s.price_cents.crwv == pytest.approx(90)         # the euro bond isn't in the price
     assert s.price_cents.orcl == pytest.approx(100 * 98 / 120)
     assert s.derivative_rows.orcl == 1
+    assert s.linked_mn.orcl == pytest.approx(29 / 1e6)      # the landlord's loan, kept apart
     assert set(fam[fam.node == "orcl"].family) == {"Vanguard", "Nomura High Income Fund"}
 
 

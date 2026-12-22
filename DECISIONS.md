@@ -11,6 +11,8 @@ effect.
   - **Contagion:** Oracle follows CoreWeave 26% of the time (median 19%), CoreWeave follows Oracle 50% (median 44%). Known links add 2 and 7 points; the
     rest is the two moving together.
   - **No registered probability changes before 7 February,** and B16 stays at no_reading then, as the audit asked.
+- 2026-12-22 · **The fund-holdings question is answered by two readers that agree** (X044, audit A026): US funds hold 14% of CoreWeave's debt and 23% of Oracle's, spread too
+  thinly to carry a failure from one to the other. The search moves to insurers, banks and the landlords' lenders (X046, exploratory).
 - 2026-12-22 · **A016: the founder confirms that the blind chat's first 65 messages were sent on 13 December.** His words: "yes the blind chats first 65 were sent on 13th".
   He confirms the day; the minutes (13:34–13:40 UTC) remain the chat's own. All 65 were due after that day, so the day is enough. Decided by: founder's statement, recorded by
   research. The audit closes the finding.

@@ -388,6 +388,7 @@ src/
   hidden_leverage.py       debt with leases not started and guarantees added (R005 v2)
   contagion2.py            does one credit event bring a second? (R021)
   capex_season.py          the big four's 2027 plans, read by bands fixed on 22 Dec 2026
+  landlord_debt.py         data-centre landlords' and GPU clouds' debt in US funds (exploratory)
   bond_holders.py          who holds Oracle's and CoreWeave's debt, from the SEC's fund files
   dashboard.py             one page from committed tables -> results/dashboard.html (R022)
   question_base_rates.py   base rates behind research's TSMC and mid-horizon questions (R026)
