@@ -1,0 +1,10 @@
+tenant,event,case,landlords_debt,landlords_seen_in_funds,landlord_loss,kind,own_debt_loss,total
+CoreWeave,default,low,10.75,2.56,2.15,loss,28.50,30.65
+CoreWeave,default,central,10.75,2.56,4.30,loss,28.50,32.80
+CoreWeave,default,high,10.75,2.56,6.45,loss,28.50,34.95
+Oracle,cut to junk,low,79.60,5.79,7.96,mark-down,0.00,7.96
+Oracle,cut to junk,central,79.60,5.79,11.94,mark-down,0.00,11.94
+Oracle,cut to junk,high,79.60,5.79,19.90,mark-down,0.00,19.90
+Oracle,default,low,79.60,5.79,15.92,loss,80.91,96.83
+Oracle,default,central,79.60,5.79,31.84,loss,80.91,112.75
+Oracle,default,high,79.60,5.79,47.76,loss,80.91,128.67

@@ -121,8 +121,8 @@ STATE = {"stress": ("Stress", "s"), "stress_more": ("Stress, and more of it", "s
          "neither": ("Neither rule met", "o"), "no_reading": ("No reading yet", "g"),
          "on_0": ("None on", "o"), "on_1": ("One on", "o"), "on_2plus": ("Two or more on", "s")}
 LIGHTS = ("results/watchlist_status.csv", "results/watchlist_easing.csv", "results/watchlist_structure.csv")
-# X8 sets B7's colour with a year's lag, and E2 is the same measure without it (audit, session 22). Y9 joins B12 after 7 February
-ALSO = {"B7": ("E2",), "B12": ("Y9",)}
+# X8 sets B7's colour with a year's lag, and E2 is the same measure without it (audit, session 22). Y9 and Y10 join B12 and B10 after 7 February
+ALSO = {"B7": ("E2",), "B10": ("Y10",), "B12": ("Y9",)}
 pct = lambda v: f"{float(v):g}%"
 signed = lambda v: "no data" if v == "" else f"{float(v):+.2f}".replace("-", "\u2212")
 

@@ -104,6 +104,19 @@ def test_y9_reads_oracles_insurance_at_the_registered_lines():
         assert w.structure(r).set_index("code").status["Y9"] == want
 
 
+def test_y10_scores_only_deals_priced_after_it_was_registered():
+    r = pd.DataFrame([dict(indicator="orcl_cds_5y_bp", date="2027-01-29", value=300)])
+    ev = lambda *rows: pd.DataFrame(list(rows), columns=["date", "light", "side", "description"])
+    def status(yields, on="2027-03-01", events=None):
+        n = pd.DataFrame(dict(date=pd.to_datetime([on] * len(yields)), issuer="x", yield_pct=yields))
+        return w.structure(r, events, None, n).set_index("code").status["Y10"]
+    assert status([13.0]) == "STRESS" and status([12.99]) == "neither" and status([8.0]) == "neither" and status([7.99]) == "easing"
+    assert status([7.0, 13.5]) == "STRESS"
+    assert status([13.5], "2026-12-16") == "no event yet"
+    assert status([9.0], events=ev(("2027-02-01", "Y10", "stress", "pulled"))) == "STRESS"
+    assert status([9.0], events=ev(("2026-12-10", "Y10", "stress", "pulled"))) == "neither"
+
+
 def test_actual_spending_below_plan_is_not_a_guidance_cut():
     row = lambda v, on, note: dict(company="Amazon", period="CY2026", low_usd_bn=v, high_usd_bn=v, given_on=on, change_vs_prior=note)
     g = pd.DataFrame([row(200, "2026-07-30", "raised"), row(220, "2026-10-29", "raised"), row(190, "2027-02-04", "actual")])

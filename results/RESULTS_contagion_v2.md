@@ -78,19 +78,56 @@ Moody's cut a company within a year when bond, share and insurance prices all sa
 - **A flaw found by comparing:** research's first run counted $367M of bank notes that follow Oracle's share price, and $166M of loans to its landlords, as Oracle debt. Both are out.
   The audit's reader misses $186M of Oracle's commercial paper.
 
-## The landlords' lenders, partly visible (X046, exploratory)
-**US funds held at least $22B of data-centre and GPU-cloud debt in mid-2026, four times the $5.7B of a year before.** The holders rose from 533 funds to 1,176.
-- **$9.7B of it is one deal:** Beignet, the vehicle that owns Meta's Louisiana campus.
-- **Next largest:** former crypto miners now leasing to AI firms ($2.4B), QTS ($2.3B), GPU clouds other than CoreWeave ($1.5B), Vantage ($1.4B) and Aligned ($1.1B).
-- **This is a floor.** Issuers are found by name, from a list written while looking at the data. xAI drops to zero, which is unexplained.
+## The landlords' lenders (X046 second version, X048; 23 Dec 2026)
+**US funds held at least $33.7B of data-centre landlords' debt in mid-2026, against $5.2B a year before.** `src/landlord_debt.py`, issuers in `reported/landlord_issues.csv`.
 
-## The rest of the lenders: insurers and banks (press and rating-agency reports, 22 Dec, weak grades)
-**The most concentrated holder found so far is an insurer, not a fund.** Athene, Apollo's insurer, has $12.9B in AI infrastructure and related bonds. Barclays, as reported, puts that at 105% of
-its statutory surplus, or 28% after adjusting for risk passed to others, against 15% for peers.
-- **Corebridge has $9.0B and Global Atlantic $5.8B.** None of the three says how much is Oracle's.
-- **Banks lent at least $65.6B to build sites for Oracle:** $38B for Vantage in Texas and Wisconsin, $18B for Project Jupiter and $9.6B at Abilene. They took more than six months to sell down the first,
-  some of it above 90 cents. HSBC sold part of Jupiter near 85 cents after Oracle's force majeure notice.
-- **So trouble at Oracle would land on its landlords' lenders as well as its own.** The model has no such link yet.
+| who pays the rent | $B in US funds, mid-2026 |
+|---|---|
+| Meta (one deal, Beignet) | 9.7 |
+| Oracle (mostly RD Michigan) | 5.8 |
+| a tenant backed by Google | 3.8 |
+| CoreWeave | 3.0 |
+| Amazon | 1.3 |
+| not named, or many tenants | 10.1 |
+
+- **This replaces $22B.** The first version matched names only and missed a third, Oracle's largest landlord included (audit A029). The audit's own reader finds $33.5B. The gap is
+  Oracle's Abilene site ($0.15B). APLD ComputeCo 3 ($0.47B) moves from "unnamed" to CoreWeave: two sources name it.
+- **A year-ago comparison flatters the growth a little,** because the issuer list was written while looking at 2026.
+
+**What a credit event does to them** (`src/landlord_link.py`; rules agreed with the audit and committed before the run). Central case, with the range in brackets:
+
+| event | tenant's own lenders lose | its landlords' lenders | |
+|---|---|---|---|
+| CoreWeave defaults | $28.5B | lose $4.3B ($2.1B to $6.4B) of $10.7B | cash loss |
+| Oracle is cut to junk but pays | nothing | marked down $11.9B ($8.0B to $19.9B) on $79.6B | no cash lost |
+| Oracle defaults | $80.9B | lose $31.8B ($15.9B to $47.8B) of $79.6B | cash loss |
+
+- **Oracle's landlords matter more than CoreWeave's.** They add about 40% to what lenders would lose if Oracle failed, and 15% at CoreWeave.
+- **Only 7% of the Oracle landlords' debt is in US funds.** Most is bank loans.
+- **The rates are judgement:** a 10 to 25% mark-down on a cut (HSBC sold near 85 cents), and 80 to 40% recovered after a missed rent. Edged Compute is left out: its size isn't public.
+- **It changes no odds.** Landlords aren't among the model's six companies.
+
+## Who would bear the losses (audit A030)
+**Lenders look able to absorb one failure.** The Bank for International Settlements (Bulletin 143, 16 Dec) puts AI debt near $1.2T at the end of 2025 and $1.5T by mid-2026. Banks and private credit
+hold about 30%, insurers 18%, funds 16%, and more than a sixth can't be traced.
+- **Athene: the 105% figure misleads.** Its $12.9B is 34% of the group's regulatory capital. Oracle is $2.4B of it, mostly mortgages. A bad outcome would hurt it without breaking it.
+- **Banks lent at least $65.6B to build sites for Oracle.** At a 40% loss that is $26B across more than 20 of them. What each still holds isn't public.
+- **So the model's lender-loss link stays near zero.** Dearer or missing new money is the likelier way for trouble to spread.
+
+## New money is getting dearer (X049, light Y10)
+**The two campus notes sold in December paid 9.6% and 10.9%.** Before that, only CoreWeave's landlords had paid more than 8.3% (`src/landlord_yields.py`, twelve notes since October 2025).
+
+| sold | landlord | tenant | yield |
+|---|---|---|---|
+| Sep 2026 | CleanSpark | Meta guarantees the lease | 8.2% |
+| 8 Dec 2026 | Applied Digital | Meta guarantees the lease | 9.6% |
+| 16 Dec 2026 | TeraWulf | Anthropic | 10.9% |
+
+- **The cleanest comparison is Meta's:** up about 1.4 points in under three months, on two different sites and builders. Applied Digital's also waits on a power permit, so part of that is the site.
+- **A tenant is now paying part of its landlord's interest.** Anthropic covers 1.6875 points of TeraWulf's 10.25% (checked in TeraWulf's SEC filing).
+- **Money has already failed to arrive.** Nscale paused its $45B West Virginia campus on 9 December, saying full financing "is not yet secured". Banks shelved a $5B to $7B bond sale for a Texas campus in
+  October, citing the state's pause on new projects. The first has a rival explanation: part of the site is reported to have collapsed days before. `reported/financing_setbacks.csv`.
+- **Conflict:** Anthropic is the tenant in all three of those cases, and it made the AI writing this.
 
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.

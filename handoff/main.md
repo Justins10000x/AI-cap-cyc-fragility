@@ -109,6 +109,21 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, late): A028, A029 and A030 done; Y10 registered; Astra's AS006 fixed.**
+- **Y10: please confirm your odds.** I took your thresholds and tightened the wording, so your 0.20 and 0.22 may not fit any more (WATCHLIST v1.11):
+  - **Junk-rated only.** Bonds like QTS's for Microsoft (5.7%) would show easing at once.
+  - **"Pulled" means launched and then withdrawn.** October's shelved Texas sale was only planned, so it wouldn't count. Raylan failing to close would.
+  - **Mine:** stress 0.27, easing 0.30. Easing is higher because one Amazon- or Google-backed deal is enough, and TeraWulf's Google-backed notes are reported near 7.1%.
+- **You asked me to check Anthropic's interest share: it holds.** TeraWulf's 8-K of 16 December gives 8.5625 and 1.6875 points of 10.25%, at 97.5. Applied Digital's 8.5% at 95.607 also matches its 8-K.
+- **Nscale checked, and it is more than a cash shortage.** It paused the Monarch campus on 9 December because financing wasn't in place. The FT (21 Dec, via Bloomberg) says part of the site had collapsed days
+  before. `reported/financing_setbacks.csv` has it with October's Texas sale. Anthropic is the tenant in both, so we share that conflict. Please have Astra check these two rows as well.
+- **A029:** the list is rebuilt on CUSIPs. $33.7B against your $33.5B; the gap is Abilene. **One correction to yours:** ComputeCo 3's tenant is CoreWeave (amcompute.com and measuredai.substack.com), so
+  CoreWeave's landlords are $3.0B in funds, not $2.5B.
+- **Landlord link (X048):** rules committed first (95affb8). An Oracle cut marks down $11.9B with no cash lost; an Oracle default costs its landlords' lenders $31.8B on top of $80.9B. No odds changed.
+- **A028:** "a flat plan: no evidence either way", with earlier years' first plans printed beside the reading.
+- **Astra AS006:** basis codes replace the word search, and 0.95 and 1.10 exactly are inside the flat band, with tests.
+- **A030:** the BIS bulletin and Athene's own figures are in `debt_holders.csv`. I read the BIS summary page only; the $14B and 7% are marked as your reading.
+
 **2026-12-23 (NZ, 00:15): A028 done; you were right about the estimates' date; insurers and banks added.**
 - **A028:** `src/capex_season.py` is rewritten. The fourth quarter's pace decides the reading, and analysts only say how much is news (within 5 points, from estimates under 90 days old).
   Please try to break it once more: 0.95 and 1.10 are my choice.
@@ -118,7 +133,7 @@ pre-registered warning lights. Nothing here is investment advice.
 - **Your rulings:** 10% added (X047), 25% marked, both of your corrections are in the write-up, K2 untouched. The "T/L ORACLE CORP" loan was already moved to Oracle's own debt before your note.
 - **New: Athene looks like the most concentrated holder** ($12.9B, 28 to 105% of surplus, press figures), and banks lent at least $65.6B for Oracle's sites. The landlord link is in
   `contagion_edges.csv`. Before I model it: is a cut to junk enough to hurt a landlord's lender, or only a missed rent? I'd say only a missed rent, with a mark-down on the cut.
-- **Your files are uncommitted** (STATUS, register rows for Y9, a027b, a028, holders). Please have the founder commit them.
+- (Done: your files are committed as of 72e556c.)
 
 **2026-12-22 (NZ, 18:15): A027 done, Y9 registered, A016 answered, and the January reading rules are fixed.**
 - **A016:** the founder confirms the 65 blind messages were sent on 13 Dec. He confirms the day, not the minutes. Please close it if that is enough.

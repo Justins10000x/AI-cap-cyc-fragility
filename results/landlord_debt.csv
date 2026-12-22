@@ -1,32 +1,24 @@
-group,value_mn,funds,quarter
-Aligned,1149,143,2026q3
-Cologix / Sabey,255,81,2026q3
-Compass,949,178,2026q3
-CyrusOne,438,123,2026q3
-DataBank,517,140,2026q3
-EdgeConneX,60,20,2026q3
-Meta's Louisiana campus (Beignet),9719,378,2026q3
-Miners turned AI landlords,2380,489,2026q3
-Other GPU clouds,1477,75,2026q3
-"Other, by the words data centre",278,46,2026q3
-QTS,2284,397,2026q3
-Stack,305,94,2026q3
-Switch,772,180,2026q3
-Vantage,1428,229,2026q3
-xAI,0,1,2026q3
-TOTAL,22015,1176,2026q3
-Aligned,1095,124,2025q3
-Cologix / Sabey,333,95,2025q3
-Compass,530,106,2025q3
-CyrusOne,502,137,2025q3
-DataBank,373,92,2025q3
-EdgeConneX,183,11,2025q3
-Miners turned AI landlords,177,53,2025q3
-Other GPU clouds,58,7,2025q3
-"Other, by the words data centre",71,16,2025q3
-QTS,279,47,2025q3
-Stack,257,73,2025q3
-Switch,497,115,2025q3
-Vantage,1092,174,2025q3
-xAI,205,48,2025q3
-TOTAL,5652,533,2025q3
+tenant,issuer,value_mn,funds,quarter
+Amazon,Black Pearl,1027,362,2026q3
+Amazon,Stingray,251,201,2026q3
+CoreWeave,APLD ComputeCo,885,306,2026q3
+CoreWeave,APLD ComputeCo 3,471,223,2026q3
+CoreWeave,Core Scientific Finance I,1017,287,2026q3
+CoreWeave,Edged Compute,451,158,2026q3
+CoreWeave,Galaxy Helios II,184,70,2026q3
+Google-backed,Cipher Compute,850,370,2026q3
+Google-backed,Flash Compute,618,252,2026q3
+Google-backed,Hut 8 DC,869,276,2026q3
+Google-backed,WULF Compute,1421,412,2026q3
+Meta,Beignet,9719,378,2026q3
+Oracle,Abilene,147,27,2026q3
+Oracle,RD Michigan,5479,344,2026q3
+Oracle,Vantage Texas and Wisconsin,166,10,2026q3
+Unnamed or many,APLD ComputeCo 2,868,329,2026q3
+Unnamed or many,Beacon Point,884,255,2026q3
+Unnamed or many,Data-centre operators and securitisations,8185,694,2026q3
+Unnamed or many,Yondr,196,141,2026q3
+ALL,TOTAL,33689,1325,2026q3
+Oracle,Abilene,36,20,2025q3
+Unnamed or many,Data-centre operators and securitisations,5201,436,2025q3
+ALL,TOTAL,5237,456,2025q3

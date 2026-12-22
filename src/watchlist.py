@@ -112,6 +112,7 @@ V17_ON = "2026-12-08"
 Y3_SOFTBANK_CDS = (350.0, 700.0)     # bp, month-end: easing below 350, stress above 700
 Y9_ORACLE_CDS = (200.0, 500.0)       # bp, month-end (v1.10, 22 Dec 2026): easing at or below 200, stress at or above 500
 Y5_DISCOUNT = (0.05, 0.20)           # three largest listed BDCs, average discount to NAV: easing < 5%, stress >= 20%
+V111_ON, Y10_YIELD = "2026-12-22", (8.0, 13.0)   # v1.11: only deals priced after this day; easing below 8%, stress at or above 13%
 BDC_CANDIDATES = ("ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN")
 Y_LIGHTS = {  # code: (signal, kind, block)
     "Y1": ("CoreWeave's new unsecured debt: yield at issue (stress >= 13%, easing < 10%)", "event", "neocloud credit (T6, T9, M2)"),
@@ -122,6 +123,7 @@ Y_LIGHTS = {  # code: (signal, kind, block)
     "Y6": ("Nvidia guarantee or capacity backstop paid, drawn or accrued", "event", "backstops (new)"),
     "Y7": ("off-balance-sheet build vs the five's operating cash flow (R005)", "reading", "off-balance-sheet (R005)"),
     "Y9": ("Oracle 5-year CDS, the market's view of its credit (stress >= 500bp, easing <= 200bp, at a month-end)", "reading", "Oracle credit (K)"),
+    "Y10": ("new campus notes from data-centre landlords, junk-rated: yield at issue (stress >= 13% or a launched deal pulled, easing < 8%)", "event", "neocloud credit (T6, T9, M2)"),
     "Y8": ("neocloud GPU- or contract-backed facilities (stress >= SOFR+600 or covenant breach; easing <= SOFR+300)", "event", "neocloud credit (T6, T9, M2)"),
 }
 
@@ -178,8 +180,8 @@ def bdc_discount(data_dir: str = None, registered_on: str = V17_ON) -> tuple:
     return top, (r.mean(axis=1) - 1)
 
 
-def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | None = None) -> pd.DataFrame:
-    """v1.7 lights on the latest readings and on events dated after V17_ON."""
+def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | None = None, notes: pd.DataFrame | None = None) -> pd.DataFrame:
+    """v1.7 lights on the latest readings and on events dated after V17_ON. notes: qualifying campus notes (Y10)."""
     out = []
     def row(code, latest, status, note=""):
         sig, kind, block = Y_LIGHTS[code]
@@ -214,6 +216,15 @@ def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | 
             "month-end readings resolve; others are indicative. Not in the 7 February update")
     else:
         row("Y9", "n/a", "waiting for data")
+    if notes is None:
+        import landlord_yields as ly
+        notes = ly.qualifying(ly.load())
+    new = notes[notes.date > V111_ON]
+    pulled = ev[(ev.light == "Y10") & (ev.side == "stress") & (ev.date > V111_ON)]
+    last = notes.iloc[-1] if len(notes) else None
+    row("Y10", "n/a" if last is None else f"{last.yield_pct:.1f}% ({last.issuer}, {last.date.date()})" + ("" if len(new) else ", before registration"),
+        "STRESS" if len(pulled) or (new.yield_pct >= Y10_YIELD[1]).any() else "easing" if (new.yield_pct < Y10_YIELD[0]).any() else
+        "neither" if len(new) else "no event yet", "; ".join(pulled.description) or "Not in the 7 February update")
     return pd.DataFrame(out)
 
 

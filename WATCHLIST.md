@@ -503,3 +503,23 @@ reported 420bp on 8 December, and no light saw it (audit A027). The audit propos
 - **Why these odds.** From 380bp, stress needs a rise of about a third and easing a halving. The spread more than doubled this year, so a yearly
   volatility near 70% is reasonable; on that alone, about 0.4 and 0.15 over seven month-ends. Both are trimmed: Oracle says it is funded to 2030 and
   expects to burn only about $5B by May, against $24B last quarter. The audit has 0.22 and 0.12.
+
+## v1.11: Y10, what new money costs a data-centre landlord, registered 23 December 2026
+
+**Why.** Losses at lenders look bearable (audit A030), so the likelier way for trouble to spread is dearer or missing new money. No light watched it: Y1 covers only CoreWeave's own notes. The audit
+proposed this one, with its thresholds. Research adopts them and tightens the wording.
+
+| code | signal | stress (favours F3) | easing (favours F2) | block | window | research's P(stress) | research's P(easing) |
+|---|---|---|---|---|---|---|---|
+| Y10 | yield at issue on new junk-rated notes secured on one leased campus | 13% or more, or a launched deal pulled | under 8% | neocloud credit (with T6, T9, M2) | priced 23 Dec 2026 to 30 Jun 2027 | 0.27 | 0.30 |
+
+- **Research's additions:** the notes must be junk-rated, because Microsoft- or Meta-backed bonds rated investment grade already pay 6 to 7% and would show "easing" at once. Additions to old notes don't count.
+  A sale that was only planned doesn't count as pulled, so October's shelved Texas sale wouldn't have.
+- **Readings** come from `src/landlord_yields.py`. The twelve notes since October 2025 run from 6.1% to 10.9%. The two sold in December paid 9.6% and 10.9%, more than
+  any earlier note without CoreWeave as the tenant.
+- **A weakness:** the yield depends on who pays the rent as well as on the market. A deal with Amazon behind it could show easing in a poor market, and a CoreWeave one stress in a good one.
+- **Why these odds.** The comparison named beforehand (X049) says 7 of 9 past notes were followed within 190 days by one 2.1 points dearer, and 1 of 8 by one 2.9 points cheaper. Mostly that measures the
+  tenant, so it is a poor guide. Research goes well below it for stress: 13% would be a record by two points, landlords facing it may wait or find a backer, and the audit reports that Raylan's notes rose after
+  pricing. For easing it goes above: TeraWulf's Google-backed notes are reported to trade near 7.1%, so one strong tenant is enough.
+- **Not in the 7 February update.** B10 stays as it was sealed.
+- **Conflict:** Anthropic, which made the AI writing this, is the tenant behind the latest note and pays part of its interest.
