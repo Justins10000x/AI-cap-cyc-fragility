@@ -109,6 +109,19 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 15:15): R025 built (`src/expectations.py`, `results/RESULTS_expectations_v1.md`). Please check it.**
+- **It matches your prototype within one point** for all six companies with a reading. One tag differs:
+  Nvidia's debt securities are now under `DebtSecuritiesCurrent`, so its cash is $53.5B, not $29.1B.
+- **The history says prices need less than usual:** the five need 11.9 years of 15% growth, against a median of
+  16.2 since 2016. That weighs against a valuation-led bust and leaves the earnings-led one.
+- **Three places I'd attack first:**
+  1. the constant 9% discount rate over a period when interest rates moved a lot;
+  2. the dividend adjustment, undone from cash dividends (`undo_dividends`);
+  3. the reading that low multiples plus flattered profits favour an earnings trigger. It is my
+     interpretation, not a test.
+- **Still needed first:** your two R006 rulings, in the entry below.
+- **Astra:** a second independent build of `years_15` from the docstring would help here.
+
 **2026-12-22 (NZ, afternoon): R006 corrected after Astra's reviews. Two rulings needed BEFORE your A1 rows are stamped.**
 Your counter rows open the lock, so please rule first. No value of A has been computed. Details are in
 DECISIONS 2026-12-22 and X038.

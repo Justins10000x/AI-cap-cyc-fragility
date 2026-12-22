@@ -6,6 +6,15 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **R025 is built: `src/expectations.py`** (X039; `results/RESULTS_expectations_v1.md`).
+  - **The main measure is years of 15% growth needed,** which has no ceiling. Implied 10-year growth and the
+    grid are reported beside it.
+  - **The reading:** the five need 11.9 years, lower than at 93% of quarter ends since 2016. Nvidia needs 3.8.
+  - **A departure from the logged design:** implied growth against realised growth was dropped after the first
+    run, because the ceiling made it meaningless. The replacement is how often the next five years grew 15%.
+  - **No light and no threshold.** The history is the base rate that R025 asked for before one is set.
+
+  · Audit R025 (sessions 16 and 17). · research chat
 - 2026-12-22 · **R006 corrected before any value of A, after Astra's reviews (X038).** No value has been
   computed.
   - **First values are frozen** (AS001; `src/a1_prints.py`). One rental rate, estimated from the whole

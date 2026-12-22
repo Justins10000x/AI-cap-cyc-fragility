@@ -301,7 +301,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 199 tests, ~2 min: every simulation claim above
+pytest -q                                  # 213 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -354,6 +354,7 @@ src/
   nvda_valuation.py        v3.1 price-to-revenue test, same-window control, decomposition
   make_figure_v31.py
   circular_funding.py      circular-funding ratio v1 from SEC company facts (self-reconciling)
+  expectations.py          what growth prices need (reverse DCF), point-in-time history since 2015 (R025)
   make_figure_circular.py
   hyperscalers.py          hyperscaler capex vs operating cash flow and debt
   make_figure_hyperscalers.py

@@ -42,6 +42,7 @@ FAST = [
     "src/depreciation.py",
     "src/returns.py",
     "src/revenue_adequacy.py check",       # R006: inputs and checks only until item 5 is registered
+    "src/expectations.py",                  # R025: what growth prices need, with history
     "src/dupont.py",
     "src/accelerator.py",
     "src/seller_quality.py",
