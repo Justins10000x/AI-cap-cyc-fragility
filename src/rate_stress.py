@@ -28,7 +28,7 @@ INTEREST = {"msft": "InterestExpenseNonoperating", "googl": "InterestExpenseNono
             "amzn": "InterestExpenseNonoperating", "meta": "InterestExpenseDebt",
             "orcl": "InterestExpense", "crwv": "InterestExpenseDebt"}
 DUE_12M = {"msft": "LongTermDebtCurrent", "googl": "LongTermDebtCurrent", "amzn": "LongTermDebtCurrent",
-           "meta": "LongTermDebtCurrent", "orcl": "DebtCurrent",
+           "meta": "LongTermDebtCurrent", "orcl": "NotesPayableCurrent",   # DebtCurrent is tagged only at year-end
            "crwv": "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"}
 DEBT = dict(DEBT_TAG, crwv="DebtInstrumentCarryingAmount")
 LABEL = dict(NAMES, crwv="CoreWeave")
@@ -44,12 +44,19 @@ def stress(op_income: float, interest_run: float, debt: float, repriced: float, 
                 coverage_after_hi=cov(hi))
 
 
+def latest(s: pd.Series, quarter_end, what: str) -> float:
+    """The balance at the latest quarter-end. An older one stops the run: Oracle's debt due was read from May for months."""
+    if abs((s.index[-1] - quarter_end).days) > 5:
+        raise ValueError(f"{what}: newest balance is {s.index[-1].date()}, the quarter ended {quarter_end.date()}")
+    return float(s.iloc[-1])
+
+
 def borrower(co: str) -> dict:
     f = cf.load_facts(os.path.join(DATA, f"{co}_companyfacts.json"))
     op = cf.quarterly(f, "OperatingIncomeLoss").tail(4)
     intr = cf.quarterly(f, INTEREST[co])
-    debt = cf.instant(f, DEBT[co]).iloc[-1]
-    due = cf.instant(f, DUE_12M[co]).iloc[-1]
+    debt = latest(cf.instant(f, DEBT[co]), op.index[-1], f"{co} debt")
+    due = latest(cf.instant(f, DUE_12M[co]), op.index[-1], f"{co} debt due")
     if co == "crwv":
         q = pd.DataFrame({"capex": cf.quarterly(f, "PaymentsToAcquirePropertyPlantAndEquipment"),
                           "ocf": cf.quarterly(f, "NetCashProvidedByUsedInOperatingActivities")}).dropna().tail(2)

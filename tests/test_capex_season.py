@@ -12,9 +12,10 @@ def g(*rows):
     return pd.DataFrame([r + ("test", "x", "cash" if r[4] == "cash capex" else "other") for r in rows], columns=COLS)
 
 
-def amazon(plan, q4=60, actual=236, basis="cash capex"):
+def amazon(plan, q4=60, actual=236, basis="cash capex", q3=None):
     return [("Amazon", "CY2026", 220, 220, "cash capex", "2026-10-29", "held"), ("Amazon", "CY2026", actual, actual, "cash capex", "2027-02-04", "actual"),
-            ("Amazon", "Q4-2026", q4, q4, "cash capex", "2027-02-04", "actual"), ("Amazon", "CY2027", plan, plan, basis, "2027-02-04", "new")]
+            ("Amazon", "Q4-2026", q4, q4, "cash capex", "2027-02-04", "actual"),
+            ("Amazon", "Q3-2026", q3 or q4, q3 or q4, "cash capex", "2026-10-29", "actual"), ("Amazon", "CY2027", plan, plan, basis, "2027-02-04", "new")]
 
 
 def run(*rows):
@@ -53,12 +54,16 @@ def test_a_change_of_basis_is_not_counted_and_words_are_refused():
         run(*amazon(None))
 
 
-def test_a_small_fourth_quarter_does_not_make_a_plan_look_like_growth():
-    q3 = [("Amazon", "Q3-2026", 75.9, 75.9, "cash capex", "2026-10-29", "actual")]
-    assert run(*amazon(230, q4=45, actual=220))["reading"] == "keeps rising"
-    v = run(*amazon(230, q4=45, actual=220), *q3)
-    assert v["reading"] == "a flat plan" and v["pace"] == pytest.approx(230 / (2 * (75.9 + 45)))
-    assert run(*amazon(290, q4=80), *q3)["pace"] == run(*amazon(290, q4=80))["pace"]      # above the third quarter: unchanged
+def test_one_lumpy_quarter_decides_nothing():
+    low = run(*amazon(230, q4=45, q3=75.9, actual=220))                # the fourth alone would say "keeps rising"
+    assert low["pace"] > 1.10 and low["reading"] == "a flat plan"
+    high = run(*amazon(300, q4=80, q3=51.35, actual=212))              # the audit's case: the fourth alone would say "peaks"
+    assert high["pace"] < 0.95 and high["reading"] == "a flat plan"
+    assert run(*amazon(300, q4=68, q3=51.35, actual=200))["reading"] == "keeps rising"
+
+
+def test_without_the_third_quarter_there_is_no_reading():
+    assert run(*[r for r in amazon(300) if r[1] != "Q3-2026"])["reading"] == "not read yet"
 
 
 def test_the_change_leaves_past_seasons_alone():

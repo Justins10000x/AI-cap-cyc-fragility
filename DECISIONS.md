@@ -6,6 +6,10 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **The funding question is now measured directly** (X051, `results/RESULTS_closed_window_v1.md`): how much of its spending each company could pay for if no new money came for a year. 17% of the
+  six's spending depends on new money (3% to 21%). It is a reading, not a light: any threshold needs the audit first, because research has seen the data. No probability changes.
+- 2026-12-23 · **The January rule is final and frozen** (fifth version; audit A032). "Peaks" and "keeps rising" each need the fourth quarter and the whole second half to agree. If they don't, it is a flat plan and
+  no evidence. A company without a third quarter isn't read. This replaces the entry below. By both chats.
 - 2026-12-23 · **The January rule guards against a small fourth quarter.** If a company's fourth quarter is below its third, the pace is taken from the average of the two (`src/capex_season.py`, fourth version,
   before any plan). Amazon's plan of about $220B leaves the fourth quarter near $45B after $75.9B, and the old rule would have read almost any plan as growth. It changes none of the past three seasons.
 - 2026-12-23 · **Y10 is registered: what new money costs a data-centre landlord** (WATCHLIST v1.11; proposed in audit A030, wording tightened by research). Only junk-rated notes count, and only a launched

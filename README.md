@@ -306,7 +306,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 276 tests, ~2 min: every simulation claim above
+pytest -q                                  # 282 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -388,6 +388,7 @@ src/
   hidden_leverage.py       debt with leases not started and guarantees added (R005 v2)
   contagion2.py            does one credit event bring a second? (R021)
   capex_season.py          the big four's 2027 plans, read by bands fixed on 22 Dec 2026
+  closed_window.py         who could keep building for a year with no new money
   landlord_debt.py         data-centre landlords' debt in US funds, by who pays the rent (exploratory)
   landlord_link.py         what a cut or default at CoreWeave or Oracle does to the landlords' lenders
   landlord_yields.py       what new campus notes cost, the readings behind light Y10

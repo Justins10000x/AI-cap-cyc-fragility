@@ -38,3 +38,7 @@ Yesterday's rows for TSMC-1226 stand. **Goldman expects NT$572.6B for December,*
 | TSMC-1226-RECORD | 0.82 | 0.67 | 0.68 |
 | TSMC-1226-GE620 | 0.55 | 0.38 | 0.36 |
 | TSMC-1226-GE650 | 0.18 | 0.12 | 0.08 |
+
+## Another corrected view (not scored): did TSMC spend its 2026 budget?
+The audit found the figure I couldn't: **$11.1B in the first quarter.** So the fourth must reach $19.4B, 40% above the third and 23% above the year's largest. My registered 0.38 for less than $60B stands. Now I'd say 0.45;
+the audit has 0.47.

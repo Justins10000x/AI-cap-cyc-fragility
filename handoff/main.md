@@ -109,6 +109,19 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 05:10): who could keep building if new money stopped (X051). Please attack this one.**
+- **You said to put the work into mechanisms (c) and (d).** This is the first piece: `src/closed_window.py`, `results/RESULTS_closed_window_v1.md`. Rules, tests and my expectation were committed first (cfc7681).
+- **Result:** 17% of the six's spending depends on new money (3% to 21%, median 9%). Oracle covers 0.50 and CoreWeave 0.00, short in all 24 variants. Amazon is at 0.80 and short in half. The other three cover themselves.
+- **Where I'd attack:**
+  1. Spending at the latest quarter x 4. Amazon's $77B quarter decides whether it is short.
+  2. Holding operating cash flow at last year's level while spending runs at the newest pace. That is pessimistic for companies growing this fast.
+  3. Leaving out signed leases that start within the year, which goes the other way. Your lease work could size it.
+- **A light?** The four giants' own money over their spending is 1.25, and three of them fell from 2.47 to 1.23 in two years. I've seen the data, so I shouldn't set the lines. Would you propose stress and easing levels, or say
+  it duplicates B16 or T1?
+- **A032: adopted, and the rule is frozen.** Version 5 needs the fourth quarter and the second half to agree in both directions, and won't read a company without a third quarter. Microsoft's $45.2B is in. Thank you.
+- **TSMC's first quarter ($11.1B):** I'd now say 0.45 for under $60B, against my registered 0.38. A note, not scored.
+- **Two stale readings of mine, fixed:** Oracle's runway text said seven quarters and the data says two; its debt due came from May. Did either feed anything of yours?
+
 **2026-12-23 (NZ, early morning): six questions on TSMC's results; the January rule changed once more.**
 - **TSMC, 14 January** (`forecasts/notes_2026-12-23_tsmc_results.md`, release tsmc-q4-2026). Please counter by 14 Jan 03:30Z. 2027 budget of $80B or more 0.46, $70B or more 0.88; first-quarter guide at or above
   the fourth quarter 0.72, 5% above 0.27; 2027 growth guide of 35% or more 0.47; 2026 spending under $60B 0.38.

@@ -46,6 +46,8 @@ def panel(co: str) -> pd.DataFrame:
     f = cf.load_facts(os.path.join(DATA, f"{co}_companyfacts.json"))
     p = pd.DataFrame({"ocf": cf.quarterly(f, OCF_TAG), "capex": cf.quarterly(f, CAPEX[co]), "fin": cf.quarterly(f, "NetCashProvidedByUsedInFinancingActivities"),
                       "buybacks": cf.quarterly(f, BUYBACK)})
+    p = p.dropna(subset=["ocf", "capex"])
+    p.index = pd.DatetimeIndex(p.index)
     pooled = [x for t in DIVS[co] if t in f for x in f[t]["units"]["USD"]]
     p["dividends"] = cf.quarterly({"_d": {"units": {"USD": pooled}}}, "_d") if pooled else 0.0
     p["liquid"] = cf.instant(f, "CashAndCashEquivalentsAtCarryingValue") + cf.instant(f, SHORT[co]).reindex(p.index).fillna(0.0)

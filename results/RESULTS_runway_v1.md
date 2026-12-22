@@ -1,5 +1,8 @@
 # Circular-funding ratio v2, part 2: cash runway — 11 November 2026
 
+> **Update, 23 December 2026.** Oracle's November quarter changes its row: $34.7B of liquid funds against a gap of $16.5B a quarter, **about two quarters, not seven.** The others are unchanged. All five
+> together hold $561B against a gap of $42B a quarter. `RESULTS_closed_window_v1.md` extends this with debt falling due and CoreWeave.
+
 **Question.** Four of the five hyperscalers now spend more on capex than they earn in
 cash. Is that an immediate constraint? How long could each keep it up from cash on hand?
 

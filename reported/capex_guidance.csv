@@ -11,3 +11,4 @@ Oracle,FY2027,90,95,capex (net cash capex no more than 70),2026-09-10,reiterated
 Amazon,Q3-2026,75.9,75.9,cash capex as Amazon states it (77.3 in the cash-flow statement before sale proceeds),2026-10-29,actual,Amazon Q3 2026 10-Q and call,filed_10q_text,cash
 Alphabet,Q3-2026,51.35,51.35,capex,2026-10-28,actual,"SEC company facts, nine months less six",filed,capex
 Meta,Q3-2026,34.92,34.92,incl. principal payments on finance leases,2026-10-21,actual,"SEC company facts, nine months less six (33.95 + 0.97)",filed,capex_plus_lease_principal
+Microsoft,Q3-2026,45.2,45.2,incl. finance leases,2026-10-28,actual,"CNBC and Converge Digest, 28 Oct 2026, read by the audit (A032). More than 50 guided for the fourth quarter",reported_secondary,capex_plus_finance_leases

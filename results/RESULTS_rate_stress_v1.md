@@ -8,6 +8,9 @@
 > conclusion is unchanged and the exposure larger. The other companies' figures are unchanged.
 > See `AUDIT_2026-12-04.md`.
 
+> **Update, 23 December 2026.** Oracle's debt due within a year was being read from May. With the November figure ($9.9B), $76B of its debt reprices within a year. Its operating income over four quarters is
+> now $25.8B. The conclusion is unchanged.
+
 **Framing.** Rate rises are not the thesis. The thesis is that the AI build-out is fragile
 where earnings and credit run out. Rates matter only to the extent that they tighten that
 squeeze: where operating profit barely covers interest, and where a borrower still needs new
