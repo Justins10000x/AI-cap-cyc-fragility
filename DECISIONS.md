@@ -11,6 +11,8 @@ effect.
   - **Contagion:** Oracle follows CoreWeave 26% of the time (median 19%), CoreWeave follows Oracle 50% (median 44%). Known links add 2 and 7 points; the
     rest is the two moving together.
   - **No registered probability changes before 7 February,** and B16 stays at no_reading then, as the audit asked.
+- 2026-12-22 · **The debt-holder search starts with the SEC's N-PORT files** (`src/bond_holders.py`, X044). They name every US mutual fund's and ETF's holdings.
+  Insurers, banks and private funds stay unseen. Rules are fixed before any file is read. By research chat.
 - 2026-12-22 · **R022: the one-page dashboard is built** (`src/dashboard.py`, `results/dashboard.html`, `audit/r021_r022_acceptance.md`).
   - `refresh.py` rebuilds it last. The page itself computes nothing: small tables are written first, and a test checks every number on it.
   - **Two block states exist and differ on purpose.** The page shows every block under its rule on all readings

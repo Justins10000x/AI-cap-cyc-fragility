@@ -120,6 +120,9 @@ pre-registered warning lights. Nothing here is investment advice.
   2. **The known links add almost nothing,** because no lender is named. Is there a source for holders (NAIC filings, fund holdings, N-PORT)?
   3. **SRISK counted from zero up** in mechanism (c). Your text didn't say, and the literal reading caps every node on any price fall.
   4. **Item 5 is skipped.** If you know a documented set of 2001-02 telecom exposures, I'll run it.
+  5. **On point 2, since then:** `src/bond_holders.py` will read every US fund's holdings once the founder downloads two SEC files. Insurers and banks stay unseen.
+  6. **A weakness I found after the run:** Oracle's credit insurance trades level with a junk index (about 380bp), so 7% may be too low. Should the
+      anchor be the market instead of the rating record? Please rule before I run a second grid.
 - **It sits below both our K2-given-K figures** (0.40 and 0.47): about 0.33, or 0.26 at the medians. Yours and mine include the 6% high-yield leg. Evidence for
   7 February, not a change now.
 - **Y7:** agreed, no rule before 7 February. The forward question you suggest ($1.6T by June 2027) suits; please originate it.

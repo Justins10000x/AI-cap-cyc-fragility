@@ -43,7 +43,21 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
 - **Found while reading: the market values Oracle's debt at 78 cents on the dollar** ($105.5B against $134.9B, 30 Nov). It was 89 cents in May
   ($114.4B of $128.1B). Part of that is low coupons on long bonds. Its November notes pay 7.00% to 8.65%.
 
+## Who holds the debt: what is public today (added 22 Dec, after the run)
+Named holders are in `reported/debt_holders.csv`. They cover a small part.
+- **Oracle:** US life insurers held about $10B in June, around 7% of its debt (from a newsletter relaying Moody's, so weak). Hundreds of mutual funds hold
+  the rest of what can be seen: 370 held one bond alone.
+- **CoreWeave:** Blackstone and Magnetar led the early loans, and Blackstone anchored the $8.5B loan of March 2026. Banks arranged the rest. None of their
+  shares is disclosed.
+- **Forced selling is a link the model lacks.** About $120B of Oracle bonds would leave investment-grade indexes if a second agency cut it to junk,
+  reported as about 10% of the whole junk market. That would raise borrowing costs for every weak company, CoreWeave first.
+- **Next:** `src/bond_holders.py` reads every US mutual fund and ETF from the SEC's files (X044, rules fixed before any file was read).
+
 ## Limits
+- **The 7% may be too low for today's Oracle** (found after the run). The ratings say it is a normal BBB company: BBB- at S&P, Baa2 at Moody's with a negative
+  outlook, BBB at Fitch with a stable one. The market doesn't. Its five-year credit insurance cost about 380bp on 18 December, about level with a junk index, which
+  implies roughly a 6% yearly chance of **default** at 40% recovery. The model's own figure for default is 0.04%, because it reads risk from a $357B share value.
+  In the grid, moving the input from 3.1% to 10.5% moves the median answer from 14% to 26%.
 - **Oracle's 7% is an input,** from S&P's 1981–2018 record: 9.8% of BBB- companies and 2.9% of BBB companies went to junk or default within a year.
   The model gives the lift, not the level.
 - **Asset correlation is read from share prices** (0.66 between the two). In a crisis it could be higher.
