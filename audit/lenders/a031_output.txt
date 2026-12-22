@@ -1,0 +1,11 @@
+1. Research's nine figures, recomputed: largest gap $0.002B
+2. With ComputeCo 2 moved to Oracle: its landlords owe $81.75B, not $79.6B
+   Oracle cut to junk: $8.2B / $12.3B / $20.4B
+   Oracle default: $16.4B / $32.7B / $49.0B
+3. The Vantage loans were 17% drawn in mid-2026 (Texas 17%, Wisconsin 17%). Undrawn money can't be lost
+   all drawn, as in X048: $81.8B at risk; Oracle default, central $32.7B; cut, central $12.3B
+   Vantage at the mid-2026 share: $50.2B at risk; Oracle default, central $20.1B; cut, central $7.5B
+   Vantage half drawn: $62.8B at risk; Oracle default, central $25.1B; cut, central $9.4B
+4. CoreWeave: ComputeCo's $2.35B now rests partly on leases moved to a CoreWeave subsidiary rated A3. Leaving it out of a CoreWeave default: $4.3B falls to $3.4B (central)
+5. Part of the mark-down has already happened with Oracle still investment grade: Project Jupiter quoted at 89-91 in September, HSBC's sale near 85, ComputeCo 2 yielding 9.2% on 8 Dec
+   ComputeCo 2 at 9.2% with 4.25 years left is about 92 cents, against 98 at issue

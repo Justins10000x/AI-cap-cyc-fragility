@@ -1,14 +1,14 @@
 == 2026q3: 13,908 funds' newest reports
-Landlord debt found: $33.5B
+Landlord debt found: $33.6B
    Meta             $  9.7B landlords  + $  0.0B its own   (Beignet 9.72)
-   Oracle           $  5.6B landlords  + $ 26.5B its own   (RD Michigan 5.48, Vantage Oracle 0.17)
-   CoreWeave        $  2.5B landlords  + $  5.0B its own   (Core Scientific Finance 1.02, APLD ComputeCo 0.89, Edged Compute 0.45, Galaxy Helios 0.18)
+   Oracle           $  6.6B landlords  + $ 26.5B its own   (RD Michigan 5.48, APLD ComputeCo 2 0.87, Vantage Oracle 0.17, Abilene 0.09)
+   CoreWeave        $  3.0B landlords  + $  5.0B its own   (Core Scientific Finance 1.02, APLD ComputeCo 0.89, APLD ComputeCo 3 0.47, Edged Compute 0.45, Galaxy Helios 0.18)
    Google-backed    $  3.8B landlords  + $  0.0B its own   (WULF Compute 1.42, Hut 8 DC 0.87, Cipher Compute 0.85, Flash Compute 0.62)
    Amazon           $  1.3B landlords  + $  0.0B its own   (Black Pearl 1.03, Stingray 0.25)
-   Unnamed or many  $ 10.6B landlords  + $  0.0B its own   (Data-centre securitisations and operators 8.18, APLD ComputeCo 2 and 3 1.34, Beacon Point 0.88, Yondr 0.20)
-CoreWeave and its landlords: funds with over 2 / 5 / 10% of assets: 45 / 1 / 0. Largest: Catalyst/SMH High Income Fund 7.1%; State Street(R) My2031 High Yield Corporat 4.6%; Polen Opportunistic High Yield Fund 4.6%; Polen High Income ETF 4.2%; iShares iBonds 2031 Term High Yield and In 4.2%
-Oracle and its landlords: funds with over 2 / 5 / 10% of assets: 62 / 2 / 0. Largest: BondBloxx BBB Rated 10+ Year Corporate Bon 5.4%; Wellington Global Multi-Strategy Fund 5.2%; John Hancock Investors Trust 4.7%; Frost Low Duration Bond Fund 4.4%; VanEck Moody's Analytics BBB Corporate Bon 4.3%
-both: funds with over 2 / 5 / 10% of assets: 125 / 4 / 0. Largest: Catalyst/SMH High Income Fund 7.1%; John Hancock Investors Trust 6.9%; BondBloxx BBB Rated 10+ Year Corporate Bon 5.4%; Wellington Global Multi-Strategy Fund 5.2%; State Street(R) My2031 High Yield Corporat 4.6%
+   Unnamed or many  $  9.3B landlords  + $  0.0B its own   (Data-centre securitisations and operators 8.18, Beacon Point 0.88, Yondr 0.20)
+CoreWeave and its landlords: funds with over 2 / 5 / 10% of assets: 56 / 3 / 0. Largest: Catalyst/SMH High Income Fund 7.1%; Polen Opportunistic High Yield Fund 5.6%; Polen High Income ETF 5.2%; iShares iBonds 2031 Term High Yield and In 4.8%; State Street(R) My2031 High Yield Corporat 4.6%
+Oracle and its landlords: funds with over 2 / 5 / 10% of assets: 63 / 2 / 0. Largest: BondBloxx BBB Rated 10+ Year Corporate Bon 5.4%; Wellington Global Multi-Strategy Fund 5.2%; John Hancock Investors Trust 4.8%; Frost Low Duration Bond Fund 4.4%; VanEck Moody's Analytics BBB Corporate Bon 4.3%
+both: funds with over 2 / 5 / 10% of assets: 151 / 8 / 0. Largest: John Hancock Investors Trust 7.3%; Catalyst/SMH High Income Fund 7.1%; iShares iBonds 2031 Term High Yield and In 5.7%; Polen Opportunistic High Yield Fund 5.6%; BondBloxx BBB Rated 10+ Year Corporate Bon 5.4%
 everything on this list: funds with over 2 / 5 / 10% of assets: 383 / 37 / 1. Largest: DoubleLine Asset-Backed Securities ETF 15.4%; American Beacon DoubleLine Select Income F 9.1%; PIMCO Flexible Real Estate Income Fund 8.2%; STERLING CAPITAL ENHANCED CORE BOND ETF 8.0%; T. Rowe Price Dynamic Credit Fund 7.9%
-both tenants fail; own debt loses 60%, their landlords' 30%: funds losing over 2 / 5 / 10% of assets: 9 / 0 / 0 of 1819
-both tenants fail; own debt loses 60%, their landlords' 60%: funds losing over 2 / 5 / 10% of assets: 22 / 0 / 0 of 1819
+both tenants fail; own debt loses 60%, their landlords' 30%: funds losing over 2 / 5 / 10% of assets: 14 / 0 / 0 of 1819
+both tenants fail; own debt loses 60%, their landlords' 60%: funds losing over 2 / 5 / 10% of assets: 29 / 0 / 0 of 1819

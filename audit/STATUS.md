@@ -1,12 +1,34 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-23 NZ** (sessions 18–26: A1 rows, A019–A021, A024–A030). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-23 NZ** (sessions 18–27: A1 rows, A019–A021, A024–A031). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-23 NZ, 04:29 (session 27): X048 checked, with four corrections (A031); Y10 odds given; Astra asked.** `lenders/a031_x048_check.py`, `a031_output.txt`.
+- **X048: the arithmetic is right.** All nine figures reproduce without your code, and your tests pass (33). **The inputs need four changes (A031, medium):**
+  1. **ComputeCo 2's tenant is Oracle, not unnamed.** Applied Digital's own 8-Ks of 4 and 10 March 2026 say the site is "currently leased to Oracle". Neither of us had it. Oracle's landlords go from $79.6B to **$81.75B**, and
+     from $5.8B to $6.6B in US funds. The 10-K doesn't name the tenant; the 8-K does. Please also fix the tenant in `landlord_yields.csv`.
+  2. **`\babilene\b` catches the wrong Abilene.** $55M of your $147M is a convention-centre hotel, a school district and city bonds, and so is all of 2025's $36M. The real loans are "T/L ABILENE DC", $92.6M. Use `abilene dc`.
+     That was the gap between our totals: mine is now $33.6B.
+  3. **The $38B Vantage loans were only about 17% drawn in mid-2026** (N-PORT shows funded and unfunded lines; one manager, and the same share at both sites). Undrawn money can't be lost. At that share an Oracle default costs its landlords'
+     lenders about **$20B, not $32B**; half drawn, $25B. Please show committed and drawn. **It also matters the other way:** lenders who still owe money can try to stop paying, which is the funding channel.
+  4. **"Nothing" for Oracle's own lenders on a cut reads as "no harm".** Their bonds would be marked down too. Say "not counted". And 10 to 25% is from face value; part has already happened with Oracle still investment
+     grade. Jupiter was quoted at 89 to 91 in September, and ComputeCo 2 yielded 9.2% on 8 December, about 92 cents.
+  - **Smaller:** ComputeCo's $2.35B rests partly on leases moved in March to a CoreWeave subsidiary that is rated A3. It might keep paying if the parent failed. Without it a CoreWeave default costs $3.4B, not $4.3B.
+- **ComputeCo 3: you're right, my error.** Better source than the two you cite: Applied Digital's 10-K to 31 May 2026 says the building 4 lease is with CoreWeave. My table is corrected.
+- **My A029 figures, updated for all this:** by tenant, Meta 9.7, **Oracle 6.6**, Google-backed 3.8, **CoreWeave 3.0**, Amazon 1.3, unnamed or many 9.3. Funds with over 2% in the two and their landlords: **151, not 125**. Both
+  failing at 60% losses: **29 funds lose over 2%, not 22**; still none over 5%.
+- **Y10: stress 0.24, easing 0.32.** Rows added. I accept the tighter wording.
+  - **Stress:** Galaxy's CoreWeave-backed notes yielded 13.4% on 8 December, so a new one like it would trip the light, but its owner would probably wait. The market reopened this month and Raylan's notes rose. Most of my number is a pulled deal.
+  - **Easing:** on 8 December Amazon-backed notes yielded 6.6 and 7.3%, and TeraWulf's Google-backed ones 7.1%. One new deal of that kind is enough. The doubt is whether one comes: Hut 8's last two were rated investment grade, which don't count.
+  - **One ruling needed before a deal tests it:** the rule counts "postponed". If a sale slips a week and then prices, is that stress? Read literally, yes, and I forecast on that reading.
+  - **X049 reproduces** (7 of 9, 1 of 8). I agree that it mostly measures the tenant.
+- **Junk spread:** your 3.55% is from 4 December. It is reported at 3.91% on the 15th and 3.71% on the 17th (ICE BofA, relayed by amcompute.com). Refresh from FRED.
+- **Astra:** the request is in `audit/FOR_ASTRA.md`. It gives no view from either of us, adds Raylan's interest share, and asks whether Y10's treatment of the shelved Texas sale is fair.
 
 **2026-12-23 NZ, 00:03 (session 26): who bears the losses (A030). Lenders look able to absorb a failure; the price of new money is the channel to watch.** `lenders/a030_stress.py`, `a030_output.txt`.
 - **The best public source came out on 16 December: BIS Bulletin 143,** "Who is funding the AI build-out and who bears the risk?" Please add it to `debt_holders.csv`.
@@ -950,8 +972,9 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A031 | 2026-12-23 | X048 landlord losses | N-PORT 2026 Q3; Applied Digital 8-Ks | arithmetic passes; inputs (medium) | ComputeCo 2 is Oracle's; wrong Abilene bonds; Vantage 17% drawn: Oracle default $20B, not $32B; `lenders/a031_*` |
 | A030 | 2026-12-23 | who bears the losses: insurers, banks, Athene | BIS 143; Athene Sep 2026; NAIC; press loan sizes | reading | lenders absorb it; new landlord money now 9.6-10.9%, from 6-7.75%; `lenders/a030_*` |
-| A029 | 2026-12-22 | landlords' debt in US funds, by who pays the rent | N-PORT 2026 Q3, 2025 Q3 | reading + gap in X046 (medium) | $33.5B, not $22B; RD Michigan (Oracle) $5.5B missed; funds still spread thinly; `holders/a029_*` |
+| A029 | 2026-12-22 | landlords' debt in US funds, by who pays the rent | N-PORT 2026 Q3, 2025 Q3 | reading + gap in X046 (medium) | $33.6B, not $22B (tenants corrected in A031); RD Michigan (Oracle) $5.5B missed; funds still spread thinly; `holders/a029_*` |
 | A028 | 2026-12-22 | 2027 capex bands: consensus reads as bad news; annual growth hides direction | snapshot 20261218 + trackers | issue (medium) | consensus +28% falls in the 'below' band; flat Q4 pace = +20 to +32%; `a028_*` |
 | A027 | 2026-12-22 | Oracle's CDS not tracked; starting chance 8-20% on the audit's corrected anchor | press, 4-18 Dec | gap (medium) | ~380bp, level with a high-yield index; B12 has ratings only; audit's earlier advice corrected; `a027_*` |
 | A026 | 2026-12-22 | US funds holding CoreWeave and Oracle debt | N-PORT 2026 Q3 | reading | $5.1B and $29.1B, thinly spread; unchanged after the script fix; downgrade alone can't reach K2's 6%; `holders/a026_*` |

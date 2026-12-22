@@ -4,15 +4,15 @@ The issuer list was written while looking at the 2026 Q3 file, so this describes
 Tenants, read 22 Dec 2026: RD Michigan, Oracle, guaranteed (KBRA); Vantage Oracle TX/WI, by name; APLD ComputeCo, CoreWeave (company release via Investing.com);
 Core Scientific and Edged (CoreWeave, Edged part Alibaba), Bloomberg via Advisor Perspectives; Hut 8 DC, Fluidstack with a Google backstop (Hut 8 10-Q);
 WULF and Flash, Fluidstack with a Google backstop (company releases); Black Pearl and Stingray, Amazon (The Block, TNW); Beacon Point, unnamed, AA- or
-better (company). Galaxy Helios, CoreWeave (CryptoSlate); Cipher Compute, Fluidstack with a Google guarantee (its indenture, The Block); Beignet, Meta (IFR). ComputeCo 2, unnamed investment grade.
+better (company). Galaxy Helios, CoreWeave (CryptoSlate); Cipher Compute, Fluidstack with a Google guarantee (its indenture, The Block); Beignet, Meta (IFR). Corrected 23 Dec: ComputeCo 3, CoreWeave (Applied Digital 10-K to 31 May 2026; research's catch); ComputeCo 2, Oracle (its 8-Ks of 4 and 10 March 2026).
 CONFLICT: the audit is Claude, made by Anthropic, reported to be the end user of some Fluidstack sites."""
 import collections, csv, re, sys; sys.path.insert(0, "audit/holders"); import zipfile, a026_nport as n
 R = [("CoreWeave", "direct", r"core\s?weave", ""), ("Oracle", "direct", r"^(t/l )?oracle corp", "68389X 6840C3 68401B"),
- ("Oracle", "RD Michigan", r"\brd mi(chigan)?\b", "74941Y"), ("Oracle", "Vantage Oracle", r"vantage oracle|databank oracle", ""),
+ ("Oracle", "RD Michigan", r"\brd mi(chigan)?\b", "74941Y"), ("Oracle", "Vantage Oracle", r"vantage oracle|databank oracle", ""), ("Oracle", "Abilene", r"abilene dc", ""), ("Oracle", "APLD ComputeCo 2", r"^apld computeco 2", "03772C"), ("CoreWeave", "APLD ComputeCo 3", r"^apld computeco 3", "03790N"),
  ("CoreWeave", "APLD ComputeCo", r"^apld computeco,? llc", "00202D"), ("CoreWeave", "Core Scientific Finance", r"core scientific fin", "21874L"), ("CoreWeave", "Edged Compute", r"^edged compute", "28002A"), ("CoreWeave", "Galaxy Helios", r"galaxy helios", "36322D"),
  ("Google-backed", "WULF Compute", r"^wulf compute", "982911"), ("Google-backed", "Flash Compute", r"^flash compute", "33853Q"), ("Google-backed", "Hut 8 DC", r"^hut 8 dc", "44813D"), ("Google-backed", "Cipher Compute", r"^cipher compute", "17253N"),
  ("Amazon", "Black Pearl", r"black pearl comp", "09216N"), ("Amazon", "Stingray", r"^stingray compute", "86083A"), ("Meta", "Beignet", r"beignet", "076912"),
- ("Unnamed or many", "APLD ComputeCo 2 and 3", r"^apld computeco [23]", "03772C 03790N"), ("Unnamed or many", "Beacon Point", r"^beacon point dc", "07367A"), ("Unnamed or many", "Yondr", r"^yondr", "985925"),
+ ("Unnamed or many", "Beacon Point", r"^beacon point dc", "07367A"), ("Unnamed or many", "Yondr", r"^yondr", "985925"),
  ("Unnamed or many", "Data-centre securitisations and operators", r"\bqts\b|vantage data|compass data|aligned data|^switch abs|cyrusone|databank issuer|stack infra|edgeconnex|cologix|sabey data|centersquare", "")]
 R = [(t, i, re.compile(p, re.I), set(c.split())) for t, i, p, c in R]
 def who(name, cusip):
