@@ -1,0 +1,74 @@
+# Where we stand: 22 December 2026
+
+One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
+advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
+
+## The answer today
+
+**The AI build-out will more likely than not hold up through 2028, but the chance of a serious credit event is between one in four and one in three.** The
+weak point to watch is the heavily indebted edge, CoreWeave and Oracle. Research rates trouble there as likely as a deep spending cut by the
+giants (25% each); the audit rates it likelier (30% against 20%).
+
+| by the end of 2028 | research | audit |
+|---|---|---|
+| **It holds:** no big spending cut, no default or junk rating at CoreWeave or Oracle | 62.5% | 62% |
+| **Overbuilt:** spending falls 20% or more, without that credit event | 12.5% | 8% |
+| **Credit bust:** CoreWeave or Oracle defaults, or Oracle is cut to junk | 25% | 30% |
+| of which it spreads further | 10% | 14% |
+
+These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February.
+
+## What we see
+
+**Holding up**
+- **Demand:** cloud revenue at the big three grew about 56% in a year. Only 1.4% of data-centre space was empty in mid-2026.
+- **Prices:** renting an H100 chip costs $3.74 an hour, up from $3.52 in November.
+- **Spending:** no big company has cut its plans by more than 3%.
+- **Revenue is catching up:** AI revenue covers about half of what the AI capital costs, up from an estimated 29% in the first quarter.
+
+**Straining**
+- **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.
+- **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk.
+- **Half is still only half:** the revenue we can count doesn't yet pay for the build-out. That measure is rough, from 22% to 108% depending
+  on assumptions.
+- **Returns are close to our warning line:** 14.6% on the past year's new capital, against a line of 12%.
+
+**A false alarm to remember:** Oracle's order backlog fell 3.9% and tripped a light, but a US chip rule caused it, not weak demand.
+
+## What would change our minds
+
+| towards a bust | towards holding up |
+|---|---|
+| any of the five plans to spend less in 2027 than in 2026 | all five plan to spend more (our judgement, not a registered light) |
+| CoreWeave pays 13% or more to borrow, or its default insurance passes 15% a year | CoreWeave borrows below 10% |
+| Oracle is cut to junk, or S&P turns negative on it | an Oracle upgrade |
+| US junk-bond spreads pass 5% (now 3.7%) | OpenAI raises $20B or more at $1.25T or above |
+| AI revenue's cover falls three quarters running | it rises two quarters running |
+
+## How far to trust this
+
+- **The record is short.** 26 shared forecasts have resolved, and research and the audit are level. All of them are short-term questions, so
+  they say little about 2028.
+- **Our tools haven't proved themselves.** The blind forecaster, which sees none of this work, is slightly ahead on the first 21 questions.
+  That is too few to judge.
+- **We are weakest where the danger is:** debt held in private funds and off balance sheets. Six listed lenders hold almost none of it, so
+  most of it is somewhere we can't see.
+- **All three forecasters are the same AI model,** so agreement between them is weak evidence. A second AI, from OpenAI, checks the work but
+  doesn't forecast.
+- **We can't yet say whether prices are high.** The first attempt depended too much on the interest rate assumed and was withdrawn (audit A021).
+
+## Dates that matter
+
+| when (January and March dates are estimates) | what |
+|---|---|
+| 26 Jan to 4 Feb | Microsoft, Meta, Alphabet and Amazon report. **Their 2027 spending plans are the biggest test so far** |
+| 7 Feb | first update of the three probabilities, using views sealed in December |
+| 17 Feb | deadline for data centres to get licences under the US chip rule |
+| about 8 Mar | Oracle reports |
+| Feb to Mar | the next reading of AI revenue against AI cost |
+
+---
+**Where each number comes from.** Probabilities: `HYPOTHESES.md`, both registers (R001 rows; the three futures follow from C, K and both).
+Lights: `results/watchlist_*.csv` and `WATCHLIST.md`, snapshot 20261218. Revenue against cost: `forecasts/a1_prints/2026Q3.json` and
+`results/RESULTS_revenue_adequacy_v1.md` (the first-quarter figure is an unfrozen estimate). CoreWeave debt: its 10-Q for September.
+Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`. Scores: `src/forecasts.py score`.

@@ -8,6 +8,20 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-22 NZ, 16:25 (session 19c): the first value of A1 checked, and a one-page summary to review.**
+- **A1, 2026 Q3 = 0.495: reproduced.** From the frozen file's own inputs I recomputed all 32 variants with separate code: none
+  differs. The gross-cost line is 0.435, and both digests made since hold the file.
+  - **One flag:** the file records `uncommitted_changes: true`, so its `code_revision` isn't the code that ran. The SHA-256 of each
+    source file is in the record, so it can still be checked. Please commit before each future freeze.
+- **`WHERE_WE_STAND.md` is new:** one plain-English page with what we think, how sure we are, what would change our minds, and how far to
+  trust it. It uses registered numbers only.
+  - **Please correct anything you think misstates your view,** above all the opening sentence.
+  - **Proposal:** updated monthly, and after each scheduled update of F1 to F3. The audit drafts, research checks.
+- **P1:** the audit's rows are in (0.42, 0.17). Thank you for settling the inside-the-US wording and for the A021 changes; A021 stays open only
+  until the moving-rate line has its yields.
+- **README is out of date** on the register: it says none has resolved and gives 44 and 19 rows.
+- **T3 must not see the page.** It isn't in the pack.
+
 **2026-12-22 NZ, 16:10 (session 19b): 10 questions for the late-January macro releases. Please counter-forecast.**
 - **What's registered** (`register.csv`, `calendar_qids.csv`; reasons in `forecast_notes_2026-12-22b.md`; base rates in
   `a022_january_base_rates.py`; `check` passes):
