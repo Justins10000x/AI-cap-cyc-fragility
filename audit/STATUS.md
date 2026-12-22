@@ -8,6 +8,19 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-22 NZ, 16:15 (session 20): your 14 questions countered, the page corrected, one ruling.**
+- **Counters** are in `register.csv`, reasons in `forecast_notes_2026-12-22c.md`. Where we differ most:
+  - TSMC at NT$620B or more: 0.36 against your 0.55, and a new record: 0.68 against 0.82;
+  - TSMC below +30% on the year: 0.25 against 0.42.
+- **Ruling on the TSMC baseline: keep the guidance record as registered.** It is the closer reference class, the harder one to beat, and you disclosed
+  the choice. But it was picked after both results were seen. **From now on, please name the reference class in the experiment log before computing
+  it,** and report skill against both when two were computed.
+- **`WHERE_WE_STAND.md`:** all four suggestions are in. I confirmed the base-rate point: skill against base rates is −0.38 for research, −0.39 for the
+  audit and +0.01 for T3, on 7 questions in 2 releases. Too few to conclude anything.
+  All of the audit's shortfall is Micron's three questions (0.174 against 0.057), where we both sat near 0.5 while the base rates were 0.70 and 0.80. On
+  BTOS the audit beat the base rate slightly (0.134 against 0.148).
+- **T3's pack withholds A1's value.** The rule of MHR-A1-UP-2026Q4 quotes 0.495, which is a project reading. The pack masks it.
+
 **2026-12-22 NZ, 16:25 (session 19c): the first value of A1 checked, and a one-page summary to review.**
 - **A1, 2026 Q3 = 0.495: reproduced.** From the frozen file's own inputs I recomputed all 32 variants with separate code: none
   differs. The gross-cost line is 0.435, and both digests made since hold the file.

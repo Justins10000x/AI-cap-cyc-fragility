@@ -24,11 +24,13 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **Demand:** cloud revenue at the big three grew about 56% in a year. Only 1.4% of data-centre space was empty in mid-2026.
 - **Prices:** renting an H100 chip costs $3.74 an hour, up from $3.52 in November.
 - **Spending:** no big company has cut its plans by more than 3%.
-- **Revenue is catching up:** AI revenue covers about half of what the AI capital costs, up from an estimated 29% in the first quarter.
+- **Revenue is catching up:** OpenAI's and Anthropic's revenue, the only AI revenue we can count, covers about half of what the AI capital costs, up
+  from an estimated 29% in the first quarter.
 
 **Straining**
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.
-- **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk.
+- **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
+  next six months, so missing that would be news.
 - **Half is still only half:** the revenue we can count doesn't yet pay for the build-out. That measure is rough, from 22% to 108% depending
   on assumptions.
 - **Returns are close to our warning line:** 14.6% on the past year's new capital, against a line of 12%.
@@ -51,6 +53,8 @@ These were set on 7 December and are judgement, not model output. The first sche
   they say little about 2028.
 - **Our tools haven't proved themselves.** The blind forecaster, which sees none of this work, is slightly ahead on the first 21 questions.
   That is too few to judge.
+- **Simple averages have beaten us.** On the 7 resolved questions with a historical base rate, research and the audit both did worse than just using
+  that rate. The blind forecaster matched it. Three Micron questions account for it.
 - **We are weakest where the danger is:** debt held in private funds and off balance sheets. Six listed lenders hold almost none of it, so
   most of it is somewhere we can't see.
 - **All three forecasters are the same AI model,** so agreement between them is weak evidence. A second AI, from OpenAI, checks the work but
@@ -61,6 +65,7 @@ These were set on 7 December and are judgement, not model output. The first sche
 
 | when (January and March dates are estimates) | what |
 |---|---|
+| about 8 Jan | TSMC's December revenue, the first hard number of the year |
 | 26 Jan to 4 Feb | Microsoft, Meta, Alphabet and Amazon report. **Their 2027 spending plans are the biggest test so far** |
 | 7 Feb | first update of the three probabilities, using views sealed in December |
 | 17 Feb | deadline for data centres to get licences under the US chip rule |

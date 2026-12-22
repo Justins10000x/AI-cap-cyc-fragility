@@ -32,6 +32,8 @@ for p in ("forecasts/register.csv", "audit/register.csv"):
         rule = r["resolution_rule"]
         if rule.startswith("Identical to forecasts/register.csv qid"):
             continue                                   # a counter-forecast row; the original carries the rule
+        rule = rule.replace("2026Q3.json (0.495)", "2026Q3.json (value withheld: it is one of the project's own readings)")
+        assert "0.495" not in rule, q
         deadline = (T(release_utc) - datetime.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%MZ") if release_utc else ""
         qs[q] = dict(qid=q, statement=r["statement"], resolution_rule=rule, release_utc=release_utc,
                      forecast_deadline_utc=deadline, resolves_by=rb)
