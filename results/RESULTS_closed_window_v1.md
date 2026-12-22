@@ -32,7 +32,7 @@ Covered, central rule, at each quarter-end:
 | Microsoft | 2.62 | 2.46 | 1.35 |
 | Amazon | 1.92 | 1.41 | 0.80 |
 | these three together | 2.47 | 1.92 | 1.23 |
-| Oracle (Dec 2024, Nov 2025, Nov 2026) | 1.02 | 0.49 | 0.50 |
+| Oracle (Nov 2024, Nov 2025, Nov 2026) | 1.02 | 0.49 | 0.50 |
 
 - **Own money grew by 66%. Spending grew by 232%.** (The three together, $499B to $827B and $202B to $672B.)
 - **They went from paying down outside money to depending on it.** In the year to September 2024 the three repaid $58B more than they raised, on top of dividends and buybacks. In the last year they raised $254B.
