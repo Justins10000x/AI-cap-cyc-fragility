@@ -1,0 +1,25 @@
+1. When all three markets sat two or more notches below Moody's, Moody's cut within a year 41% of the time (any size of cut)
+   S&P is at BBB-, so any cut there is junk. K also needs Moody's or Fitch to fall two notches.
+      if a second agency follows by two notches 20% of the time: 8% for two-agency junk
+      if a second agency follows by two notches 30% of the time: 12% for two-agency junk
+      if a second agency follows by two notches 40% of the time: 16% for two-agency junk
+      if a second agency follows by two notches 50% of the time: 20% for two-agency junk
+2. R021 at those starting chances (correlation only, tau 0.5)
+      Oracle alone 7%: follows CoreWeave 24%; CoreWeave follows Oracle 43%
+      Oracle alone 10%: follows CoreWeave 29%; CoreWeave follows Oracle 41%
+      Oracle alone 15%: follows CoreWeave 34%; CoreWeave follows Oracle 39%
+      Oracle alone 20%: follows CoreWeave 37%; CoreWeave follows Oracle 37%
+3. What Oracle joining the junk index does to its spread, before any selling pressure on other bonds
+      weight 6.1%, Oracle at 3.5%: index 3.55%; every other junk bond would need to widen +2.61 points to reach 6%
+      weight 6.1%, Oracle at 4.5%: index 3.61%; every other junk bond would need to widen +2.55 points to reach 6%
+      weight 6.1%, Oracle at 6.0%: index 3.70%; every other junk bond would need to widen +2.45 points to reach 6%
+      weight 8.5%, Oracle at 3.5%: index 3.55%; every other junk bond would need to widen +2.68 points to reach 6%
+      weight 8.5%, Oracle at 4.5%: index 3.63%; every other junk bond would need to widen +2.59 points to reach 6%
+      weight 8.5%, Oracle at 6.0%: index 3.76%; every other junk bond would need to widen +2.45 points to reach 6%
+4. ICE's index uses the average of the three ratings (BBB- = 10, BB+ = 11). Junk when the average rounds to 11 (rounding rule from memory)
+      BBB- / BBB / BBB       average 9.33: stays; K no
+      BB+ / BBB / BBB        average 9.67: stays; K no
+      BB+ / BBB- / BBB-      average 10.33: stays; K no
+      BB / BBB- / BBB-       average 10.67: junk index; K no
+      BB+ / BB+ / BBB        average 10.33: stays; K yes
+      BB+ / BB+ / BBB-       average 10.67: junk index; K yes

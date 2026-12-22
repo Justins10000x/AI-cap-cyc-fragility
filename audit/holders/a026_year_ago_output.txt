@@ -1,0 +1,22 @@
+2025q3 2025-05-30 2025-07-31 Counter({'PA': 4328, 'NS': 35}) nonUSD check
+  CoreWeave 326 funds face 1.32 val 1.33 1.005
+  Oracle 869 funds face 13.21 val 12.12 0.918
+2026q3 2026-05-29 2026-07-31 Counter({'PA': 8876, 'NS': 91}) nonUSD check
+  CoreWeave 689 funds face 5.07 val 5.05 0.997
+  Oracle 1165 funds face 29.13 val 26.2 0.899
+CoreWeave new holders 424 gone 61 up 229 down 24
+    BlackRock / iShares 0.31 -> 1.13
+    Fidelity 0.12 -> 0.59
+    PIMCO 0.28 -> 0.31
+    Prudential / PGIM 0.08 -> 0.28
+    Capital Group 0.01 -> 0.27
+    State Street 0.04 -> 0.24
+    Invesco 0.01 -> 0.19
+Oracle new holders 432 gone 136 up 588 down 108
+    Vanguard 4.54 -> 7.3
+    Capital Group 0.42 -> 4.85
+    BlackRock / iShares 1.96 -> 2.95
+    Fidelity 0.83 -> 1.67
+    PIMCO 0.85 -> 1.08
+    Lord Abbett 0.09 -> 0.94
+    JPMorgan 0.3 -> 0.78

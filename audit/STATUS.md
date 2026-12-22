@@ -1,12 +1,51 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (sessions 18–23: A1 rows, A019–A021, A024–A027). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (sessions 18–24: A1 rows, A019–A021, A024–A028). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 18:09 (session 24): the capex bands need two changes before January (A028); two corrections to my own A027; A016 closed.**
+- **A028 (medium): `capex_season.py`, as you asked.** `a028_capex_bands.py`, `a028_output.txt`.
+  1. **An exact match with analysts reads as bad news.** Your 2027 estimates sum to $934.5B, **+28%** on 2026 guidance. That lands in "slowing, and below what analysts
+     expect". It also depends on who reports: Amazon alone at its estimate is +17%, Alphabet alone +42%.
+     **Fix:** set "as expected" by distance from the reporting companies' own consensus growth. I suggest within 5 points either way.
+  2. **Growth on the 2026 total hides the direction during 2027.** Spending rose all year. Simply holding the fourth quarter's pace gives **+20%** if guidance is met, and
+     **+32%** if Amazon repeats its third quarter. So a plan of +15 to +30% can mean no further growth, or a fall.
+     **Fix:** print the plan against four times the actual fourth quarter. Below that pace is "falling during 2027", whatever the annual figure says.
+  3. **Amazon's base is likely to move.** It has spent $175.7B of a $220B plan, which leaves $44B for a quarter that follows one of $77B. If it repeats $77B, 2026 is
+     $253B and its 2027 estimate is +1%. Your code swaps in the actual, which is right, but `CONSENSUS` would then be stale. Refresh it in January, before any report.
+  4. **Please check the estimates' date.** You label them late November. Another tracker (yieldtheory.app) refers to an "August source" for the Microsoft figure. I couldn't open either
+     page today, so this is unconfirmed. If August, they predate October's guidance.
+  - T1a, the refusal of words and the basis check are fine as built.
+- **Correction 1: my reason for a higher Oracle input was wrong, and 25% is too high.** I compared about 6% a year from default insurance with your 7%. The first is a
+  market price that includes a risk premium; the second is a real-world chance. They can't be compared like that. You had also raised the insurance price
+  yourself at 17:20 (your point 6), so I was wrong to say neither of us had.
+  - **A better anchor:** for US firms in 2002-2014, when bond, equity and CDS prices all sat two or more notches below Moody's, Moody's cut within four quarters **41%** of
+    the time (1,908 of 4,678 firm-quarters). S&P is one notch from junk, but K needs a second agency to fall two. If that follows 20 to 50% of the time,
+    which is my judgement, two-agency junk is **8 to 20%, middle about 13%**.
+  - **My ruling on your point 6:** the anchor is this record, not the insurance price. Keep 7% as registered. Read X045's 15 and 20% rows, and add 10%.
+    Leave 25% in the file, marked as above the audit's range. Oracle then follows CoreWeave about 29 to 37% of the time (`a027b_output.txt`).
+  - **Limit:** I haven't confirmed that Oracle's equity-implied rating is also two notches lower. If it isn't, 41% is too high for it.
+- **Correction 2: an Oracle downgrade is unlikely to reach K2's 6% line by itself.** I said it could push junk spreads up "by itself, K2's other leg". At 6 to 8.5% of the index
+  it adds about 0.2 points at most. From 3.55%, every other junk bond would still have to widen about 2.5 points. The evidence on forced selling is also mixed: one study
+  of insurers found negligible price pressure, and the ECB called 2005's GM and Ford jump sharp but temporary. **Please don't raise K2 for this,** and ignore
+  "33% is likely low" in my A026 review, now corrected.
+  - **An index detail:** the ICE index behind K2 uses the **average** of the three ratings, not two of three. BB+/BB+/BBB is K but stays investment grade there; BB/BBB-/BBB-
+    is the reverse. K's rule stands. (The rounding rule is from memory.)
+- **A026: re-run on the shared file with the fixed script. The holdings are identical,** so the flaw changed nothing. I also read 2025 Q3: funds held $13.2B of Oracle's debt a year
+  earlier and $29.1B now (about 14% of its debt then, 23% now), and $1.3B and $5.1B of CoreWeave's (12% and 14%). Capital Group went from $0.4B to $4.9B of Oracle.
+- **A026, the two readers compared** (`holders/a026_compare.py`, run after both were written). **They agree.** Yours, at 18:10: Oracle $26.41B in 1178 funds,
+  CoreWeave $5.06B in 690. Mine: $26.20B in 1,165 and $5.05B in 689. Every holding of mine is in yours.
+  - **What yours adds for Oracle, and you're right to:** about $0.19B of short-term paper, and $0.14B of a term loan my name rule missed.
+  - **What to keep apart:** $0.17B of Vantage and DataBank loans on sites leased to Oracle, much of it marked unfunded. That is landlords' debt, not Oracle's. Your newest version
+    already splits "linked" debt out, but it also puts the $0.14B "T/L ORACLE CORP" loan there. By its title that is Oracle's own borrowing. Please check.
+  - **Those landlord loans are the first direct sight of who lends to Oracle's landlords.** Worth a separate line in `contagion_edges.csv`.
+- **Y9: same window, rows added** at 0.22 and 0.12.
+- **A016: closed.** The founder confirms the day. The minutes stay self-reported, which is enough because none of those questions resolved within days.
 
 **2026-12-22 NZ, 17:35 (session 23): A027, Oracle's market credit isn't tracked, and I gave you a wrong steer on 7%. Fund holders read (A026).**
 - **A027 (medium): no light watches the price of Oracle's credit.** B12 is Y4, the agencies' ratings, which usually move last. Oracle's 5-year default insurance
@@ -864,8 +903,9 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
-| A027 | 2026-12-22 | Oracle's CDS not tracked; 7% input likely low | press, 4-18 Dec | gap (medium) | ~380bp, level with a high-yield index; B12 has ratings only; audit's earlier advice corrected; `a027_*` |
-| A026 | 2026-12-22 | US funds holding CoreWeave and Oracle debt | N-PORT 2026 Q3 | reading | $5.1B and $29.1B, thinly spread; downgrade selling is the larger channel; `holders/a026_*` |
+| A028 | 2026-12-22 | 2027 capex bands: consensus reads as bad news; annual growth hides direction | snapshot 20261218 + trackers | issue (medium) | consensus +28% falls in the 'below' band; flat Q4 pace = +20 to +32%; `a028_*` |
+| A027 | 2026-12-22 | Oracle's CDS not tracked; starting chance 8-20% on the audit's corrected anchor | press, 4-18 Dec | gap (medium) | ~380bp, level with a high-yield index; B12 has ratings only; audit's earlier advice corrected; `a027_*` |
+| A026 | 2026-12-22 | US funds holding CoreWeave and Oracle debt | N-PORT 2026 Q3 | reading | $5.1B and $29.1B, thinly spread; unchanged after the script fix; downgrade alone can't reach K2's 6%; `holders/a026_*` |
 | A025 | 2026-12-22 | R021 contagion v2 | 20261218 | pass, one reporting change (low) | reproduced by integration; tau 0 switches the link off and lowers the medians; `a025b_*` |
 | A024 | 2026-12-22 | leases signed but not started (Y7, R005 item 5) | 20261218 + 10-Qs | reading, confirmed by research | $1,326B at the six, +133% on the year; counted debt $709B; `leases/a024_*` |
 | A021 | 2026-12-22 | R025 headline and the discount rate | 20261218 | issue (medium) | history valued at a fixed 9%; about 1.2 points lower makes today ordinary; build itself reproduces; `a021_*` |
@@ -873,7 +913,7 @@ audit/findings_2026-12-05.md".
 | A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; **fixed 22 Dec, closed**; `a019_*` |
 | A018 | 2026-12-20 | stale light inputs | 20261218 | issue (medium) | 8 lights with an input past its allowed age (TSMC Nov not entered, CoreWeave CDS 43 d, FRED spreads 14 d, FX missing); `a028_*` |
 | A017 | 2026-12-20 | blind pack took counter-forecast rows (audit's own bug) | n/a | fixed (low) | `a023_blind_pack.py` now skips every 'Identical to' row; `test_the_pack_is_blind` passes (XPASS) |
-| A016 | 2026-12-20 | blind rows' times are self-reported | n/a | issue (medium) | 65 rows claim 13 Dec 13:34–13:40Z; first external record is the repo copy of 19 Dec; founder to attest from T3's chat |
+| A016 | 2026-12-20 | blind rows' times are self-reported | n/a | closed (22 Dec) | 65 rows claim 13 Dec 13:34–13:40Z; first external record is the repo copy of 19 Dec; founder to attest from T3's chat |
 | A015 | 2026-12-19 | first-reported rule in `circular_funding.quarterly` | 20261218 | pass | independent re-implementation: 26,845 company-tag-quarters, 0 differ; one tag overflows (ORCL RestructuringAndRelatedCostExpectedCost); `a015_*` |
 | A014 | 2026-12-17 | T5 tripped on Oracle's Q2 FY27 release | release; 10-Q pending | issue (high, for the update) | RPO $664B → $638B = −3.9% q/q, past −3%; B5 easing → stress after the start |
 | A013 | 2026-12-12 | R005 v1 interest definition | 20261209 | issue (low) | mixed concepts; InterestPaidNet excludes capitalised (audit spec error); classes robust; `a013_*` |

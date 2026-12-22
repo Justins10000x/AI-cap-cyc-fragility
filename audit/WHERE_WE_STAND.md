@@ -60,7 +60,7 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **Simple averages have beaten us.** On the 7 resolved questions with a historical base rate, research and the audit both did worse than just using
   that rate. The blind forecaster matched it. Three Micron questions account for it.
 - **We are weakest where the danger is:** we can see what the tenants have promised, but not who lends to their landlords. US mutual funds hold 14% of CoreWeave's
-  debt and 23% of Oracle's, spread too thinly to be the weak point. The rest is with insurers, banks and private lenders we can't see.
+  debt and 23% of Oracle's (up from 14% a year earlier), spread too thinly to be the weak point. The rest is with insurers, banks and private lenders we can't see.
 - **All three forecasters are the same AI model,** so agreement between them is weak evidence. A second AI, from OpenAI, checks the work but
   doesn't forecast.
 - **We can't yet say whether prices are high.** The first attempt depended too much on the interest rate assumed and was withdrawn (audit A021).

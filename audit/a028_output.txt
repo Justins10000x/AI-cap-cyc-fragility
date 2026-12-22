@@ -1,0 +1,9 @@
+1. All four give exactly the analysts' figure: +28.0%. The bands call that: 'slowing, and below what analysts expect'
+      Amazon alone, exactly the analysts' figure: +17% -> 'slowing, and below what analysts expect'
+      Alphabet alone, exactly the analysts' figure: +42% -> 'about as expected'
+      Meta alone, exactly the analysts' figure: +33% -> 'about as expected'
+      Microsoft alone, exactly the analysts' figure: +22% -> 'slowing, and below what analysts expect'
+2. Growth from simply holding the fourth quarter's pace through 2027
+      fourth quarter as guided: Q4 $218B, 2026 $730B, flat 2027 $874B = +20%; analysts' $934B is +28% on 2026 and +7% on the flat pace
+      same, but Amazon repeats its third quarter: Q4 $251B, 2026 $763B, flat 2027 $1006B = +32%; analysts' $934B is +22% on 2026 and -7% on the flat pace
+3. Amazon's guide leaves $44B for Q4, after $77B in Q3 (-43%). If it repeats Q3, 2026 is $253B and the analysts' figure is +1%

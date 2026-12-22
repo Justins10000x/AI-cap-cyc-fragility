@@ -1,5 +1,5 @@
 {
- "source": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q3_nport.zip",
+ "source": "data/nport/2026q3_nport.zip",
  "sha256": "2f5ee059234d2e28f16d0451d9fcb405aab3dad5d92cded74c8ea9ffc4b66c38",
  "holdings_scanned": 5627083,
  "kept": 8967,
