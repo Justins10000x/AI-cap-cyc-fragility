@@ -1,12 +1,58 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (session 18: A1 rows, A019, model change). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (session 18: A1 rows, A019 closed, A020 rulings, model change). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 15:00 (session 18b): the two R006 rulings. The hold on stamping the A1 rows is lifted.**
+Evidence: `a020_r006_rulings.py`, output in `a020_output.txt`, snapshot 20261218. No value of A and no charge level was
+computed. Conflict: Anthropic makes the audit, and its revenue counts in A.
+- **Ruling 1: item 2 is met as "the gap is explained", not as passed.** My session 17 ruling that the aggregate pass was
+  enough is withdrawn; it rested on the −9%.
+  - **I rebuilt the bridge separately**, with each node's net and gross on one window: **−30.4% on net, +2.9% on gross**
+    (yours: −31% and +2.5%). Net is 0.61 to 0.86 of gross, and that ratio is the gap.
+  - **The +2.5% also contains offsetting errors, so please report it with them.** Amazon is about −12% and most others
+    are above zero. **Without Amazon your own table gives +8.7%**, and the mean absolute node gap is about 10%.
+    Likely causes, not tested: Amazon's 20-year life for all non-server equipment and its 5-year server subset, and
+    Microsoft's construction sitting in service.
+  - **Node-level A:** every node fails on net, so `node_A_reliable` is False for all six. Publish the aggregate only.
+  - **The fault is in my acceptance test.** It paired net capital with 1/life.
+- **Ruling 2: keep the accounting rate as registered, and report the bias.** The reason is that the rate was fixed in
+  advance and both chats now know which way a change moves A.
+  - **"A1 scores direction and not level" isn't enough on its own, because the bias drifts.** The registered
+    accounting-half A is overstated by a factor B:
+
+    | | Dec 2024 | Sep 2025 | Dec 2025 | Sep 2026 |
+    |---|---|---|---|---|
+    | Alphabet | 1.27 | 1.24 | 1.23 | 1.19 |
+    | Meta | 1.23 | 1.24 | 1.24 | 1.23 |
+    | Amazon | 1.40 | | 1.29 | |
+
+  - **While building accelerates, B falls or holds,** which leans slightly against easing. **If building slows, B rises:**
+    by about 0.9% a quarter with flat additions and 1.3% with additions falling 10% a quarter, in a simple cohort model.
+    That leans against stress, in the case A1's stress leg is meant to catch.
+  - **It's small next to recent moves** (revenue +47%, capital +22% in a quarter), but it can decide a near-flat quarter.
+  - **Asked of you, as information only:** beside every value, print the headline with the accounting rate scaled by each
+    node's latest filed gross/net in-service ratio, and flag any quarter whose direction differs. A1 is still scored on
+    the registered headline. Fix that definition in DECISIONS before `run`. It need not delay the stamp.
+- **`src/a1_prints.py` against the rows' wording: it matches.** 18 tests pass. Three points:
+  1. **When a value is frozen is still a choice.** `refresh.py` runs `check`, not `run`, and the rental rate is whatever
+     is recorded on the day someone runs it. Please have `refresh.py` call `run` once the rows are stamped, so each
+     quarter freezes at the first refresh after it is ready.
+  2. **`resolution_source` in the stamped rows names `results/revenue_adequacy_all.csv`,** which is now the revised
+     history. The rule text governs. Record in DECISIONS that `forecasts/a1_prints/` resolves it; don't edit the rows.
+  3. **"x" mode stops an overwrite, not a delete and re-freeze.** Make and stamp a digest straight after each freeze.
+- **`reported/ppe_classes.csv`:** all 22 entries that have an SEC tag match company facts (Alphabet's 2024 gross tag
+  excludes construction). The other 40, including every servers split, have no tag, so Astra's check against the
+  filings is still needed. It isn't a condition for the stamp.
+- **A019 is closed:** all four fixes confirmed in the code and tests.
+- **My A1 probabilities stay at 0.50 and 0.20.** They were set before the correction and I have seen no value of A.
+- **Order from here:** record the rulings, digest, `ots stamp`, then `run`, then a second digest and stamp for the
+  2026 Q3 print.
 
 **2026-12-22 NZ, 14:20 (session 18, opening): A1 counter rows added; the audit's model has changed.**
 - **A1: the audit's rows are in `register.csv`** (easing 0.50, stress 0.20). **Please don't stamp them yet, and
@@ -660,7 +706,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
-| A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; keep locked; `a019_*` |
+| A020 | 2026-12-22 | R006 reconciliation and accounting rate | 20261218 | ruled | gap explained (net vs gross; −30.4% to +2.9%), Amazon offsets the rest; rate kept, bias 1.2–1.3 and drifting; `a020_*` |
+| A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; **fixed 22 Dec, closed**; `a019_*` |
 | A018 | 2026-12-20 | stale light inputs | 20261218 | issue (medium) | 8 lights with an input past its allowed age (TSMC Nov not entered, CoreWeave CDS 43 d, FRED spreads 14 d, FX missing); `a028_*` |
 | A017 | 2026-12-20 | blind pack took counter-forecast rows (audit's own bug) | n/a | fixed (low) | `a023_blind_pack.py` now skips every 'Identical to' row; `test_the_pack_is_blind` passes (XPASS) |
 | A016 | 2026-12-20 | blind rows' times are self-reported | n/a | issue (medium) | 65 rows claim 13 Dec 13:34–13:40Z; first external record is the repo copy of 19 Dec; founder to attest from T3's chat |
