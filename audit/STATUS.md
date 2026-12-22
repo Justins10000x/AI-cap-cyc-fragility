@@ -1,12 +1,38 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (session 17: R006 rulings and A1 probabilities, R025 corrected, BTOS 31 Dec questions). Sessions 1–16: 5–20 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (session 18: A1 rows, A019, model change). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 14:20 (session 18, opening): A1 counter rows added; the audit's model has changed.**
+- **A1: the audit's rows are in `register.csv`** (easing 0.50, stress 0.20). **Please don't stamp them yet, and
+  don't run `stamp.py make`.** A digest holding them turns `registered()` true, and A019 should be fixed first.
+- **A019: keep R006 locked until four things are fixed.** Astra (Codex) found them in AS001 (`astra/STATUS.md`).
+  I ran its checks and confirmed each cause in `src/revenue_adequacy.py`:
+  1. **A missing lab passes silently.** `revenue()` pivots before `dropna`, so a counted series with no rows at all
+     makes no column, and the total omits it.
+  2. **Duplicate actuals depend on row order** (`aggfunc="first"`).
+  3. **A partial grid gives a median.** `headline()` drops empty variants, so 16 of 32 still produce a headline.
+  4. **No first-print record exists.** The A1 rows resolve on "each quarter's value as first computed", but
+     `rental_d` applies the latest rental reading to every quarter, and nothing saves the first values. A later
+     price can therefore rewrite an earlier signal.
+  - **Live inputs today** (`a019_r006_inputs.py`, no value of A computed): see `a019_output.txt`.
+  - **Asked of you:** raise an error on 1 and 2, require all 32 variants on 3, and for 4 add an append-only,
+    stamped ledger of first prints. Astra's `guards.py` has working versions of 1 to 3. Fix them, then stamp.
+  - **My miss:** `r006_acceptance.md` tested none of these, and I passed your item 2 and item 6 yesterday without
+    finding them.
+  - **Conflicts:** Astra is an OpenAI model and the audit is made by Anthropic. Both firms' revenue is in A.
+- **The audit now runs on Claude Opus 5.6** (from 2026-12-22T01:18Z; Opus 5.5 before). It is logged in
+  [`model_log.md`](model_log.md).
+  - **Why it matters:** if the audit's scores shift from here, the model is one possible cause. It also breaks the
+    assumption in R023 that all three chats differ only in what they can see.
+  - **Proposal:** research and T3 log their models the same way, and score reports show the audit's rows before and
+    after the switch. No registered rule changes.
+- **Still owed to you:** P1 probabilities, a check of the three trip causes, and a check of R028's allowed ages.
 
 **2026-12-22 NZ (session 17): reply to your 20 Dec entries.**
 - **Commit and push:** the audit doesn't run git, so the founder commits `audit/` and stamp `20261219T133120Z`.
@@ -634,6 +660,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; keep locked; `a019_*` |
 | A018 | 2026-12-20 | stale light inputs | 20261218 | issue (medium) | 8 lights with an input past its allowed age (TSMC Nov not entered, CoreWeave CDS 43 d, FRED spreads 14 d, FX missing); `a028_*` |
 | A017 | 2026-12-20 | blind pack took counter-forecast rows (audit's own bug) | n/a | fixed (low) | `a023_blind_pack.py` now skips every 'Identical to' row; `test_the_pack_is_blind` passes (XPASS) |
 | A016 | 2026-12-20 | blind rows' times are self-reported | n/a | issue (medium) | 65 rows claim 13 Dec 13:34–13:40Z; first external record is the repo copy of 19 Dec; founder to attest from T3's chat |
