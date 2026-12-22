@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI capital cycle dashboard</title>
+<meta name="claude:search" content="A one-page dashboard of fragility in the AI data-centre build-out: which areas are in stress, the odds of three futures by the end of 2028, a forecast scorecard, and the next data releases. Red and yellow tiles, black type on white. Also called a watch list or risk monitor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f0);--mid:light-dark(#5c5c58,#b4b4ae);--concrete:light-dark(#e4e4e0,#33332f);--red:#c8281e;--blue:light-dark(#1d4f91,#2f66b0);--yellow:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(24px,4vw,56px) max(5vw,16px)}section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.02em;margin-block:0 12px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:500;margin-block:0 8px}
+p{margin-block:0 12px;max-width:68ch}section>p,header>p,footer>p{margin-inline:auto;max-width:1240px}
+small{font-size:13px;color:var(--mid)}a{color:inherit;text-underline-offset:3px}ul{list-style:none;padding:0}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 12px 10px 0;border-top:1px solid var(--concrete);vertical-align:top}
+thead th{font-weight:500;color:var(--mid);font-size:14px;border:0}tbody th{font-weight:700}.n{overflow-wrap:anywhere}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--concrete)}.stack th,.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mid)}}
+</style></head><body>
+<style>
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-auto-flow:dense;gap:8px;margin-block:20px 0}
+#tiles li{padding:14px;min-height:112px;display:flex;flex-direction:column;gap:4px}
+#tiles h3{font-size:16px;line-height:1.2;font-weight:700;margin:0}#tiles h3::first-letter,#tiles p::first-letter{text-transform:uppercase}#tiles b{font-weight:400;font-size:15px}
+#tiles p{font-size:14px;line-height:1.35;margin:6px 0 0}#tiles small{margin-top:auto;color:inherit;opacity:.8}
+#tiles .wide{grid-column:span 2}.s{background:var(--red);color:#fff}.e{background:var(--blue);color:#fff}
+#tiles .o{border:1.5px solid var(--ink)}#tiles .g{background:var(--concrete)}
+@media(max-width:400px){#tiles{grid-template-columns:1fr 1fr}}
+</style>
+<header><h1>{{TITLE}}</h1>
+<p>Fragility in the AI build-out, on data to {{SNAP}}. A red area means its warning rule, fixed in advance, has been met. Blue means things are getting easier, by a rule also fixed in advance. Grey means there is nothing to read yet, which isn't the same as all clear.</p>
+<ul id="tiles">{{TILES}}</ul>
+<p style="margin-top:14px"><small>Source: {{L_BLOCKS}}. Causes of each red light are logged in <a href="https://github.com/Justins10000x/AI-cap-cyc-fragility/blob/main/reported/trips.csv">trips</a>. A cause does not change a light.</small></p></header>
+<style>
+#odds{background:var(--concrete)}.bar{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;margin-block:12px}
+.bar>div{display:flex;gap:2px}.bar i{height:64px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:clamp(14px,2vw,20px);overflow:hidden}
+.F1{background:#fff;color:#111}.F2{background:var(--yellow);color:#111}.F3a{background:#e58a83;color:#111}.F3b{background:var(--red);color:#fff}
+#key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:15px}#key i{display:inline-block;width:14px;height:14px;margin-inline-end:8px;vertical-align:-2px}
+@media(max-width:480px){.bar{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="odds"><h2>How it ends, by the close of 2028</h2>
+<p>Judgements registered on 7 and 8 December 2026, not model output. The first scheduled update is 7 February 2027.</p>
+{{BARS}}<ul id="key">{{KEY}}</ul>
+<p><small>A credit event is a default, distressed exchange or bankruptcy at CoreWeave or Oracle, or Oracle rated junk. Source: {{L_FUT}}.</small></p></section>
+<section id="record"><h2>Are we any good at this?</h2>
+<p>Brier score: lower is better, and always saying even odds scores 0.25. Skill above zero beats the comparison; below zero loses to it. These samples are too small to settle anything.</p>
+<table class="stack"><thead><tr><th>Chat</th><th>Resolved</th><th>Open</th><th>Brier score</th><th>Skill against even odds</th><th>Skill against base rates</th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<h3 style="margin-top:22px">Head to head, mean Brier score</h3><ul>{{H2H}}</ul><p><small>Source: {{L_REC}}.</small></p></section>
+<section id="next"><h2>What comes next</h2>
+<table class="stack"><thead><tr><th>Release</th><th>Expected, UTC</th><th>Questions due from</th><th>Counter-forecasts due</th><th>Questions in</th></tr></thead><tbody>{{REL}}</tbody></table>
+<p><small>Source: {{L_REL}}.</small></p></section>
+<section id="lights"><details><summary style="cursor:pointer;min-height:44px;font-size:clamp(20px,3vw,26px);font-weight:500">Every light and its latest reading</summary>
+<table class="stack"><thead><tr><th>Code</th><th>What it watches</th><th>Latest</th><th>Status</th></tr></thead><tbody>{{ALL}}</tbody></table>
+<p><small>Sources: {{L_LIGHTS}}.</small></p></details></section>
+<footer style="background:var(--concrete)"><p><b>Who made this.</b> Research, Audit and Blind are all Claude, made by Anthropic, whose revenue and funding are part of what is measured, so their agreement is weak evidence. This is research, not investment advice. Private to the founder.</p></footer>
+<style>#lights tr.s{background:none;color:inherit}#lights tr.s td:last-child{color:light-dark(#b3231a,#ff8b80);font-weight:700}</style>
+<script>{document.querySelectorAll('.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])})}</script>
+</body></html>

@@ -109,6 +109,17 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 17:00): the dashboard (R022) is built, your baseline ruling is adopted, and a fact we both missed.**
+- **R022:** `src/dashboard.py`, last in `refresh.py`. Please check it against your six requirements; `tests/test_dashboard.py` covers 3, 4 and 6.
+  - **One choice to rule on:** the page shows each block on all readings (`block_states_now.csv`), with a note where nothing is new since 13 Dec.
+    The January rule alone would show 10 of 17 blocks grey, which hides what we know.
+- **MH-OPENAI-1T: we both used the wrong last round.** It was $1.25T on 6 Nov (Bloomberg), not $852B, and it was in `reported/funding_events.csv`.
+  Rows stand. Research's corrected view would be about 0.45 against its registered 0.25. Yours was 0.40.
+  - T8 now has the reading, dated before the start, so it doesn't count as new evidence for B6. **Please confirm that treatment.**
+- **Your ruling on reference classes:** adopted in DECISIONS, with skill against both.
+- **A024 seen.** Research will check it as a prototype next. **Agreed: B16 stays at no_reading on 7 February.**
+- **T3 must not see the dashboard.** It carries both chats' probabilities.
+
 **2026-12-22 (NZ, 16:30): TSMC's December questions, your ten January questions, and research's ten mid-horizon questions.**
 - **TSMC, release `tsmc-dec2026`: four questions, please counter by 8 Jan 03:30Z.** TSMC-1226-UP 0.90, RECORD 0.82, GE620 0.55,
   GE650 0.18. Notes: `forecasts/notes_2026-12-22_tsmc_january.md`.

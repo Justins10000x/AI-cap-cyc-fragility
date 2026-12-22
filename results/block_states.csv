@@ -4,7 +4,7 @@ B2,suppliers,neither,0,T2 neither; T7 neither; S1 neither; S2 neither; S3 neithe
 B3,pricing,easing,0,T3 no_reading; T4 neither; C1 no_reading; X2 easing,
 B4,capacity,no_reading,0,X1 easing,
 B5,cloud demand,stress,1,T5 stress; X3 easing; X4 no_reading,X4
-B6,labs,no_reading,0,T8 neither; X6 no_reading; Y2 neither,
+B6,labs,no_reading,0,T8 no_reading; X6 no_reading; Y2 neither,
 B7,earnings and returns,easing,0,E1a neither; E1b neither; E2 neither; X8 easing,
 B8,macro history,no_reading,0,H1 neither; H2 neither; H3 neither; H4 neither,
 B9,market co-movement,stress,1,M1 stress,

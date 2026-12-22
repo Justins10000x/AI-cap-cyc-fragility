@@ -43,7 +43,9 @@ STRESS_WORDS = {"TRIPPED", "STRESS", "stress"}
 EASING_WORDS = {"easing"}
 NO_READING = {"waiting for data", "n/a", "", "stale", "not disclosed"}   # R028: stale counts as no_reading
 # lights whose reading is a market price (or a ratio of prices) on the date it shows
-MARKET_DATED = {"M1", "M2", "T6a", "T6b", "Y3", "Y5"}
+# T8 joins them: a funding round is dated by the day it became public, so OpenAI's November round, entered
+# late (22 Dec), was knowable before sealing and is not new evidence (DECISIONS 2026-12-22)
+MARKET_DATED = {"M1", "M2", "T6a", "T6b", "Y3", "Y5", "T8"}
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 

@@ -1,0 +1,18 @@
+block,name,state,n_stress,lights,stale_lights
+B1,capex guidance,neither,0,T1a neither; T1b neither; T1c neither,
+B2,suppliers,neither,0,T2 neither; T7 neither; S1 neither; S2 neither; S3 neither; S4 neither,
+B3,pricing,easing,0,T3 no_reading; T4 neither; C1 no_reading; X2 easing,
+B4,capacity,easing,0,X1 easing,
+B5,cloud demand,stress,1,T5 stress; X3 easing; X4 no_reading,X4
+B6,labs,neither,0,T8 neither; X6 no_reading; Y2 neither,
+B7,earnings and returns,easing,0,E1a neither; E1b neither; E2 neither; X8 easing,
+B8,macro history,on_0,0,H1 neither; H2 neither; H3 neither; H4 neither,
+B9,market co-movement,stress,1,M1 stress,
+B10,neocloud credit,stress,1,T6a neither; T9 neither; M2 stress; Y1 neither; Y8 neither,
+B11,broad credit,neither,0,T6b neither,
+B12,Oracle credit,neither,0,Y4 neither,
+B13,backers,neither,0,Y3 neither,
+B14,private credit,neither,0,Y5 neither,
+B15,backstops,neither,0,Y6 neither,
+B16,off-balance-sheet,no_reading,0,Y7 no_reading,
+B17,adoption,no_reading,0,X7 no_reading,

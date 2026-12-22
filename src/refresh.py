@@ -62,6 +62,7 @@ FAST = [
     "src/blocks.py",
     "src/forecasts.py score",
     "src/stamp.py verify",
+    "src/dashboard.py",                     # R022: last, so the page reads the tables written above
 ]
 SLOW = [
     "src/history.py",

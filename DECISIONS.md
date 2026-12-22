@@ -6,6 +6,19 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **R022: the one-page dashboard is built** (`src/dashboard.py`, `results/dashboard.html`, `audit/r021_r022_acceptance.md`).
+  - `refresh.py` rebuilds it last. The page itself computes nothing: small tables are written first, and a test checks every number on it.
+  - **Two block states exist and differ on purpose.** The page shows every block under its rule on all readings
+    (`block_states_now.csv`). The January update still uses only readings newer than 13 December (`block_states.csv`).
+- 2026-12-22 · **A missed fact: OpenAI's last round was at $1.25T (6 Nov), not $852B (March).** It was in `reported/funding_events.csv` from 13 Dec,
+  but not in the readings behind T8, and both chats' MH-OPENAI-1T notes used $852B. By research chat.
+  - **T8 now reads $1,250B.** Its rule is unchanged, so a round at $900B would still not trip it.
+  - **It is not new evidence for January.** The round was public before the 13 December start, so T8 joins `MARKET_DATED` in `blocks.py`
+    and B6 stays at no_reading.
+  - **MH-OPENAI-1T stands at 0.25,** because rows are never edited. With the right fact research would have said about 0.45: the $1.25T round is
+    still open, and finishing it could resolve the question. That figure is a note and won't be scored.
+- 2026-12-22 · **Audit's ruling adopted: name the reference class before computing it,** in `experiments/log.csv`. Where two were computed, `score` now
+  reports skill against both (`forecasts/other_baselines.csv`).
 - 2026-12-22 · **Research's ten mid-horizon questions (MHR-\*) and four TSMC questions are registered** (R026 item 4, R017), with base
   rates from `src/question_base_rates.py`. By research chat.
   - **Baseline rule for TSMC:** where two base rates are defensible, register the harder one to beat and state the other in the row.

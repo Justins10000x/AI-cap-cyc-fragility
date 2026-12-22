@@ -1,0 +1,5 @@
+qid,baseline_probability,baseline_source
+TSMC-1226-UP,0.517,"third month over second month of each quarter, 2020 to 2026 (results/question_base_rates.csv, other_rate)"
+TSMC-1226-RECORD,0.414,"third month over second month of each quarter, 2020 to 2026 (results/question_base_rates.csv, other_rate)"
+TSMC-1226-GE620,0.276,"third month over second month of each quarter, 2020 to 2026 (results/question_base_rates.csv, other_rate)"
+TSMC-1226-GE650,0.241,"third month over second month of each quarter, 2020 to 2026 (results/question_base_rates.csv, other_rate)"

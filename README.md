@@ -306,7 +306,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 225 tests, ~2 min: every simulation claim above
+pytest -q                                  # 232 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -336,6 +336,7 @@ python src/blocks.py                       # R009: the 17 blocks' states -> resu
 python src/lr_update.py check <tables.csv>  # R009: validate a likelihood table before sealing
 python src/funders.py                      # R020: funding events and the 2024-26 baseline -> results/funders_*.csv
 python src/import_blind.py <T3 register>   # R023: append-only copy of the blind forecaster's register
+python src/dashboard.py                    # R022: the one-page dashboard -> results/dashboard.html
 python src/forecasts.py score              # forecast register: checks, Brier and skill vs baselines -> results/forecast_scores*.csv
 python src/stamp.py verify                 # no stamped forecast row has been edited (--ots: check the proofs)
 python src/size_study.py 400               # false-positive study  -> results/size_study.csv
@@ -384,6 +385,7 @@ src/
   make_figure_contagion.py
   snapshot.py              frozen, hash-verified data snapshots (run by fetch_data.py)
   forecasts.py             forecast register: checks, Brier/log scores, head-to-head (R002)
+  dashboard.py             one page from committed tables -> results/dashboard.html (R022)
   question_base_rates.py   base rates behind research's TSMC and mid-horizon questions (R026)
   stamp.py                 SHA-256 digests of pre-registrations for OpenTimestamps; edit check
   window_sensitivity_v3.py v3 NVDA episode dating across family-wise windows

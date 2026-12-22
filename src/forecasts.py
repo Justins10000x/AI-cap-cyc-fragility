@@ -66,6 +66,9 @@ CALENDAR_COLUMNS = ["release_id", "release", "expected_utc", "date_basis", "sour
 R017_COLUMNS = ["release_id", "deadline_utc", "question_type", "baseline", "baseline_probability",
                 "baseline_source"]
 R017_ON = "2026-12-12T01:00Z"          # rows stated from here on carry the R017 fields
+# where two reference classes were computed, the one not registered: skill is reported against both
+# (audit ruling, 22 Dec 2026: the reference class is named in experiments/log.csv before it is computed)
+OTHER_BASELINES = os.path.join("forecasts", "other_baselines.csv")
 LEAD_HOURS = {"originator": 24, "counter": 2}
 DATE_BASES = ("announced", "schedule", "estimated")
 QUESTION_TYPES = ("company", "macro", "market")
@@ -702,6 +705,8 @@ def baseline_values(regs: dict, root: str = ".") -> dict:
         for r in rows:
             if origin.get(r["qid"]) == author and r.get("baseline") == "base_rate" and r.get("baseline_probability"):
                 vals.setdefault(r["qid"], {})["base_rate"] = float(r["baseline_probability"])
+    for r in read_csv(os.path.join(root, OTHER_BASELINES)):
+        vals.setdefault(r["qid"], {})["base_rate, not registered"] = float(r["baseline_probability"])
     for r in read_csv(os.path.join(root, EVENT_BASELINES)):
         if r.get("status") == "ok" and r.get("prob"):
             vals.setdefault(r["qid"], {})["market_implied"] = float(r["prob"])
@@ -723,6 +728,7 @@ def skill(root: str = ".", today: str | None = None) -> list:
         named = [x for x in s if info.get(x["qid"], {}).get("baseline") in ("base_rate", "market_implied")]
         groups = [("skill", "uninformed (0.5), same questions", named, lambda x: 0.5),
                   ("skill", "base_rate", s, lambda x: vals.get(x["qid"], {}).get("base_rate")),
+                  ("skill", "base_rate, not registered", s, lambda x: vals.get(x["qid"], {}).get("base_rate, not registered")),
                   ("skill", "market_implied", s, lambda x: vals.get(x["qid"], {}).get("market_implied")),
                   ("reference", "all forecasts vs 0.5 (includes questions with no baseline)", s, lambda x: 0.5)]
         for table, b, pool, base in groups:

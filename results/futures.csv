@@ -1,0 +1,9 @@
+chat,future,label,pct
+research,F1,Holds up,62.5
+research,F2,"Overbuilt, no credit event",12.5
+research,F3a,Credit event that stays contained,15.0
+research,F3b,Credit event that spreads,10.0
+audit,F1,Holds up,62.0
+audit,F2,"Overbuilt, no credit event",8.0
+audit,F3a,Credit event that stays contained,16.0
+audit,F3b,Credit event that spreads,14.0
