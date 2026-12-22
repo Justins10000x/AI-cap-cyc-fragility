@@ -1,0 +1,9 @@
+year,capex_low,capex_high,prior_capex,q1_low,q1_high,q4_actual,growth_guide,prior_growth,source,grade
+2019,10,11,10.5,7.3,7.4,9.40,2,6.5,"TSMC release, 17 Jan 2019 (Q1 guide cut to 7.0-7.1 in Feb); growth 1 to 3 from Reuters; 2018 capex approximate: Reuters says 2019 trims it by several hundred million",company_reported; prior_capex approximate
+2020,15,16,14.9,10.2,10.3,10.39,20,1.3,"TSMC release and call, 16 Jan 2020; growth guide from memory (several points above a 17% foundry market)",company_reported; growth_guide from memory
+2021,25,28,17.2,12.7,13.0,12.68,15,31.4,"TSMC release, 14 Jan 2021; Taiwan News; prior growth from memory",company_reported; prior_growth from memory
+2022,40,44,30.0,16.6,17.2,15.74,27,24.9,"TSMC 6-K, 13 Jan 2022; Reuters; SemiAnalysis (25 to 29)",company_reported
+2023,32,36,36.3,16.7,17.5,19.93,2,33.5,"TSMC 6-K and 20-F; 'slight growth' read as 2; 2022 capex from memory",company_reported; prior_capex from memory
+2024,28,32,30.45,18.0,18.8,19.62,23.5,-8.7,"TSMC release, 18 Jan 2024; Benzinga; TrendForce (21 to 26); prior growth from memory and excluded because it is negative",company_reported
+2025,38,42,29.76,25.0,25.8,26.88,25,30.0,"TSMC release, 16 Jan 2025; Digitimes; Morningstar (mid-20s)",company_reported
+2026,52,56,40.9,34.6,35.8,33.73,30,35.9,"TSMC 4Q25 transcript and quarterly page ('close to 30%')",company_reported

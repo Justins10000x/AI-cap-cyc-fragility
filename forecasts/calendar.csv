@@ -5,7 +5,7 @@ btos-2026-12-17,Census BTOS biweekly release,2026-12-17T15:00Z,estimated,Census 
 btos-2026-12-31,Census BTOS biweekly release,2026-12-31T15:00Z,estimated,"as above; holiday week, may move",audit,macro,,,,,
 tsmc-dec2026,TSMC December 2026 revenue,2027-01-08T05:30Z,estimated,TSMC posts monthly revenue on or before the 10th; 10 Jan 2027 is a Sunday (Dec 2025's came Fri 9 Jan 2026),research,company,TSMC-1226-UP;TSMC-1226-RECORD;TSMC-1226-GE620;TSMC-1226-GE650,base_rate(0.923);base_rate(0.923);base_rate(0.846);base_rate(0.385),,,
 btos-2027-01-14,Census BTOS biweekly release,2027-01-14T15:00Z,estimated,biweekly pattern,audit,macro,,,,,
-tsmc-q4-2026,TSMC Q4 2026 results,2027-01-14T05:30Z,estimated,TSMC reports Q4 on a Thursday in mid-January,research,company,,,,,
+tsmc-q4-2026,TSMC Q4 2026 results,2027-01-14T05:30Z,estimated,TSMC reports Q4 on a Thursday in mid-January,research,company,TSMC-Q4-CAPEX27-GE80;TSMC-Q4-CAPEX27-GE70;TSMC-Q4-Q1GUIDE-UP;TSMC-Q4-Q1GUIDE-GE5;TSMC-Q4-GROWTH27-GE35;TSMC-Q4-CAPEX26-LT60,base_rate(0.5);base_rate(0.5);base_rate(0.4);base_rate(0.2);base_rate(0.625);base_rate(0.333),,,"press reports of 11 Dec give 14 Jan (chipdispatch.com, biggo.com)"
 msft-q2fy27,"Microsoft results, Oct-Dec 2026",2027-01-26T21:00Z,estimated,last week of January pattern,research,company,MSFT-RAR-MENTION-Q2FY27;MSFT-RAR-EFFECT-Q2FY27,none;none,,,
 meta-q4-2026,"Meta results, Oct-Dec 2026",2027-01-27T21:00Z,estimated,last week of January pattern,research,company,,,,,
 durable-2026-12,"Census advance durable goods, December 2026 (core capital goods orders)",2027-01-27T13:30Z,schedule,"Census economic indicator calendar: 27 Jan 2027, 8:30 ET",audit,macro,,,,,

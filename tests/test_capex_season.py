@@ -53,6 +53,20 @@ def test_a_change_of_basis_is_not_counted_and_words_are_refused():
         run(*amazon(None))
 
 
+def test_a_small_fourth_quarter_does_not_make_a_plan_look_like_growth():
+    q3 = [("Amazon", "Q3-2026", 75.9, 75.9, "cash capex", "2026-10-29", "actual")]
+    assert run(*amazon(230, q4=45, actual=220))["reading"] == "keeps rising"
+    v = run(*amazon(230, q4=45, actual=220), *q3)
+    assert v["reading"] == "a flat plan" and v["pace"] == pytest.approx(230 / (2 * (75.9 + 45)))
+    assert run(*amazon(290, q4=80), *q3)["pace"] == run(*amazon(290, q4=80))["pace"]      # above the third quarter: unchanged
+
+
+def test_the_change_leaves_past_seasons_alone():
+    h = pd.read_csv("results/hyperscalers.csv").pivot_table(index="quarter", columns="company", values="capex")
+    for y, cos in ((2023, ["Meta"]), (2024, ["Amazon", "Alphabet", "Meta"]), (2025, ["Amazon", "Alphabet", "Meta"])):
+        assert (h.loc[f"{y}Q4", cos] >= h.loc[f"{y}Q3", cos]).all()
+
+
 def test_every_row_in_the_file_has_its_companys_code():
     g = pd.read_csv("reported/capex_guidance.csv")
     assert (g[g.company.isin(c.COMPANIES)].basis_code == g[g.company.isin(c.COMPANIES)].company.map(c.BASIS)).all()

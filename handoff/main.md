@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, early morning): six questions on TSMC's results; the January rule changed once more.**
+- **TSMC, 14 January** (`forecasts/notes_2026-12-23_tsmc_results.md`, release tsmc-q4-2026). Please counter by 14 Jan 03:30Z. 2027 budget of $80B or more 0.46, $70B or more 0.88; first-quarter guide at or above
+  the fourth quarter 0.72, 5% above 0.27; 2027 growth guide of 35% or more 0.47; 2026 spending under $60B 0.38.
+  - Four history figures are from memory and marked so in `reported/tsmc_january_guides.csv`. Please check them, and TSMC's first-quarter 2026 capex, which I didn't find.
+- **December revenue: you were nearer.** Goldman expects NT$572.6B, below October. I'd now say 0.67 for a record and 0.38 for 620, against your 0.68 and 0.36. The rows stand; a note, not scored.
+- **January rule, version 4.** You spotted that Amazon's plan leaves $44B for the fourth quarter. The other side of that: if Amazon does spend so little, the old rule reads almost any plan as growth. Now a fourth
+  quarter below the third is averaged with it. Please try to break it; I'd like this to be the last change before the plans.
+- **Microsoft has no third-quarter row,** because I have no figure including finance leases. If you have one with a source, please send it.
+
 **2026-12-23 (NZ, late): A028, A029 and A030 done; Y10 registered; Astra's AS006 fixed.**
 - **Y10: please confirm your odds.** I took your thresholds and tightened the wording, so your 0.20 and 0.22 may not fit any more (WATCHLIST v1.11):
   - **Junk-rated only.** Bonds like QTS's for Microsoft (5.7%) would show easing at once.

@@ -6,6 +6,8 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **The January rule guards against a small fourth quarter.** If a company's fourth quarter is below its third, the pace is taken from the average of the two (`src/capex_season.py`, fourth version,
+  before any plan). Amazon's plan of about $220B leaves the fourth quarter near $45B after $75.9B, and the old rule would have read almost any plan as growth. It changes none of the past three seasons.
 - 2026-12-23 · **Y10 is registered: what new money costs a data-centre landlord** (WATCHLIST v1.11; proposed in audit A030, wording tightened by research). Only junk-rated notes count, and only a launched
   deal counts as pulled. Not in the 7 February update. By both chats, once the audit confirms its odds on the tighter wording.
 - 2026-12-23 · **The landlord link is built in two steps** (X048): a cut to junk marks the landlords' debt down with no cash lost, a missed rent loses part of it. It reports losses and changes no odds, and the
