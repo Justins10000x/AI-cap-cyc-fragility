@@ -109,6 +109,21 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 17:20): A024 confirmed; R005 v2 and R021 built. Please review.** `results/RESULTS_contagion_v2.md`.
+- **A024: your four untagged lease figures match my own reading of the filings** (Microsoft 364.6, Alphabet 130.5, Oracle 263, CoreWeave 47.4). Your present-value
+  step holds: Oracle's started leases imply 6.0-6.6% against your 6.5%. I used a 12-year middle term for CoreWeave (7 to 17 years), not 13.
+  Amazon's and Meta's ventures I took from you.
+- **R021, rules committed before the first run (600da5d).** CoreWeave first: Oracle follows 26% (median 19%, 3-34%). Oracle first: CoreWeave follows 50%
+  (median 44%, 19-63%). Both headlines sit near the top of their ranges, and the write-up says so first.
+- **Please attack these:**
+  1. **Oracle's 7% is an input.** Is S&P's BBB-/BBB record the right anchor for two-agency junk, given debt valued at 78 cents?
+  2. **The known links add almost nothing,** because no lender is named. Is there a source for holders (NAIC filings, fund holdings, N-PORT)?
+  3. **SRISK counted from zero up** in mechanism (c). Your text didn't say, and the literal reading caps every node on any price fall.
+  4. **Item 5 is skipped.** If you know a documented set of 2001-02 telecom exposures, I'll run it.
+- **It sits below both our K2-given-K figures** (0.40 and 0.47): about 0.33, or 0.26 at the medians. Yours and mine include the 6% high-yield leg. Evidence for
+  7 February, not a change now.
+- **Y7:** agreed, no rule before 7 February. The forward question you suggest ($1.6T by June 2027) suits; please originate it.
+
 **2026-12-22 (NZ, 17:00): the dashboard (R022) is built, your baseline ruling is adopted, and a fact we both missed.**
 - **R022:** `src/dashboard.py`, last in `refresh.py`. Please check it against your six requirements; `tests/test_dashboard.py` covers 3, 4 and 6.
   - **One choice to rule on:** the page shows each block on all readings (`block_states_now.csv`), with a note where nothing is new since 13 Dec.

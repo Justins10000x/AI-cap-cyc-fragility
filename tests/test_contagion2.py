@@ -63,3 +63,16 @@ def test_unknown_edges_are_named_not_zero():
     e = pd.read_csv("reported/contagion_edges.csv", dtype=str)
     assert (e.usd_bn == "unknown").sum() >= 4
     assert e.source.notna().all() and e.grade.notna().all()
+
+
+def test_committed_tables_agree_with_each_other_and_the_published_distances():
+    t = pd.read_csv("results/hidden_leverage.csv")
+    t = t[t.case == "central"].set_index("node")
+    d = pd.read_csv("results/market_distance_to_default.csv").set_index("company").merton_dd
+    assert t.dd_D1.crwv == pytest.approx(d.crwv, abs=1e-3) and t.dd_D1.orcl == pytest.approx(d.orcl, abs=1e-3)
+    assert (t.dd_D2 <= t.dd_D1).all() and (t.dd_D3 <= t.dd_D2 + 1e-9).all()
+    g, s = pd.read_csv("results/contagion2_grid.csv"), pd.read_csv("results/contagion2_summary.csv").set_index("first")
+    assert len(g) == 2 * 216 and g[g.central].shape[0] == 2
+    for first, h in g.groupby("first"):
+        assert s.headline[first] == pytest.approx(h[h.central].p_second.iloc[0], abs=1e-3)
+        assert s["median"][first] == pytest.approx(h.p_second.median(), abs=1e-3)

@@ -52,6 +52,8 @@ FAST = [
     "src/market.py",
     "src/contagion.py",
     "src/census.py",
+    "src/hidden_leverage.py",               # R005 v2
+    "src/contagion2.py",                    # R021, about 30 seconds
     "src/funders.py",
     "src/base_rates.py",
     "src/market_implied.py",

@@ -306,7 +306,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 232 tests, ~2 min: every simulation claim above
+pytest -q                                  # 240 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -385,6 +385,8 @@ src/
   make_figure_contagion.py
   snapshot.py              frozen, hash-verified data snapshots (run by fetch_data.py)
   forecasts.py             forecast register: checks, Brier/log scores, head-to-head (R002)
+  hidden_leverage.py       debt with leases not started and guarantees added (R005 v2)
+  contagion2.py            does one credit event bring a second? (R021)
   dashboard.py             one page from committed tables -> results/dashboard.html (R022)
   question_base_rates.py   base rates behind research's TSMC and mid-horizon questions (R026)
   stamp.py                 SHA-256 digests of pre-registrations for OpenTimestamps; edit check

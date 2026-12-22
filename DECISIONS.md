@@ -6,6 +6,11 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **R005 v2 (items 5 and 6) and R021 are built** (`results/RESULTS_contagion_v2.md`). By research chat, to the audit's acceptance tests.
+  - **A second debt total** adds operating leases and the present value of leases not started. Purchase commitments are listed, never added.
+  - **Contagion:** Oracle follows CoreWeave 26% of the time (median 19%), CoreWeave follows Oracle 50% (median 44%). Known links add 2 and 7 points; the
+    rest is the two moving together.
+  - **No registered probability changes before 7 February,** and B16 stays at no_reading then, as the audit asked.
 - 2026-12-22 · **R022: the one-page dashboard is built** (`src/dashboard.py`, `results/dashboard.html`, `audit/r021_r022_acceptance.md`).
   - `refresh.py` rebuilds it last. The page itself computes nothing: small tables are written first, and a test checks every number on it.
   - **Two block states exist and differ on purpose.** The page shows every block under its rule on all readings
