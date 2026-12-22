@@ -35,3 +35,11 @@ def test_verify_catches_changes_and_current_identifies_the_match(tmp_path):
     assert sn.current(d, m) is None
     open(os.path.join(d, "snapshots", label, "a.csv"), "a").write("tamper\n")
     assert sn.verify(label, d, m) == ["changed: a.csv"]
+
+
+def test_fund_files_do_not_count_as_market_data(tmp_path):
+    d, m = _data(tmp_path)
+    sn.make("20261202", "", d, m)
+    os.makedirs(os.path.join(d, "nport"))
+    open(os.path.join(d, "nport", "2026q3_nport.zip"), "w").write("big")
+    assert sn.current(d, m) == "20261202"
