@@ -102,3 +102,9 @@ def test_y9_reads_oracles_insurance_at_the_registered_lines():
     for bp, want in ((200, "easing"), (201, "neither"), (499, "neither"), (500, "STRESS")):
         r = pd.DataFrame([dict(indicator="orcl_cds_5y_bp", date="2027-01-29", value=bp)])
         assert w.structure(r).set_index("code").status["Y9"] == want
+
+
+def test_actual_spending_below_plan_is_not_a_guidance_cut():
+    row = lambda v, on, note: dict(company="Amazon", period="CY2026", low_usd_bn=v, high_usd_bn=v, given_on=on, change_vs_prior=note)
+    g = pd.DataFrame([row(200, "2026-07-30", "raised"), row(220, "2026-10-29", "raised"), row(190, "2027-02-04", "actual")])
+    assert w.guidance_changes(g).change.iloc[0] == pytest.approx(0.10)

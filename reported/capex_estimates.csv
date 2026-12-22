@@ -1,0 +1,11 @@
+company,year,value_usd_bn,published,forecaster,basis,source,grade,note
+Alphabet,2027,284.8,2026-08-05,MarketScreener consensus,not stated,"I/O Fund table of 5 Aug 2026 (date from yieldtheory.app)",reported_secondary,"first labelled late November here, wrongly"
+Amazon,2027,256.5,2026-08-05,MarketScreener consensus,not stated,"I/O Fund table of 5 Aug 2026",reported_secondary,"before Amazon raised 2026 to 220"
+Microsoft,2027,207.6,2026-08-05,MarketScreener consensus,not stated,"I/O Fund table of 5 Aug 2026",reported_secondary,"June or December year not stated"
+Meta,2027,185.6,2026-08-05,MarketScreener consensus,not stated,"I/O Fund table of 5 Aug 2026",reported_secondary,
+Alphabet,2027,357.0,2026-09-06,S&P Global,not stated,"Yahoo Finance / Motley Fool, 6 Sep 2026",reported_secondary,
+Amazon,2027,319.1,2026-09-06,S&P Global,not stated,"Yahoo Finance / Motley Fool, 6 Sep 2026",reported_secondary,
+Microsoft,2027,189.0,2026-09-06,S&P Global,not stated,"Yahoo Finance / Motley Fool, 6 Sep 2026",reported_secondary,
+Meta,2027,164.0,2026-09-06,S&P Global,not stated,"Yahoo Finance / Motley Fool, 6 Sep 2026",reported_secondary,
+Alphabet,2027,353.0,2026-11-29,J.P. Morgan,cash capex,"Yahoo Finance, 29 Nov 2026",reported_secondary,"2026: 203"
+Microsoft,2027,233.0,2026-11-29,J.P. Morgan,not stated,"Yahoo Finance, 29 Nov 2026",reported_secondary,

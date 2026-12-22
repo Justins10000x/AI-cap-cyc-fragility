@@ -4,41 +4,54 @@ import pytest
 import capex_season as c
 
 COLS = ["company", "period", "low_usd_bn", "high_usd_bn", "basis", "given_on", "change_vs_prior", "source", "grade"]
+EST = pd.DataFrame([("Amazon", 2027, 319.1, "2026-12-20"), ("Amazon", 2027, 256.5, "2026-08-05"), ("Alphabet", 2027, 350.0, "2026-12-20")],
+                   columns=["company", "year", "value_usd_bn", "published"])
 
 
 def g(*rows):
     return pd.DataFrame([r + ("test", "x") for r in rows], columns=COLS)
 
 
-BASE = [("Amazon", "CY2026", 220, 220, "cash capex", "2026-10-29", "held"), ("Alphabet", "CY2026", 195, 205, "capex", "2026-10-28", "held")]
+def amazon(plan, q4=60, actual=236, basis="cash capex"):
+    return [("Amazon", "CY2026", 220, 220, "cash capex", "2026-10-29", "held"), ("Amazon", "CY2026", actual, actual, "cash capex", "2027-02-04", "actual"),
+            ("Amazon", "Q4-2026", q4, q4, "cash capex", "2027-02-04", "actual"), ("Amazon", "CY2027", plan, plan, basis, "2027-02-04", "new")]
+
+
+def run(*rows):
+    return c.verdict(c.read(g(*rows), EST))
 
 
 def test_nothing_is_said_before_a_figure():
-    assert c.verdict(c.read(g(*BASE)))["reading"] == "no 2027 figure yet"
+    assert run(*amazon(300)[:1])["reading"] == "no 2027 figure yet"
 
 
-def test_total_growth_and_reading():
-    t = c.read(g(*BASE, ("Amazon", "CY2027", 260, 280, "cash capex", "2027-02-04", "new"), ("Alphabet", "CY2027", 270, 290, "capex", "2027-02-02", "new")))
-    v = c.verdict(t)
-    assert v["growth"] == pytest.approx(550 / 420 - 1) and v["reading"] == "about as expected" and v["t1a"] == "no"
+@pytest.mark.parametrize("plan, want", [(235, "spending turns down"), (227, "spending turns down"), (237, "levels off"), (264, "levels off"), (265, "keeps rising")])
+def test_the_pace_decides_not_the_annual_growth(plan, want):
+    assert run(*amazon(plan))["reading"] == want
 
 
-def test_the_actual_replaces_guidance_as_the_base():
-    t = c.read(g(*BASE, ("Amazon", "CY2026", 230, 230, "cash capex", "2027-02-04", "actual"), ("Amazon", "CY2027", 220, 220, "cash capex", "2027-02-04", "new")))
-    assert t.base_2026.iloc[0] == 230 and c.verdict(t)["t1a"] == "Amazon" and c.verdict(t)["reading"] == "spending turns down"
+def test_a_growing_year_can_still_mean_a_fall_during_it():
+    v = run(*amazon(290, q4=80))          # up 23% on 2026, but under the 320 that the fourth quarter's pace gives
+    assert v["growth"] > 0.2 and v["reading"] == "peaks, then falls during 2027"
+
+
+def test_matching_analysts_is_as_expected_and_old_estimates_are_ignored():
+    t = c.read(g(*amazon(319.1)), EST)
+    assert t.analysts_2027.iloc[0] == 319.1 and t.analysts_n.iloc[0] == 1
+    assert c.verdict(t)["against_analysts"] == "as expected"
+    assert run(*amazon(290))["against_analysts"] == "below analysts"
+
+
+def test_without_the_fourth_quarter_there_is_no_reading():
+    rows = [r for r in amazon(300) if r[1] != "Q4-2026"]
+    assert run(*rows)["reading"] == "not read yet"
 
 
 def test_a_change_of_basis_is_not_counted_and_words_are_refused():
-    t = c.read(g(*BASE, ("Amazon", "CY2027", 300, 300, "including leases", "2027-02-04", "new")))
-    assert c.verdict(t)["companies"] == 0
+    assert run(*amazon(300, basis="including leases"))["companies"] == 0
     with pytest.raises(ValueError, match="Words"):
-        c.read(g(*BASE, ("Amazon", "CY2027", None, None, "cash capex", "2027-02-04", "higher")))
+        run(*amazon(None))
 
 
-def test_bands_cover_every_growth_once():
-    tops = [b[0] for b in c.BANDS]
-    assert tops == sorted(tops) and [c.band(x)[0] for x in (-.01, 0, .15, .30, .45)] == [b[1] for b in c.BANDS]
-
-
-def test_the_current_file_reads():
-    c.read(pd.read_csv("reported/capex_guidance.csv"))
+def test_the_current_files_read():
+    c.read(pd.read_csv("reported/capex_guidance.csv"), pd.read_csv("reported/capex_estimates.csv"))

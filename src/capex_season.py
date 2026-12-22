@@ -1,19 +1,26 @@
 """
 capex_season.py -- reading the big four's 2027 spending plans the day they are given (late Jan to early Feb 2027).
 
-Written on 22 December 2026, before any of them. The bands below are fixed now so that the answer can't be
-argued into shape afterwards.
+Second version, 22 December 2026, still before any plan (audit A028). The first set fixed bands on annual growth. Two faults:
+a plan that matched analysts exactly read as bad news, and growth on the 2026 total hides what happens DURING 2027, because
+spending rose all through 2026. It also took its analyst figures for November's; they were from 5 August.
 
-Input: rows added to reported/capex_guidance.csv for period CY2027, one per company, with the source. Only a figure
-counts. Words such as "significantly higher" are not entered: the watch list can't read a row without numbers.
-Microsoft guides its fiscal year, so it counts only if it gives a calendar 2027 figure.
+Inputs, added by hand to reported/capex_guidance.csv, one row per company and period, with the source:
+  CY2027   the plan. Only a figure counts: words such as "significantly higher" are not entered
+  CY2026   the year's actual once reported (change_vs_prior "actual"); until then the latest guidance stands
+  Q4-2026  the fourth quarter's actual, on the same basis
+Analysts: reported/capex_estimates.csv. The median of the estimates published in the FRESH days before a company's plan.
+None that fresh: no comparison is made. Add new ones in January, before the first report.
 
-What is computed
-  growth     the companies' 2027 midpoints over their 2026 spending on the same basis: the 2026 actual once entered
-             (period CY2026, change_vs_prior "actual"), otherwise the latest 2026 guidance midpoint
-  consensus  the same companies' 2027 estimates of late November 2026 (CONSENSUS), over the same 2026 base
-  reading    from BANDS, on the total growth of the companies that gave a figure
-  T1a        any company below its own 2026 is stress for the light, whatever the total says
+The reading, fixed now
+  pace     the plans over four times the fourth quarter. This decides:
+             plan below 2026                      spending turns down                 towards F2 or F3
+             pace under 0.95                      peaks, then falls during 2027       towards F2
+             pace 0.95 to 1.10                    levels off                          weakly towards F2
+             pace above 1.10                      keeps rising                        towards F1 for now
+  analysts growth against the growth analysts expected of the same companies: within 5 points is "as expected".
+           It says how much is news. It never changes the pace reading.
+  T1a      any company below its own 2026 is stress for that light, whatever the total says
 
     python src/capex_season.py        -> results/capex_season.csv
 """
@@ -23,23 +30,20 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMPANIES = ("Microsoft", "Alphabet", "Amazon", "Meta")
-# io-fund.com, late Nov 2026: 2027 capex estimates, $B (secondary)
-CONSENSUS = {"Alphabet": 284.8, "Amazon": 256.5, "Microsoft": 207.6, "Meta": 185.6}
-BANDS = [  # upper bound of growth, reading, what it means for the three futures
-    (0.00, "spending turns down", "the thesis is happening: towards F2 or F3"),
-    (0.15, "stalling", "running out of steam: towards F2"),
-    (0.30, "slowing, and below what analysts expect", "weakly towards F2"),
-    (0.45, "about as expected", "little news"),
-    (9.99, "speeding up", "towards F1 for now, with more to unwind later"),
-]
+FRESH, AS_EXPECTED, FALLING, RISING = 90, 0.05, 0.95, 1.10
 BASIS = {"Amazon": "cash", "Alphabet": "capex", "Meta": "lease", "Microsoft": "lease"}   # word each basis must share
+COLS = ["company", "given_on", "plan_2027", "base_2026", "base_is", "q4_2026", "same_basis", "growth", "pace",
+        "analysts_2027", "analysts_n", "source"]
 
 
-def band(growth: float) -> tuple:
-    return next((r, m) for top, r, m in BANDS if growth < top)
+def analysts(est: pd.DataFrame, company: str, given_on: str) -> tuple:
+    """(median 2027 estimate, number) of those published within FRESH days before the plan."""
+    d = (pd.Timestamp(given_on) - pd.to_datetime(est.published)).dt.days
+    x = est[(est.company == company) & (est.year.astype(int) == 2027) & (d > 0) & (d <= FRESH)].value_usd_bn.astype(float)
+    return (float(x.median()), len(x)) if len(x) else (float("nan"), 0)
 
 
-def read(g: pd.DataFrame) -> pd.DataFrame:
+def read(g: pd.DataFrame, est: pd.DataFrame) -> pd.DataFrame:
     """One row per company with a 2027 figure, else none for it."""
     g = g.copy()
     g["mid"] = (pd.to_numeric(g.low_usd_bn) + pd.to_numeric(g.high_usd_bn)) / 2
@@ -50,41 +54,56 @@ def read(g: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for co in COMPANIES:
         x = g[g.company == co].sort_values("given_on")
-        new, old = x[x.period == "CY2027"], x[x.period == "CY2026"]
+        new, old, q4 = (x[x.period == p] for p in ("CY2027", "CY2026", "Q4-2026"))
         if new.empty:
             continue
         actual = old[old.change_vs_prior.str.startswith("actual")]
-        base = (actual if len(actual) else old).iloc[-1]
-        latest = new.iloc[-1]
-        same = BASIS[co] in latest.basis.lower() and BASIS[co] in base.basis.lower()
+        base, latest = (actual if len(actual) else old).iloc[-1], new.iloc[-1]
+        used = [latest.basis, base.basis] + ([q4.iloc[-1].basis] if len(q4) else [])
+        q = float(q4.iloc[-1].mid) if len(q4) else float("nan")
+        est_mid, n = analysts(est, co, latest.given_on)
         rows.append(dict(company=co, given_on=latest.given_on, plan_2027=latest.mid, base_2026=base.mid,
-                         base_is="actual" if len(actual) else "guidance", same_basis=same, growth=latest.mid / base.mid - 1,
-                         consensus_2027=CONSENSUS[co], consensus_growth=CONSENSUS[co] / base.mid - 1, source=latest.source))
-    return pd.DataFrame(rows, columns=["company", "given_on", "plan_2027", "base_2026", "base_is", "same_basis", "growth",
-                                       "consensus_2027", "consensus_growth", "source"])
+                         base_is="actual" if len(actual) else "guidance", q4_2026=q, same_basis=all(BASIS[co] in b.lower() for b in used),
+                         growth=latest.mid / base.mid - 1, pace=latest.mid / (4 * q), analysts_2027=est_mid, analysts_n=n, source=latest.source))
+    return pd.DataFrame(rows, columns=COLS)
 
 
 def verdict(t: pd.DataFrame) -> dict:
-    ok = t[t.same_basis] if len(t) else t
+    ok = t[t.same_basis.astype(bool)] if len(t) else t
     if ok.empty:
-        return dict(companies=0, reading="no 2027 figure yet", meaning="")
+        return dict(companies=0, reading="no 2027 figure yet", meaning="", against_analysts="")
     growth = ok.plan_2027.sum() / ok.base_2026.sum() - 1
-    r, m = band(growth)
-    return dict(companies=len(ok), growth=growth, consensus_growth=ok.consensus_2027.sum() / ok.base_2026.sum() - 1, reading=r, meaning=m,
+    p = ok.dropna(subset=["q4_2026"])
+    pace = p.plan_2027.sum() / (4 * p.q4_2026.sum()) if len(p) else float("nan")
+    if growth < 0:
+        r = ("spending turns down", "the thesis is happening: towards F2 or F3")
+    elif len(p) < len(ok):
+        r = ("not read yet", "a company's fourth quarter isn't entered")
+    elif pace < FALLING:
+        r = ("peaks, then falls during 2027", "running out of steam: towards F2")
+    elif pace <= RISING:
+        r = ("levels off", "weakly towards F2")
+    else:
+        r = ("keeps rising", "towards F1 for now, with more to unwind later")
+    e = ok.dropna(subset=["analysts_2027"])
+    gap = float("nan") if len(e) < len(ok) else (e.plan_2027.sum() - e.analysts_2027.sum()) / e.base_2026.sum()
+    news = ("no fresh estimates" if gap != gap else "as expected" if abs(gap) <= AS_EXPECTED else "above analysts" if gap > 0 else "below analysts")
+    return dict(companies=len(ok), growth=growth, pace=pace, gap=gap, reading=r[0], meaning=r[1], against_analysts=news,
                 t1a=", ".join(ok[ok.growth < 0].company) or "no")
 
 
 def main() -> None:
-    t = read(pd.read_csv(os.path.join(ROOT, "reported", "capex_guidance.csv")))
+    f = lambda n: os.path.join(ROOT, "reported", n)
+    t = read(pd.read_csv(f("capex_guidance.csv")), pd.read_csv(f("capex_estimates.csv")))
     v = verdict(t)
-    pd.concat([t, pd.DataFrame([dict(company="TOTAL", growth=v.get("growth"), consensus_growth=v.get("consensus_growth"),
-                                     source=v["reading"])])]).to_csv(os.path.join(ROOT, "results", "capex_season.csv"), index=False, float_format="%.4f")
-    print(t.round(3).to_string(index=False) if len(t) else "no company has given a 2027 figure")
+    total = dict(company="TOTAL", growth=v.get("growth"), pace=v.get("pace"), source=f"{v['reading']}; {v['against_analysts']}".strip("; "))
+    pd.concat([t, pd.DataFrame([total])]).to_csv(os.path.join(ROOT, "results", "capex_season.csv"), index=False, float_format="%.4f")
+    print(t.drop(columns="source").round(3).to_string(index=False) if len(t) else "no company has given a 2027 figure")
     if v["companies"]:
-        print(f"{v['companies']} of 4: 2027 plans {v['growth']:+.0%} on 2026 (analysts in November: {v['consensus_growth']:+.0%}). "
-              f"Reading: {v['reading']}. {v['meaning']}. Below their own 2026: {v['t1a']}")
-    for x in t[~t.same_basis].itertuples():
-        print(f"NOT COUNTED: {x.company}'s 2027 and 2026 figures are on different bases")
+        print(f"{v['companies']} of 4: plans {v['growth']:+.0%} on 2026, {v['pace']:.2f} times the fourth quarter's pace. "
+              f"Reading: {v['reading']} ({v['meaning']}). Against analysts: {v['against_analysts']}. Below their own 2026: {v['t1a']}")
+    for x in t[~t.same_basis.astype(bool)].itertuples():
+        print(f"NOT COUNTED: {x.company}'s figures are on different bases")
 
 
 if __name__ == "__main__":

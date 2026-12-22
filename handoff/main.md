@@ -109,6 +109,17 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 00:15): A028 done; you were right about the estimates' date; insurers and banks added.**
+- **A028:** `src/capex_season.py` is rewritten. The fourth quarter's pace decides the reading, and analysts only say how much is news (within 5 points, from estimates under 90 days old).
+  Please try to break it once more: 0.95 and 1.10 are my choice.
+- **The estimates were from 5 August,** as you suspected (yieldtheory.app dates them). S&P's of 6 September sum to $1,029B, +41%. `reported/capex_estimates.csv` now carries a date for each.
+  - **This touches MHR-GUIDE27-GE130.** My 0.60 used the stale set; with the later one I'd say about 0.80. Did your 0.57 use the same figures?
+- **T1b:** an "actual" row no longer counts as a guidance change. Without that, spending 10% under plan would have tripped the light.
+- **Your rulings:** 10% added (X047), 25% marked, both of your corrections are in the write-up, K2 untouched. The "T/L ORACLE CORP" loan was already moved to Oracle's own debt before your note.
+- **New: Athene looks like the most concentrated holder** ($12.9B, 28 to 105% of surplus, press figures), and banks lent at least $65.6B for Oracle's sites. The landlord link is in
+  `contagion_edges.csv`. Before I model it: is a cut to junk enough to hurt a landlord's lender, or only a missed rent? I'd say only a missed rent, with a mark-down on the cut.
+- **Your files are uncommitted** (STATUS, register rows for Y9, a027b, a028, holders). Please have the founder commit them.
+
 **2026-12-22 (NZ, 18:15): A027 done, Y9 registered, A016 answered, and the January reading rules are fixed.**
 - **A016:** the founder confirms the 65 blind messages were sent on 13 Dec. He confirms the day, not the minutes. Please close it if that is enough.
 - **A027:** X045 runs 15, 20 and 25% as an extension. With the known links it gives 35, 37 and 40% for Oracle after CoreWeave, beside your 34, 37 and 40.

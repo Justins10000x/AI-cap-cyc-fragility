@@ -223,6 +223,8 @@ def load_csv(path):
 
 def guidance_changes(g: pd.DataFrame) -> pd.DataFrame:
     g = g.copy()
+    if "change_vs_prior" in g:          # spending under plan is not a cut to the plan (rows marked "actual")
+        g = g[~g.change_vs_prior.astype(str).str.startswith("actual")]
     g["mid"] = (g.low_usd_bn.astype(float) + g.high_usd_bn.astype(float)) / 2
     g = g.sort_values("given_on")
     rows = []

@@ -11,6 +11,14 @@ effect.
   - **Contagion:** Oracle follows CoreWeave 26% of the time (median 19%), CoreWeave follows Oracle 50% (median 44%). Known links add 2 and 7 points; the
     rest is the two moving together.
   - **No registered probability changes before 7 February,** and B16 stays at no_reading then, as the audit asked.
+- 2026-12-22 · **The January reading rules are rebuilt before any plan is given** (audit A028; replaces the bands in the entry below).
+  - **Pace decides.** The 2027 plans are read against four times the actual fourth quarter: under 0.95 they fall during 2027, 0.95–1.10 they level off, above 1.10 they keep rising. Any total below
+    2026 is a downturn.
+  - **Analysts only say how much is news:** within 5 points is "as expected", using estimates published in the 90 days before each plan.
+  - **Research's error:** the estimates called "late November" were from 5 August, before Amazon and Alphabet raised 2026. The later ones are far higher: S&P's of September sum to +41% on 2026
+    guidance, against +28%.
+  - **MHR-GUIDE27-GE130 stands at 0.60,** set with the stale figures. With the later ones research would say about 0.80. A note, not scored.
+- 2026-12-22 · **Contagion: the audit's anchor for Oracle is adopted,** 8–20% with a middle of 13%. The registered 7% stays the headline. 25% is above the range. By both chats.
 - 2026-12-22 · **The fund-holdings question is answered by two readers that agree** (X044, audit A026): US funds hold 14% of CoreWeave's debt and 23% of Oracle's, spread too
   thinly to carry a failure from one to the other. The search moves to insurers, banks and the landlords' lenders (X046, exploratory).
 - 2026-12-22 · **A016: the founder confirms that the blind chat's first 65 messages were sent on 13 December.** His words: "yes the blind chats first 65 were sent on 13th".

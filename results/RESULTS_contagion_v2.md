@@ -44,19 +44,20 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
 - **Found while reading: the market values Oracle's debt at 78 cents on the dollar** ($105.5B against $134.9B, 30 Nov). It was 89 cents in May
   ($114.4B of $128.1B). Part of that is low coupons on long bonds. Its November notes pay 7.00% to 8.65%.
 
-## Extension: Oracle at the market's odds (X045, added 22 Dec after seeing its default insurance; not the headline)
-**On the market's view of Oracle, either company follows the other about 35–45% of the time.** Audit A027 pointed out that Oracle's insurance, near 380bp, implies about
-6% a year for default alone, so junk at two agencies must be likelier than the 7% used above.
+## Extension: Oracle at higher odds (X045 and X047, added 22 Dec after seeing its default insurance; not the headline)
+**With Oracle at 10–20% on its own, it follows CoreWeave 30–37% of the time, and CoreWeave follows it 42–48%.** That range is the audit's (8–20%, middle 13%). It rests on how often
+Moody's cut a company within a year when bond, share and insurance prices all sat two notches or more below its rating: 41% in 2002–2014.
+**Corrected the same evening:** the first reason given here, that insurance near 380bp implies 6% a year for default so 7% must be low, mixed a market price with a real-world chance.
 
 | Oracle alone, a year | Oracle follows CoreWeave | CoreWeave follows Oracle | a second event, whichever is first |
 |---|---|---|---|
 | 7% (registered) | 26% | 50% | 33% |
+| 10% | 30% | 48% | 36% |
 | 15% | 35% | 45% | 39% |
 | 20% | 37% | 42% | 40% |
-| 25% | 40% | 40% | 40% |
+| 25% (above the audit's range) | 40% | 40% | 40% |
 
 - The last column reaches research's registered 40% for K2 given K. The audit's is 47%.
-- Insurance prices overstate real-world odds, because buyers pay for the risk itself. So 15–25% is a range to test, not an estimate.
 - **What moves most is K itself, not the spread.** Oracle is likelier to be the first to fall than either chat assumed. That is for 7 February.
 
 ## US funds are not the weak link (audit A026, SEC fund files for May to July 2026)
@@ -83,6 +84,14 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
 - **Next largest:** former crypto miners now leasing to AI firms ($2.4B), QTS ($2.3B), GPU clouds other than CoreWeave ($1.5B), Vantage ($1.4B) and Aligned ($1.1B).
 - **This is a floor.** Issuers are found by name, from a list written while looking at the data. xAI drops to zero, which is unexplained.
 
+## The rest of the lenders: insurers and banks (press and rating-agency reports, 22 Dec, weak grades)
+**The most concentrated holder found so far is an insurer, not a fund.** Athene, Apollo's insurer, has $12.9B in AI infrastructure and related bonds. Barclays, as reported, puts that at 105% of
+its statutory surplus, or 28% after adjusting for risk passed to others, against 15% for peers.
+- **Corebridge has $9.0B and Global Atlantic $5.8B.** None of the three says how much is Oracle's.
+- **Banks lent at least $65.6B to build sites for Oracle:** $38B for Vantage in Texas and Wisconsin, $18B for Project Jupiter and $9.6B at Abilene. They took more than six months to sell down the first,
+  some of it above 90 cents. HSBC sold part of Jupiter near 85 cents after Oracle's force majeure notice.
+- **So trouble at Oracle would land on its landlords' lenders as well as its own.** The model has no such link yet.
+
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.
 - **Oracle:** US life insurers held about $10B in June, around 7% of its debt (from a newsletter relaying Moody's, so weak). Hundreds of mutual funds hold
@@ -90,7 +99,8 @@ Named holders are in `reported/debt_holders.csv`. They cover a small part.
 - **CoreWeave:** Blackstone and Magnetar led the early loans, and Blackstone anchored the $8.5B loan of March 2026. Banks arranged the rest. None of their
   shares is disclosed.
 - **Forced selling is a link the model lacks.** About $120B of Oracle bonds would leave investment-grade indexes if a second agency cut it to junk,
-  reported as about 10% of the whole junk market. That would raise borrowing costs for every weak company, CoreWeave first.
+  reported as 6–10% of the whole junk market. **It is probably a small one** (audit, session 24): it would add about 0.2 points to the junk index at most, and studies of past forced sales
+  disagree on how much prices move.
 - **Next:** `src/bond_holders.py` reads every US mutual fund and ETF from the SEC's files (X044, rules fixed before any file was read).
 
 ## Limits

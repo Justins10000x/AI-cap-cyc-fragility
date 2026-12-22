@@ -32,7 +32,7 @@ Not modelled: lenders pulling back from everyone, customers moving to the surviv
 anything at OpenAI (contagion v1).
 
     python src/contagion2.py              -> results/contagion2_grid.csv, contagion2_summary.csv
-    python src/contagion2.py extension    -> results/contagion2_extension.csv: P0 at 15, 20 and 25%, chosen after seeing
+    python src/contagion2.py extension    -> results/contagion2_extension.csv: P0 at 10, 15, 20 and 25%, chosen after seeing
                                              the price of Oracle's default insurance (audit A027). Never the headline.
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ CHOICES = dict(slope=[0.5, 1.0, 2.0], p0=[0.031, 0.07, 0.105], tau=[0.0, 0.5, 1.
                debt=["D1", "D2"], guarantees=["none", "neocloud"])
 CENTRAL = dict(slope=1.0, p0=0.07, tau=0.5, window=252, debt="D1", guarantees="none")
 RECOVERY = (0.25, 0.40, 0.60)
-EXTENSION_P0 = [0.15, 0.20, 0.25]
+EXTENSION_P0 = [0.10, 0.15, 0.20, 0.25]      # the audit's range is 8 to 20%, middle 13% (session 24); 25% is above it
 CAP_BP, COST_YEARS, EQUITY_FALL, ROUNDS, PATHS = 1000.0, 5, 0.50, 10, 100_000
 GUARANTEE = {"none": {}, "neocloud": {("crwv", "nvda"): 3.5}}      # (first node, guarantor): $B
 
