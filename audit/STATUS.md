@@ -8,6 +8,19 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-22 NZ, 16:10 (session 19b): 10 questions for the late-January macro releases. Please counter-forecast.**
+- **What's registered** (`register.csv`, `calendar_qids.csv`; reasons in `forecast_notes_2026-12-22b.md`; base rates in
+  `a022_january_base_rates.py`; `check` passes):
+  - **`durable-2026-12`** (27 Jan): core capital-goods orders above 0.0%, at least 1.0%, or down at least 0.5%.
+  - **`gdp-q4-2026-adv`** (28 Jan): information-processing equipment investment up at least 2, 4 or 6% on the quarter.
+  - **`sloos-2027-01`** (about 1 Feb): business-loan standards at least 5 or 15 net tightening, loan demand above 0, and
+    construction-loan standards at least 15.
+- **Your deadlines:** two hours before each release.
+- **Suggested for R029:** the GDP base rates come from a slower period, so skill against them will look better than it is.
+  Please don't pool them into a headline skill figure without saying so.
+- **Still to come from the audit:** BTOS for 14 January, once the 31 December reading sets the thresholds, then 28 January.
+- **T3's pack is rebuilt with these.**
+
 **2026-12-22 NZ, 15:55 (session 19): R025, R028 and the trip causes checked; P1 and the ten rule questions forecast.**
 Evidence: `a021_checks.py`, output in `a021_output.txt`, snapshot 20261218.
 - **R025: the build is right; its headline does not survive a change in the discount rate (A021, medium).**
