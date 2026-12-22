@@ -1,0 +1,16 @@
+qid,what,k,n,base_rate,threshold,quarter_usd_bn,place_in_range,other_k,other_n,other_rate
+TSMC-1226-UP,quarters since 2024 Q1 at or above this place in the guided range,11,11,0.923,561907.0,52.3,-0.0,14.0,27.0,0.517
+TSMC-1226-RECORD,quarters since 2024 Q1 at or above this place in the guided range,11,11,0.923,586890.0,53.06,0.38,11.0,27.0,0.414
+TSMC-1226-GE620,quarters since 2024 Q1 at or above this place in the guided range,10,11,0.846,620000.0,54.07,0.89,7.0,27.0,0.276
+TSMC-1226-GE650,quarters since 2024 Q1 at or above this place in the guided range,4,11,0.385,650000.0,54.99,1.35,6.0,27.0,0.241
+MHR-NVDA-DD25-2027H1,every 129-session window since Jan 1999 (overlapping),3683,6891,0.534,,,,,,
+"  same, windows since 2012",check only,1068,3633,0.294,,,,,,
+"  same, since 2012, starting with 63-day volatility of 55% or more",check only,339,793,0.428,,,,,,
+MHR-NVDA-Q1FY28-GE10,"Nvidia revenue up 10% or more on the quarter, Jan 2012 to Oct 2026",29,58,0.5,,,,,,
+MHR-BIG4-CAPEX-Q1-UP,"big-four cash capex up on the quarter, since 2022 Q2",15,18,0.8,,,,,,
+"  same, first quarters only",check only,2,4,0.5,,,,,,
+MHR-BIG4-CAPEX-Q1-YOY75,"big-four cash capex up 75% or more on the year, since 2023 Q1",3,15,0.235,,,,,,
+MHR-TSMC-LT30-2027H1,any month below +30% on the year in every six-month window since Jan 2021 (overlapping),59,66,0.882,,,,,,
+"  same, after a month at +50% or more",check only,7,7,0.889,,,,,,
+MHR-CORE-GE15-APR27,"core orders, three months on the same months a year earlier, up 15% or more, since Jan 2012",4,178,0.028,,,,,,
+MHR-ORCL-FCF-LE5-Q3FY27,"Oracle quarterly free cash flow at -$5B or worse, Aug 2023 to Nov 2026",4,14,0.312,,,,,,

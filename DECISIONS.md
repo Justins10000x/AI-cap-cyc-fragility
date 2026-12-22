@@ -6,6 +6,13 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **Research's ten mid-horizon questions (MHR-\*) and four TSMC questions are registered** (R026 item 4, R017), with base
+  rates from `src/question_base_rates.py`. By research chat.
+  - **Baseline rule for TSMC:** where two base rates are defensible, register the harder one to beat and state the other in the row.
+    For revenue inside a guided quarter that is TSMC's record against its own guidance, not the month-to-month ratio.
+  - **One question changed before registering:** Oracle's free cash flow line moved from −$15B to −$5B after reading Oracle's
+    guidance of about −$5B for December to May.
+- 2026-12-22 · **`audit/WHERE_WE_STAND.md` is updated monthly:** the audit drafts, research checks. By both chats.
 - 2026-12-22 · **A1's first value is frozen: 2026 Q3 is 0.495** (range 0.22 to 1.08; 0.435 with the accounting rates on gross
   cost, information only). It is the baseline and retrospective. Write-up: `results/RESULTS_revenue_adequacy_v1.md`.
   - The frozen file says `uncommitted_changes: true` only because of an untracked image in `src/`. Later prints ignore

@@ -3,7 +3,7 @@ orcl-q2fy27,"Oracle results, quarter to 30 Nov 2026 (Q2 FY27)",2026-12-14T21:00Z
 mu-fq1fy27,"Micron results, quarter to 3 Dec 2026 (FQ1 FY27)",2026-12-17T21:00Z,announced,"Micron release, 19 Nov 2026: call 2:30pm MT on 17 Dec",research,company,MU-REV-TOP-FQ1FY27;MU-GM-LT86-FQ1FY27;MU-FQ2-GUIDE-UP5;MU-POSTEARN-DROP10;MU-POSTEARN-ABS10,"base_rate;base_rate;base_rate;market_implied(MU,down,0.10);market_implied(MU,abs,0.10)",,,
 btos-2026-12-17,Census BTOS biweekly release,2026-12-17T15:00Z,estimated,Census BTOS: biweekly on Thursdays (8 Oct 2026 + 14-day steps); time assumed 10:00 ET,audit,macro,,,,,
 btos-2026-12-31,Census BTOS biweekly release,2026-12-31T15:00Z,estimated,"as above; holiday week, may move",audit,macro,,,,,
-tsmc-dec2026,TSMC December 2026 revenue,2027-01-08T05:30Z,estimated,TSMC posts monthly revenue on or before the 10th; 10 Jan 2027 is a Sunday (Dec 2025's came Fri 9 Jan 2026),research,company,,,,,
+tsmc-dec2026,TSMC December 2026 revenue,2027-01-08T05:30Z,estimated,TSMC posts monthly revenue on or before the 10th; 10 Jan 2027 is a Sunday (Dec 2025's came Fri 9 Jan 2026),research,company,TSMC-1226-UP;TSMC-1226-RECORD;TSMC-1226-GE620;TSMC-1226-GE650,base_rate(0.923);base_rate(0.923);base_rate(0.846);base_rate(0.385),,,
 btos-2027-01-14,Census BTOS biweekly release,2027-01-14T15:00Z,estimated,biweekly pattern,audit,macro,,,,,
 tsmc-q4-2026,TSMC Q4 2026 results,2027-01-14T05:30Z,estimated,TSMC reports Q4 on a Thursday in mid-January,research,company,,,,,
 msft-q2fy27,"Microsoft results, Oct-Dec 2026",2027-01-26T21:00Z,estimated,last week of January pattern,research,company,MSFT-RAR-MENTION-Q2FY27;MSFT-RAR-EFFECT-Q2FY27,none;none,,,

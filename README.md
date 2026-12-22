@@ -44,9 +44,14 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
   - **The bust future, split in two.** F3 now has a contained part (15%) and a spreading part (K2,
     10%).
 - **The forecast register.** Every stated probability is a row in
-  [`forecasts/register.csv`](forecasts/register.csv): 44 forecasts from the research chat
-  and 19 counter-forecasts from the audit chat, none resolved yet, and 6
-  nowcasts, kept apart.
+  [`forecasts/register.csv`](forecasts/register.csv) (research),
+  [`audit/register.csv`](audit/register.csv) (audit) or [`blind/register.csv`](blind/register.csv)
+  (a third chat that sees none of this work).
+  - **On 22 Dec 2026:** 138, 108 and 65 rows. 32, 26 and 22 forecasts have resolved, with mean Brier
+    scores of 0.112, 0.103 and 0.094 (0.25 is a coin flip; lower is better).
+  - **No edge shown yet.** On the 7 resolved questions that have a base rate, the base rate beat both
+    research and the audit, and the blind chat matched it. Seven is too few to conclude from.
+  - Nowcasts are kept apart. `python src/forecasts.py score` gives the current figures.
   - The two probabilities scored so far (M1, M2) turned out to be nowcasts: their outcomes were
     already in public data (audit A004, A009).
   - Each chat's questions are scored by the other chat, and both chats forecast.
@@ -301,7 +306,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 220 tests, ~2 min: every simulation claim above
+pytest -q                                  # 225 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -379,6 +384,7 @@ src/
   make_figure_contagion.py
   snapshot.py              frozen, hash-verified data snapshots (run by fetch_data.py)
   forecasts.py             forecast register: checks, Brier/log scores, head-to-head (R002)
+  question_base_rates.py   base rates behind research's TSMC and mid-horizon questions (R026)
   stamp.py                 SHA-256 digests of pre-registrations for OpenTimestamps; edit check
   window_sensitivity_v3.py v3 NVDA episode dating across family-wise windows
   legacy_v2_cusum_monitor.py   withdrawn; kept for provenance
