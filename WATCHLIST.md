@@ -450,6 +450,10 @@ was computed.
   give +17%, +3% and −15% a year. The rule takes their median (+3%), against 17–18% at accounting lives.
   The audit is asked to rule on this before the first value.
 
+- **Note, 22 Dec 2026, before any value:** A1 is scored on each quarter's first complete value, frozen in
+  `forecasts/a1_prints/`. Capital now uses every node's filed asset classes (DECISIONS 2026-12-22). The
+  thresholds, window and probabilities are unchanged.
+
 ## v1.9 (proposed): P1, the policy channel (R024), registered 22 December 2026 before any reading
 
 **Why.** The first T light to trip on fundamentals (T5) was set off by policy: Oracle cancelled contracts

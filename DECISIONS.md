@@ -6,6 +6,34 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **R006 corrected before any value of A, after Astra's reviews (X038).** No value has been
+  computed.
+  - **First values are frozen** (AS001; `src/a1_prints.py`). One rental rate, estimated from the whole
+    rent history, applies to every quarter, so a later rent reading could rewrite earlier values.
+    - Each quarter's first complete value, its 32 variants and all its inputs now go once into
+      `forecasts/a1_prints/<quarter>.json`. The file is never overwritten, and stamp digests cover it.
+    - A1 is scored on those files. This enforces the registered wording ("as first computed once all its
+      counted inputs are recorded"), so the rows don't change. `results/revenue_adequacy_all.csv` holds
+      the revised history.
+    - 2026 Q3, the baseline, is retrospective: its inputs were public before it was computed.
+  - **Inputs fail closed** (AS001): a counted series with no value, two values for one quarter, or fewer
+    than 32 finite variants gives no headline.
+  - **Filed asset classes are used for all six nodes** (AS003), as item 2 of the acceptance test says
+    ("where filed"). The build had used them only for Oracle.
+    - **Construction in progress:** Alphabet's was carried forward from March 2025 at $55.6B; it filed
+      $145.3B for September 2026. Meta ($89.5B), Amazon ($71.7B at December 2025) and CoreWeave ($9.3B)
+      had none, because they file it untagged. Microsoft files none and is flagged.
+    - **Between filings** a node keeps its last filed share of net PP&E, not its last level.
+  - **Item 2's reconciliation, which research reported as passing at −9%, does not pass.** Two errors had
+    offset each other. With filed classes the gap is −31%.
+    - **The explanation:** companies depreciate gross cost, and the ratio's capital is net. On filed gross
+      cost the same rates give +2.5% in aggregate, with nodes from −12% to +13%.
+    - **What it means for A:** the accounting-rate half of the grid understates depreciation, which raises
+      A's level. The audit is asked to rule on this before the first value.
+  - **Direction:** charging construction r only lowers the charge and raises A. The stamped
+    probabilities (0.60 and 0.20) were set before this correction and stay.
+
+  · Astra AS001, AS003. · founder's go-ahead · research chat
 - 2026-12-22 · **A1 is registered as two forecast rows,** A1-EASING-2027Q3 (research 0.60) and
   A1-STRESS-2027Q3 (research 0.20), with release none and resolution by 31 Dec 2027. The audit adds its
   counter rows (0.50 and 0.20, stated 21 Dec).

@@ -5,3 +5,59 @@ Oracle,2026-05-31,ppe_gross_total,122651,USD m,FY2026 10-K Note 4,filed_10k
 Oracle,2025-05-31,servers_network_gross,30345,USD m,FY2026 10-K Note 4,filed_10k
 Oracle,2025-05-31,construction_in_progress,16510,USD m,FY2026 10-K Note 4,filed_10k
 Oracle,2025-05-31,ppe_gross_total,59554,USD m,FY2026 10-K Note 4,filed_10k
+Alphabet,2022-12-31,construction_in_progress,27657,USD m,FY2022 10-K Note 7 (acc. 0001652044-23-000016); no servers split comparable with later filings,filed_10k
+Alphabet,2022-12-31,ppe_gross_total,171710,USD m,FY2022 10-K Note 7 (acc. 0001652044-23-000016); no servers split comparable with later filings,filed_10k
+Alphabet,2024-12-31,servers_network_gross,83758,USD m,"10-Q 30 Sep 2025 Note 7 (acc. 0001652044-25-000091); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2024-12-31,construction_in_progress,50597,USD m,"10-Q 30 Sep 2025 Note 7 (acc. 0001652044-25-000091); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2024-12-31,ppe_gross_total,250426,USD m,"10-Q 30 Sep 2025 Note 7 (acc. 0001652044-25-000091); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2025-09-30,servers_network_gross,110464,USD m,"10-Q 30 Sep 2025 Note 7 (acc. 0001652044-25-000091); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2025-09-30,construction_in_progress,69856,USD m,"10-Q 30 Sep 2025 Note 7 (acc. 0001652044-25-000091); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2025-09-30,ppe_gross_total,317737,USD m,"10-Q 30 Sep 2025 Note 7 (acc. 0001652044-25-000091); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2025-12-31,servers_network_gross,122207,USD m,"10-Q 30 Sep 2026 Note 7 (acc. 0001652044-26-000084); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2025-12-31,construction_in_progress,78592,USD m,"10-Q 30 Sep 2026 Note 7 (acc. 0001652044-26-000084); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2025-12-31,ppe_gross_total,345082,USD m,"10-Q 30 Sep 2026 Note 7 (acc. 0001652044-26-000084); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2026-09-30,servers_network_gross,169705,USD m,"10-Q 30 Sep 2026 Note 7 (acc. 0001652044-26-000084); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2026-09-30,construction_in_progress,145270,USD m,"10-Q 30 Sep 2026 Note 7 (acc. 0001652044-26-000084); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Alphabet,2026-09-30,ppe_gross_total,486370,USD m,"10-Q 30 Sep 2026 Note 7 (acc. 0001652044-26-000084); servers = 'about 60%' x technical infrastructure, footnote 1; CIP = assets not yet in service",filed_10q
+Meta,2022-12-31,servers_network_gross,34330,USD m,FY2022 10-K Note 8 (acc. 0001326801-23-000013),filed_10k
+Meta,2022-12-31,construction_in_progress,25052,USD m,FY2022 10-K Note 8 (acc. 0001326801-23-000013),filed_10k
+Meta,2022-12-31,ppe_gross_total,104493,USD m,FY2022 10-K Note 8 (acc. 0001326801-23-000013),filed_10k
+Meta,2024-12-31,servers_network_gross,68397,USD m,10-Q 30 Sep 2025 Note 6 (acc. 0001628280-25-047240),filed_10q
+Meta,2024-12-31,construction_in_progress,26802,USD m,10-Q 30 Sep 2025 Note 6 (acc. 0001628280-25-047240),filed_10q
+Meta,2024-12-31,ppe_gross_total,164663,USD m,10-Q 30 Sep 2025 Note 6 (acc. 0001628280-25-047240),filed_10q
+Meta,2025-09-30,servers_network_gross,92142,USD m,10-Q 30 Sep 2025 Note 6 (acc. 0001628280-25-047240),filed_10q
+Meta,2025-09-30,construction_in_progress,44015,USD m,10-Q 30 Sep 2025 Note 6 (acc. 0001628280-25-047240),filed_10q
+Meta,2025-09-30,ppe_gross_total,213769,USD m,10-Q 30 Sep 2025 Note 6 (acc. 0001628280-25-047240),filed_10q
+Meta,2025-12-31,servers_network_gross,98040,USD m,10-Q 30 Sep 2026 Note 6 (acc. 0001628280-26-066773),filed_10q
+Meta,2025-12-31,construction_in_progress,50521,USD m,10-Q 30 Sep 2026 Note 6 (acc. 0001628280-26-066773),filed_10q
+Meta,2025-12-31,ppe_gross_total,233726,USD m,10-Q 30 Sep 2026 Note 6 (acc. 0001628280-26-066773),filed_10q
+Meta,2026-09-30,servers_network_gross,133626,USD m,10-Q 30 Sep 2026 Note 6 (acc. 0001628280-26-066773),filed_10q
+Meta,2026-09-30,construction_in_progress,89499,USD m,10-Q 30 Sep 2026 Note 6 (acc. 0001628280-26-066773),filed_10q
+Meta,2026-09-30,ppe_gross_total,326489,USD m,10-Q 30 Sep 2026 Note 6 (acc. 0001628280-26-066773),filed_10q
+Amazon,2022-12-31,construction_in_progress,30020,USD m,FY2022 10-K Note 3 (acc. 0001018724-23-000004); servers not split from other equipment,filed_10k
+Amazon,2022-12-31,ppe_gross_total,283730,USD m,FY2022 10-K Note 3 (acc. 0001018724-23-000004); servers not split from other equipment,filed_10k
+Amazon,2024-12-31,servers_network_gross,113156,USD m,FY2025 10-K Note 3 (acc. 0001018724-26-000004); filed annually only,filed_10k
+Amazon,2024-12-31,construction_in_progress,46636,USD m,FY2025 10-K Note 3 (acc. 0001018724-26-000004); filed annually only,filed_10k
+Amazon,2024-12-31,ppe_gross_total,394055,USD m,FY2025 10-K Note 3 (acc. 0001018724-26-000004); filed annually only,filed_10k
+Amazon,2025-12-31,servers_network_gross,172492,USD m,FY2025 10-K Note 3 (acc. 0001018724-26-000004); filed annually only,filed_10k
+Amazon,2025-12-31,construction_in_progress,71745,USD m,FY2025 10-K Note 3 (acc. 0001018724-26-000004); filed annually only,filed_10k
+Amazon,2025-12-31,ppe_gross_total,534098,USD m,FY2025 10-K Note 3 (acc. 0001018724-26-000004); filed annually only,filed_10k
+Microsoft,2025-06-30,servers_network_gross,132836,USD m,"FY2026 10-K Note 6 (acc. 0001193125-26-323660); servers, network equipment and software; no construction-in-progress row is filed",filed_10k
+Microsoft,2025-06-30,ppe_gross_total,298619,USD m,"FY2026 10-K Note 6 (acc. 0001193125-26-323660); servers, network equipment and software; no construction-in-progress row is filed",filed_10k
+Microsoft,2026-06-30,servers_network_gross,215874,USD m,"FY2026 10-K Note 6 (acc. 0001193125-26-323660); servers, network equipment and software; no construction-in-progress row is filed",filed_10k
+Microsoft,2026-06-30,ppe_gross_total,431767,USD m,"FY2026 10-K Note 6 (acc. 0001193125-26-323660); servers, network equipment and software; no construction-in-progress row is filed",filed_10k
+CoreWeave,2024-12-31,servers_network_gross,9147,USD m,10-Q 30 Sep 2025 Note 5 (acc. 0001769628-25-000062); servers = technology equipment,filed_10q
+CoreWeave,2024-12-31,construction_in_progress,3201,USD m,10-Q 30 Sep 2025 Note 5 (acc. 0001769628-25-000062); servers = technology equipment,filed_10q
+CoreWeave,2024-12-31,ppe_gross_total,12880,USD m,10-Q 30 Sep 2025 Note 5 (acc. 0001769628-25-000062); servers = technology equipment,filed_10q
+CoreWeave,2025-09-30,servers_network_gross,14629,USD m,10-Q 30 Sep 2025 Note 5 (acc. 0001769628-25-000062); servers = technology equipment,filed_10q
+CoreWeave,2025-09-30,construction_in_progress,6910,USD m,10-Q 30 Sep 2025 Note 5 (acc. 0001769628-25-000062); servers = technology equipment,filed_10q
+CoreWeave,2025-09-30,ppe_gross_total,23234,USD m,10-Q 30 Sep 2025 Note 5 (acc. 0001769628-25-000062); servers = technology equipment,filed_10q
+CoreWeave,2025-12-31,servers_network_gross,20903,USD m,10-Q 30 Sep 2026 Note 5 (acc. 0001769628-26-000465); servers = technology equipment,filed_10q
+CoreWeave,2025-12-31,construction_in_progress,9376,USD m,10-Q 30 Sep 2026 Note 5 (acc. 0001769628-26-000465); servers = technology equipment,filed_10q
+CoreWeave,2025-12-31,ppe_gross_total,33941,USD m,10-Q 30 Sep 2026 Note 5 (acc. 0001769628-26-000465); servers = technology equipment,filed_10q
+CoreWeave,2026-06-30,servers_network_gross,33823,USD m,10-Q 30 Jun 2026 Note 5 (data/filings/crwv_10-Q_2026-08-12.htm); servers = technology equipment,filed_10q
+CoreWeave,2026-06-30,construction_in_progress,11918,USD m,10-Q 30 Jun 2026 Note 5 (data/filings/crwv_10-Q_2026-08-12.htm); servers = technology equipment,filed_10q
+CoreWeave,2026-06-30,ppe_gross_total,52622,USD m,10-Q 30 Jun 2026 Note 5 (data/filings/crwv_10-Q_2026-08-12.htm); servers = technology equipment,filed_10q
+CoreWeave,2026-09-30,servers_network_gross,47023,USD m,10-Q 30 Sep 2026 Note 5 (acc. 0001769628-26-000465); servers = technology equipment,filed_10q
+CoreWeave,2026-09-30,construction_in_progress,9339,USD m,10-Q 30 Sep 2026 Note 5 (acc. 0001769628-26-000465); servers = technology equipment,filed_10q
+CoreWeave,2026-09-30,ppe_gross_total,64554,USD m,10-Q 30 Sep 2026 Note 5 (acc. 0001769628-26-000465); servers = technology equipment,filed_10q

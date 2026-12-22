@@ -61,6 +61,60 @@ def test_rental_d_is_the_median_across_qualifying_series():
     assert d == pytest.approx(0.0)                          # the median, not the mean
 
 
+def _map_and_rows():
+    m = pd.DataFrame([("a", "yes", "yes", "filed_demo"), ("b", "yes", "yes", "reported")],
+                     columns=["item", "counts", "series_in_ai_revenue_csv", "grade"])
+    r = pd.DataFrame([("a", "2026Q3", 2.0, "actual"), ("b", "2026Q3", 3.0, "actual")], columns=["item", "period", "value_usd_bn", "kind"])
+    return m, r
+
+
+def test_revenue_fails_closed_as001():
+    m, r = _map_and_rows()
+    assert ra.revenue(r, m).tolist() == [5.0]
+    assert ra.revenue(r.iloc[:1], m).empty                               # b has no rows anywhere: no total of 2
+    with pytest.raises(ValueError, match="two values"):
+        ra.revenue(pd.concat([r, r.iloc[:1].assign(value_usd_bn=9.0)]), m)
+    with pytest.raises(ValueError):
+        ra.revenue(r, m.assign(counts="no"))
+
+
+def test_headline_needs_all_32_variants_as001():
+    g = ra.compute(_caps(), pd.Series({pd.Period("2026Q3", "Q"): 10.0}), 0.2, {"msft": 5.0, "orcl": 5.0}, allow=True)
+    assert ra.headline(g).complete.all()
+    for bad in (g.iloc[1:], pd.concat([g.iloc[1:], g.iloc[1:2]]), g.assign(A=g.A.where(g.lag == 0)), g.assign(A=np.inf)):
+        h = ra.headline(bad)
+        assert not h.complete.any() and h["median"].isna().all()
+
+
+def test_classes_use_filed_figures_and_carry_the_share_between_filings(monkeypatch):
+    k = pd.Series({pd.Timestamp("2022-12-31"): 100e9, pd.Timestamp("2025-12-31"): 200e9, pd.Timestamp("2026-09-30"): 300e9})
+    monkeypatch.setattr(ra.returns, "capital", lambda f, co: k)
+    ppe = pd.DataFrame([("Amazon", "2022-12-31", "construction_in_progress", 10e3), ("Amazon", "2022-12-31", "ppe_gross_total", 150e3),
+                        ("Amazon", "2025-12-31", "construction_in_progress", 40e3), ("Amazon", "2025-12-31", "servers_network_gross", 90e3),
+                        ("Amazon", "2025-12-31", "ppe_gross_total", 340e3)], columns=["company", "date", "item", "value"])
+    c = ra.node_capital("amzn", {}, 0.9, ppe).loc[pd.Period("2026Q3", "Q")]
+    assert c.dK == pytest.approx(200e9) and c.serv_share == pytest.approx(0.3) and c.share_basis == "filed"
+    assert c.cip == pytest.approx(300e9 * 0.2 - 10e9) and c.cip_basis == "last filed share of net PP&E"
+    m = ra.node_capital("msft", {}, 0.9, ppe).loc[pd.Period("2026Q3", "Q")]
+    assert m.cip == 0 and m.cip_basis == "not filed: in service" and m.serv_share == 0.9 and m.share_basis == "fitted"
+
+
+def test_a_tag_that_contradicts_the_note_raises():
+    facts = {"ConstructionInProgressGross": {"units": {"USD": [dict(end="2025-12-31", val=50e9, filed="2026-02-01", form="10-K")]}}}
+    ppe = pd.DataFrame([("Amazon", "2025-12-31", "construction_in_progress", 40e3)], columns=["company", "date", "item", "value"])
+    with pytest.raises(ValueError, match="tagged"):
+        ra.filed_cip(facts, ppe, "amzn")
+
+
+def test_filed_property_notes_tie_to_net_ppe():
+    """Alphabet's September 2026 construction in progress is the filed $145.3B, not March 2025's $55.6B (AS003)."""
+    _, _, _, ppe, caps = ra.load_all()
+    row = caps["googl"].loc[pd.Period("2026Q3", "Q")]
+    assert row.cip == pytest.approx((145_270 - 27_657) * 1e6) and row.cip_basis == "filed"
+    assert all((c.share_basis == "filed").all() for c in caps.values())
+    assert caps["msft"].cip_basis.iloc[-1] == "not filed: in service"
+
+
 def test_revenue_counts_only_mapped_items_and_complete_quarters():
     rmap = pd.DataFrame([("lab1", "yes", "yes", "filed_prospectus"), ("lab2", "yes", "yes", "reported_secondary"),
                          ("cloud", "no", "no", "filed_10q")], columns=["item", "counts", "series_in_ai_revenue_csv", "grade"])

@@ -21,7 +21,8 @@ from datetime import datetime, timezone
 
 REGISTERS = ["forecasts/register.csv", "audit/register.csv", "blind/register.csv"]
 WATCHED = ["WATCHLIST.md", "HYPOTHESES.md", "PREDICTIONS_*.md", "forecasts/README.md",
-           "forecasts/register.csv", "audit/register.csv", "blind/register.csv"]
+           "forecasts/register.csv", "audit/register.csv", "blind/register.csv",
+           "forecasts/a1_prints/*.json"]      # A1's frozen first values (X038): never edited or deleted
 # The blind register (R023) may hold several rows per qid (only the first valid one is scored), so
 # its rows are keyed by qid@stated_at_utc.
 MULTI_ROW = {"blind/register.csv"}
