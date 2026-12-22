@@ -6,7 +6,7 @@ Abilene,,abilene dc,Oracle,9.6,,relayed by useluminix.com,reported_secondary,ban
 Core Scientific Finance I,21874L,core scientific fin,CoreWeave,3.3,7.75,Core Scientific 10-Q to 30 Sep 2026,filed,CoreWeave is the only tenant; rent goes to a lockbox for the notes,
 Galaxy Helios II,36322D,galaxy helios,CoreWeave,3.507,9.875,"terrainlabs.substack.com, Aug 2026",reported_secondary,"15-year lease, rent from the second quarter of 2027",
 APLD ComputeCo,00202D,"^apld computeco,? llc",CoreWeave,2.35,9.25,"SEC 8-K, 13 Nov 2025",filed,"issued Nov 2025; part of its leases moved to a CoreWeave subsidiary rated A3 (audit A031), so a CoreWeave default may not stop the rent",
-APLD ComputeCo 3,03790N,^apld computeco 3,CoreWeave,1.59,7.0,Applied Digital 10-K to 31 May 2026 (building 4 lease), read by the audit; amcompute.com; measuredai.substack.com,filed,third building at the same campus. The audit had its tenant as unnamed; two sources say CoreWeave,
+APLD ComputeCo 3,03790N,^apld computeco 3,CoreWeave,1.59,7.0,"Applied Digital 10-K to 31 May 2026 (building 4 lease), read by the audit; amcompute.com; measuredai.substack.com",filed,third building at the same campus. The audit had its tenant as unnamed; two sources say CoreWeave,
 Edged Compute,28002A,^edged compute,CoreWeave,,7.5,audit A029 (Bloomberg via Advisor Perspectives); issue size not found,reported_secondary,part Alibaba,
 Beignet,076912,beignet,Meta,,6.581,audit A029 (IFR); issue size not entered,reported_secondary,Meta guarantees a residual value,
 WULF Compute,982911,^wulf compute,Google-backed,3.2,7.75,audit A029; size from amcompute.com,reported_secondary,tenant Fluidstack. CONFLICT: Anthropic is reported to be an end user of some Fluidstack sites,
