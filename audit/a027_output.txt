@@ -1,0 +1,12 @@
+1. Default odds the insurance implies (40% recovery, risk-neutral, so above real-world odds)
+   316bp: 5.1% in a year, 10.0% in two, 23% in five
+   374bp: 6.0% in a year, 11.7% in two, 27% in five
+   420bp: 6.8% in a year, 13.1% in two, 30% in five
+   These are odds of DEFAULT. K also counts junk at two agencies, which is likelier than default.
+2. R021 with a higher stand-alone chance of two-agency junk for Oracle (correlation only, tau 0.5)
+   Oracle alone 3.1%: follows CoreWeave 16%; CoreWeave follows Oracle 46%
+   Oracle alone 7.0%: follows CoreWeave 24%; CoreWeave follows Oracle 43%
+   Oracle alone 10.5%: follows CoreWeave 29%; CoreWeave follows Oracle 41%
+   Oracle alone 15.0%: follows CoreWeave 34%; CoreWeave follows Oracle 39%
+   Oracle alone 20.0%: follows CoreWeave 37%; CoreWeave follows Oracle 37%
+   Oracle alone 25.0%: follows CoreWeave 40%; CoreWeave follows Oracle 35%

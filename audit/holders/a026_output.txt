@@ -1,0 +1,33 @@
+
+CoreWeave: 689 funds hold $5.1B face, $5.0B at market (100%); 14% of its $35.6B of debt then
+   secured loans and chip-backed notes $1.3B; the rest, unsecured notes and convertibles, $3.7B
+   by manager: BlackRock / iShares 1.11, Fidelity 0.59, PIMCO 0.31, Prudential / PGIM 0.28, Capital Group 0.27, State Street 0.25, Invesco 0.20, Lord Abbett 0.19, Franklin 0.15   (top five 51%)
+   share of the fund's own assets: median 0.27%; funds above 2%: 13, above 5%: 0
+        4.7%  Catalyst/SMH High Income Fund (MUTUAL FUND SERIES TRUST)
+        3.1%  Harrison Street Infrastructure Income Fund (Harrison Street Infrastructure Income Fund)
+        2.8%  Invesco BulletShares 2031 High Yield Corporate Bond ETF (Invesco)
+        2.6%  Lord Abbett Convertible Fund (Lord Abbett)
+        2.5%  Polen Opportunistic High Yield Fund (FundVantage Trust)
+        2.4%  Janus Henderson High-Yield Fund (Janus Investment Fund)
+        2.4%  Catalyst/SMH Total Return Income Fund (MUTUAL FUND SERIES TRUST)
+        2.3%  Lazard Enhanced Opportunities Portfolio (LAZARD FUNDS INC)
+   loss if it recovers 25 / 40 / 60 cents: $3.8B / $3.0B / $2.0B
+
+Oracle: 1165 funds hold $29.1B face, $26.2B at market (90%); 23% of its $128.1B of debt then
+   by manager: Vanguard 6.58, Capital Group 4.52, BlackRock / iShares 2.63, Fidelity 1.50, PIMCO 0.91, Lord Abbett 0.90, JPMorgan 0.70, Dodge & Cox 0.62, Franklin 0.56   (top five 62%)
+   share of the fund's own assets: median 0.40%; funds above 2%: 44, above 5%: 1
+        5.4%  BondBloxx BBB Rated 10+ Year Corporate Bond ETF (BondBloxx ETF Trust)
+        4.8%  Wellington Global Multi-Strategy Fund (Wellington Global Multi-Strategy Fund)
+        4.7%  John Hancock Investors Trust (John Hancock Investors Trust)
+        4.4%  Frost Low Duration Bond Fund (Frost Family of Funds)
+        4.3%  VanEck Moody's Analytics BBB Corporate Bond ETF (VanEck ETF Trust)
+        3.2%  State Street(R) My2033 Corporate Bond ETF (State Street)
+        3.0%  LKCM Fixed Income Fund (LKCM Funds)
+        3.0%  Capital Group Core Bond Completion Fund (Capital Group)
+   loss if it recovers 25 / 40 / 60 cents: $18.9B / $14.5B / $8.7B
+
+Hold both: 300 funds, 44% of CoreWeave's holders and 26% of Oracle's
+   largest combined share of assets: 5.8% John Hancock Investors Trust (John Hancock Investors Trust); 3.2% Invesco Corporate Bond Fund (Invesco); 3.1% Capital Group Core Bond Completion Fund (Capital Group); 2.9% Aristotle Strategic Income Fund (Aristotle Fund Series Trust; 2.7% Invesco Bond Fund (Invesco)
+   if both failed and recovered about 40%, funds losing more than 2% of assets: 6; more than 5%: 0, of 1554
+
+Not seen here: CoreWeave $31B and Oracle $99B, held by insurers, pension funds, banks, private credit, hedge funds and foreign investors

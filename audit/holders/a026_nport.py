@@ -17,25 +17,24 @@ def table(z, name):
     if miss: raise SystemExit(f"{name}: missing {miss}. Header: {r.fieldnames}")
     return r
 def scan(path):
-    """Long debt holdings of the two issuers; for each fund series only its newest report date, newest filing."""
+    """Long debt holdings of the two issuers; only from each fund series' newest report."""
     csv.field_size_limit(10 ** 8); z = zipfile.ZipFile(path); hits, n = [], 0
-    for r in table(z, "FUND_REPORTED_HOLDING.tsv"):
-        n += 1; name = f"{r['ISSUER_NAME']}"
-        who = next((w for w, p in WHO.items() if p.search(name) or (w == "CoreWeave" and p.search(r["ISSUER_TITLE"] or ""))), None)
-        if who and (r["ASSET_CAT"] or "").upper() in ("DBT", "LON") and (r["PAYOFF_PROFILE"] or "Long").lower().startswith("long"): hits.append(dict(issuer=who, **{c: r[c] for c in NEED["FUND_REPORTED_HOLDING.tsv"]}))
-    acc = {h["ACCESSION_NUMBER"] for h in hits}; pick = lambda t: {r["ACCESSION_NUMBER"]: r for r in table(z, t) if r["ACCESSION_NUMBER"] in acc}
-    reg, sub, inf = pick("REGISTRANT.tsv"), pick("SUBMISSION.tsv"), pick("FUND_REPORTED_INFO.tsv")
     def day(s):
         for f in ("%d-%b-%Y", "%Y-%m-%d", "%m/%d/%Y"):
             try: return datetime.datetime.strptime(s.title() if f == "%d-%b-%Y" else s, f).date().isoformat()
             except ValueError: pass
         raise SystemExit(f"unknown date format {s!r}")
-    for h in hits:
-        a = h["ACCESSION_NUMBER"]; h["registrant"], h["series"], h["series_id"] = reg[a]["REGISTRANT_NAME"], inf[a]["SERIES_NAME"], inf[a]["SERIES_ID"] or inf[a]["SERIES_NAME"] or a; h["report_date"] = day(sub[a]["REPORT_DATE"])
-    best = {}
-    for h in hits:
-        k = (h["registrant"], h["series_id"]); best[k] = max(best.get(k, ("", "")), (h["report_date"], h["ACCESSION_NUMBER"]))
-    return [h for h in hits if best[h["registrant"], h["series_id"]] == (h["report_date"], h["ACCESSION_NUMBER"])], n
+    # each series' newest report of all, before looking at what it holds, so a fund that has sold is not counted (research, 22 Dec)
+    reg = {r["ACCESSION_NUMBER"]: r["REGISTRANT_NAME"] for r in table(z, "REGISTRANT.tsv")}; sub = {r["ACCESSION_NUMBER"]: day(r["REPORT_DATE"]) for r in table(z, "SUBMISSION.tsv")}; best, info = {}, {}
+    for r in table(z, "FUND_REPORTED_INFO.tsv"):
+        a = r["ACCESSION_NUMBER"]; sid = r["SERIES_ID"] if r["SERIES_ID"] not in ("", "N/A") else r["SERIES_NAME"]; info[a] = (r["SERIES_NAME"], sid); k = (reg[a], sid); best[k] = max(best.get(k, ("", "")), (sub[a], a))
+    newest = {a for _, a in best.values()}
+    for r in table(z, "FUND_REPORTED_HOLDING.tsv"):
+        n += 1; name = f"{r['ISSUER_NAME']}"; a = r["ACCESSION_NUMBER"]
+        who = next((w for w, p in WHO.items() if p.search(name) or (w == "CoreWeave" and p.search(r["ISSUER_TITLE"] or ""))), None)
+        if who and a in newest and (r["ASSET_CAT"] or "").upper() in ("DBT", "LON") and (r["PAYOFF_PROFILE"] or "Long").lower().startswith("long"):
+            hits.append(dict(issuer=who, registrant=reg[a], series=info[a][0], series_id=info[a][1], report_date=sub[a], **{c: r[c] for c in NEED["FUND_REPORTED_HOLDING.tsv"]}))
+    return hits, n
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--sec-contact", required=True); ap.add_argument("--file"); a = ap.parse_args(); tmp = None; path, src = a.file, a.file
     if not path:
