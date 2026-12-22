@@ -39,7 +39,6 @@ URL = "https://www.sec.gov/files/dera/data/form-n-port-data-sets/{q}_nport.zip"
 FOLDER = os.path.join(os.environ.get("DATA_DIR", "data"), "nport")
 CUSIP = {"68389X": "orcl", "21873S": "crwv"}
 NAME = [(re.compile(r"\boracle\b(?!.*(japan|financial services software))", re.I), "orcl"), (re.compile(r"core\s?weave", re.I), "crwv")]
-OUTSTANDING = {"orcl": 134.851, "crwv": 47.505}      # $B: Oracle 30 Nov 2026 carrying value; CoreWeave 30 Sep 2026 principal
 RECOVERY = 0.40
 NEED = {"SUBMISSION": ["ACCESSION_NUMBER", "FILING_DATE", "REPORT_DATE"], "REGISTRANT": ["ACCESSION_NUMBER", "CIK", "REGISTRANT_NAME"],
         "FUND_REPORTED_INFO": ["ACCESSION_NUMBER", "SERIES_NAME", "SERIES_ID", "NET_ASSETS"],
@@ -195,6 +194,22 @@ def holdings(path: str) -> pd.DataFrame:
     return d
 
 
+def outstanding(node: str, quarter: str) -> float:
+    """Debt in $B on the last balance sheet at or before the quarter before the file's: holdings are filed about two
+    months late, so the 2026q3 file holds reports of May to July 2026. (Changed 22 Dec before any file was read:
+    the first version used the latest debt. Audit, session 23.)"""
+    import census
+    import circular_funding as cf
+    ref = pd.Period(quarter.upper(), "Q").start_time.normalize() - pd.Timedelta(days=1)
+    f = cf.load_facts(os.path.join(os.environ.get("DATA_DIR", "data"), f"{node}_companyfacts.json"))
+    ends = sorted({e for t in ("LongTermNotesAndLoans", "DebtInstrumentCarryingAmount") for e in cf.instant(f, t).index if e <= ref})
+    for e in reversed(ends):
+        v = census.debt_total(f, e)[0]
+        if v == v:
+            return v / 1e9
+    return float("nan")
+
+
 def summarise(d: pd.DataFrame, quarter: str) -> tuple:
     """(one row per issuer, holdings by family, funds holding both)."""
     x = d[~d.derivative]
@@ -205,7 +220,7 @@ def summarise(d: pd.DataFrame, quarter: str) -> tuple:
         by.append(f.reset_index().assign(node=n, quarter=quarter))
         p = g[g.usd & g.principal.gt(0) & ~g.title.str.contains(r"conv|cvt", case=False, regex=True)]
         S.append(dict(quarter=quarter, node=n, funds=g.fund_id.nunique(), value_bn=g.value.sum() / 1e9, principal_bn=g.principal.sum() / 1e9,
-                      share_of_debt=g.principal.sum() / 1e9 / OUTSTANDING[n], top5_families=f.value.head(5).sum() / f.value.sum(),
+                      share_of_debt=g.principal.sum() / 1e9 / outstanding(n, quarter), top5_families=f.value.head(5).sum() / f.value.sum(),
                       price_cents=100 * p.value.sum() / p.principal.sum() if len(p) else float("nan"),
                       **{f"share_{s.replace(' ', '_')}": g[g["style"] == s].value.sum() / g.value.sum() for s in ("index", "high yield", "convertible", "other")},
                       first_report=g.report_date.min(), last_report=g.report_date.max(), derivative_rows=int(d[d.derivative & (d.node == n)].shape[0])))

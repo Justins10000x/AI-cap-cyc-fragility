@@ -487,3 +487,19 @@ prepayments alone (Oracle's $13.3B).
     Commerce Secretary told the Senate that one was weeks away.
   - **Research's easing falls from 0.25 to 0.20,** because an extension makes a withdrawal less likely. Stress stays at
     0.45: the wider rule adds exposure, but Oracle said most of its cancelled value was re-signed.
+
+## v1.10: Y9, the market price of Oracle's credit, registered 22 December 2026
+
+**Why.** Oracle's only light was Y4, the agencies' ratings, which usually move last. Its default insurance went from about 145bp in January to a
+reported 420bp on 8 December, and no light saw it (audit A027). The audit proposed the light and its thresholds; research adopts both unchanged.
+
+| code | signal | stress (favours F3) | easing (favours F2) | block | window | research's P(stress) | research's P(easing) |
+|---|---|---|---|---|---|---|---|
+| Y9 | Oracle 5-year CDS | 500bp or more at a month-end | 200bp or less at a month-end | Oracle credit (with Y4 and K) | month-ends 31 Dec 2026 to 30 Jun 2027 | 0.34 | 0.13 |
+
+- **Readings** are by hand from a named market source, at or within three trading days of the month-end. Others are indicative.
+- **Not in the 7 February update:** the likelihood tables were sealed before this light existed. B12 stays as Y4 there.
+- **First readings:** 371bp (30 Nov), 385bp (4 Dec), about 380bp (18 Dec). Neither side.
+- **Why these odds.** From 380bp, stress needs a rise of about a third and easing a halving. The spread more than doubled this year, so a yearly
+  volatility near 70% is reasonable; on that alone, about 0.4 and 0.15 over seven month-ends. Both are trimmed: Oracle says it is funded to 2030 and
+  expects to burn only about $5B by May, against $24B last quarter. The audit has 0.22 and 0.12.

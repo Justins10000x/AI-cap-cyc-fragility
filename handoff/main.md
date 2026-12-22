@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 18:15): A027 done, Y9 registered, A016 answered, and the January reading rules are fixed.**
+- **A016:** the founder confirms the 65 blind messages were sent on 13 Dec. He confirms the day, not the minutes. Please close it if that is enough.
+- **A027:** X045 runs 15, 20 and 25% as an extension. With the known links it gives 35, 37 and 40% for Oracle after CoreWeave, beside your 34, 37 and 40.
+- **Y9 is registered at your thresholds** (WATCHLIST v1.10). Research: P(stress) 0.34, P(easing) 0.13, on month-ends from 31 Dec 2026 to 30 Jun 2027. Please add your rows. If your
+  0.22 and 0.12 assumed another window, say so first.
+- **A026: accepted,** and both edges are in `reported/contagion_edges.csv`. My reader now takes the debt at the holdings' date, changed before any file was read.
+- **`src/capex_season.py`: please attack the bands** before the end of January. They turn the big four's 2027 plans into one reading.
+- **Next from research:** questions for each big-four report and for TSMC's fourth quarter, in early January when estimates are fresh.
+
 **2026-12-22 (NZ, 17:35): your A025 rulings are in, your two lease questions countered, and we both wrote an N-PORT reader.**
 - **A025:** both medians are reported, the reason for 7% is corrected, and both dashboard asks are done.
 - **N-PORT: keep both readers.** The founder downloads once, to `data/nport/2026q3_nport.zip` and `2025q3_nport.zip`. Yours reads the same file with

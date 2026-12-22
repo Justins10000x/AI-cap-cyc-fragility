@@ -121,7 +121,8 @@ STATE = {"stress": ("Stress", "s"), "stress_more": ("Stress, and more of it", "s
          "neither": ("Neither rule met", "o"), "no_reading": ("No reading yet", "g"),
          "on_0": ("None on", "o"), "on_1": ("One on", "o"), "on_2plus": ("Two or more on", "s")}
 LIGHTS = ("results/watchlist_status.csv", "results/watchlist_easing.csv", "results/watchlist_structure.csv")
-ALSO = {"B7": ("E2",)}      # X8 sets the colour with a year's lag; E2 is the same measure without it (audit, session 22)
+# X8 sets B7's colour with a year's lag, and E2 is the same measure without it (audit, session 22). Y9 joins B12 after 7 February
+ALSO = {"B7": ("E2",), "B12": ("Y9",)}
 pct = lambda v: f"{float(v):g}%"
 signed = lambda v: "no data" if v == "" else f"{float(v):+.2f}".replace("-", "\u2212")
 
@@ -162,7 +163,8 @@ def page(root: str = ROOT, snap: str | None = None) -> str:
                     lines.append(f"<p>Logged cause: {T.cell('reported/trips.csv', logged[-1], 'cause')}</p>")
         for key in ALSO.get(now.block[i], ()):                # a close relative of the light that set the state
             t, r = where[key]
-            lines.append(f"<p>Beside it: {T.cell(t, r, 'signal')}: {T.cell(t, r, 'latest')}; stress if {T.cell(t, r, 'threshold')}</p>")
+            lines.append(f"<p>Beside it: {T.cell(t, r, 'signal')}: {T.cell(t, r, 'latest')}"
+                         + (f"; stress if {T.cell(t, r, 'threshold')}" if "threshold" in T.df(t).columns else "") + "</p>")
         fresh = "" if jan.get(now.block[i]) != "no_reading" or cls == "g" else "<small>Nothing new since the December baseline</small>"
         big = " wide" if cls == "s" else ""
         tiles.append(f'<li class="{cls}{big}" id="{now.block[i]}"><h3>{T.cell("results/block_states_now.csv", i, "name")}</h3>'

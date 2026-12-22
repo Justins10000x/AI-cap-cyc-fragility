@@ -31,11 +31,14 @@ Cash gap: trailing four quarters of capex less operating cash flow, less cash, n
 Not modelled: lenders pulling back from everyone, customers moving to the survivors, Nvidia's lost sales, and
 anything at OpenAI (contagion v1).
 
-    python src/contagion2.py     -> results/contagion2_grid.csv, contagion2_summary.csv
+    python src/contagion2.py              -> results/contagion2_grid.csv, contagion2_summary.csv
+    python src/contagion2.py extension    -> results/contagion2_extension.csv: P0 at 15, 20 and 25%, chosen after seeing
+                                             the price of Oracle's default insurance (audit A027). Never the headline.
 """
 from __future__ import annotations
 import itertools
 import os
+import sys
 
 import numpy as np
 import pandas as pd
@@ -53,6 +56,7 @@ CHOICES = dict(slope=[0.5, 1.0, 2.0], p0=[0.031, 0.07, 0.105], tau=[0.0, 0.5, 1.
                debt=["D1", "D2"], guarantees=["none", "neocloud"])
 CENTRAL = dict(slope=1.0, p0=0.07, tau=0.5, window=252, debt="D1", guarantees="none")
 RECOVERY = (0.25, 0.40, 0.60)
+EXTENSION_P0 = [0.15, 0.20, 0.25]
 CAP_BP, COST_YEARS, EQUITY_FALL, ROUNDS, PATHS = 1000.0, 5, 0.50, 10, 100_000
 GUARANTEE = {"none": {}, "neocloud": {("crwv", "nvda"): 3.5}}      # (first node, guarantor): $B
 
@@ -168,19 +172,32 @@ def summarise(G: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def main() -> None:
-    S = {d: states(d) for d in CHOICES["debt"]}
-    C = {w: correlations(w) for w in CHOICES["window"]}
+def run(choices: dict, S: dict, C: dict) -> pd.DataFrame:
     rows = []
     for first in ("crwv", "orcl"):
-        for vals in itertools.product(*CHOICES.values()):
-            c = dict(zip(CHOICES, vals))
+        for vals in itertools.product(*choices.values()):
+            c = dict(zip(choices, vals))
             full = simulate(first, S[c["debt"]], C[c["window"]], c, np.random.default_rng(0))
             corr = simulate(first, S[c["debt"]], C[c["window"]], c, np.random.default_rng(0), mechanisms=False)
             other = "orcl" if first == "crwv" else "crwv"
             rows.append(dict(first=first, **c, central=c == CENTRAL, p_alone=alone(other, S[c["debt"]], c["p0"]),
                              p_correlation_only=corr["p_second"], **full))
-    G = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    S = {d: states(d) for d in CHOICES["debt"]}
+    C = {w: correlations(w) for w in CHOICES["window"]}
+    if sys.argv[1:] == ["extension"]:
+        G = run(dict(CHOICES, p0=EXTENSION_P0), S, C)
+        rest = {k: v for k, v in CENTRAL.items() if k != "p0"}
+        G["central"] = (G[list(rest)] == pd.Series(rest)).all(axis=1)
+        t = G[G.tau > 0].groupby(["first", "p0"]).p_second.agg(["median", "min", "max"])
+        E = G[G.central].set_index(["first", "p0"])[["p_alone", "p_correlation_only", "p_second"]].join(t).reset_index()
+        E.to_csv("results/contagion2_extension.csv", index=False, float_format="%.4f")
+        print(E.round(3).to_string(index=False))
+        return
+    G = run(CHOICES, S, C)
     G.to_csv("results/contagion2_grid.csv", index=False, float_format="%.4f")
     out = summarise(G)
     out.to_csv("results/contagion2_summary.csv", index=False, float_format="%.4f")

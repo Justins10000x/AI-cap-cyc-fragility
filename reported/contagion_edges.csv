@@ -16,3 +16,5 @@ crwv,nvda,customer,unknown,crwv,no,none,unknown,"CoreWeave's purchases from Nvid
 orcl,nvda,customer,unknown,orcl,no,none,unknown,"as above"
 nvda,crwv,equity holder,unknown,crwv,no,none,unknown,"stake exists; size not looked up for this version"
 nvda,neoclouds,customer,32,neoclouds,no,"Nvidia 10-Q to 25 Oct 2026",filed_10q_text,"cloud service agreements Nvidia has promised to buy"
+US mutual funds and ETFs,crwv,lender,5.1,crwv,no: small,"audit/holders/a026_review.md (SEC N-PORT 2026q3, reports of May to July 2026)",filed,"face value, 689 funds, 14% of the debt then. Six of 1,554 funds would lose over 2% of assets if both issuers failed"
+US mutual funds and ETFs,orcl,lender,29.1,orcl,no: small,"audit/holders/a026_review.md (SEC N-PORT 2026q3, reports of May to July 2026)",filed,"face value, 1,165 funds, 23% of the debt then; at least 41% in index funds"

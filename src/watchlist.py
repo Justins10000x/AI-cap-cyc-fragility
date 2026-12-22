@@ -110,6 +110,7 @@ X_LIGHTS = {  # code: (signal, block, stress twin)
 # Event lights count only events dated after V17_ON, so nothing already public is scored.
 V17_ON = "2026-12-08"
 Y3_SOFTBANK_CDS = (350.0, 700.0)     # bp, month-end: easing below 350, stress above 700
+Y9_ORACLE_CDS = (200.0, 500.0)       # bp, month-end (v1.10, 22 Dec 2026): easing at or below 200, stress at or above 500
 Y5_DISCOUNT = (0.05, 0.20)           # three largest listed BDCs, average discount to NAV: easing < 5%, stress >= 20%
 BDC_CANDIDATES = ("ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN")
 Y_LIGHTS = {  # code: (signal, kind, block)
@@ -120,6 +121,7 @@ Y_LIGHTS = {  # code: (signal, kind, block)
     "Y5": ("price / NAV of the three largest listed BDCs (private credit)", "reading", "private credit (new)"),
     "Y6": ("Nvidia guarantee or capacity backstop paid, drawn or accrued", "event", "backstops (new)"),
     "Y7": ("off-balance-sheet build vs the five's operating cash flow (R005)", "reading", "off-balance-sheet (R005)"),
+    "Y9": ("Oracle 5-year CDS, the market's view of its credit (stress >= 500bp, easing <= 200bp, at a month-end)", "reading", "Oracle credit (K)"),
     "Y8": ("neocloud GPU- or contract-backed facilities (stress >= SOFR+600 or covenant breach; easing <= SOFR+300)", "event", "neocloud credit (T6, T9, M2)"),
 }
 
@@ -204,6 +206,14 @@ def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | 
     else:
         row("Y5", "n/a", "waiting for data", "needs BDC company facts (fetch_data.py)")
     row("Y7", "n/a", "waiting for data", "built by R005")
+    c = series(r, "orcl_cds_5y_bp")
+    if len(c):
+        x = c.iloc[-1]
+        row("Y9", f"{x:.0f}bp ({c.index[-1]})",
+            "STRESS" if x >= Y9_ORACLE_CDS[1] else "easing" if x <= Y9_ORACLE_CDS[0] else "neither",
+            "month-end readings resolve; others are indicative. Not in the 7 February update")
+    else:
+        row("Y9", "n/a", "waiting for data")
     return pd.DataFrame(out)
 
 

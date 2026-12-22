@@ -44,6 +44,26 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
 - **Found while reading: the market values Oracle's debt at 78 cents on the dollar** ($105.5B against $134.9B, 30 Nov). It was 89 cents in May
   ($114.4B of $128.1B). Part of that is low coupons on long bonds. Its November notes pay 7.00% to 8.65%.
 
+## Extension: Oracle at the market's odds (X045, added 22 Dec after seeing its default insurance; not the headline)
+**On the market's view of Oracle, either company follows the other about 35–45% of the time.** Audit A027 pointed out that Oracle's insurance, near 380bp, implies about
+6% a year for default alone, so junk at two agencies must be likelier than the 7% used above.
+
+| Oracle alone, a year | Oracle follows CoreWeave | CoreWeave follows Oracle | a second event, whichever is first |
+|---|---|---|---|
+| 7% (registered) | 26% | 50% | 33% |
+| 15% | 35% | 45% | 39% |
+| 20% | 37% | 42% | 40% |
+| 25% | 40% | 40% | 40% |
+
+- The last column reaches research's registered 40% for K2 given K. The audit's is 47%.
+- Insurance prices overstate real-world odds, because buyers pay for the risk itself. So 15–25% is a range to test, not an estimate.
+- **What moves most is K itself, not the spread.** Oracle is likelier to be the first to fall than either chat assumed. That is for 7 February.
+
+## US funds are not the weak link (audit A026, SEC fund files for May to July 2026)
+- **Funds held $5.1B of CoreWeave's debt (14%) and $29.1B of Oracle's (23%),** spread over 1,554 funds. If both failed at 40 cents on the dollar, six funds would lose more than 2%.
+- **So this link is known now, and small.** Three quarters or more of each company's debt is still with holders nobody can see.
+- **Index funds hold at least 41% of the funds' Oracle debt.** Many would have to sell after a cut to junk by two agencies, which is the forced-selling link below.
+
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.
 - **Oracle:** US life insurers held about $10B in June, around 7% of its debt (from a newsletter relaying Moody's, so weak). Hundreds of mutual funds hold

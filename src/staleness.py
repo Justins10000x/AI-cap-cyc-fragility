@@ -179,6 +179,7 @@ def inputs(rep: dict, data: str = DATA) -> dict:
         "X4": {"Microsoft backlog ex OpenAI": r("msft_rpo_ex_openai_yoy_pct", own("msft"))},
         "X7": {"BTOS AI use": r("btos_ai_use_pct", "biweekly")},
         "Y3": {"SoftBank 5y CDS": r("softbank_cds_5y_bp", "by_hand_daily")},
+        "Y9": {"Oracle 5y CDS": r("orcl_cds_5y_bp", "by_hand_daily")},
         "Y5": {**{f"{b} filings": f(f"bdc_{b}") for b in ("arcc", "obdc", "bxsl")},
                **{f"{b} close": px(b) for b in ("arcc", "obdc", "bxsl")}},
     }

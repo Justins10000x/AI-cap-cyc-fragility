@@ -31,3 +31,6 @@ crwv_cds_5y_bp,2026-12-17,1180,bp,"Bloomberg data relayed by NewsBytes and flipi
 softbank_cds_5y_bp,2026-12-08,600,bp,"passed 600bp on 8 Dec (globaleye24, Global Markets Investor; relays, a lower bound); Bloomberg via several relays: about 585 on 5 Dec, against the 501 recorded for that date",reported_secondary
 us_high_yield_spread_pct,2026-12-17,3.71,%,"FRED BAMLH0A0HYM2 series page, read by hand on 19 Dec (the 18 Dec FRED download failed); 3.89 on 16 Dec",official_by_hand
 openai_round_valuation_usd_bn,2026-11-06,1250,USD bn,"Bloomberg, 6 Nov 2026: about $11B closed and wired at $1.25T, first part of a round of up to $20B; Fortune (16 Dec) reports the rest still open. Entered 22 Dec: it was in reported/funding_events.csv but missing here",reported_secondary
+orcl_cds_5y_bp,2026-11-30,371,bp,"Global Markets Investor, relayed by Yahoo Finance (30 Nov) and FinanceFeeds; entered 22 Dec",reported_secondary
+orcl_cds_5y_bp,2026-12-04,384.87,bp,"Markit data, relayed by Kotak Neo and Communications Today; entered 22 Dec",reported_secondary
+orcl_cds_5y_bp,2026-12-18,380,bp,globaldatacenterhub.com: 'near 380 basis points on Dec 18'; the audit also reports a record 420 close on 8 Dec; entered 22 Dec,reported_secondary

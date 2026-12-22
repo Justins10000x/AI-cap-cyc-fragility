@@ -96,3 +96,9 @@ def test_y5_uses_only_completed_month_ends(tmp_path):
             tmp_path / f"{t.lower()}_us_d.csv", index=False)
     names, d = w.bdc_discount(str(tmp_path), "2026-12-08")
     assert list(d.index) == [pd.Timestamp("2026-11-30")] and d.iloc[-1] == pytest.approx(20 / 25 - 1)
+
+
+def test_y9_reads_oracles_insurance_at_the_registered_lines():
+    for bp, want in ((200, "easing"), (201, "neither"), (499, "neither"), (500, "STRESS")):
+        r = pd.DataFrame([dict(indicator="orcl_cds_5y_bp", date="2027-01-29", value=bp)])
+        assert w.structure(r).set_index("code").status["Y9"] == want

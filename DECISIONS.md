@@ -11,6 +11,13 @@ effect.
   - **Contagion:** Oracle follows CoreWeave 26% of the time (median 19%), CoreWeave follows Oracle 50% (median 44%). Known links add 2 and 7 points; the
     rest is the two moving together.
   - **No registered probability changes before 7 February,** and B16 stays at no_reading then, as the audit asked.
+- 2026-12-22 · **A016: the founder confirms that the blind chat's first 65 messages were sent on 13 December.** His words: "yes the blind chats first 65 were sent on 13th".
+  He confirms the day; the minutes (13:34–13:40 UTC) remain the chat's own. All 65 were due after that day, so the day is enough. Decided by: founder's statement, recorded by
+  research. The audit closes the finding.
+- 2026-12-22 · **Y9, Oracle's 5-year CDS, is registered** (WATCHLIST v1.10; audit A027), at the audit's thresholds. Not in the 7 February update. By both chats.
+- 2026-12-22 · **R021 gains a labelled extension** with Oracle alone at 15, 20 and 25%. The registered run stays the headline.
+- 2026-12-22 · **How the 2027 spending plans will be read is fixed now** (`src/capex_season.py`), before any is given: growth under 0% is a downturn, under 15% stalling, under 30%
+  slower than analysts expect, 30–45% as expected, above that speeding up. Only figures on one basis count.
 - 2026-12-22 · **Audit A025 on contagion v2 adopted.** Medians are reported with and without instant first failures (19% and 44%; 23% and 47%). The reason given for Oracle's
   7% was wrong and is corrected: two agencies are needed, and two of the three are two notches from junk. The input stays at 7%. The dashboard shows E2 beside X8.
 - 2026-12-22 · **The debt-holder search starts with the SEC's N-PORT files** (`src/bond_holders.py`, X044). They name every US mutual fund's and ETF's holdings.

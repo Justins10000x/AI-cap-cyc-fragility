@@ -64,6 +64,7 @@ FAST = [
     "src/blocks.py",
     "src/forecasts.py score",
     "src/stamp.py verify",
+    "src/capex_season.py",
     "src/dashboard.py",                     # R022: last, so the page reads the tables written above
 ]
 SLOW = [

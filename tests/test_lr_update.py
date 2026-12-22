@@ -88,7 +88,8 @@ def test_every_light_is_in_exactly_one_block():
         codes += pd.read_csv(os.path.join(bk.ROOT, "results", f)).code.tolist()
     codes = [c for c in codes if c not in ("X5", "T6")] + ["T6a", "T6b"]
     placed = [l for b in bk.read_map() for l in b["light_list"]]
-    assert sorted(placed) == sorted(codes)
+    assert not set(placed) & bk.NOT_YET_IN_A_BLOCK
+    assert sorted(placed) == sorted(set(codes) - bk.NOT_YET_IN_A_BLOCK)
 
 
 def test_a_block_with_no_new_reading_since_the_start_reads_no_reading(monkeypatch):

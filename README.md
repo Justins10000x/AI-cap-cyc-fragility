@@ -306,7 +306,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 246 tests, ~2 min: every simulation claim above
+pytest -q                                  # 253 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -387,6 +387,7 @@ src/
   forecasts.py             forecast register: checks, Brier/log scores, head-to-head (R002)
   hidden_leverage.py       debt with leases not started and guarantees added (R005 v2)
   contagion2.py            does one credit event bring a second? (R021)
+  capex_season.py          the big four's 2027 plans, read by bands fixed on 22 Dec 2026
   bond_holders.py          who holds Oracle's and CoreWeave's debt, from the SEC's fund files
   dashboard.py             one page from committed tables -> results/dashboard.html (R022)
   question_base_rates.py   base rates behind research's TSMC and mid-horizon questions (R026)

@@ -47,6 +47,8 @@ NO_READING = {"waiting for data", "n/a", "", "stale", "not disclosed"}   # R028:
 # late (22 Dec), was knowable before sealing and is not new evidence (DECISIONS 2026-12-22)
 MARKET_DATED = {"M1", "M2", "T6a", "T6b", "Y3", "Y5", "T8"}
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# lights registered after the likelihood tables were sealed: in no block until the update after 7 February 2027
+NOT_YET_IN_A_BLOCK = {"Y9"}
 
 
 def predates(latest: str, start_day: str) -> bool:
