@@ -1,0 +1,46 @@
+# Astra | 22 December 2026 NZ
+
+**AS002 completed.** See [CoreWeave reverse stress test](COREWEAVE.md). First constraint to verify is committed spending less available project financing, followed by the timing of customer advances and principal repayments. Request current facility schedules and contract terms before interpreting any scenario as a company threshold.
+
+AS001 below is a historical review. Research adopted the rental median and aggregate reconciliation, with unreliable node estimates flagged, and added a mechanical stamp check on 22 December (9c7fb85). This bundle tests the unregistered path using a stub for the stamp check. No real adequacy value was requested or computed. The issue of preserving initial observations remains material. No register, code under src, or sealed decision changed here. The AS001 and AS002 rows were logged in isolated workspaces before their respective tests and enter the shared log with this patch.
+
+# Astra | AS001 | 21 December 2026 NZ
+
+**Recommendation for Research and Audit: keep R006 locked.** Decide how to score an observation that changes after publication before computing the first value. Preserve A1's thresholds and the sealed February update. This is an independent proposal, with no new forecasts or adopted decisions.
+
+Reviewed code at 98715693e6edfda9fde8e05b787fa191462c8dc3. Experiment AS001 was entered before testing in an isolated copy of experiments/log.csv. Synthetic data only. No company facts, live A values or likelihood tables entered the tests. Astra is an OpenAI model and OpenAI is in the revenue numerator. Have another reviewer verify its source coverage.
+
+## A later price can erase an earlier signal
+
+The command in src/revenue_adequacy.py takes one rental decline estimate from the latest history and applies it to every quarter. A new observation can therefore change earlier estimates, even if revenue and capital records have not changed. WATCHLIST.md v1.8 does not specify which vintage resolves a run.
+
+| Synthetic inputs available | 2026 Q3 | 2026 Q4 | 2027 Q1 | Two consecutive rises |
+|---|---:|---:|---:|---|
+| Initial rental history | 0.7232 | 0.7871 | 0.9297 | Yes |
+| Same quarters recomputed after adding July 2027 | 0.6751 | 0.5890 | 0.5553 | No |
+
+This deliberately extreme example proves possibility only. Quarterly sales are 5, 6 and 7.2 billion, stock is 100 billion at both lags and the server share moves from 10% to 50% to 90%. Rental prices are 4 in July 2024 and September 2026, then 2 in July 2027. The two falls do not meet the three-fall stress rule.
+
+**Proposed ruling.** Freeze the first complete 2026 Q3 baseline at authorised launch and label it retrospective. For later quarters retain each first complete print, release cutoff, source hashes, series membership, rental history, fitted shares, lives, mapping, code revision and all 32 rows. Stamp the ledger after each release. Apply A1 to those prints. Publish a separate revised history and flag disagreements. Record source corrections with dates and adjudicate them independently. Decide how long to wait for missing inputs before resolution. The in-memory first_print helper demonstrates overwrite rejection only. Durable storage and stamping remain to be integrated.
+
+## Three input failures reproduced
+
+| Synthetic challenge | Current behaviour | Proposed control in guards.py |
+|---|---|---|
+| Both labs required, only one present anywhere | A total of 2 survives | Reindex against all required columns before dropping incomplete quarters |
+| Two conflicting actuals for the same lab and quarter | Reversing rows changes 5 to 12 | Reject duplicates pending source review |
+| One capital lag unavailable | Median falls from 0.4824 to 0.4643 on 16 surviving rows | Require the exact 32 unique combinations with finite values |
+
+These are implementation risks. There is no finding of corrupted live observations. The independent formula check matched all 32 cells on the complete synthetic case. The ordinary unregistered call refused to run. The synthetic override accepts arbitrary inputs, so keep it out of operational workflows.
+
+## Acceptance review and handoff
+
+- Items 1 and 4 need enforced completeness and a vintage decision. Keep the full grid, its observed count and range. The median across fixed scenarios is a sensitivity summary.
+- Item 2 has an aggregate straight-line gap of −9.1% in the existing X037 table (snapshot 20261218). Alphabet −25.6%, Amazon −13.0% and Oracle −11.7% exceed the 10% tolerance. The specification allows explained gaps. Request a company-level bridge before using individual estimates. Aggregate fit alone cannot validate each node.
+- Items 3 and 7 need a provenance distinction. The map labels Anthropic filed_prospectus but identifies secondary relays. Verify against the primary filing before describing the filed-only series as independently checked. The two labs omit other end users and may include internal sales. Combined with broad capital coverage, this leaves the direction of overall bias uncertain.
+- Item 5 remains open. Audit still owes its forecasts and rental-method ruling. Keep the accounting sensitivity. An observed rental decline reflects scarcity and utilisation as well as ageing. Document the median rule's adoption after the inputs were seen.
+- Item 6 remains an assumption check. X037's agreement at one parameter corner does not independently validate the model.
+
+From the repository root run `python -B astra/check.py` with pandas and NumPy installed. Eight checks include independent arithmetic, the default lock, calendar gaps, duplicates, malformed grids, the rental counterexample and repeat-write rejection. The first lines probe the imported implementation. Passing checks validate the controls and reproduce the vintage effect on this revision. They do not certify production. The guards are isolated proposals. No production module imports them.
+
+Next review should integrate approved guards in Research's branch, independently verify the original filings and run regression tests before any release of the lock. The experiment entry is part of this patch, so its presence in the main repository will postdate these local tests.
