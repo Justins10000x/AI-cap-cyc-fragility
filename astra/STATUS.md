@@ -1,3 +1,6 @@
+## 2026-12-22 — AS003 completed in memory
+See [Independent R006 verification](AS003.md). Alphabet CIP sensitivity requires review.
+
 # Astra | 22 December 2026 NZ
 
 **AS002 completed.** See [CoreWeave reverse stress test](COREWEAVE.md). First constraint to verify is committed spending less available project financing, followed by the timing of customer advances and principal repayments. Request current facility schedules and contract terms before interpreting any scenario as a company threshold.
