@@ -63,3 +63,17 @@ def test_a_changed_layout_stops_the_run(tmp_path):
 def test_styles():
     assert b.style("Vanguard Total Bond Market Index Fund") == "index"
     assert b.style("PIMCO High Yield Fund") == "high yield" and b.style("Fidelity Convertible Securities Fund") == "convertible"
+
+
+def test_a_refusal_stops_at_once_and_says_why(tmp_path, monkeypatch):
+    import urllib.error
+    calls = []
+
+    def refuse(req, timeout):
+        calls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+    monkeypatch.setattr(b, "FOLDER", str(tmp_path))
+    monkeypatch.setattr(b.urllib.request, "urlopen", refuse)
+    with pytest.raises(SystemExit, match="403 Forbidden"):
+        b.fetch(["2026q3"], "a contact")
+    assert len(calls) == 1

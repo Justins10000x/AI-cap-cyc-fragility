@@ -29,6 +29,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -80,8 +81,13 @@ def fetch(quarters, contact: str) -> None:
                     if total and done < total:
                         raise OSError("cut short")
                     break
+                except urllib.error.HTTPError as e:
+                    if e.code in (400, 401, 403, 404):       # trying again won't help
+                        raise SystemExit(f"\n  {q}: the SEC answered {e.code} {e.reason} for {URL.format(q=q)}"
+                                         + ("\n  403 usually means it didn't accept the contact, or the network blocks it" if e.code == 403 else ""))
+                    print(f"\n  {q}: HTTP {e.code} {e.reason}, retrying"); time.sleep(2 ** attempt)
                 except Exception as e:
-                    print(f"\n  {q}: {type(e).__name__}, retrying"); time.sleep(2 ** attempt)
+                    print(f"\n  {q}: {type(e).__name__}: {e}; retrying"); time.sleep(2 ** attempt)
             else:
                 raise SystemExit(f"{q}: gave up; run the same command again to resume")
             if zipfile.ZipFile(part).testzip() is not None:
@@ -251,6 +257,8 @@ def main() -> None:
     if a.command == "fetch":
         if not a.sec_contact:
             sys.exit("--sec-contact is needed")
+        if "@" not in a.sec_contact or re.search(r"your@email|you@example|your name", a.sec_contact, re.I):
+            sys.exit("put your own name and email in --sec-contact: the SEC refuses requests without a real contact")
         fetch(a.quarters, a.sec_contact)
     else:
         read(a.quarters)
