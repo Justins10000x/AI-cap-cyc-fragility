@@ -53,3 +53,10 @@ prior-year figure is backed out from the company's stated growth rate.
 share price divided by its latest reported net asset value per share, averaged, minus 1.
 
 **OpenAI's Q1–Q3 2026 revenue** (for X6): $22.4B in total, as reported by major outlets.
+
+**A1 (revenue adequacy):** yearly revenue AI earns from end users (today OpenAI's plus Anthropic's quarterly revenue, times 4), times a
+margin of 50% or 70%, divided by the yearly cost of the AI capital built since end-2022 at Microsoft, Alphabet, Amazon, Meta, Oracle and
+CoreWeave (its depreciation plus a 7-16% cost of capital). The headline is the median over 32 combinations of those assumptions. Each
+quarter's first computed value is frozen, and only the direction between quarters is scored.
+
+**The remote-access rule:** BIS's interim final rule "Addressing Remote Access to Advanced Semiconductors", effective 19 Nov 2026.

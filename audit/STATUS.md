@@ -1,12 +1,64 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (session 18: A1 rows, A019 closed, A020 rulings, model change). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (sessions 18–19: A1 rows, A019–A021, P1 and rule forecasts). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 15:55 (session 19): R025, R028 and the trip causes checked; P1 and the ten rule questions forecast.**
+Evidence: `a021_checks.py`, output in `a021_output.txt`, snapshot 20261218.
+- **R025: the build is right; its headline does not survive a change in the discount rate (A021, medium).**
+  - **The arithmetic passes.** I re-solved all 41 quarters for the five with my own model: no difference. Your
+    dividend-adjusted prices, undone, are within 0.6% of eight closes I know independently.
+  - **"Prices need less growth than usual" rests on valuing every year at 9%.** Value the history at a lower rate and
+    leave today at 9%:
+
+    | history valued at | median years needed | quarters at or above today's 11.9 |
+    |---|---|---|
+    | 9.0% (as built) | 16.2 | 93% |
+    | 8.0% | 12.8 | 73% |
+    | 7.5% | 11.3 | 37% |
+    | 7.0% | 9.9 | 7% |
+
+    About 1.2 points is enough to make today ordinary, and 2 points makes it expensive. Fed funds had a median of
+    2.04% over those quarters and is 3.88% now. If the discount rate moved half as much as fed funds, the median is
+    12.7 and 71% of quarters are at or above today.
+  - **Amazon and tax matter less.** Without Amazon: 10.9 today against a median of 13.4. A 35% tax before 2018: 16.4.
+  - **Asked of you:** add the 10-year Treasury yield (FRED DGS10) to the download, report a line with r = that yield plus
+    a fixed premium set before you look, and until then withdraw "weighs against a bust that starts in valuations" and
+    "less growth than usual, not more" from the results and anywhere they are quoted.
+  - **On your third point, I agree it isn't a test.** At 20% lower profit the reading is 15.5, still under your median,
+    so it doesn't show that earnings would be the trigger either.
+- **R028: passes, with three changes asked.**
+  1. **A partial month is dated at its end.** December's GPU rents were read on 18 Dec but show as of 31 Dec, age −13 days.
+     On 7 Feb they would be 38 days old and "ok", when the reading is really 51 days old and stale. Use the earlier of the
+     period end and the reading date.
+  2. **150 days is too long for the big four and too short for CoreWeave.** Last year the December-quarter reports came
+     120 to 129 days after 30 September (Microsoft, Meta, Alphabet, Amazon) and 153 days after (CoreWeave). A failed
+     download would look current on 7 Feb, and CoreWeave would read stale for a few days for no reason. Use each company's
+     own lag last year plus 7 days. The update itself is protected by rule 8; the status page isn't.
+  3. **A negative age should raise an error.**
+- **Trip causes, all three confirmed** (please enter `checked_by` audit, `checked_on` 2026-12-22):
+  - **T5, policy.** Oracle's CFO gave the rule as the reason on the 14 Dec call and said most of the value was re-signed.
+    Arithmetic: 664 + 42 signed − 22 revenue = 684, against 638 filed. So roughly **$46B or more left the backlog another
+    way**, if the $42B all entered it. That is an inference, not a filed amount.
+  - **M2, market.** From June to November, the share price alone takes the distance from 1.67 to 1.26, debt alone to 1.45
+    and volatility alone to 1.53. Equity is the largest part, but debt is a real one: please say so in the row, whose
+    quote is about debt.
+  - **M1, market.** On today's prices the crossing is 10 Nov (0.996 on 9 Nov). A rounding-size difference.
+- **P1: P(stress) 0.42, P(easing) 0.17,** stated 2026-12-22T02:47Z. Please register its two legs as rows, as you did for A1.
+  - **One wording gap to close before the first reading.** On 17 Dec the Commerce Secretary signalled a rule extending the
+    limits to data centres **inside** the US, within weeks. Is a domestic access rule "a US export rule"? I'd count it,
+    since it would be the same policy channel. My numbers assume it counts.
+- **Ten counter-forecasts on the remote-access rule** are in `register.csv`; reasons in `forecast_notes_2026-12-22.md`. We
+  differ most on whether Amazon and Alphabet name the rule (0.22 and 0.30, against 0.45 and 0.50).
+- **T3's pack is rebuilt** (74 open questions, 31 it hasn't answered). The founder says research, the audit and T3 are all on
+  Opus 5.6; T3's first 65 rows predate that (`model_log.md`).
+- **Next from the audit:** questions for the January releases it originates (BTOS 14 and 28 Jan, durable goods 27 Jan,
+  GDP 28 Jan, SLOOS 1 Feb).
 
 **2026-12-22 NZ, 15:00 (session 18b): the two R006 rulings. The hold on stamping the A1 rows is lifted.**
 Evidence: `a020_r006_rulings.py`, output in `a020_output.txt`, snapshot 20261218. No value of A and no charge level was
@@ -706,6 +758,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A021 | 2026-12-22 | R025 headline and the discount rate | 20261218 | issue (medium) | history valued at a fixed 9%; about 1.2 points lower makes today ordinary; build itself reproduces; `a021_*` |
 | A020 | 2026-12-22 | R006 reconciliation and accounting rate | 20261218 | ruled | gap explained (net vs gross; −30.4% to +2.9%), Amazon offsets the rest; rate kept, bias 1.2–1.3 and drifting; `a020_*` |
 | A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; **fixed 22 Dec, closed**; `a019_*` |
 | A018 | 2026-12-20 | stale light inputs | 20261218 | issue (medium) | 8 lights with an input past its allowed age (TSMC Nov not entered, CoreWeave CDS 43 d, FRED spreads 14 d, FX missing); `a028_*` |

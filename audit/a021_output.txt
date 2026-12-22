@@ -1,0 +1,40 @@
+1a. Undone dividend adjustment against closes the audit knows (split-adjusted), % error
+   Microsoft 2016-12-31  62.30 vs 62.14  +0.26%
+   Microsoft 2020-12-31  222.56 vs 222.42  +0.06%
+   Oracle    2016-12-31  38.25 vs 38.45  -0.53%
+   Oracle    2020-12-31  64.50 vs 64.69  -0.30%
+   Alphabet  2020-12-31  87.50 vs 87.63  -0.15%
+   Amazon    2016-12-31  37.49 vs 37.49  +0.00%
+   Amazon    2020-12-31  162.85 vs 162.85  -0.00%
+   Meta      2020-12-31  272.88 vs 273.16  -0.10%
+1b. Model re-solved on the five: largest difference 0.000 years over 41 quarters; today 11.90
+1c. Discount rate. History valued at a LOWER rate than today's 9%: median years needed, and share of quarters at or above today's 11.9
+   history at 9.0%: median  16.2   at or above today 93%
+   history at 8.5%: median  14.4   at or above today 85%
+   history at 8.0%: median  12.8   at or above today 73%
+   history at 7.5%: median  11.3   at or above today 37%
+   history at 7.0%: median   9.9   at or above today 7%
+   Fed funds: median over these quarters 2.04%, now 3.88%
+   if the discount rate moves 25% as much as fed funds: median 14.7, at or above today 88%
+   if the discount rate moves 50% as much as fed funds: median 12.7, at or above today 71%
+   35% tax before 2018 instead: median 16.4, at or above today 93%
+1d. Without Amazon: today 10.9, median 13.4, at or above today 90% of 41
+
+2. Days from the September quarter's end to the filing that carried the December quarter, last year
+   msft      filed 2026-01-28: 120 d (allowed 150)
+   googl     filed 2026-02-05: 128 d (allowed 150)
+   amzn      filed 2026-02-06: 129 d (allowed 150)
+   meta      filed 2026-01-29: 121 d (allowed 150)
+   crwv      filed 2026-03-02: 153 d (allowed 150)
+   bdc_arcc  filed 2026-02-04: 127 d (allowed 150)
+   bdc_obdc  filed 2026-02-18: 141 d (allowed 150)
+   bdc_bxsl  filed 2026-02-25: 148 d (allowed 150)
+
+3a. M2: CoreWeave, naive distance to default (Bharath-Shumway, no drift); default point = due in 12 months + half the rest
+   debt 2026-03-31: total 25.1, due in 12 months 5.7, default point 15.4
+   debt 2026-06-30: total 35.6, due in 12 months 6.2, default point 20.9
+   debt 2026-09-30: total 47.5, due in 12 months 11.0, default point 29.2
+   June 1.67; only equity moves 1.26; only debt 1.45; only volatility 1.53; all 1.00   (equity 52.5 -> 26.8)
+3b. Oracle: 664.0 + 42 signed - 22.1 revenue = 683.9 against 638.0 filed: about $46B left the backlog another way (at least, if other bookings were positive; some revenue never passes through RPO)
+3c. market_absorption columns ['Unnamed: 0', 'absorption_ratio', 'ar_shift']
+   crossings of +1.0 since September: {'2026-11-10': np.float64(1.16)} latest 2026-12-17 2.93
