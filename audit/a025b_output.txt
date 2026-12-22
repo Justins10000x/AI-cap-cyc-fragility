@@ -1,0 +1,17 @@
+1. Correlation-only odds by integration, against the simulation
+   crwv first: 0.2448 vs 0.2432   (asset correlation 0.66)
+   orcl first: 0.4315 vs 0.4302   (asset correlation 0.66)
+2. The grid by years to the first event (tau). At tau 0 the first firm fails with no market move, so the link is switched off by construction
+           median    min    max  count
+first tau                             
+crwv  0.0   0.069  0.030  0.105     72
+      0.5   0.241  0.132  0.335     72
+      1.0   0.228  0.145  0.307     72
+orcl  0.0   0.211  0.188  0.233     72
+      0.5   0.505  0.425  0.628     72
+      1.0   0.444  0.367  0.567     72
+   without tau 0: median {'crwv': 0.231, 'orcl': 0.475}  central's percentile {'crwv': 67, 'orcl': 64}
+3. Oracle's own 12-month input
+{0.031: 0.143, 0.07: 0.214, 0.105: 0.257}
+   K needs junk at TWO of three agencies. S&P is at BBB- (one notch away); Moody's Baa2 and Fitch BBB are two notches away.
+   So the binding step is a two-notch cut, whose record is the BBB rate (2.9-3.1% a year per agency), not BBB-'s 9.8%.

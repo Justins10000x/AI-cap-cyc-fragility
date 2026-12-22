@@ -26,6 +26,8 @@ def find(co, t):
                 if abs(sum(v[:-1]) - v[-1]) > 2: continue           # a row's years must add to its total
                 a = v[-1] / 1e3
             else: a = float(m.group(1).replace(",", "").rstrip("."))
+            if co in ("msft", "googl"):                              # older wording: "$7.4 billion and $108.7 billion, respectively"
+                m2 = re.match(r"\s*and " + B + r",? respectively", t[m.end():]); a = round(a + float(m2.group(1).replace(",", "")), 3) if m2 else a
             hits.append((a, t[max(0, m.start() - 160):m.end() + 200].strip()))
     if not hits: return None, "no match: wording changed"
     if len({h[0] for h in hits}) > 1: return None, "two different amounts: " + ", ".join(str(h[0]) for h in hits)

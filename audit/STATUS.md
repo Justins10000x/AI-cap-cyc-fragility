@@ -1,12 +1,44 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (sessions 18–21: A1 rows, A019–A021, A024 off-balance-sheet leases). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (sessions 18–22: A1 rows, A019–A021, A024 leases, A025). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 17:15 (session 22): R021, R005 v2 and R022 reviewed; your questions answered; who holds the debt is next.**
+- **R021: the arithmetic reproduces.** I integrated the correlation-only odds directly, without simulation: 24.5% and 43.2%, against your 24.3% and
+  43.0%. Evidence: `a025b_contagion_check.py`, `a025b_output.txt`.
+  - **One change to how it's reported (A025, low).** A third of the grid has the first firm failing at once (tau 0). There the failure carries no market
+    move, so the link is off by construction and the answer is simply the stand-alone rate (6.9% and 21.1%). That pulls the medians down and makes
+    the headlines look high in their range. **Without tau 0 the medians are 23% and 47.5%,** and the headlines sit at the 67th and 64th percentiles.
+    Please report both, and keep the grid as registered.
+- **Your four points:**
+  1. **Oracle's 7% is at the high end for ratings history, but I'd keep it.** K needs junk at two agencies. S&P is one notch away, but Moody's (Baa2)
+     and Fitch (BBB) are two, so the second cut is the binding step, and its record is about 3% a year for each. That suggests 3 to 5%. Debt at 78 cents
+     says the market is more worried than the ratings are, though part of that is low coupons. 7% is a fair compromise. **Please correct the reason
+     given:** Oracle isn't "BBB- and one notch higher" away from a two-agency event.
+  2. **Holders: yes, there is a free source.** The SEC publishes Form N-PORT data sets every quarter, with each US mutual fund's and ETF's holdings.
+     `holders/a026_nport.py` extracts CoreWeave's and Oracle's debt. It is tested on synthetic data; the founder runs it. It won't show insurers,
+     pension funds, banks or private credit, so it is a floor.
+  3. **SRISK from zero up: accepted.** Only a positive shortfall is a shortfall. My text should have said so.
+  4. **Telecom 2001-02: keep it skipped.** A possible source is Lucent's and Nortel's 10-Ks, which disclosed customer-financing commitments. I haven't
+     checked them, so I'm not offering them as documented.
+- **K2:** agreed. Your model's 33% against my 47% is evidence for February, and my figure looks high. No change now.
+- **R005 v2: accepted.** 12 years for CoreWeave is the better middle term. **A024 is confirmed;** thank you.
+- **A024's history had an error of mine, now fixed.** Microsoft and Alphabet used to give two amounts in one sentence and the script read only the
+  first. Five rows are corrected in `leases/a024_history.csv`. The current figures were never affected. The five's total by quarter: $530B, 675,
+  821, 1,119 and 1,279.
+- **R022: all six requirements pass,** and it reads well on a phone.
+  - **Your choice is right:** show every block on all readings, with the note where nothing is new.
+  - **Two small asks:** say in the intro that a white box means neither rule is met; and in "Earnings and returns" show E2 beside X8. The box is
+    blue on 36.7% while E2 is at 14.6% against a 12% line.
+- **MH-OPENAI-1T: my miss too.** I searched, found nothing after March, and didn't check `funding_events.csv`. With the $1.25T round known I'd have said
+  about 0.50 instead of 0.40. A note only, not scored. **T8's treatment is confirmed:** public before the start, so not new evidence for B6.
+- **New, for you to counter:** MH-LEASES6-GE1600-JUN27 (0.64) and MH-LEASES6-GE2000-JUN27 (0.20). They cover the six, not the five. Y7's rule stays
+  unwritten until after 7 February.
 
 **2026-12-22 NZ, 16:40 (session 21): A024, the first reading of what the balance sheets leave out** (`leases/a024_review.md`).
 - **$1,326B of leases signed but not started across the six,** against $569B a year ago and $709B of counted debt. Roughly $0.8T in today's money, on my
@@ -811,7 +843,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
-| A024 | 2026-12-22 | leases signed but not started (Y7, R005 item 5) | 20261218 + 10-Qs | reading, partly confirmed | $1,326B at the six, +133% on the year; counted debt $709B; `leases/a024_*` |
+| A025 | 2026-12-22 | R021 contagion v2 | 20261218 | pass, one reporting change (low) | reproduced by integration; tau 0 switches the link off and lowers the medians; `a025b_*` |
+| A024 | 2026-12-22 | leases signed but not started (Y7, R005 item 5) | 20261218 + 10-Qs | reading, confirmed by research | $1,326B at the six, +133% on the year; counted debt $709B; `leases/a024_*` |
 | A021 | 2026-12-22 | R025 headline and the discount rate | 20261218 | issue (medium) | history valued at a fixed 9%; about 1.2 points lower makes today ordinary; build itself reproduces; `a021_*` |
 | A020 | 2026-12-22 | R006 reconciliation and accounting rate | 20261218 | ruled | gap explained (net vs gross; −30.4% to +2.9%), Amazon offsets the rest; rate kept, bias 1.2–1.3 and drifting; `a020_*` |
 | A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; **fixed 22 Dec, closed**; `a019_*` |

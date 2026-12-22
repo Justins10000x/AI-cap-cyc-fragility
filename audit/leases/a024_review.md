@@ -37,10 +37,16 @@ September quarters; Oracle's are November.
 4. **The matching debt sits with the landlords:** developers, ventures and private funds that borrow against these leases. This reading shows what the
    tenants owe. It doesn't show who lent, or on what terms.
 
+## Update, 22 Dec, 17:15: confirmed, with a history
+- **Research read the four untagged figures separately and all match.** The founder's run of `a024_fetch.py` matches them too.
+- **The five by quarter, $B:** 530 (Sep 2025), 675, 821, 1,119, 1,279 (Sep 2026, Oracle Nov). The jump was in the June quarter (+297).
+- **It wasn't always rising.** Microsoft's fell from 116 in September 2024 to 93 in June 2025, before nearly quadrupling.
+- Five history rows were corrected: older Microsoft and Alphabet wording gives two amounts, and the script had read only the first.
+
 ## Limits
-- One reading and one a year earlier. The light needs four quarters: `a024_fetch.py` collects nine, once the founder runs it.
-- Read through a page-reading tool. Eight figures match SEC tags exactly and Amazon's table adds to its tagged total. **The current lease figures for
-  Microsoft, Alphabet, Oracle and CoreWeave have no tag** and rest on quoted sentences until the script confirms them.
+- The history has gaps: seven filings don't match the pattern or give two amounts, and are left as errors.
+- Read through a page-reading tool. Eight figures match SEC tags exactly and Amazon's table adds to its tagged total. The current lease figures for
+  Microsoft, Alphabet, Oracle and CoreWeave have no tag, and are confirmed by two separate readings.
 - Definitions differ. Amazon's covers all its leases, not only data centres. CoreWeave's leaves out one lease of up to $16.9B and others it can't
   quantify. Meta's may include its venture leases, so the two aren't added together.
 
