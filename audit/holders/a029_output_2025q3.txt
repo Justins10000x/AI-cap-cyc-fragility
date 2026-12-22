@@ -1,0 +1,14 @@
+== 2025q3: 13,103 funds' newest reports
+Landlord debt found: $5.1B
+   Meta             $  0.0B landlords  + $  0.0B its own   ()
+   Oracle           $  0.0B landlords  + $ 12.3B its own   ()
+   CoreWeave        $  0.0B landlords  + $  1.3B its own   ()
+   Google-backed    $  0.0B landlords  + $  0.0B its own   ()
+   Amazon           $  0.0B landlords  + $  0.0B its own   ()
+   Unnamed or many  $  5.1B landlords  + $  0.0B its own   (Data-centre securitisations and operators 5.14)
+CoreWeave and its landlords: funds with over 2 / 5 / 10% of assets: 1 / 0 / 0. Largest: Versus Capital Infrastructure Income Fund 4.3%; PIMCO Access Income Fund 1.9%; Virtus Artificial Intelligence & Technolog 1.7%; Lazard US High Yield Portfolio 1.7%; Carlyle Tactical Private Credit Fund 1.7%
+Oracle and its landlords: funds with over 2 / 5 / 10% of assets: 11 / 1 / 0. Largest: VanEck Moody's Analytics BBB Corporate Bon 5.0%; BondBloxx BBB Rated 10+ Year Corporate Bon 4.5%; LKCM Fixed Income Fund 2.9%; iShares ESG Advanced Investment Grade Corp 2.9%; VanEck Moody's Analytics IG Corporate Bond 2.9%
+both: funds with over 2 / 5 / 10% of assets: 13 / 1 / 0. Largest: VanEck Moody's Analytics BBB Corporate Bon 5.0%; BondBloxx BBB Rated 10+ Year Corporate Bon 4.5%; Versus Capital Infrastructure Income Fund 4.3%; LKCM Fixed Income Fund 2.9%; iShares ESG Advanced Investment Grade Corp 2.9%
+everything on this list: funds with over 2 / 5 / 10% of assets: 41 / 5 / 3. Largest: DoubleLine Asset-Backed Securities ETF 17.5%; DoubleLine Infrastructure Income Fund 12.7%; John Hancock Managed Account Shares Securi 10.0%; Virtus Newfleet CMBS MACS 5.9%; VanEck Moody's Analytics BBB Corporate Bon 5.0%
+both tenants fail; own debt loses 60%, their landlords' 30%: funds losing over 2 / 5 / 10% of assets: 3 / 0 / 0 of 1278
+both tenants fail; own debt loses 60%, their landlords' 60%: funds losing over 2 / 5 / 10% of assets: 3 / 0 / 0 of 1278

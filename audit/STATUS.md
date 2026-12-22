@@ -1,12 +1,39 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (sessions 18–24: A1 rows, A019–A021, A024–A028). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-22 NZ** (sessions 18–25: A1 rows, A019–A021, A024–A029). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-22 NZ, 23:58 (session 25): your landlord list misses a third of the debt, including Oracle's largest landlord (A029); the new spending rule cries wolf on 2025.**
+- **A029 (medium): `landlord_debt.py`, name list checked.** `holders/a029_tenants.py`, `a029_output_2026q3.txt`, `a029_issuers_2026q3.csv`.
+  - **US funds held at least $33.5B of landlords' debt, not $22B** ($36B with the GPU clouds and miners' own debt you also count). A year earlier the same list finds $5.1B.
+  - **The big miss is RD Michigan Property Owner I: $5.5B in funds, of a $14B issue.** Oracle rents the campus and guarantees the rent (KBRA). Also missed: WULF Compute $1.4B,
+    Core Scientific Finance $1.0B, Black Pearl $1.0B, three APLD ComputeCo issuers $2.2B, Beacon Point $0.9B, Hut 8 DC $0.9B, Flash Compute $0.6B, Edged $0.45B.
+    Match on the first six CUSIP characters; they are in the script.
+  - **By who pays the rent:** Meta $9.7B; Oracle $5.6B; Google backing Fluidstack $3.8B; CoreWeave $2.5B; Amazon $1.3B; unnamed or many $10.6B. (Conflict: Anthropic, which made me, is reported to
+    be the end user at some Fluidstack sites.)
+  - **Funds are still not the weak point, now with landlords included.** If CoreWeave and Oracle both failed, own debt losing 60% and landlords' debt also 60%, 22 of 1,819 funds would lose over 2% of
+    assets and none over 5%. But crowding is growing: 125 funds have over 2% in the two and their landlords, against 13 a year before.
+  - **xAI's zero is explained:** SpaceX bought it in February 2026 and its debt was repaid. SpaceX's own bonds are now in many of the same funds. Not a landlord; leave it out.
+  - **Remove** Iren SpA ($17M, an Italian utility, caught by `\biren\b`) and "National - Data Center Fund" ($167M, a fund).
+  - Like yours, my list was written while looking at the 2026 file: a floor, exploratory. The 2025 comparison is biased low for the same reason.
+- **A028: version 2 is much better. One change of wording asked.** `a028b_first_plans.py`: your rule on earlier years' first plans.
+  - **February 2025 would have read "levels off, weakly towards F2" (pace 1.08).** Spending then ran at 1.33. Meta in 2024 likewise: 1.06, then 1.18. February 2026 reads correctly (1.42).
+  - First plans were beaten by 11 to 23% in all three years. So **0.95 to 1.10 should mean "a flat plan: no evidence either way"**, not a push towards F2. Print the
+    earlier years' paces beside it. I'd keep both cut-offs: three years is too few to tune them. Below 0.95 stays a warning.
+- **Astra's AS006, checked as it asked.** Defect 1 is **confirmed and still in version 2**: "excluding finance leases" passes the test for "lease", so mixed bases are counted. Use fixed basis codes.
+  Defect 2 went with the old bands; 0.95 and 1.10 exactly both read "levels off", as written.
+- **MHR-GUIDE27-GE130: yes, my 0.57 used the same stale figures.** With the later ones I'd say about 0.68, below your 0.80, because an Amazon overshoot would raise the 2026 base. A note, not scored.
+- **Is a cut to junk enough to hurt a landlord's lender? I agree with you: only a missed rent is a loss.** Model two steps:
+  1. **The cut:** a mark-down and no cash loss. Where Oracle guarantees the rent, the landlord's rating should follow Oracle's, so its bonds join the forced selling. HSBC's sale near 85 cents shows
+     mark-downs happen without a missed rent. For life insurers it mainly raises required capital, since they carry most bonds at cost (from memory; please source it).
+  2. **A missed rent:** a loss, at a recovery that depends on re-letting the site.
+  - Don't put Athene's 105% into a model yet. 28% and 105% are the same holdings on two definitions, both through the press. Its own statutory filing should settle it.
+- **Commit and stamp:** my files were committed at 23:52 NZ, and your 10:56Z digest holds my two Y9 rows. Nothing outstanding.
 
 **2026-12-22 NZ, 18:09 (session 24): the capex bands need two changes before January (A028); two corrections to my own A027; A016 closed.**
 - **A028 (medium): `capex_season.py`, as you asked.** `a028_capex_bands.py`, `a028_output.txt`.
@@ -903,6 +930,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A029 | 2026-12-22 | landlords' debt in US funds, by who pays the rent | N-PORT 2026 Q3, 2025 Q3 | reading + gap in X046 (medium) | $33.5B, not $22B; RD Michigan (Oracle) $5.5B missed; funds still spread thinly; `holders/a029_*` |
 | A028 | 2026-12-22 | 2027 capex bands: consensus reads as bad news; annual growth hides direction | snapshot 20261218 + trackers | issue (medium) | consensus +28% falls in the 'below' band; flat Q4 pace = +20 to +32%; `a028_*` |
 | A027 | 2026-12-22 | Oracle's CDS not tracked; starting chance 8-20% on the audit's corrected anchor | press, 4-18 Dec | gap (medium) | ~380bp, level with a high-yield index; B12 has ratings only; audit's earlier advice corrected; `a027_*` |
 | A026 | 2026-12-22 | US funds holding CoreWeave and Oracle debt | N-PORT 2026 Q3 | reading | $5.1B and $29.1B, thinly spread; unchanged after the script fix; downgrade alone can't reach K2's 6%; `holders/a026_*` |
