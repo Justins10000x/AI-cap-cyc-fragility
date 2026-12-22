@@ -86,7 +86,10 @@ def probes():
     print('Synthetic observations on imported implementation',flush=True)
     print('Missing b, revenue returned:',ra.revenue(R.iloc[:1],M).tolist())
     dup = pd.concat([R,R.iloc[:1].assign(value_usd_bn=9.)])
-    print('Conflicting a, original/reversed:',[ra.revenue(x,M).tolist() for x in (dup,dup.iloc[::-1])])
+    for x in (dup, dup.iloc[::-1]):
+        with unittest.TestCase().assertRaisesRegex(ValueError, "two values"):
+            ra.revenue(x, M)
+    print("Conflicting duplicates rejected in both orders")
     g = sample()
     print('Complete and missing lag group:',ra.headline(g).to_dict('records'),
           ra.headline(g.assign(A=g.A.where(g.lag==0))).to_dict('records'),flush=True)

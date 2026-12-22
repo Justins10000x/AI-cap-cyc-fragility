@@ -1,3 +1,7 @@
+## 2026-12-22 — AS004-AS006
+
+See [Independent verification and capex findings](AS004-AS006.md).
+
 ## 2026-12-22 — AS003 completed in memory
 See [Independent R006 verification](AS003.md). Alphabet CIP sensitivity requires review.
 
