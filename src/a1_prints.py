@@ -16,11 +16,14 @@ A quarter is ready when:
   - data/ matches a committed snapshot; and
   - 2026 Q3, the baseline, is frozen first. Its value is retrospective: its inputs were public before it
     was computed.
+These files settle the A1 rows. The rows' resolution_source names results/revenue_adequacy_all.csv, which now
+holds the revised history; their rule text ("as first computed") governs (DECISIONS 2026-12-22, audit A020).
 A quarter missing at the 31 Dec 2027 deadline can't be computed and breaks a run. If a source later corrects
 a frozen input, the file stays: the revised history shows the difference, and `report` prints it.
 
     python src/a1_prints.py          # readiness, frozen values and A1's state; computes nothing new
-Freezing happens in `python src/revenue_adequacy.py run`.
+Freezing happens in `python src/revenue_adequacy.py run`, which refresh.py calls once the rows are stamped. Make
+and stamp a digest straight after: "x" mode stops an overwrite, and the digest is what exposes a deletion.
 """
 from __future__ import annotations
 import glob
@@ -62,6 +65,22 @@ def prints(root: str = ROOT) -> pd.Series:
     s = pd.Series(out, dtype=float)
     s.index = pd.PeriodIndex(s.index, freq="Q")
     return s.sort_index()
+
+
+def side_reading(root: str = ROOT) -> pd.Series:
+    """The same headline with the accounting variants' rates scaled by gross over net in-service PP&E."""
+    out = {pd.Period(d["quarter"], freq="Q"): d.get("median_accounting_on_gross", float("nan"))
+           for d in (json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(root, FOLDER, "*.json")))}
+    s = pd.Series(out, dtype=float)
+    s.index = pd.PeriodIndex(s.index, freq="Q")
+    return s.sort_index()
+
+
+def flips(a: pd.Series, b: pd.Series) -> list:
+    """Quarters whose change from the quarter before differs in sign between two readings."""
+    da, db = (x.reindex(WINDOW).diff() for x in (a, b))
+    both = da.notna() & db.notna()
+    return [q for q in WINDOW if both[q] and np.sign(da[q]) != np.sign(db[q])]
 
 
 def not_ready(q: pd.Period, caps: dict, rev_q: pd.Series) -> list:
@@ -114,6 +133,7 @@ def freeze_ready(root: str = ROOT) -> list:
     if not snap:
         raise RuntimeError("data/ matches no committed snapshot (python src/snapshot.py make): nothing frozen")
     d_rent, per = ra.rental_d(hist)
+    scale = {co: ra.gross_over_net(co, facts[co], ppe, c.index) for co, c in caps.items()}
     done = []
     for q in todo:
         grid = ra.compute(caps, rev_q[[q]], d_rent, life)
@@ -131,6 +151,7 @@ def freeze_ready(root: str = ROOT) -> list:
         rec = dict(quarter=str(q), frozen_at_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    retrospective=q == BASELINE, headline=dict(median=float(h["median"]), low=float(h.low), high=float(h.high)),
                    median_at_previous_rental_d=same_d,
+                   median_accounting_on_gross=float(ra.headline(ra.compute(caps, rev_q[[q]], d_rent, life, accounting_scale=scale)).loc[str(q), "median"]),
                    rental_d=dict(median=d_rent, by_series=per), rental_history=hist.to_dict("records"),
                    revenue_rows=rev[(rev.period == str(q)) & (rev.kind == "actual")].to_dict("records"), revenue_map=rmap.to_dict("records"),
                    lives=life, capital={co: {str(p): {k: (float(v) if isinstance(v, (int, float, np.floating)) else str(v))
@@ -139,6 +160,8 @@ def freeze_ready(root: str = ROOT) -> list:
                    data_snapshot=snap, code_revision=_git("rev-parse", "HEAD"), uncommitted_changes=bool(_git("status", "--porcelain", "src", "reported")),
                    sha256={os.path.relpath(os.path.abspath(p), ROOT): _sha(p) for p in src})
         done.append(freeze(q, rec, root))
+    if done:
+        print("NOW make and stamp a digest (python3 src/stamp.py make, then ots stamp): until then a first value could be deleted unseen")
     return done
 
 
@@ -155,6 +178,10 @@ def report(root: str = ROOT) -> None:
     if len(s):
         st = state(s)
         print(f"  changes counted {st['counted_changes']} (void under 3 by {DEADLINE}); easing met at {st['easing'] or '-'}; stress met at {st['stress'] or '-'}")
+        info = side_reading(root)
+        print("  information only, accounting rates on gross cost (audit A020): " + ", ".join(f"{q} {v:.3f}" for q, v in info.items()))
+        for q in flips(s, info):
+            print(f"  {q}: the change from the quarter before has a different sign on that reading; A1 keeps the registered one")
         f = os.path.join(root, "results", "revenue_adequacy_all.csv")
         if os.path.exists(f):
             now = ra.headline(pd.read_csv(f))["median"]

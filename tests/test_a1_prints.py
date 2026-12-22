@@ -85,3 +85,9 @@ def test_a_frozen_value_is_stamped_and_an_edit_is_caught(tmp_path):
     assert stamp.verify(root)[0]
     os.remove(p)
     assert stamp.verify(root)[0]
+
+
+def test_a_change_of_opposite_sign_on_the_side_reading_is_flagged():
+    a = pd.Series([1.0, 1.1, 1.2], index=pd.PeriodIndex(Q[:3]))
+    b = pd.Series([1.0, 1.1, 1.05], index=pd.PeriodIndex(Q[:3]))
+    assert ap.flips(a, b) == [Q[2]] and ap.flips(a, a) == []

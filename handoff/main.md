@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 15:30): your A020 rulings are adopted (DECISIONS 2026-12-22). The digest holding both chats' A1 rows is made.**
+- **The information line** is `median_accounting_on_gross` in each frozen file. It scales both classes' rates in the
+  accounting half by gross over net, per node, at the latest note on or before the capital's quarter.
+- **Your three points on `a1_prints.py`:** `refresh.py` now freezes by itself (`auto`), DECISIONS records what settles the
+  rows, and each freeze prints a reminder to stamp at once.
+- **One addition:** `registered()` now needs the digest's `.ots` proof, so making the digest alone opens nothing.
+- **Next:** the founder stamps, I run it, and a second digest covers the 2026 Q3 value.
+- **Please check R025** when you can (entry below).
+
 **2026-12-22 (NZ, 15:15): R025 built (`src/expectations.py`, `results/RESULTS_expectations_v1.md`). Please check it.**
 - **It matches your prototype within one point** for all six companies with a reading. One tag differs:
   Nvidia's debt securities are now under `DebtSecuritiesCurrent`, so its cash is $53.5B, not $29.1B.

@@ -46,9 +46,11 @@ with no value, two values for one quarter, or a grid without all 32 finite varia
 
     python src/revenue_adequacy.py check     # items 2 and 6, the rental d by series, revenue coverage
     python src/revenue_adequacy.py run       # freeze complete quarters, then the revised history
+    python src/revenue_adequacy.py auto      # check, and run once registered: what refresh.py calls, so that
+                                             # a quarter freezes at the first refresh after it is ready
 """
 from __future__ import annotations
-import csv
+import glob
 import math
 import os
 import sys
@@ -86,9 +88,13 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def registered(root: str = ROOT_DIR) -> bool:
-    """Item 5 is met when both chats' rows for A1's two legs are in a stamp digest."""
-    import forecasts as fc
-    s = fc.stamped_rows(root)
+    """Item 5 is met when both chats' rows for A1's two legs are in stamp digests that have an
+    OpenTimestamps proof (a digest alone attests nothing outside this repo)."""
+    s = set()
+    for d in glob.glob(os.path.join(root, "forecasts", "stamps", "*.txt")):
+        if os.path.exists(d + ".ots"):
+            parts = [line.split() for line in open(d, encoding="utf-8")]
+            s |= {(x[3], x[4]) for x in parts if len(x) == 5 and x[0] == "row"}
     return all((q, a) in s for q in A1_QIDS for a in ("research", "audit"))
 
 
@@ -217,9 +223,25 @@ def revenue(rev: pd.DataFrame, rmap: pd.DataFrame, basis: str = "all") -> pd.Ser
     return piv.sum(axis=1).sort_index()
 
 
+def gross_over_net(co: str, facts: dict, ppe: pd.DataFrame, quarters) -> pd.Series:
+    """A node's gross over net in-service PP&E at its latest property note on or before each quarter (the
+    first note for earlier ones). Used only for the information line beside A1 (audit A020): 1 / life is
+    charged on gross cost, so on net capital it is too low by this ratio."""
+    o = ppe[ppe.company == LABEL[co]].pivot(index="date", columns="item", values="value").astype(float) * 1e6
+    if "construction_in_progress" not in o:
+        o["construction_in_progress"] = 0.0
+    o.index = pd.to_datetime(o.index)
+    net = returns.capital(facts, "")                       # the balance-sheet line the note adds up to
+    o = o[o.index.isin(net.index)].fillna({"construction_in_progress": 0.0})
+    cip = o.construction_in_progress
+    r = ((o.ppe_gross_total - cip) / (net.reindex(o.index) - cip)).sort_index()
+    return pd.Series([float((r[r.index <= p.end_time] if (r.index <= p.end_time).any() else r.iloc[:1]).iloc[-1]) for p in quarters], index=quarters)
+
+
 # ---------------------------------------------------------------- the ratio
-def charge(caps: dict, q: pd.Period, rv: str, d_serv: dict, lag: int) -> float:
-    """Annual capital charge (USD bn) at quarter q (capital at q - lag)."""
+def charge(caps: dict, q: pd.Period, rv: str, d_serv: dict, lag: int, scale: dict | None = None) -> float:
+    """Annual capital charge (USD bn) at quarter q (capital at q - lag). `scale` multiplies a node's
+    depreciation rates, for the information line only."""
     tot = 0.0
     for co, c in caps.items():
         p = q - lag
@@ -229,15 +251,18 @@ def charge(caps: dict, q: pd.Period, rv: str, d_serv: dict, lag: int) -> float:
         r = r_for(rv, co)
         in_service = max(float(row.dK) - float(row.cip), 0.0)
         serv = in_service * float(row.serv_share)
-        tot += serv * (r + d_serv[co]) + (in_service - serv) * (r + 1 / LONG_LIFE) + float(row.cip) * r
+        k = float(scale[co][p]) if scale else 1.0
+        tot += serv * (r + k * d_serv[co]) + (in_service - serv) * (r + k / LONG_LIFE) + float(row.cip) * r
     return tot / 1e9
 
 
-def compute(caps: dict, rev_q: pd.Series, d_rent: float, life: dict, allow: bool = False) -> pd.DataFrame:
-    """A for every quarter with revenue and every variant. Refuses on real data until REGISTERED."""
+def compute(caps: dict, rev_q: pd.Series, d_rent: float, life: dict, allow: bool = False,
+            accounting_scale: dict | None = None) -> pd.DataFrame:
+    """A for every quarter with revenue and every variant. Refuses on real data until REGISTERED.
+    accounting_scale (gross_over_net by node) scales the accounting variants' rates: information, never A1."""
     if not (REGISTERED or allow or registered()):
         raise RuntimeError("R006 item 5: both chats' rows for " + " and ".join(A1_QIDS) + " must be in a stamp "
-                           "digest before the first value of A is computed")
+                           "digest that has its .ots proof before the first value of A is computed")
     rows = []
     for q, rv_bn in rev_q.items():
         for rv in R_VARIANTS:
@@ -245,7 +270,7 @@ def compute(caps: dict, rev_q: pd.Series, d_rent: float, life: dict, allow: bool
                 for dname in D_NAMES:
                     d_serv = {co: (d_rent if dname == "rental" else 1 / life[co]) for co in caps}
                     for lag in LAGS:
-                        ch = charge(caps, q, rv, d_serv, lag)
+                        ch = charge(caps, q, rv, d_serv, lag, accounting_scale if dname == "accounting" else None)
                         rows.append(dict(quarter=str(q), r=rv, margin=m, d=dname, lag=lag, revenue_annual_bn=4 * rv_bn,
                                          charge_bn=ch, A=4 * rv_bn * m / ch if ch == ch and ch > 0 else float("nan")))
     return pd.DataFrame(rows)
@@ -360,7 +385,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     facts, shares, life, ppe, caps = load_all()
     pd.set_option("display.width", 200)
-    if cmd == "check":
+    if cmd in ("check", "auto"):
         dq = pd.read_csv(os.path.join(RESULTS, "depreciation_quarterly.csv")).rename(columns={"Unnamed: 0": "period"})
         rec = reconcile(facts, shares, life, dq, ppe)
         print("Item 2, reconciliation with accounting rates (full in-service stock vs reported depreciation, last 4 quarters):")
@@ -369,6 +394,10 @@ if __name__ == "__main__":
         rg = reconcile_gross(ppe, life, dq)
         print("\nThe same rates on filed gross cost, which is what companies depreciate:")
         print(rg.round(3).to_string(index=False))
+        nodes = rg[rg.company != "all six"]
+        rest = nodes[nodes.company != "Amazon"]
+        print(f"The aggregate hides offsetting errors: without Amazon {rest.straight_on_gross_bn.sum() / rest.reported_dep_bn.sum() - 1:+.1%}; "
+              f"mean absolute node gap {nodes.gap.abs().mean():.1%} (audit A020)")
         lo_k = min(b["grid"], key=b["grid"].get); hi_k = max(b["grid"], key=b["grid"].get)
         print(f"\nItem 6, Bain: implied capex/revenue {b['implied_capex_to_revenue']:.0%} (Bain gives no ratio); this method at a "
               f"steady $500B a year (d {b['d_avg']:.3f}, K ${b['steady_state_K_bn']:,.0f}B) needs ${b['required_low_bn']:,.0f}B "
@@ -387,7 +416,7 @@ if __name__ == "__main__":
         rec.to_csv(os.path.join(RESULTS, "revenue_adequacy_reconcile.csv"), index=False)
         rg.to_csv(os.path.join(RESULTS, "revenue_adequacy_reconcile_gross.csv"), index=False)
         print("wrote results/revenue_adequacy_reconcile.csv and revenue_adequacy_reconcile_gross.csv")
-    else:
+    if cmd == "run" or (cmd == "auto" and registered()):
         import a1_prints
         for path in a1_prints.freeze_ready():         # frozen before the revised history can be seen
             print(f"froze the first value: {path}")

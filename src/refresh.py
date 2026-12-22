@@ -41,7 +41,7 @@ FAST = [
     "src/policy_watch.py",
     "src/depreciation.py",
     "src/returns.py",
-    "src/revenue_adequacy.py check",       # R006: inputs and checks only until item 5 is registered
+    "src/revenue_adequacy.py auto",        # R006: checks; freezes A1's ready quarters once its rows are stamped
     "src/expectations.py",                  # R025: what growth prices need, with history
     "src/dupont.py",
     "src/accelerator.py",

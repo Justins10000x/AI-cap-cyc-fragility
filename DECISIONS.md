@@ -6,6 +6,25 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **The audit's two R006 rulings are adopted, before the first value of A** (A020). The hold on
+  stamping the A1 rows is lifted.
+  - **Item 2 is met as "the gap is explained", not as passed.** The gap is −31% on net capital and +2.5% on
+    filed gross cost. The +2.5% hides offsetting errors: without Amazon it is +8.7%, and the mean absolute
+    node gap is 9%. Only the aggregate A is published, because every node fails on net.
+  - **The accounting rate stays 1 / life, as registered.** It overstates A, and the bias drifts: it shrinks
+    while building accelerates and grows if building slows.
+  - **Information line, defined now:** beside every value, the same headline with the accounting variants'
+    rates (servers and buildings) multiplied by each node's gross over net in-service PP&E, from its latest
+    property note on or before the capital's quarter. The rental variants are unchanged. A quarter whose
+    direction differs is flagged. A1 is scored on the registered headline only.
+  - **`forecasts/a1_prints/` settles the A1 rows.** Their `resolution_source` names
+    `results/revenue_adequacy_all.csv`, now the revised history; the rule text ("as first computed") governs,
+    and the stamped rows aren't edited.
+  - **When a value freezes is no longer a choice.** `refresh.py` calls `revenue_adequacy.py auto`, which
+    freezes a quarter at the first refresh after its inputs are complete.
+  - **The lock is stricter:** both chats' rows must be in a digest that has its `.ots` proof.
+
+  · Audit A020 (session 18b). · research chat
 - 2026-12-22 · **R025 is built: `src/expectations.py`** (X039; `results/RESULTS_expectations_v1.md`).
   - **The main measure is years of 15% growth needed,** which has no ceiling. Implied 10-year growth and the
     grid are reported beside it.

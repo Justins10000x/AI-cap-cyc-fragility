@@ -37,15 +37,40 @@ def test_ratio_grid_and_headline():
     assert h.loc["2026Q3", "n_variants"] == 32 and h.loc["2026Q3", "low"] <= h.loc["2026Q3", "median"] <= h.loc["2026Q3", "high"]
 
 
-def test_real_ratio_is_locked_until_both_chats_rows_are_stamped(monkeypatch):
-    import forecasts as fc
+def test_real_ratio_is_locked_until_both_chats_rows_have_a_proof(monkeypatch, tmp_path):
     assert ra.REGISTERED is None
-    monkeypatch.setattr(fc, "stamped_rows", lambda root=".": {(q, "research") for q in ra.A1_QIDS})
-    assert not ra.registered()
+    d = tmp_path / "forecasts" / "stamps"
+    d.mkdir(parents=True)
+    row = lambda a: "".join(f"row {'0' * 64} {a}/register.csv {q} {a}\n" for q in ra.A1_QIDS)
+    (d / "1.txt").write_text(row("research"))
+    (d / "1.txt.ots").write_text("proof")
+    assert not ra.registered(str(tmp_path))
+    (d / "2.txt").write_text(row("research") + row("audit"))
+    assert not ra.registered(str(tmp_path))                    # a digest without its proof opens nothing
+    monkeypatch.setattr(ra, "registered", lambda root=None: False)
     with pytest.raises(RuntimeError, match="item 5"):
         ra.compute(_caps(), pd.Series({pd.Period("2026Q3", "Q"): 1.0}), 0.1, {"msft": 6.0, "orcl": 6.0})
-    monkeypatch.setattr(fc, "stamped_rows", lambda root=".": {(q, a) for q in ra.A1_QIDS for a in ("research", "audit")})
-    assert ra.registered()
+    monkeypatch.undo()
+    (d / "2.txt.ots").write_text("proof")
+    assert ra.registered(str(tmp_path))
+
+
+def test_the_information_line_scales_only_the_accounting_half():
+    caps, rev, life = _caps(), pd.Series({pd.Period("2026Q3", "Q"): 10.0}), {"msft": 5.0, "orcl": 5.0}
+    k = {co: pd.Series(1.5, index=c.index) for co, c in caps.items()}
+    a, b = (ra.compute(caps, rev, 0.2, life, allow=True, accounting_scale=s) for s in (None, k))
+    rental = a.d == "rental"
+    assert (a.A[rental] == b.A[rental]).all() and (b.A[~rental] < a.A[~rental]).all()
+    x = b[(b.r == "a10") & (b.margin == 0.5) & (b.d == "accounting") & (b.lag == 0)].iloc[0]
+    assert x.charge_bn == pytest.approx(30 * (0.10 + 1.5 * 0.2) + 30 * (0.10 + 1.5 * 0.05) + 25 * (0.10 + 1.5 * 0.2) + 5 * 0.10)
+
+
+def test_gross_over_net_matches_the_filed_notes():
+    facts, _, _, ppe, caps = ra.load_all()
+    q = pd.PeriodIndex(["2025Q3", "2026Q3"], freq="Q")
+    g = {co: ra.gross_over_net(co, facts[co], ppe, q) for co in ra.NODES}
+    assert g["googl"].tolist() == pytest.approx([247881 / (223787 - 69856), 341100 / (372827 - 145270)], rel=1e-6)
+    assert g["orcl"].iloc[1] == pytest.approx(1 / 0.774, rel=0.2) and all((s > 1).all() for s in g.values())
 
 
 def test_rental_d_is_the_median_across_qualifying_series():
