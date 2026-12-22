@@ -59,9 +59,10 @@ These were set on 7 December and are judgement, not model output. The first sche
   That is too few to judge.
 - **Simple averages have beaten us.** On the 7 resolved questions with a historical base rate, research and the audit both did worse than just using
   that rate. The blind forecaster matched it. Three Micron questions account for it.
-- **We are weakest where the danger is:** who lends to the tenants and their landlords. US mutual funds hold 14% of CoreWeave's debt, 23% of Oracle's, and at
-  least $33B of landlords' debt, up from about $5B a year earlier. It is spread too thinly to be the weak point. The rest is with insurers, banks and private
-  lenders, where we have only press figures.
+- **We know roughly who would lose money, but not name by name.** Banks and private lenders hold about 30% of AI debt, insurers 18% and funds 16%; 18% can't be
+  traced (Bank for International Settlements, Dec 2026). On what we can see, each group could absorb a failure at Oracle or CoreWeave.
+- **The bigger worry is new money getting dearer.** Data-centre owners with a strong backer behind the rent paid 6 to 8% until June. This month two such deals paid 9.6% and 10.9%. One tenant, Anthropic, is
+  now paying part of its landlord's interest. (Anthropic made the AI that writes this page.)
 - **All three forecasters are the same AI model,** so agreement between them is weak evidence. A second AI, from OpenAI, checks the work but
   doesn't forecast.
 - **We can't yet say whether prices are high.** The first attempt depended too much on the interest rate assumed and was withdrawn (audit A021).
@@ -81,4 +82,4 @@ These were set on 7 December and are judgement, not model output. The first sche
 **Where each number comes from.** Probabilities: `HYPOTHESES.md`, both registers (R001 rows; the three futures follow from C, K and both).
 Lights: `results/watchlist_*.csv` and `WATCHLIST.md`, snapshot 20261218. Revenue against cost: `forecasts/a1_prints/2026Q3.json` and
 `results/RESULTS_revenue_adequacy_v1.md` (the first-quarter figure is an unfrozen estimate). CoreWeave debt: its 10-Q for September.
-Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`, `audit/holders/a026_review.md`, `audit/holders/a029_output_2026q3.txt`. Oracle's insurance: `audit/a027_output.txt`. Leases: `audit/leases/a024_review.md`. One failure and another: `results/RESULTS_contagion_v2.md`, `audit/a025b_output.txt`. Scores: `src/forecasts.py score`.
+Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`, `audit/holders/a026_review.md`, `audit/holders/a029_output_2026q3.txt`, `audit/lenders/a030_output.txt`. Oracle's insurance: `audit/a027_output.txt`. Leases: `audit/leases/a024_review.md`. One failure and another: `results/RESULTS_contagion_v2.md`, `audit/a025b_output.txt`. Scores: `src/forecasts.py score`.

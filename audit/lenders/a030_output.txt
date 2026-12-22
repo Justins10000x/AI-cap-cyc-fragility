@@ -1,0 +1,24 @@
+1. Life insurers together (BIS, end-2025): worst case loses $14B on AI debt, about 2% of capital; the worst-hit tenth of AI holders over 7%
+2. Athene
+   all digital infrastructure $12.9B = 34% of $38B regulatory capital (the press's 105% divides by a narrower US surplus)
+   Oracle $2.4B: a 30 / 60% loss = $0.7B / $1.4B = 1.9% / 3.8% of regulatory capital, against $1.8B of excess equity capital
+   SpaceX/xAI $3.1B: a 30 / 60% loss = $0.9B / $1.9B = 2.4% / 4.9% of regulatory capital, against $1.8B of excess equity capital
+   Oracle and SpaceX/xAI $5.5B: a 30 / 60% loss = $1.6B / $3.3B = 4.3% / 8.7% of regulatory capital, against $1.8B of excess equity capital
+3. What an Oracle cut to junk costs insurers, with no missed payment
+   required capital rises 1.63% of the bonds held: about $163M on the $10B of Oracle bonds US life insurers held in June, against roughly $650-700B of capital
+   Mortgage loans are graded on the property (CM1-CM5), so most of Athene's Oracle exposure ($1.7B of $2.4B) wouldn't be re-graded by the cut itself
+4. Banks: Oracle landlords' construction loans of $65.6B, 40% loss
+   JPMorgan: if it sold none of its half, holds $28.6B, loses $11.4B = 3.8% of CET1
+   JPMorgan: if 70% was sold, holds $8.6B, loses $3.4B = 1.1% of CET1
+   MUFG: if it sold none of its half, holds $19.0B, loses $7.6B = 7.3% of CET1
+   MUFG: if 70% was sold, holds $5.7B, loses $2.3B = 2.2% of CET1
+   everyone together: $26B over more than 20 lenders
+5. What new landlord notes have cost (five-year, first claim on one campus; yield at issue)
+   Oct 2025    WULF Compute $3.2B          7.750% at 100.000 -> about  7.7%   Fluidstack, Google backstop
+   Nov 2025    Cipher Compute $1.4B        7.125% at 100.000 -> about  7.1%   Fluidstack, Google backstop
+   Nov 2025    APLD ComputeCo $2.35B       9.250% at  97.000 -> about 10.0%   CoreWeave
+   Jun 2026    Stingray $0.8B              6.000% at  99.750 -> about  6.1%   Amazon
+   Jul 2026    Galaxy Helios II $3.5B      9.875% at  99.500 -> about 10.0%   CoreWeave
+   8 Dec 2026  APLD ComputeCo 4 $1.49B     8.500% at  95.607 -> about  9.6%   Meta guarantees the lease
+   16 Dec 2026 Raylan (TeraWulf) $5.25B   10.250% at  97.500 -> about 10.9%   Anthropic; Google backstop only once built
+   Simple five-year bullet arithmetic; real terms repay early, so these are close, not exact. Sources: company releases, Yahoo Finance (LCD), Nameplate Report

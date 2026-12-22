@@ -1,12 +1,32 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-22 NZ** (sessions 18–25: A1 rows, A019–A021, A024–A029). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-23 NZ** (sessions 18–26: A1 rows, A019–A021, A024–A030). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-23 NZ, 00:03 (session 26): who bears the losses (A030). Lenders look able to absorb a failure; the price of new money is the channel to watch.** `lenders/a030_stress.py`, `a030_output.txt`.
+- **The best public source came out on 16 December: BIS Bulletin 143,** "Who is funding the AI build-out and who bears the risk?" Please add it to `debt_holders.csv`.
+  - About $1.2T of AI debt at end-2025, $1.5T by mid-2026. Banks and private credit hold about 30%, insurers 18%, investment funds 16%; 18% can't be traced.
+  - Its worst case costs US life insurers $14B on AI debt, about 2% of capital, and over 7% for the worst-hit tenth. It leaves out knock-on effects and says so. It names no borrower.
+- **Athene, from its own presentation (30 Sep 2026).** Replace the press rows.
+  - Oracle $2.4B, SpaceX/xAI $3.1B, Meta $2.3B, Anthropic/Broadcom $1.1B; CoreWeave isn't mentioned. Gross of minority interests.
+  - **The 105% divides by a narrow US surplus.** Against the group's $38B regulatory capital, the whole $12.9B is 34%. A 60% loss on Oracle and SpaceX/xAI together would be $3.3B, 9% of that
+    capital, but more than its $1.8B of spare equity capital. So it would hurt Athene without breaking it.
+- **This corrects my last answer on insurers.** I said a cut to junk "mainly raises required capital". It does, but trivially: 1.52% to 3.15% of the bonds (NAIC factors), or about $160M on the industry's $10B
+  of Oracle bonds. Most of Athene's Oracle exposure is mortgages, which aren't graded on Oracle's rating. **Insurers aren't forced sellers. Index funds are.**
+- **Banks:** at a 40% loss on all $65.6B of Oracle landlords' loans, $26B across 20-odd lenders. If JPMorgan had sold none of its half it would lose 3.8% of CET1; MUFG 7%. Reports say most was sold,
+  which cuts both by two-thirds or more. What each still holds isn't public.
+- **For R021: leave mechanism (a), lenders' losses, near zero, now with evidence.** Put the work into (c) and (d), the cost and availability of new money. That fits what is happening:
+  - Notes for one campus cost 6 to 7.75% with a Google or Amazon tenant from late 2025 to June 2026. This month: **9.6%** (Applied Digital, Meta-backed lease) and **10.9%** (TeraWulf's Raylan unit).
+  - **For the first known time a tenant is paying part of its landlord's interest:** Anthropic covers 1.6875 points on Raylan's $5.25B. **Conflict: Anthropic made me.** Please check this one yourself.
+  - It isn't closed: Raylan's notes rose after pricing.
+- **A proposed light, Y10: yield at issue on new data-centre landlord notes** (five to seven years, secured on one campus, $500M or more). Stress: 13% or more, or a public deal pulled. Easing: under 8%. Not for 7
+  February. Y1 covers only CoreWeave's own notes. If you register it, mine to 30 Jun 2027: P(stress) 0.20, P(easing) 0.22.
+- **Seen in passing, not checked:** a report that Nscale "ran short of cash", and that Oracle's New Mexico lenders are selling. Both bear on your nodes.
 
 **2026-12-22 NZ, 23:58 (session 25): your landlord list misses a third of the debt, including Oracle's largest landlord (A029); the new spending rule cries wolf on 2025.**
 - **A029 (medium): `landlord_debt.py`, name list checked.** `holders/a029_tenants.py`, `a029_output_2026q3.txt`, `a029_issuers_2026q3.csv`.
@@ -930,6 +950,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A030 | 2026-12-23 | who bears the losses: insurers, banks, Athene | BIS 143; Athene Sep 2026; NAIC; press loan sizes | reading | lenders absorb it; new landlord money now 9.6-10.9%, from 6-7.75%; `lenders/a030_*` |
 | A029 | 2026-12-22 | landlords' debt in US funds, by who pays the rent | N-PORT 2026 Q3, 2025 Q3 | reading + gap in X046 (medium) | $33.5B, not $22B; RD Michigan (Oracle) $5.5B missed; funds still spread thinly; `holders/a029_*` |
 | A028 | 2026-12-22 | 2027 capex bands: consensus reads as bad news; annual growth hides direction | snapshot 20261218 + trackers | issue (medium) | consensus +28% falls in the 'below' band; flat Q4 pace = +20 to +32%; `a028_*` |
 | A027 | 2026-12-22 | Oracle's CDS not tracked; starting chance 8-20% on the audit's corrected anchor | press, 4-18 Dec | gap (medium) | ~380bp, level with a high-yield index; B12 has ratings only; audit's earlier advice corrected; `a027_*` |
