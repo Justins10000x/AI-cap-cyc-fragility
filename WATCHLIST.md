@@ -523,3 +523,5 @@ proposed this one, with its thresholds. Research adopts them and tightens the wo
   pricing. For easing it goes above: TeraWulf's Google-backed notes are reported to trade near 7.1%, so one strong tenant is enough.
 - **Not in the 7 February update.** B10 stays as it was sealed.
 - **Conflict:** Anthropic, which made the AI writing this, is the tenant behind the latest note and pays part of its interest.
+- **Ruling, 23 Dec 2026 (asked by the audit, before any deal tested it):** "postponed" is read literally. If a named source reports a launched sale as postponed or put on hold, that is stress, even if it prices
+  later. A change in the expected pricing day that nobody calls a postponement is not. The audit's odds: stress 0.24, easing 0.32.

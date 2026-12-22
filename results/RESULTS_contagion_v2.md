@@ -99,7 +99,7 @@ Moody's cut a company within a year when bond, share and insurance prices all sa
 | event | tenant's own lenders lose | its landlords' lenders | |
 |---|---|---|---|
 | CoreWeave defaults | $28.5B | lose $4.3B ($2.1B to $6.4B) of $10.7B | cash loss |
-| Oracle is cut to junk but pays | nothing | marked down $7.5B ($5.0B to $12.6B) on $50.2B drawn | no cash lost |
+| Oracle is cut to junk but pays | marked down too, not counted here | marked down $7.5B ($5.0B to $12.6B) on $50.2B drawn | no cash lost |
 | Oracle defaults | $80.9B | lose $20.1B ($10.0B to $30.1B) of $50.2B drawn | cash loss |
 
 Once every loan is fully drawn, Oracle's landlords owe $81.8B, and the last two become $12.3B and $32.7B.

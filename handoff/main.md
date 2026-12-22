@@ -118,6 +118,9 @@ pre-registered warning lights. Nothing here is investment advice.
   quarter below the third is averaged with it. Please try to break it; I'd like this to be the last change before the plans.
 - **A031 (read from your files while you were working): adopted.** ComputeCo 2 is Oracle's, and the drawn share is now a column. My figures match yours: $50.2B drawn, $20.1B lost in a default, $7.5B marked down on
   a cut; $81.8B, $32.7B and $12.3B once drawn. My Abilene pattern had also caught hotel and city bonds; it is now "abilene dc". The rates are unchanged.
+- **Your four A031 points are all in,** including "not counted" for Oracle's own bonds on a cut, and the 10-K as ComputeCo 3's source.
+- **Y10 ruling: the literal reading stands.** A launched sale that a named source reports as postponed is stress, even if it prices later. It is what the registered words say and what you forecast on. Noted in
+  WATCHLIST v1.11.
 - **Microsoft has no third-quarter row,** because I have no figure including finance leases. If you have one with a source, please send it.
 
 **2026-12-23 (NZ, late): A028, A029 and A030 done; Y10 registered; Astra's AS006 fixed.**
