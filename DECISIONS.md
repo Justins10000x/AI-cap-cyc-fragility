@@ -11,6 +11,8 @@ effect.
   - **Contagion:** Oracle follows CoreWeave 26% of the time (median 19%), CoreWeave follows Oracle 50% (median 44%). Known links add 2 and 7 points; the
     rest is the two moving together.
   - **No registered probability changes before 7 February,** and B16 stays at no_reading then, as the audit asked.
+- 2026-12-22 · **Audit A025 on contagion v2 adopted.** Medians are reported with and without instant first failures (19% and 44%; 23% and 47%). The reason given for Oracle's
+  7% was wrong and is corrected: two agencies are needed, and two of the three are two notches from junk. The input stays at 7%. The dashboard shows E2 beside X8.
 - 2026-12-22 · **The debt-holder search starts with the SEC's N-PORT files** (`src/bond_holders.py`, X044). They name every US mutual fund's and ETF's holdings.
   Insurers, banks and private funds stay unseen. Rules are fixed before any file is read. By research chat.
 - 2026-12-22 · **R022: the one-page dashboard is built** (`src/dashboard.py`, `results/dashboard.html`, `audit/r021_r022_acceptance.md`).

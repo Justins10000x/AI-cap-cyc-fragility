@@ -9,8 +9,10 @@ Each node is a Merton firm: asset value V, asset volatility, default point F (ma
   Event at CoreWeave and the others: V below F.
   Event at Oracle: also two-agency junk. Its line is set so that, from today, the 12-month chance equals
   P0 with no first event anywhere. P0 is an input, from S&P 1981-2018 one-year moves to junk or default
-  (Table 23): BBB- 9.8% and BBB 2.9%, or 10.5% and 3.1% without withdrawn ratings. Oracle is BBB- at S&P and
-  one notch higher at Moody's, so 7% is central. So THE LEVEL FOR ORACLE IS ASSUMED; the model gives the lift.
+  (Table 23): BBB- 9.8% and BBB 2.9%, or 10.5% and 3.1% without withdrawn ratings. The first version
+  said Oracle is BBB- at S&P and one notch higher at Moody's, so 7% is central. (Corrected 22 Dec, audit A025: K needs
+  junk at two agencies, and Moody's and Fitch are each two notches away, so ratings history alone suggests 3-5%.
+  7% is kept as a compromise with the credit market, which prices Oracle near junk.) So THE LEVEL FOR ORACLE IS ASSUMED; the model gives the lift.
 
 Timeline
   1. TAU years pass and the first node's assets fall exactly to its line. The other nodes' assets move with it
@@ -152,6 +154,20 @@ def correlations(window: int) -> pd.DataFrame:
     return np.log(p).diff().dropna().tail(window).corr()
 
 
+def summarise(G: pd.DataFrame) -> pd.DataFrame:
+    """Headline, median, range and percentile, on the registered grid and again without tau = 0. There the first
+    node fails with no market move, so the correlation is off by construction (audit A025)."""
+    rank = lambda g, h: 100 * ((g.p_second < h.p_second).sum() + 0.5 * (g.p_second == h.p_second).sum()) / len(g)
+    out = []
+    for first, g in G.groupby("first"):
+        h, t = g[g.central].iloc[0], g[g.tau > 0]
+        out.append(dict(first=first, headline=h.p_second, median=g.p_second.median(), low=g.p_second.min(), high=g.p_second.max(),
+                        percentile=rank(g, h), median_tau_above_0=t.p_second.median(), low_tau_above_0=t.p_second.min(),
+                        percentile_tau_above_0=rank(t, h), alone=h.p_alone, correlation_only=h.p_correlation_only, variants=len(g),
+                        **{f"loss_recovery_{int(100 * x)}": (1 - x) * {"crwv": 47.505, "orcl": 134.851}[first] for x in RECOVERY}))
+    return pd.DataFrame(out)
+
+
 def main() -> None:
     S = {d: states(d) for d in CHOICES["debt"]}
     C = {w: correlations(w) for w in CHOICES["window"]}
@@ -166,18 +182,12 @@ def main() -> None:
                              p_correlation_only=corr["p_second"], **full))
     G = pd.DataFrame(rows)
     G.to_csv("results/contagion2_grid.csv", index=False, float_format="%.4f")
-    out = []
-    for first, g in G.groupby("first"):
-        h = g[g.central].iloc[0]
-        out.append(dict(first=first, headline=h.p_second, median=g.p_second.median(), low=g.p_second.min(), high=g.p_second.max(),
-                        percentile=100 * ((g.p_second < h.p_second).sum() + 0.5 * (g.p_second == h.p_second).sum()) / len(g),
-                        alone=h.p_alone, correlation_only=h.p_correlation_only, variants=len(g),
-                        **{f"loss_recovery_{int(100 * x)}": (1 - x) * {"crwv": 47.505, "orcl": 134.851}[first] for x in RECOVERY}))
-    pd.DataFrame(out).to_csv("results/contagion2_summary.csv", index=False, float_format="%.4f")
+    out = summarise(G)
+    out.to_csv("results/contagion2_summary.csv", index=False, float_format="%.4f")
     pd.set_option("display.width", 220); pd.set_option("display.max_columns", 40)
     print(pd.DataFrame({n: S["D1"][n] for n in NODES}).T.round(3).to_string())
     print(C[252].round(2).to_string())
-    print(pd.DataFrame(out).round(3).to_string(index=False))
+    print(out.round(3).to_string(index=False))
     print(G[G.central].T.to_string())
     for k in CHOICES:
         print(G.groupby(["first", k]).p_second.median().unstack().round(3).to_string())

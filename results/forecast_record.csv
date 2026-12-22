@@ -1,6 +1,6 @@
 who,resolved,open,brier,skill_vs_even,n_even,skill_vs_base_rate,n_base_rate,head_to_head,releases
-research,32,100,0.112,0.5,10,-0.38,7,,
-audit,26,96,0.103,0.49,10,-0.39,7,,
+research,32,102,0.112,0.5,10,-0.38,7,,
+audit,26,98,0.103,0.49,10,-0.39,7,,
 blind,22,43,0.094,0.61,10,0.01,7,,
 head-to-head,26,,,,,,,research 0.104 vs audit 0.103,8
 "head-to-head research-blind, gap > 24h",22,,,,,,,research 0.115 vs blind 0.094,4

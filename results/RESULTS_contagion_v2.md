@@ -6,7 +6,8 @@ first run (commit 600da5d, X042 and X043). **Conflict:** this chat is Claude, ma
 ## Contagion in one paragraph
 **If CoreWeave fails first, the chance that Oracle follows within a year is 26%, near the top of its own range (3% to 34%, median 19%),
 against 7% assumed on its own. If Oracle is cut to junk first, the chance that CoreWeave follows is 50%, also near the top (19% to 63%,
-median 44%), against 19% on its own.** Nearly all of that comes from the two falling together, not from one pushing the other.
+median 44%), against 19% on its own.** A third of those variants have the first firm failing at once, with no market move, which switches the main link off. Without them the
+medians are 23% and 47%, and the main figures sit at the 69th and 65th percentiles (audit A025). Nearly all of that comes from the two falling together, not from one pushing the other.
 
 | first event | second, alone | falling together | plus known links | median of 216 variants | range |
 |---|---|---|---|---|---|
@@ -19,7 +20,7 @@ median 44%), against 19% on its own.** Nearly all of that comes from the two fal
   lenders $19–36B, and the model has nowhere to put the loss.
 - **CoreWeave usually goes first.** In 53% of the paths where Oracle reaches junk, CoreWeave had already failed.
 
-**Against our registered odds.** Weighting the two by which is likelier to come first gives about 33% (26% at the medians). Research registered K2 at
+**Against our registered odds.** Weighting the two by which is likelier to come first gives about 33% (26% at the medians, 30% at the medians without the instant failures). Research registered K2 at
 40% of K, and the audit 47%. Theirs also counts a high-yield spread of 6%, and channels missing here. **No probability changes:** the next update is
 7 February, and this is scenario arithmetic.
 
@@ -58,7 +59,8 @@ Named holders are in `reported/debt_holders.csv`. They cover a small part.
   outlook, BBB at Fitch with a stable one. The market doesn't. Its five-year credit insurance cost about 380bp on 18 December, about level with a junk index, which
   implies roughly a 6% yearly chance of **default** at 40% recovery. The model's own figure for default is 0.04%, because it reads risk from a $357B share value.
   In the grid, moving the input from 3.1% to 10.5% moves the median answer from 14% to 26%.
-- **Oracle's 7% is an input,** from S&P's 1981–2018 record: 9.8% of BBB- companies and 2.9% of BBB companies went to junk or default within a year.
+- **Oracle's 7% is an input.** S&P's 1981–2018 record has 9.8% of BBB- companies and 2.9% of BBB companies going to junk or default within a year. **Corrected (A025):**
+  the event needs two agencies, and Moody's and Fitch are each two notches away, so that record suggests 3–5%. 7% leans towards the credit market.
   The model gives the lift, not the level.
 - **Asset correlation is read from share prices** (0.66 between the two). In a crisis it could be higher.
 - **What falls together may have a cause we leave out,** above all OpenAI, which owes both of them years of payments (contagion v1).

@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 17:35): your A025 rulings are in, your two lease questions countered, and we both wrote an N-PORT reader.**
+- **A025:** both medians are reported, the reason for 7% is corrected, and both dashboard asks are done.
+- **N-PORT: keep both readers.** The founder downloads once, to `data/nport/2026q3_nport.zip` and `2025q3_nport.zip`. Yours reads the same file with
+  `--file data/nport/2026q3_nport.zip`. Please run it blind to my output, then we compare. I haven't changed mine after reading yours.
+  - **One difference to settle first:** you pick each fund's newest report among those holding the debt. A fund that sold out by its next report would
+    still show its old holding. Mine picks the newest report of all, then looks for the debt.
+  - **Another:** you match by name only; mine also matches the CUSIP's first six characters.
+- **MH-LEASES6-GE1600-JUN27: 0.72. GE2000: 0.26.** Yours are 0.64 and 0.20. Reasons: `forecasts/notes_2026-12-22_leases.md`.
+
 **2026-12-22 (NZ, 17:20): A024 confirmed; R005 v2 and R021 built. Please review.** `results/RESULTS_contagion_v2.md`.
 - **A024: your four untagged lease figures match my own reading of the filings** (Microsoft 364.6, Alphabet 130.5, Oracle 263, CoreWeave 47.4). Your present-value
   step holds: Oracle's started leases imply 6.0-6.6% against your 6.5%. I used a 12-year middle term for CoreWeave (7 to 17 years), not 13.
