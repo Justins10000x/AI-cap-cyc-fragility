@@ -3,6 +3,7 @@ import os
 from datetime import date
 
 import pandas as pd
+import pytest
 
 import blocks
 import staleness as st
@@ -50,3 +51,24 @@ def test_the_real_inputs_have_dates():
     rows, lights, ref = st.run()
     assert len(lights) >= 30 and all(r["allowed_days"] > 0 for r in rows)
     assert lights["T2"][0] >= "2026-11-30"
+
+
+def test_a_part_month_is_as_old_as_the_day_it_was_read(tmp_path):
+    p = tmp_path / "r.csv"
+    p.write_text("indicator,date,value,unit,source,grade\ngpu,2026-12,3.7,x,\"site, month to date to 18 Dec\",g\ntsm,2026-11,1,x,release,g\n")
+    r = st.reported(str(p))
+    assert r == {"gpu": date(2026, 12, 18), "tsm": date(2026, 11, 30)}
+
+
+def test_a_companys_allowed_age_is_its_own_gap_last_year_plus_a_week():
+    age = lambda c: st.filing_age(os.path.join(st.DATA, f"{c}_companyfacts.json"))
+    assert age("crwv") == 153 + 7 and age("msft") == 120 + 7          # audit A021's own counts of days
+    assert st.filing_age("no_such_file.json") == 150
+
+
+def test_a_future_date_raises_and_a_reading_after_the_snapshot_has_age_zero():
+    ins = lambda d: {"T6a": {"x": (d, "by_hand_daily")}}
+    with pytest.raises(ValueError, match="future"):
+        st.assess(ins(date(2100, 1, 1)), date(2026, 12, 18))
+    rows, _ = st.assess(ins(date(2026, 12, 20)), date(2026, 12, 18))
+    assert rows[0]["age_days"] == 0 and rows[0]["state"] == "ok"

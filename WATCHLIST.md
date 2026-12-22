@@ -480,3 +480,10 @@ prepayments alone (Oracle's $13.3B).
 - **Easing:** an outright withdrawal is unlikely, because BIS asked for comments by 19 Jan to revise the
   rule, not to drop it. A provider announcing that it has been authorised is more plausible after the
   17 Feb deadline.
+
+- **Note, 22 Dec 2026, before any P1 reading.** The two legs are now forecast rows, P1-STRESS-2027Q3 and
+  P1-EASING-2027Q3, and their wording governs.
+  - **A US rule extending remote-access limits to data centres inside the US counts** (audit A021). On 17 Dec the
+    Commerce Secretary told the Senate that one was weeks away.
+  - **Research's easing falls from 0.25 to 0.20,** because an extension makes a withdrawal less likely. Stress stays at
+    0.45: the wider rule adds exposure, but Oracle said most of its cancelled value was re-signed.

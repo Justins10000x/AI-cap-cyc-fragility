@@ -17,7 +17,7 @@ grace, so the newest published reading is never stale while its successor isn't 
     daily close 5 d; daily quote entered by hand 10 d; monthly posted by the 10th 46 d; H2's monthly mean
     of a daily series 36 d from the last month the file covers;
     biweekly BTOS 25 d; monthly FRED orders 66 d; monthly EBP 80 d; Fed funds 40 d;
-    quarterly filings 150 d; BEA IT investment 140 d; BEA corporate profits 200 d; half-yearly CBRE 260 d.
+    each company's filings: its own gap last year + 7 d (filing_age; 150 d without one); BEA IT investment 140 d; BEA corporate profits 200 d; half-yearly CBRE 260 d.
 Three corrections to the prototype: monthly readings dated at the month's end (TSMC November is current
 until December's is due, about 10 Jan); T6b reads the newer of the FRED file and a by-hand reading of the
 same series, as the light itself does; and X4, disclosed only when Microsoft states it, reads
@@ -33,7 +33,8 @@ import csv
 import glob
 import json
 import os
-from datetime import date
+import re
+from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get("DATA_DIR", os.path.join(ROOT, "data"))
@@ -65,10 +66,18 @@ def period_end(s: str, kind: str = "day") -> date | None:
     return d
 
 
+def read_on(source: str, month: str) -> date | None:
+    """The day a month-to-date reading was taken, from its source text ('month to date to 18 Dec')."""
+    m = re.search(r"month to date to (\d{1,2}) ([A-Z][a-z]{2})", source)
+    return datetime.strptime(f"{m[1]} {m[2]} {month[:4]}", "%d %b %Y").date() if m else None
+
+
 def reported(path: str) -> dict:
     out = {}
     for r in csv.DictReader(open(path, encoding="utf-8")):
         e = period_end(r["date"])
+        taken = read_on(r.get("source") or "", r["date"])
+        e = min(e, taken) if e and taken else e          # a part-month is as old as the day it was read (A021)
         if e and (r["indicator"] not in out or e > out[r["indicator"]]):
             out[r["indicator"]] = e
     return out
@@ -115,9 +124,30 @@ def facts_last(path: str) -> date | None:
     return best
 
 
+def filing_age(path: str) -> int:
+    """Allowed age of a company's newest filed quarter: last year, days from the same quarter's end to the
+    filing that carried the next one, plus 7 (A021). The general 150 days without that history."""
+    if not os.path.exists(path):
+        return AGE["quarterly_filing"]
+    first = {}
+    g = json.load(open(path))["facts"].get("us-gaap", {})
+    for u in g.get("Assets", {}).get("units", {}).get("USD", []):
+        if u.get("form") in ("10-Q", "10-K"):
+            e, f = period_end(u["end"]), period_end(u["filed"])
+            if e and f and (f - e).days < 100:             # the filing for that quarter, not a later comparative
+                first[e] = min(f, first.get(e, f))
+    if not first:
+        return AGE["quarterly_filing"]
+    ends, last = sorted(first), max(first)
+    same = [e for e in ends if abs((last - e).days - 365) <= 20]
+    nxt = [e for e in ends if same and 60 <= (e - same[0]).days <= 120]
+    return (first[nxt[0]] - same[0]).days + 7 if nxt else AGE["quarterly_filing"]
+
+
 def inputs(rep: dict, data: str = DATA) -> dict:
     """light -> {input name: (as-of date, allowed age key, required)}."""
-    f = lambda c: (facts_last(os.path.join(data, f"{c}_companyfacts.json")), "quarterly_filing")
+    own = lambda c: filing_age(os.path.join(data, f"{c}_companyfacts.json"))
+    f = lambda c: (facts_last(os.path.join(data, f"{c}_companyfacts.json")), own(c))
     px = lambda t: (csv_last(os.path.join(data, f"{t}_us_d.csv"), value_col=4), "close")
     r = lambda k, a: (rep.get(k), a)
     hy_file = csv_last(os.path.join(data, "hy_spread.csv"))
@@ -145,8 +175,8 @@ def inputs(rep: dict, data: str = DATA) -> dict:
         "H4": {"corporate profits": (csv_last(os.path.join(data, "hist_corporate_profits.csv"), kind="quarter_start"), "bea_profits"),
                "IT equipment investment": (csv_last(os.path.join(data, "hist_invest_info_equipment.csv"), kind="quarter_start"), "bea_it")},
         "X1": {"CBRE vacancy": r("cbre_vacancy_pct", "half_yearly")},
-        "X3": {"cloud revenue growth": r("cloud_azure_yoy_pct", "quarterly_filing")},
-        "X4": {"Microsoft backlog ex OpenAI": r("msft_rpo_ex_openai_yoy_pct", "quarterly_filing")},
+        "X3": {"cloud revenue growth": r("cloud_azure_yoy_pct", own("msft"))},
+        "X4": {"Microsoft backlog ex OpenAI": r("msft_rpo_ex_openai_yoy_pct", own("msft"))},
         "X7": {"BTOS AI use": r("btos_ai_use_pct", "biweekly")},
         "Y3": {"SoftBank 5y CDS": r("softbank_cds_5y_bp", "by_hand_daily")},
         "Y5": {**{f"{b} filings": f(f"bdc_{b}") for b in ("arcc", "obdc", "bxsl")},
@@ -167,22 +197,26 @@ def snapshot_date(root: str = ROOT) -> date:
 
 
 def assess(ins: dict, ref: date, msft_last_quarter: date | None = None) -> tuple:
-    """(rows, per-light {code: (as_of, state)}); state is ok, stale, missing or not disclosed."""
+    """(rows, per-light {code: (as_of, state)}); state is ok, stale, missing or not disclosed. A date after
+    today is a data error and raises. A by-hand reading newer than the snapshot has age 0."""
     rows, lights = [], {}
+    today = max(ref, date.today() + timedelta(days=1))       # New Zealand is a day ahead of UTC
     for code, d in ins.items():
         states, dates = [], []
         for name, (asof, kind) in d.items():
             if asof is None:
                 st, age = "missing", None
             else:
-                age = (ref - asof).days
-                st = "ok" if age <= AGE[kind] else "stale"
+                if asof > today:
+                    raise ValueError(f"{code}: {name} is dated {asof}, in the future")
+                age = max((ref - asof).days, 0)
+                st = "ok" if age <= AGE.get(kind, kind) else "stale"
                 if st == "stale" and code == "X4" and msft_last_quarter and msft_last_quarter > asof:
                     st = "not disclosed"
                 dates.append(asof)
             states.append(st)
             rows.append(dict(light=code, input=name, as_of=asof.isoformat() if asof else "", age_days=age,
-                             allowed_days=AGE[kind], state=st))
+                             allowed_days=AGE.get(kind, kind), state=st))
         worst = next((s for s in ("missing", "stale", "not disclosed") if s in states), "ok")
         lights[code] = (max(dates).isoformat() if dates else "", worst)
     return rows, lights

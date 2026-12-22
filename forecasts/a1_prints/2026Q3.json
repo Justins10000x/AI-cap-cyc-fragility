@@ -1,0 +1,820 @@
+{
+ "capital": {
+  "amzn": {
+   "2025Q3": {
+    "K": 324435000000.0,
+    "cip": 29863049334.09851,
+    "cip_basis": "last filed share of net PP&E",
+    "dK": 137720000000.0,
+    "serv_share": 0.3257046966343234,
+    "share_basis": "filed"
+   },
+   "2026Q3": {
+    "K": 508862000000.0,
+    "cip": 72236996540.85847,
+    "cip_basis": "last filed share of net PP&E",
+    "dK": 322147000000.0,
+    "serv_share": 0.37307425278953527,
+    "share_basis": "filed"
+   }
+  },
+  "crwv": {
+   "2025Q3": {
+    "K": 20659181000.0,
+    "cip": 6910000000.0,
+    "cip_basis": "filed",
+    "dK": 20659181000.0,
+    "serv_share": 0.8961651555991179,
+    "share_basis": "filed"
+   },
+   "2026Q3": {
+    "K": 56778000000.0,
+    "cip": 9339000000.0,
+    "cip_basis": "filed",
+    "dK": 56778000000.0,
+    "serv_share": 0.8516345196051798,
+    "share_basis": "filed"
+   }
+  },
+  "googl": {
+   "2025Q3": {
+    "K": 223787000000.0,
+    "cip": 42199000000.0,
+    "cip_basis": "filed",
+    "dK": 111119000000.0,
+    "serv_share": 0.4456331868920974,
+    "share_basis": "filed"
+   },
+   "2026Q3": {
+    "K": 372827000000.0,
+    "cip": 117613000000.0,
+    "cip_basis": "filed",
+    "dK": 260159000000.0,
+    "serv_share": 0.49752272060979186,
+    "share_basis": "filed"
+   }
+  },
+  "meta": {
+   "2025Q3": {
+    "K": 160270000000.0,
+    "cip": 18963000000.0,
+    "cip_basis": "filed",
+    "dK": 80752000000.0,
+    "serv_share": 0.5427972242185751,
+    "share_basis": "filed"
+   },
+   "2026Q3": {
+    "K": 253222000000.0,
+    "cip": 64447000000.0,
+    "cip_basis": "filed",
+    "dK": 173704000000.0,
+    "serv_share": 0.5638465758048863,
+    "share_basis": "filed"
+   }
+  },
+  "msft": {
+   "2025Q3": {
+    "K": 230861000000.0,
+    "cip": 0.0,
+    "cip_basis": "not filed: in service",
+    "dK": 148106000000.0,
+    "serv_share": 0.44483438763106165,
+    "share_basis": "filed"
+   },
+   "2026Q3": {
+    "K": 346844000000.0,
+    "cip": 0.0,
+    "cip_basis": "not filed: in service",
+    "dK": 264089000000.0,
+    "serv_share": 0.49997799739211196,
+    "share_basis": "filed"
+   }
+  },
+  "orcl": {
+   "2025Q3": {
+    "K": 57131000000.0,
+    "cip": 19562410809.80134,
+    "cip_basis": "last filed share of net PP&E",
+    "dK": 42780000000.0,
+    "serv_share": 0.7049763033175356,
+    "share_basis": "filed"
+   },
+   "2026Q3": {
+    "K": 136701000000.0,
+    "cip": 47789751337.999176,
+    "cip_basis": "filed",
+    "dK": 122350000000.0,
+    "serv_share": 0.7212801470766105,
+    "share_basis": "filed"
+   }
+  }
+ },
+ "code_revision": "26854cceae4f143d7f3610acc099c4bc7fb4d369",
+ "data_snapshot": "20261218",
+ "frozen_at_utc": "2026-12-22T02:55:46Z",
+ "headline": {
+  "high": 1.0821898781728976,
+  "low": 0.2228124184257187,
+  "median": 0.49483193395477176
+ },
+ "lives": {
+  "amzn": 6.0,
+  "crwv": 6.0,
+  "googl": 6.0,
+  "meta": 5.5,
+  "msft": 6.0,
+  "orcl": 6.0
+ },
+ "median_accounting_on_gross": 0.43508543587435994,
+ "median_at_previous_rental_d": null,
+ "quarter": "2026Q3",
+ "rental_d": {
+  "by_series": {
+   "coloprice": 0.027996544924685333,
+   "lambda_list": -0.14914304816115567,
+   "virtualized": 0.169586520956206
+  },
+  "median": 0.027996544924685333
+ },
+ "rental_history": [
+  {
+   "date": "2023-04",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 8.0
+  },
+  {
+   "date": "2023-10",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 5.9
+  },
+  {
+   "date": "2024-04",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 4.2
+  },
+  {
+   "date": "2024-10",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 3.2
+  },
+  {
+   "date": "2025-04",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.85
+  },
+  {
+   "date": "2025-10",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.75
+  },
+  {
+   "date": "2026-03",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.65
+  },
+  {
+   "date": "2026-08",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.55
+  },
+  {
+   "date": "2026-09",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.49
+  },
+  {
+   "date": "2026-10",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.49
+  },
+  {
+   "date": "2026-11",
+   "grade": "reported_secondary",
+   "kind": "report-sourced approximation before 2026-09, own daily median index after",
+   "series": "virtualized",
+   "source": "virtualized.ai/gpu-price-trends (Silicon Data, GetDeploying, Thunder Compute); its FAQ gives about $3.35 for late 2026, inconsistent with its table",
+   "usd_per_gpu_hr": 2.49
+  },
+  {
+   "date": "2023-06",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 8.0
+  },
+  {
+   "date": "2024-01",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 4.7
+  },
+  {
+   "date": "2024-07",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 3.2
+  },
+  {
+   "date": "2025-01",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 2.6
+  },
+  {
+   "date": "2025-06",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 2.15
+  },
+  {
+   "date": "2025-10",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 1.95
+  },
+  {
+   "date": "2026-03",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 3.1
+  },
+  {
+   "date": "2026-11",
+   "grade": "reported_secondary",
+   "kind": "median across providers; before 2026-08 seeded from published indices",
+   "series": "coloprice",
+   "source": "coloprice.com/gpu/h100 (Silicon Data, SemiAnalysis, Introl seeds); 2026-11 is the 27 Nov snapshot",
+   "usd_per_gpu_hr": 3.7
+  },
+  {
+   "date": "2023-09",
+   "grade": "reported_secondary",
+   "kind": "one provider's 8x H100 SXM list price per GPU-hour, from its pricing pages",
+   "series": "lambda_list",
+   "source": "rillor.com H100 rental price history (Lambda pages); 4.59 effective 16 Nov 2026",
+   "usd_per_gpu_hr": 2.59
+  },
+  {
+   "date": "2024-01",
+   "grade": "reported_secondary",
+   "kind": "one provider's 8x H100 SXM list price per GPU-hour, from its pricing pages",
+   "series": "lambda_list",
+   "source": "rillor.com H100 rental price history (Lambda pages); 4.59 effective 16 Nov 2026",
+   "usd_per_gpu_hr": 3.49
+  },
+  {
+   "date": "2024-08",
+   "grade": "reported_secondary",
+   "kind": "one provider's 8x H100 SXM list price per GPU-hour, from its pricing pages",
+   "series": "lambda_list",
+   "source": "rillor.com H100 rental price history (Lambda pages); 4.59 effective 16 Nov 2026",
+   "usd_per_gpu_hr": 2.99
+  },
+  {
+   "date": "2026-04",
+   "grade": "reported_secondary",
+   "kind": "one provider's 8x H100 SXM list price per GPU-hour, from its pricing pages",
+   "series": "lambda_list",
+   "source": "rillor.com H100 rental price history (Lambda pages); 4.59 effective 16 Nov 2026",
+   "usd_per_gpu_hr": 3.99
+  },
+  {
+   "date": "2026-11",
+   "grade": "reported_secondary",
+   "kind": "one provider's 8x H100 SXM list price per GPU-hour, from its pricing pages",
+   "series": "lambda_list",
+   "source": "rillor.com H100 rental price history (Lambda pages); 4.59 effective 16 Nov 2026",
+   "usd_per_gpu_hr": 4.59
+  },
+  {
+   "date": "2026-10",
+   "grade": "reported_secondary",
+   "kind": "provider median of cheapest on-demand rates (T3's source); history only from 5 Jul 2026",
+   "series": "gpurentalprices",
+   "source": "gpurentalprices.com; 2026-12 is 18 Dec",
+   "usd_per_gpu_hr": 3.3
+  },
+  {
+   "date": "2026-11",
+   "grade": "reported_secondary",
+   "kind": "provider median of cheapest on-demand rates (T3's source); history only from 5 Jul 2026",
+   "series": "gpurentalprices",
+   "source": "gpurentalprices.com; 2026-12 is 18 Dec",
+   "usd_per_gpu_hr": 3.52
+  },
+  {
+   "date": "2026-12",
+   "grade": "reported_secondary",
+   "kind": "provider median of cheapest on-demand rates (T3's source); history only from 5 Jul 2026",
+   "series": "gpurentalprices",
+   "source": "gpurentalprices.com; 2026-12 is 18 Dec",
+   "usd_per_gpu_hr": 3.74
+  }
+ ],
+ "retrospective": true,
+ "revenue_map": [
+  {
+   "counts": "yes",
+   "grade": "reported_secondary",
+   "item": "openai_revenue",
+   "layer": "lab",
+   "note": "Wall Street Journal quarterly figures (reported/openai.csv). Includes any revenue from Microsoft or other loop members, which is not disclosed: an upper bound on that front.",
+   "rule": "lab revenue counts",
+   "series_in_ai_revenue_csv": "yes"
+  },
+  {
+   "counts": "yes",
+   "grade": "filed_prospectus",
+   "item": "anthropic_revenue",
+   "layer": "lab",
+   "note": "Anthropic PBC S-1/A and 424B4 (CIK 2130357), quarterly table, read through relays of the filing (sec-api.io, ppc.land, airacescoreboard.com); verify on EDGAR at the next download. Sales through cloud partners are recognised gross. Revenue from Amazon, Google, Microsoft or other loop members is not disclosed: an upper bound on that front. CONFLICT: Anthropic makes both chats.",
+   "rule": "lab revenue counts",
+   "series_in_ai_revenue_csv": "yes"
+  },
+  {
+   "counts": "yes",
+   "grade": "reported_secondary",
+   "item": "xai_ai_revenue",
+   "layer": "lab",
+   "note": "Standalone xAI about $0.5B annualised in 2026 (reported, not filed), under 1% of the total; no quarterly series, so omitted and stated.",
+   "rule": "lab revenue counts",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "filed_s1",
+   "item": "spacex_ai_segment",
+   "layer": "mixed",
+   "note": "SpaceX S-1 AI segment, $818M in 2026 Q1, includes X advertising and subscriptions.",
+   "rule": "X advertising is not AI end-user revenue; compute sold to labs is the same dollar",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "yes, where disclosed",
+   "grade": "",
+   "item": "hyperscaler_first_party_ai",
+   "layer": "hyperscaler first-party",
+   "note": "None of the five discloses first-party AI product revenue separately (Microsoft gives 30M+ paid Microsoft 365 Copilot seats, not revenue). Counted as 0 and stated.",
+   "rule": "assistant subscriptions and AI features sold to end customers count",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "filed_8k",
+   "item": "msft_ai_business_run_rate",
+   "layer": "mixed",
+   "note": "Microsoft 8-K Ex. 99.1, quarter to 31 Mar 2026: AI business above a $37B annual run rate. Shown only as an upper-bound variant, never in the headline.",
+   "rule": "not separable: mixes Azure AI consumption (including labs') with first-party products",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "",
+   "item": "cloud_ai_revenue_from_labs",
+   "layer": "cloud from labs",
+   "note": "Azure, AWS, Google Cloud, Oracle and CoreWeave revenue paid by labs.",
+   "rule": "the same dollar as lab revenue",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "yes, where disclosed separately",
+   "grade": "",
+   "item": "cloud_ai_revenue_from_non_lab_enterprises",
+   "layer": "cloud from enterprises",
+   "note": "Not disclosed separately by any node: counted as 0 and stated.",
+   "rule": "counts only where disclosed separately",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "filed_10q",
+   "item": "coreweave_revenue",
+   "layer": "neocloud",
+   "note": "Shown as a separate line, not added.",
+   "rule": "customers are loop members (Microsoft, OpenAI, Meta and others)",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "filed_10q",
+   "item": "nvidia_data_center_revenue",
+   "layer": "supplier",
+   "note": "",
+   "rule": "inside the loop",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "",
+   "item": "app_layer_revenue",
+   "layer": "apps",
+   "note": "Cursor, Perplexity and others. Their payments to labs are already in lab revenue.",
+   "rule": "apps pay labs for models; counting both double-counts",
+   "series_in_ai_revenue_csv": "no"
+  },
+  {
+   "counts": "no",
+   "grade": "",
+   "item": "revenue_from_investees_or_backstopped",
+   "layer": "separate line",
+   "note": "For labs, revenue from their investors (Microsoft for OpenAI; Amazon and Google for Anthropic) is not disclosed, so it cannot be removed; the lab lines are upper bounds on that front.",
+   "rule": "addendum section 2: shown as a separate line",
+   "series_in_ai_revenue_csv": "no"
+  }
+ ],
+ "revenue_rows": [
+  {
+   "grade": "filed_prospectus",
+   "item": "anthropic_revenue",
+   "kind": "actual",
+   "period": "2026Q3",
+   "source": "Anthropic PBC 424B4 (19 Nov 2026) and S-1/A No. 1 (2 Nov 2026), seven-quarter table; 2026Q1 = nine months 33.242 less Q2 and Q3; via sec-api.io / ppc.land / airacescoreboard.com",
+   "value_usd_bn": 16.956
+  },
+  {
+   "grade": "reported_secondary",
+   "item": "openai_revenue",
+   "kind": "actual",
+   "period": "2026Q3",
+   "source": "Wall Street Journal, as in reported/openai.csv",
+   "value_usd_bn": 10.0
+  }
+ ],
+ "sha256": {
+  "reported/ai_revenue.csv": "c2997f238af8a94ba9ab4f8a02762367881db59d7443ac382fc160632db98ee9",
+  "reported/ai_revenue_map.csv": "37d15dbf53c7266ef6fb6edf3b8595f56e5f48bb1372c28dc28f2a2b933b0a08",
+  "reported/gpu_rent_history.csv": "d6c5323d793edd0e681f3fc6d0aa462ddcb91919a2a01a7a70a2cae744a2869c",
+  "reported/ppe_classes.csv": "4e33469dd41a0c048b966b11a8526634002b7934e18ac1d072adf44cd06ac916",
+  "reported/useful_lives.csv": "53d00c32c773adbd5cb89ff6f169b3b5d30909793348dae8a000cad145e02ef9",
+  "src/a1_prints.py": "c9acbd6e2bd5bfa17153f712cea1583b2917a2dc3a520f5035addd2da35bd46e",
+  "src/circular_funding.py": "fca45da7cdc1e3e155908cb518b1e06648b521db5c6c6ddb7c49173f6fce15c3",
+  "src/returns.py": "2f7c0383e75764d24039d97b3ff412f49ebd4785036001252660468e737b2063",
+  "src/revenue_adequacy.py": "4764d5d6a40889534de505301b2bbefea239318155e53b9fbd329aeee6c9e477"
+ },
+ "uncommitted_changes": true,
+ "variants": [
+  {
+   "A": 0.3492440420173481,
+   "charge_bn": 154.3677014175721,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.7590255992316907,
+   "charge_bn": 71.02790743101603,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.24732902940610074,
+   "charge_bn": 217.9768389074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.547710146784062,
+   "charge_bn": 98.43162540725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.4889416588242873,
+   "charge_bn": 154.3677014175721,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 1.0626358389243669,
+   "charge_bn": 71.02790743101603,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.34626064116854105,
+   "charge_bn": 217.9768389074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.7667942054976868,
+   "charge_bn": 98.43162540725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a10",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.30227823082849314,
+   "charge_bn": 178.35224141757212,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.6586632174698521,
+   "charge_bn": 81.85063105101602,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.2228124184257187,
+   "charge_bn": 241.9613789074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.49345404077738103,
+   "charge_bn": 109.25434902725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.4231895231598904,
+   "charge_bn": 178.35224141757212,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.9221285044577929,
+   "charge_bn": 81.85063105101602,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.31193738579600616,
+   "charge_bn": 241.9613789074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.6908356570883334,
+   "charge_bn": 109.25434902725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "a12",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.3577505056023792,
+   "charge_bn": 150.6972014175721,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.7729927701234983,
+   "charge_bn": 69.74450743101603,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.251565120634494,
+   "charge_bn": 214.3063389074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.5549458034256108,
+   "charge_bn": 97.14822540725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.5008507078433309,
+   "charge_bn": 150.6972014175721,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 1.0821898781728976,
+   "charge_bn": 69.74450743101603,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.35219116888829155,
+   "charge_bn": 214.3063389074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.7769241247958552,
+   "charge_bn": 97.14822540725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_low",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.30540779516163524,
+   "charge_bn": 176.5246364175721,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.6635823863886797,
+   "charge_bn": 81.24386829101603,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.22450819442320005,
+   "charge_bn": 240.1337739074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.4962098271321625,
+   "charge_bn": 108.64758626725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.5,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.4275709132262893,
+   "charge_bn": 176.5246364175721,
+   "d": "rental",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.9290153409441515,
+   "charge_bn": 81.24386829101603,
+   "d": "rental",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.31431147219248007,
+   "charge_bn": 240.1337739074921,
+   "d": "accounting",
+   "lag": 0,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  },
+  {
+   "A": 0.6946937579850274,
+   "charge_bn": 108.64758626725235,
+   "d": "accounting",
+   "lag": 4,
+   "margin": 0.7,
+   "quarter": "2026Q3",
+   "r": "b_high",
+   "revenue_annual_bn": 107.824
+  }
+ ]
+}

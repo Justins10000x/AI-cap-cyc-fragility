@@ -1,46 +1,46 @@
 light,input,as_of,age_days,allowed_days,state
 T2,TSMC monthly revenue,2026-11-30,18,46,ok
-T3,H100 rent,2026-12-31,-13,46,ok
-T3,B200 rent,2026-12-31,-13,46,ok
-X2,H100 rent,2026-12-31,-13,46,ok
+T3,H100 rent,2026-12-18,0,46,ok
+T3,B200 rent,2026-12-18,0,46,ok
+X2,H100 rent,2026-12-18,0,46,ok
 T4,DRAM contract price forecast,2026-11-18,30,46,ok
-C1,H100 rent,2026-12-31,-13,46,ok
-C1,B200 rent,2026-12-31,-13,46,ok
+C1,H100 rent,2026-12-18,0,46,ok
+C1,B200 rent,2026-12-18,0,46,ok
 C1,DRAM contract price forecast,2026-11-18,30,46,ok
-T5,msft backlog,2026-09-30,79,150,ok
-T5,googl backlog,2026-09-30,79,150,ok
-T5,orcl backlog,2026-11-30,18,150,ok
-T5,crwv backlog,2026-09-30,79,150,ok
+T5,msft backlog,2026-09-30,79,127,ok
+T5,googl backlog,2026-09-30,79,135,ok
+T5,orcl backlog,2026-11-30,18,108,ok
+T5,crwv backlog,2026-09-30,79,160,ok
 T6,CoreWeave 5y CDS,2026-12-17,1,10,ok
 T6,US high-yield OAS,2026-12-17,1,5,ok
 T6a,CoreWeave 5y CDS,2026-12-17,1,10,ok
 T6b,US high-yield OAS,2026-12-17,1,5,ok
-T7,Nvidia filings,2026-10-25,54,150,ok
-S1,Nvidia filings,2026-10-25,54,150,ok
-S2,Nvidia filings,2026-10-25,54,150,ok
-S3,Nvidia filings,2026-10-25,54,150,ok
-S4,Nvidia filings,2026-10-25,54,150,ok
-T9,CoreWeave filings,2026-09-30,79,150,ok
-E1a,msft,2026-09-30,79,150,ok
-E1a,googl,2026-09-30,79,150,ok
-E1a,amzn,2026-09-30,79,150,ok
-E1a,meta,2026-09-30,79,150,ok
-E1a,orcl,2026-11-30,18,150,ok
-E1b,msft,2026-09-30,79,150,ok
-E1b,googl,2026-09-30,79,150,ok
-E1b,amzn,2026-09-30,79,150,ok
-E1b,meta,2026-09-30,79,150,ok
-E1b,orcl,2026-11-30,18,150,ok
-E2,msft,2026-09-30,79,150,ok
-E2,googl,2026-09-30,79,150,ok
-E2,amzn,2026-09-30,79,150,ok
-E2,meta,2026-09-30,79,150,ok
-E2,orcl,2026-11-30,18,150,ok
-X8,msft,2026-09-30,79,150,ok
-X8,googl,2026-09-30,79,150,ok
-X8,amzn,2026-09-30,79,150,ok
-X8,meta,2026-09-30,79,150,ok
-X8,orcl,2026-11-30,18,150,ok
+T7,Nvidia filings,2026-10-25,54,129,ok
+S1,Nvidia filings,2026-10-25,54,129,ok
+S2,Nvidia filings,2026-10-25,54,129,ok
+S3,Nvidia filings,2026-10-25,54,129,ok
+S4,Nvidia filings,2026-10-25,54,129,ok
+T9,CoreWeave filings,2026-09-30,79,160,ok
+E1a,msft,2026-09-30,79,127,ok
+E1a,googl,2026-09-30,79,135,ok
+E1a,amzn,2026-09-30,79,136,ok
+E1a,meta,2026-09-30,79,128,ok
+E1a,orcl,2026-11-30,18,108,ok
+E1b,msft,2026-09-30,79,127,ok
+E1b,googl,2026-09-30,79,135,ok
+E1b,amzn,2026-09-30,79,136,ok
+E1b,meta,2026-09-30,79,128,ok
+E1b,orcl,2026-11-30,18,108,ok
+E2,msft,2026-09-30,79,127,ok
+E2,googl,2026-09-30,79,135,ok
+E2,amzn,2026-09-30,79,136,ok
+E2,meta,2026-09-30,79,128,ok
+E2,orcl,2026-11-30,18,108,ok
+X8,msft,2026-09-30,79,127,ok
+X8,googl,2026-09-30,79,135,ok
+X8,amzn,2026-09-30,79,136,ok
+X8,meta,2026-09-30,79,128,ok
+X8,orcl,2026-11-30,18,108,ok
 M1,nvda close,2026-12-17,1,5,ok
 M1,amd close,2026-12-17,1,5,ok
 M1,avgo close,2026-12-17,1,5,ok
@@ -54,20 +54,20 @@ M1,amzn close,2026-12-17,1,5,ok
 M1,meta close,2026-12-17,1,5,ok
 M1,orcl close,2026-12-17,1,5,ok
 M2,CoreWeave close,2026-12-17,1,5,ok
-M2,CoreWeave filings,2026-09-30,79,150,ok
+M2,CoreWeave filings,2026-09-30,79,160,ok
 H1,core capital-goods orders,2026-10-31,48,66,ok
 H2,"Baa - 10-year spread, monthly mean",2026-11-30,18,36,ok
 H3,IT equipment investment,2026-09-30,79,140,ok
 H4,corporate profits,2026-09-30,79,200,ok
 H4,IT equipment investment,2026-09-30,79,140,ok
 X1,CBRE vacancy,2026-06-30,171,260,ok
-X3,cloud revenue growth,2026-09-30,79,150,ok
-X4,Microsoft backlog ex OpenAI,2026-06-30,171,150,not disclosed
+X3,cloud revenue growth,2026-09-30,79,127,ok
+X4,Microsoft backlog ex OpenAI,2026-06-30,171,127,not disclosed
 X7,BTOS AI use,2026-12-13,5,25,ok
 Y3,SoftBank 5y CDS,2026-12-08,10,10,ok
-Y5,arcc filings,2026-09-30,79,150,ok
-Y5,obdc filings,2026-09-30,79,150,ok
-Y5,bxsl filings,2026-09-30,79,150,ok
+Y5,arcc filings,2026-09-30,79,134,ok
+Y5,obdc filings,2026-09-30,79,148,ok
+Y5,bxsl filings,2026-09-30,79,155,ok
 Y5,arcc close,2026-12-17,1,5,ok
 Y5,obdc close,2026-12-17,1,5,ok
 Y5,bxsl close,2026-12-17,1,5,ok

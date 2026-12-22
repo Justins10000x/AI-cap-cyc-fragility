@@ -157,7 +157,7 @@ def freeze_ready(root: str = ROOT) -> list:
                    lives=life, capital={co: {str(p): {k: (float(v) if isinstance(v, (int, float, np.floating)) else str(v))
                                                        for k, v in c.loc[p].items()} for p in (q - 4, q)} for co, c in caps.items()},
                    variants=[{k: (v.item() if hasattr(v, "item") else v) for k, v in r.items()} for r in grid.to_dict("records")],
-                   data_snapshot=snap, code_revision=_git("rev-parse", "HEAD"), uncommitted_changes=bool(_git("status", "--porcelain", "src", "reported")),
+                   data_snapshot=snap, code_revision=_git("rev-parse", "HEAD"), uncommitted_changes=bool(_git("status", "--porcelain", "--untracked-files=no", "src", "reported")),
                    sha256={os.path.relpath(os.path.abspath(p), ROOT): _sha(p) for p in src})
         done.append(freeze(q, rec, root))
     if done:

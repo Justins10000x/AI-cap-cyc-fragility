@@ -6,6 +6,24 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-22 · **A1's first value is frozen: 2026 Q3 is 0.495** (range 0.22 to 1.08; 0.435 with the accounting rates on gross
+  cost, information only). It is the baseline and retrospective. Write-up: `results/RESULTS_revenue_adequacy_v1.md`.
+  - The frozen file says `uncommitted_changes: true` only because of an untracked image in `src/`. Later prints ignore
+    untracked files; this one isn't edited.
+- 2026-12-22 · **R025's headline is withdrawn** (audit A021). "The five need less growth than usual" depends on valuing the
+  past at today's 9%; about 1.2 points less makes today ordinary. This replaces "The reading" in the R025 entry below.
+  - **What stands:** 11.9 years at the five and 3.8 at Nvidia, at a 9% cost of capital, as levels.
+  - **Next:** a line with r = 10-year Treasury yield + 5.0 points (X040). The premium was fixed before the yields were read.
+    DGS10 joins the download.
+- 2026-12-22 · **R028's three changes are made** (audit A021): a part-month reading is as old as the day it was read; each
+  company's allowed age is its own filing gap last year plus 7 days; and a future date raises.
+  - **One difference from the request:** a by-hand reading newer than the snapshot has age 0 instead of raising, because
+    readings are entered between downloads.
+- 2026-12-22 · **P1's two legs are registered as rows:** P1-STRESS-2027Q3 (0.45) and P1-EASING-2027Q3 (0.20, was 0.25). A US
+  rule extending the remote-access limits to data centres inside the US counts. The audit has confirmed all three trip causes
+  (`reported/trips.csv`).
+
+  · Audit A021 (session 19). · research chat
 - 2026-12-22 · **The audit's two R006 rulings are adopted, before the first value of A** (A020). The hold on
   stamping the A1 rows is lifted.
   - **Item 2 is met as "the gap is explained", not as passed.** The gap is −31% on net capital and +2.5% on

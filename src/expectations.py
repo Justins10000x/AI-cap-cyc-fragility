@@ -21,8 +21,9 @@ History: each quarter end from 2015 Q1 uses only filings public by that date, as
 share units. The price files are dividend-adjusted, so the adjustment is undone from cash dividends paid
 (undo_dividends). check_float compares the result with the public float each 10-K states.
 
-Limits: one discount rate and one tax rate throughout, though interest rates moved and the US rate was 35%
-before 2018 (which understates growth needed before then). Operating income near zero (Amazon to 2017,
+Limits: the main tables use one discount rate throughout, and the comparison with history depends on it:
+valuing the history about 1.2 points lower makes today ordinary (audit A021; rate_sensitivity). So no claim
+that prices need less or more growth than usual rests on them. The tax rate is constant too (35% before 2018). Operating income near zero (Amazon to 2017,
 CoreWeave) makes every measure extreme or undefined. The seven are survivors of the boom.
 A statement about expectations, not a forecast or a valuation call. Not investment advice.
 
@@ -43,6 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get("DATA_DIR", os.path.join(ROOT, "data"))
 TAX, G_TERM, YEARS = 0.18, 0.03, 10
 R, RONIC = 0.09, 0.20
+PREMIUM = 0.05                         # X040: added to the 10-year Treasury yield; fixed before the yields were read
 GRID = [(r, k) for r in (0.08, 0.09, 0.10) for k in (0.15, 0.20, 0.25)]
 FIVE = ["msft", "googl", "amzn", "meta", "orcl"]
 COS = FIVE + ["nvda", "crwv"]
@@ -96,11 +98,11 @@ def implied_g(ev: float, nopat: float, r: float = R, ronic: float = RONIC) -> fl
     return (lo + hi) / 2
 
 
-def years_15(ev: float, nopat: float, g: float = 0.15) -> float:
+def years_15(ev: float, nopat: float, g: float = 0.15, r: float = R) -> float:
     """Years of growth at g (interpolated) before the terminal that EV needs; inf past 60."""
     if not nopat > 0:
         return float("nan")
-    v = [pv(g, nopat, years=n) for n in range(61)]
+    v = [pv(g, nopat, r, years=n) for n in range(61)]
     if ev <= v[0]:
         return 0.0
     return float(np.interp(ev, v, range(61))) if ev <= v[-1] else float("inf")
@@ -275,6 +277,32 @@ def check_float(co: str, raw: pd.Series, facts: dict, data: str = DATA) -> pd.Da
     return pd.DataFrame(rows.values())
 
 
+def moving_rate(data: str = DATA) -> pd.Series | None:
+    """Discount rate by day: the 10-year Treasury yield (FRED DGS10) + PREMIUM; None until downloaded."""
+    p = os.path.join(data, "dgs10.csv")
+    if not os.path.exists(p):
+        return None
+    d = pd.read_csv(p)
+    s = pd.Series(pd.to_numeric(d.iloc[:, 1], errors="coerce").values, index=pd.to_datetime(d.iloc[:, 0])).dropna()
+    return s / 100 + PREMIUM
+
+
+def rate_sensitivity(h: pd.DataFrame, now: pd.DataFrame, rates: pd.Series | None = None) -> pd.DataFrame:
+    """The five's reading against its history under other discount rates (audit A021): the history at a
+    lower constant rate while today stays at 9%, and, once available, both at the 10-year yield + PREMIUM."""
+    g, cur = h[h.company == "the five"], now[now.company == "the five"].iloc[0]
+    rows = []
+    for r in (0.09, 0.085, 0.08, 0.075, 0.07):
+        v = np.array([years_15(e, o * (1 - TAX), r=r) for e, o in zip(g.ev_bn, g.oi_ttm_bn)])
+        rows.append(dict(history_rate=f"{r:.1%}", today_rate="9.0%", today=cur.years_15, median=float(np.median(v)), share_at_or_above_now=float((v >= cur.years_15).mean())))
+    if rates is not None:
+        at = lambda d: float(rates[rates.index <= pd.Timestamp(d)].iloc[-1])
+        v = np.array([years_15(e, o * (1 - TAX), r=at(d)) for e, o, d in zip(g.ev_bn, g.oi_ttm_bn, g.date)])
+        t = years_15(cur.ev_bn, cur.oi_ttm_bn * (1 - TAX), r=at(cur.date))
+        rows.append(dict(history_rate=f"10-year + {PREMIUM:.0%}", today_rate=f"{at(cur.date):.1%}", today=t, median=float(np.median(v)), share_at_or_above_now=float((v >= t).mean())))
+    return pd.DataFrame(rows)
+
+
 def base_rates(h: pd.DataFrame, now: pd.DataFrame) -> pd.DataFrame:
     """Per company: how often past quarter ends stood at or above today's reading; and, where the price
     then needed five or more years of 15% growth, how often the next five delivered it. (Comparing with
@@ -315,9 +343,11 @@ def main() -> None:
         hist += [full(r) for r in rows + ([five] if five else [])]
     H = pd.DataFrame(hist)
     B = base_rates(H, N)
+    S = rate_sensitivity(H, N, moving_rate())
     F = pd.concat([check_float(co, loaded[co][1], loaded[co][0]) for co in COS], ignore_index=True)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    for name, d in (("expectations", N), ("expectations_history", H), ("expectations_base_rates", B), ("expectations_float_check", F)):
+    for name, d in (("expectations", N), ("expectations_history", H), ("expectations_base_rates", B), ("expectations_float_check", F),
+                    ("expectations_rate_sensitivity", S)):
         d.to_csv(os.path.join(ROOT, "results", f"{name}.csv"), index=False, float_format="%.6g", lineterminator="\n")
     pd.set_option("display.width", 230); pd.set_option("display.max_columns", 40)
     print(f"What prices need, at {t_now.date()} (close), filings public by then. Not advice.\n")
@@ -325,6 +355,7 @@ def main() -> None:
              "years_15_net_of_stakes", "years_15_with_leases", "years_15_if_oi_down_20pct"]].round(3).to_string(index=False))
     print("\nGrid of implied 10-year growth (inf: above RONIC)\n" + N[["company"] + [c for c in N if c.startswith("g_r")]].round(3).to_string(index=False))
     print("\nBase rates since 2015 (quarter ends; described, not a threshold)\n" + B.round(3).to_string(index=False))
+    print("\nThe five under other discount rates (A021): the comparison with history depends on this choice\n" + S.round(3).to_string(index=False))
     print("\nPublic float over rebuilt market value\n" + F.groupby("company", sort=False).float_share.agg(["count", "min", "median", "max"]).round(3).to_string())
 
 

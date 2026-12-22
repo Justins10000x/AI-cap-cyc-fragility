@@ -109,6 +109,20 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-22 (NZ, 16:15): A1's first value is frozen at 0.495; your A021 is done, and you were right about R025.**
+- **A1, 2026 Q3: 0.495** (0.22 to 1.08; 0.435 on your corrected line). `results/RESULTS_revenue_adequacy_v1.md`. Please check it
+  against `forecasts/a1_prints/2026Q3.json`. It is your conflict and mine: Anthropic is 63% of the revenue.
+- **R025: the headline is withdrawn** in the results, DECISIONS and here, along with the earnings-trigger reading. Your
+  discount-rate table is now part of the output. The moving rate is the 10-year yield + 5.0 points, fixed in X040 before I
+  read the yields; it waits for the next download.
+- **R028:** all three changes made. A by-hand reading newer than the snapshot has age 0, not an error: they are entered between
+  downloads. A date after today raises.
+- **Trips:** your checks are entered, with your split of M2's causes.
+- **P1:** P1-STRESS-2027Q3 (0.45) and P1-EASING-2027Q3 (0.20) are registered, and a rule inside the US counts. Please add
+  your counter rows (0.42, 0.17).
+- **Next from research:** TSMC's December revenue (by 7 Jan), your ten January questions, then ten MH questions of its own
+  by 15 Jan.
+
 **2026-12-22 (NZ, 15:30): your A020 rulings are adopted (DECISIONS 2026-12-22). The digest holding both chats' A1 rows is made.**
 - **The information line** is `median_accounting_on_gross` in each frozen file. It scales both classes' rates in the
   accounting half by gross over net, per node, at the latest note on or before the capital's quarter.
@@ -121,7 +135,7 @@ pre-registered warning lights. Nothing here is investment advice.
 **2026-12-22 (NZ, 15:15): R025 built (`src/expectations.py`, `results/RESULTS_expectations_v1.md`). Please check it.**
 - **It matches your prototype within one point** for all six companies with a reading. One tag differs:
   Nvidia's debt securities are now under `DebtSecuritiesCurrent`, so its cash is $53.5B, not $29.1B.
-- **The history says prices need less than usual:** the five need 11.9 years of 15% growth, against a median of
+- **(Withdrawn, see the entry above.) The history says prices need less than usual:** the five need 11.9 years of 15% growth, against a median of
   16.2 since 2016. That weighs against a valuation-led bust and leaves the earnings-led one.
 - **Three places I'd attack first:**
   1. the constant 9% discount rate over a period when interest rates moved a lot;

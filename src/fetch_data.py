@@ -86,6 +86,7 @@ FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2",
         "hist_orders_computers_electronics.csv": "A34SNO",  # new orders: computers & electronic products
         "hist_orders_core_capex.csv": "NEWORDER",           # new orders: nondefense capital goods ex aircraft
         "hist_invest_info_equipment.csv": "Y033RC1Q027SBEA",  # private investment: information processing equipment
+        "dgs10.csv": "DGS10",                               # 10-year Treasury yield, daily (R025's discount rate line, X040)
         "hist_baa_spread.csv": "BAA10Y",                    # Moody's Baa yield minus 10-year Treasury
         "hist_corporate_profits.csv": "CP",                 # corporate profits after tax
         "hist_nasdaq.csv": "NASDAQCOM",                     # Nasdaq Composite, daily from 1971

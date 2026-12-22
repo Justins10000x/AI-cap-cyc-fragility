@@ -82,3 +82,16 @@ def test_a_part_takes_the_newest_tag_then_the_first_listed():
     end = pd.Timestamp("2025-12-31")
     assert ex.amount(f, [["A", "B", "C"]], end, 100) == (7.0, ["B"])
     assert ex.amount(f, [["A"]], end) == (0.0, []) and ex.amount(f, [["A"]], end, 100) == (5.0, ["A"])
+
+
+def test_the_history_comparison_under_other_discount_rates(tmp_path):
+    """Audit A021: at a lower rate for the past, today's reading stops looking low."""
+    mk = lambda d, ev: dict(company="the five", date=d, ev_bn=ev, oi_ttm_bn=10.0)
+    h = pd.DataFrame([mk("2020-12-31", 180.0), mk("2021-12-31", 200.0)])
+    now = pd.DataFrame([dict(mk("2026-12-16", 170.0), years_15=ex.years_15(170.0, 8.2))])
+    (tmp_path / "dgs10.csv").write_text("observation_date,DGS10\n2020-12-30,1.00\n2020-12-31,.\n2021-12-31,1.50\n2026-12-15,4.00\n")
+    rates = ex.moving_rate(str(tmp_path))
+    assert rates.iloc[0] == pytest.approx(0.06) and len(rates) == 3
+    s = ex.rate_sensitivity(h, now, rates).set_index("history_rate")
+    assert s["median"].iloc[:5].is_monotonic_decreasing and s.today["10-year + 5%"] == pytest.approx(s.today["9.0%"])
+    assert s["median"]["10-year + 5%"] < s["median"]["7.0%"] and ex.moving_rate(str(tmp_path / "none")) is None

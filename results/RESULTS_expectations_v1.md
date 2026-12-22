@@ -3,9 +3,24 @@
 22 December 2026. Closes of 16 December 2026, snapshot 20261218. Code: `src/expectations.py`. Experiment X039.
 Built to the audit's R025 test; the audit's prototype came first. Not a forecast, a valuation call or advice.
 
-**The five hyperscalers' prices need less growth than usual, not more.** They need about 12 years of operating
-profit growing 15% a year. Since 2016 the median quarter end needed 16, and 93% of quarter ends needed at
-least today's 12. The lowest readings were in 2022 (10.0 at year end).
+**Corrected the same day (audit A021).** The first version's headline said the five's prices "need less growth
+than usual, not more". That is withdrawn: it depends on valuing every past year at today's 9%.
+
+**What stands: the prices of 16 December need about 12 years of operating profit growing 15% a year at the five,
+and about 4 at Nvidia, at a 9% cost of capital.** Whether 12 is low for the five depends on the discount rate:
+
+| history valued at (today at 9%) | median years needed | quarter ends at or above today's 11.9 |
+|---|---|---|
+| 9.0% | 16.2 | 93% of 41 |
+| 8.0% | 12.8 | 73% |
+| 7.5% | 11.3 | 37% |
+| 7.0% | 9.9 | 7% |
+
+A history rate about 1.2 points lower makes today ordinary, and 2 points lower makes it expensive. Interest rates
+were lower for much of that period. The next version adds a rate that moves with the 10-year Treasury yield plus 5
+points, a premium fixed before the yields were read (X040); it waits for the next download.
+
+All the history columns below use a constant 9%.
 
 | | years of 15% growth needed | median since 2015 | quarter ends at or above today | if operating income were 20% lower | trailing growth |
 |---|---|---|---|---|---|
@@ -20,13 +35,13 @@ least today's 12. The lowest readings were in 2022 (10.0 at year end).
 CoreWeave has no reading: its operating income is about zero.
 
 ## What it means for the three hypotheses
-- **It weighs against a bust that starts in valuations.** Prices rose more slowly than operating profit.
-- **It fits the project's thesis, that earnings would be the trigger.** The reading is low because operating
-  profit is high. If that profit fell 20%, the five would be back at 15.5 years, close to the median, at
-  today's prices.
+- **It doesn't separate them.** The comparison with history turns on the discount rate, so it is no evidence for or
+  against a bust that starts in valuations.
+- **It isn't evidence for an earnings trigger either.** At 20% lower profit the five need 15.5 years, still under the
+  9% median.
 - **The profits themselves are flattered.** Depreciation is growing 37–129% a year at the five, faster than
   operating income at every one, and it lags the spending (`results/RESULTS_depreciation_v1.md`).
-- **Nvidia is priced as a peak-cycle earner:** 3.8 years, against a median of 24.
+- **Nvidia is priced as a peak-cycle earner:** 3.8 years, against a median of 24 at a constant 9%.
 
 ## Checks
 - **Against the prototype:** implied growth matches within one point for all six companies that have one. The
