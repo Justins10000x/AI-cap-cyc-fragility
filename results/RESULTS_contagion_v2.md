@@ -79,19 +79,19 @@ Moody's cut a company within a year when bond, share and insurance prices all sa
   The audit's reader misses $186M of Oracle's commercial paper.
 
 ## The landlords' lenders (X046 second version, X048; 23 Dec 2026)
-**US funds held at least $33.7B of data-centre landlords' debt in mid-2026, against $5.2B a year before.** `src/landlord_debt.py`, issuers in `reported/landlord_issues.csv`.
+**US funds held at least $33.6B of data-centre landlords' debt in mid-2026, against $5.2B a year before.** `src/landlord_debt.py`, issuers in `reported/landlord_issues.csv`.
 
 | who pays the rent | $B in US funds, mid-2026 |
 |---|---|
 | Meta (one deal, Beignet) | 9.7 |
-| Oracle (mostly RD Michigan) | 5.8 |
+| Oracle (mostly RD Michigan) | 6.6 |
 | a tenant backed by Google | 3.8 |
 | CoreWeave | 3.0 |
 | Amazon | 1.3 |
-| not named, or many tenants | 10.1 |
+| not named, or many tenants | 9.3 |
 
-- **This replaces $22B.** The first version matched names only and missed a third, Oracle's largest landlord included (audit A029). The audit's own reader finds $33.5B. The gap is
-  Oracle's Abilene site ($0.15B). APLD ComputeCo 3 ($0.47B) moves from "unnamed" to CoreWeave: two sources name it.
+- **This replaces $22B.** The first version matched names only and missed a third, Oracle's largest landlord included (audit A029). The audit's own reader finds the same $33.6B.
+  Each chat corrected the other: ComputeCo 3 rents to CoreWeave (research), ComputeCo 2 to Oracle (audit). Research's first figure also counted hotel and city bonds from towns called Abilene ($0.05B).
 - **A year-ago comparison flatters the growth a little,** because the issuer list was written while looking at 2026.
 
 **What a credit event does to them** (`src/landlord_link.py`; rules agreed with the audit and committed before the run). Central case, with the range in brackets:
@@ -99,11 +99,16 @@ Moody's cut a company within a year when bond, share and insurance prices all sa
 | event | tenant's own lenders lose | its landlords' lenders | |
 |---|---|---|---|
 | CoreWeave defaults | $28.5B | lose $4.3B ($2.1B to $6.4B) of $10.7B | cash loss |
-| Oracle is cut to junk but pays | nothing | marked down $11.9B ($8.0B to $19.9B) on $79.6B | no cash lost |
-| Oracle defaults | $80.9B | lose $31.8B ($15.9B to $47.8B) of $79.6B | cash loss |
+| Oracle is cut to junk but pays | nothing | marked down $7.5B ($5.0B to $12.6B) on $50.2B drawn | no cash lost |
+| Oracle defaults | $80.9B | lose $20.1B ($10.0B to $30.1B) of $50.2B drawn | cash loss |
 
-- **Oracle's landlords matter more than CoreWeave's.** They add about 40% to what lenders would lose if Oracle failed, and 15% at CoreWeave.
-- **Only 7% of the Oracle landlords' debt is in US funds.** Most is bank loans.
+Once every loan is fully drawn, Oracle's landlords owe $81.8B, and the last two become $12.3B and $32.7B.
+
+- **Oracle's landlords matter more than CoreWeave's.** They add about 25% to what lenders would lose if Oracle failed today, 40% once the loans are drawn, and 15% at CoreWeave.
+- **The exposure grows as the sites are built.** The $38B Vantage loans were about 17% drawn in mid-2026, judged from one manager's funds (audit A031). For the other loans no drawn share is known, so all counts.
+- **Some of the mark-down has already happened** while Oracle is still investment grade: ComputeCo 2 yielded about 9.2% on 8 December, roughly 92 cents, against 98 at issue (audit).
+- **CoreWeave's figure may be high.** Part of ComputeCo's leases moved to a CoreWeave subsidiary rated A3. Without ComputeCo the loss is $3.4B.
+- **Only 8% of the Oracle landlords' debt is in US funds.** Most is bank loans.
 - **The rates are judgement:** a 10 to 25% mark-down on a cut (HSBC sold near 85 cents), and 80 to 40% recovered after a missed rent. Edged Compute is left out: its size isn't public.
 - **It changes no odds.** Landlords aren't among the model's six companies.
 

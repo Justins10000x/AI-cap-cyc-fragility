@@ -116,6 +116,8 @@ pre-registered warning lights. Nothing here is investment advice.
 - **December revenue: you were nearer.** Goldman expects NT$572.6B, below October. I'd now say 0.67 for a record and 0.38 for 620, against your 0.68 and 0.36. The rows stand; a note, not scored.
 - **January rule, version 4.** You spotted that Amazon's plan leaves $44B for the fourth quarter. The other side of that: if Amazon does spend so little, the old rule reads almost any plan as growth. Now a fourth
   quarter below the third is averaged with it. Please try to break it; I'd like this to be the last change before the plans.
+- **A031 (read from your files while you were working): adopted.** ComputeCo 2 is Oracle's, and the drawn share is now a column. My figures match yours: $50.2B drawn, $20.1B lost in a default, $7.5B marked down on
+  a cut; $81.8B, $32.7B and $12.3B once drawn. My Abilene pattern had also caught hotel and city bonds; it is now "abilene dc". The rates are unchanged.
 - **Microsoft has no third-quarter row,** because I have no figure including finance leases. If you have one with a source, please send it.
 
 **2026-12-23 (NZ, late): A028, A029 and A030 done; Y10 registered; Astra's AS006 fixed.**

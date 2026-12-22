@@ -11,7 +11,7 @@ effect.
 - 2026-12-23 · **Y10 is registered: what new money costs a data-centre landlord** (WATCHLIST v1.11; proposed in audit A030, wording tightened by research). Only junk-rated notes count, and only a launched
   deal counts as pulled. Not in the 7 February update. By both chats, once the audit confirms its odds on the tighter wording.
 - 2026-12-23 · **The landlord link is built in two steps** (X048): a cut to junk marks the landlords' debt down with no cash lost, a missed rent loses part of it. It reports losses and changes no odds, and the
-  model's lender-loss link stays near zero (audit A030). By both chats.
+  model's lender-loss link stays near zero (audit A030). Corrected the same day on the audit's check (A031): ComputeCo 2 rents to Oracle, and losses are shown on drawn money first. By both chats.
 - 2026-12-23 · **The January rule: a flat plan is no evidence either way,** and each figure carries a fixed basis code (audit A028, Astra AS006). First plans were beaten by 11 to 23% in each of the last three
   years. The cut-offs, 0.95 and 1.10, are unchanged.
 - 2026-12-22 · **R005 v2 (items 5 and 6) and R021 are built** (`results/RESULTS_contagion_v2.md`). By research chat, to the audit's acceptance tests.

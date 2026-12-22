@@ -12,6 +12,10 @@ Contagion v2 has no such link. Two steps, agreed with the audit (its session 25)
 Scenario arithmetic, not a forecast. The landlords' total is a floor: only issues with a published size count. The landlords are not
 nodes, so this changes no odds of a second event. It shows how much more lenders lose than the tenant's own debt suggests.
 
+Corrected 23 Dec after the audit's check (A031), with the rates unchanged: ComputeCo 2 rents to Oracle, and each event is shown on all
+the debt committed and on the part drawn by mid-2026 (drawn_share), since money not yet lent can't be lost. Where no drawn share is
+known, all of it counts as drawn.
+
     python3 src/landlord_link.py      -> results/landlord_link.csv
 """
 from __future__ import annotations
@@ -31,11 +35,12 @@ def losses(t: pd.DataFrame, funds_mn: dict | None = None) -> pd.DataFrame:
     for tenant, event in EVENTS:
         x = t[(t.tenant == tenant) & t.issue_usd_bn.notna()]
         face = float(x.issue_usd_bn.sum())
+        drawn = float((x.issue_usd_bn * x.drawn_share.fillna(1.0)).sum()) if "drawn_share" in x else face
         seen = sum((funds_mn or {}).get(i, 0.0) for i in x.issuer) / 1000
         for case in ("low", "central", "high"):
             rate = MARK[case] if event == "cut to junk" else 1 - RECOVERY[case]
             own = OWN_DEBT[tenant] * OWN_LOSS if event == "default" else 0.0
-            rows.append(dict(tenant=tenant, event=event, case=case, landlords_debt=face, landlords_seen_in_funds=seen, landlord_loss=face * rate,
+            rows.append(dict(tenant=tenant, event=event, case=case, landlords_debt=face, landlords_seen_in_funds=seen, landlord_loss=face * rate, drawn_mid_2026=drawn, landlord_loss_drawn=drawn * rate,
                              kind="mark-down" if event == "cut to junk" else "loss", own_debt_loss=own, total=face * rate + own))
     return pd.DataFrame(rows)
 

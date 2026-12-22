@@ -23,7 +23,7 @@ ISSUES = os.path.join("reported", "landlord_issues.csv")
 
 
 def issues(path: str = ISSUES) -> pd.DataFrame:
-    return pd.read_csv(path, dtype={"cusip6": str}, keep_default_na=False, na_values={"issue_usd_bn": [""], "coupon_pct": [""]})
+    return pd.read_csv(path, dtype={"cusip6": str}, keep_default_na=False, na_values={"issue_usd_bn": [""], "coupon_pct": [""], "drawn_share": [""]})
 
 
 def matcher(t: pd.DataFrame):

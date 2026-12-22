@@ -1,21 +1,21 @@
-issuer,cusip6,pattern,tenant,issue_usd_bn,coupon_pct,source,grade,note
-RD Michigan,74941Y,\brd mi(chigan)?\b,Oracle,14,7.5,"KBRA, 1 May 2026; coupon from amcompute.com",agency,"four triple-net leases, guaranteed by Oracle Corporation. About 10 went to PIMCO funds"
-Vantage Texas and Wisconsin,,vantage oracle|databank oracle,Oracle,38,,"Bloomberg, relayed by useluminix.com and itiger.com",reported_secondary,bank loans; over six months to sell down
-Project Jupiter,,project jupiter,Oracle,18,,"Straits Times and Bloomberg, relayed by useluminix.com",reported_secondary,bank loan; force majeure notice Sept 2026
-Abilene,,\babilene\b,Oracle,9.6,,relayed by useluminix.com,reported_secondary,bank loans from JPMorgan
-Core Scientific Finance I,21874L,core scientific fin,CoreWeave,3.3,7.75,Core Scientific 10-Q to 30 Sep 2026,filed,CoreWeave is the only tenant; rent goes to a lockbox for the notes
-Galaxy Helios II,36322D,galaxy helios,CoreWeave,3.507,9.875,"terrainlabs.substack.com, Aug 2026",reported_secondary,"15-year lease, rent from the second quarter of 2027"
-APLD ComputeCo,00202D,"^apld computeco,? llc",CoreWeave,2.35,9.25,"SEC 8-K, 13 Nov 2025",filed,issued Nov 2025
-APLD ComputeCo 3,03790N,^apld computeco 3,CoreWeave,1.59,7.0,amcompute.com and measuredai.substack.com,reported_secondary,third building at the same campus. The audit had its tenant as unnamed; two sources say CoreWeave
-Edged Compute,28002A,^edged compute,CoreWeave,,7.5,audit A029 (Bloomberg via Advisor Perspectives); issue size not found,reported_secondary,part Alibaba
-Beignet,076912,beignet,Meta,,6.581,audit A029 (IFR); issue size not entered,reported_secondary,Meta guarantees a residual value
-WULF Compute,982911,^wulf compute,Google-backed,3.2,7.75,audit A029; size from amcompute.com,reported_secondary,tenant Fluidstack. CONFLICT: Anthropic is reported to be an end user of some Fluidstack sites
-Hut 8 DC,44813D,^hut 8 dc,Google-backed,,6.192,audit A029,reported_secondary,tenant Fluidstack; same conflict
-Cipher Compute,17253N,^cipher compute,Google-backed,1.73,7.125,audit A029; size from amcompute.com,reported_secondary,tenant Fluidstack; same conflict
-Flash Compute,33853Q,^flash compute,Google-backed,,7.25,audit A029,reported_secondary,tenant Fluidstack; same conflict
-Black Pearl,09216N,black pearl comp,Amazon,2.0,6.125,audit A029; size from amcompute.com,reported_secondary,rent guaranteed by Amazon
-Stingray,86083A,^stingray compute,Amazon,0.81,6.0,audit A029; size from amcompute.com,reported_secondary,
-APLD ComputeCo 2,03772C,^apld computeco 2,Unnamed or many,2.15,6.75,SEC 10-K to 31 May 2026; tenant from audit A029,filed,an unnamed investment-grade tenant
-Beacon Point,07367A,^beacon point dc,Unnamed or many,,6.129,audit A029,reported_secondary,"unnamed, AA- or better"
-Yondr,985925,^yondr,Unnamed or many,,6.875,audit A029,reported_secondary,
-Data-centre operators and securitisations,,\bqts\b|vantage data|compass data|aligned data|^switch abs|cyrusone|databank issuer|stack infra|edgeconnex|cologix|sabey data|centersquare,Unnamed or many,,,by name,reported_secondary,many tenants
+issuer,cusip6,pattern,tenant,issue_usd_bn,coupon_pct,source,grade,note,drawn_share
+RD Michigan,74941Y,\brd mi(chigan)?\b,Oracle,14,7.5,"KBRA, 1 May 2026; coupon from amcompute.com",agency,"four triple-net leases, guaranteed by Oracle Corporation. About 10 went to PIMCO funds",
+Vantage Texas and Wisconsin,,vantage oracle|databank oracle,Oracle,38,,"Bloomberg, relayed by useluminix.com and itiger.com",reported_secondary,"bank loans; over six months to sell down; drawn share from funds' funded and unfunded lines, mid-2026 (audit A031, one manager's funds)",0.17
+Project Jupiter,,project jupiter,Oracle,18,,"Straits Times and Bloomberg, relayed by useluminix.com",reported_secondary,bank loan; force majeure notice Sept 2026,
+Abilene,,abilene dc,Oracle,9.6,,relayed by useluminix.com,reported_secondary,bank loans from JPMorgan,
+Core Scientific Finance I,21874L,core scientific fin,CoreWeave,3.3,7.75,Core Scientific 10-Q to 30 Sep 2026,filed,CoreWeave is the only tenant; rent goes to a lockbox for the notes,
+Galaxy Helios II,36322D,galaxy helios,CoreWeave,3.507,9.875,"terrainlabs.substack.com, Aug 2026",reported_secondary,"15-year lease, rent from the second quarter of 2027",
+APLD ComputeCo,00202D,"^apld computeco,? llc",CoreWeave,2.35,9.25,"SEC 8-K, 13 Nov 2025",filed,"issued Nov 2025; part of its leases moved to a CoreWeave subsidiary rated A3 (audit A031), so a CoreWeave default may not stop the rent",
+APLD ComputeCo 3,03790N,^apld computeco 3,CoreWeave,1.59,7.0,amcompute.com and measuredai.substack.com,reported_secondary,third building at the same campus. The audit had its tenant as unnamed; two sources say CoreWeave,
+Edged Compute,28002A,^edged compute,CoreWeave,,7.5,audit A029 (Bloomberg via Advisor Perspectives); issue size not found,reported_secondary,part Alibaba,
+Beignet,076912,beignet,Meta,,6.581,audit A029 (IFR); issue size not entered,reported_secondary,Meta guarantees a residual value,
+WULF Compute,982911,^wulf compute,Google-backed,3.2,7.75,audit A029; size from amcompute.com,reported_secondary,tenant Fluidstack. CONFLICT: Anthropic is reported to be an end user of some Fluidstack sites,
+Hut 8 DC,44813D,^hut 8 dc,Google-backed,,6.192,audit A029,reported_secondary,tenant Fluidstack; same conflict,
+Cipher Compute,17253N,^cipher compute,Google-backed,1.73,7.125,audit A029; size from amcompute.com,reported_secondary,tenant Fluidstack; same conflict,
+Flash Compute,33853Q,^flash compute,Google-backed,,7.25,audit A029,reported_secondary,tenant Fluidstack; same conflict,
+Black Pearl,09216N,black pearl comp,Amazon,2.0,6.125,audit A029; size from amcompute.com,reported_secondary,rent guaranteed by Amazon,
+Stingray,86083A,^stingray compute,Amazon,0.81,6.0,audit A029; size from amcompute.com,reported_secondary,,
+APLD ComputeCo 2,03772C,^apld computeco 2,Oracle,2.15,6.75,"SEC 10-K to 31 May 2026; tenant from Applied Digital's 8-Ks of 4 and 10 March 2026, read by the audit (A031)",filed,yielded about 9.2% on 8 Dec 2026 (audit A031),
+Beacon Point,07367A,^beacon point dc,Unnamed or many,,6.129,audit A029,reported_secondary,"unnamed, AA- or better",
+Yondr,985925,^yondr,Unnamed or many,,6.875,audit A029,reported_secondary,,
+Data-centre operators and securitisations,,\bqts\b|vantage data|compass data|aligned data|^switch abs|cyrusone|databank issuer|stack infra|edgeconnex|cologix|sabey data|centersquare,Unnamed or many,,,by name,reported_secondary,many tenants,

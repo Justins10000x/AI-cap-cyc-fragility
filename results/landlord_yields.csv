@@ -3,7 +3,7 @@ date,issuer,tenant,size_usd_bn,coupon_pct,price,yield_pct,counts
 2025-11-05,Cipher Compute,"Fluidstack, Google backstop",1.730,7.125,100.000,7.125,True
 2025-11-13,APLD ComputeCo,CoreWeave,2.350,9.250,97.000,10.028,True
 2026-02-04,Black Pearl,"Amazon, rent guaranteed",2.000,6.125,100.000,6.125,True
-2026-03-04,APLD ComputeCo 2,unnamed investment grade,2.150,6.750,98.000,7.234,True
+2026-03-04,APLD ComputeCo 2,Oracle,2.150,6.750,98.000,7.234,True
 2026-04-22,Core Scientific Finance I,CoreWeave,3.300,7.750,99.250,7.935,True
 2026-06-10,Stingray,Amazon (reported),0.810,6.000,99.750,6.059,True
 2026-06-10,APLD ComputeCo 3,CoreWeave,1.590,7.000,100.000,7.000,True

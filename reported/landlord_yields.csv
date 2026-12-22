@@ -3,7 +3,7 @@ date,date_basis,issuer,sponsor,tenant,size_usd_bn,coupon_pct,price,years,campus_
 2025-11-05,month only,Cipher Compute,Cipher Digital,"Fluidstack, Google backstop",1.73,7.125,100,5,yes,no,"amcompute.com, high-yield data center bonds (Dec 2026)",reported_secondary,1.4 at first and later added to
 2025-11-13,exact,APLD ComputeCo,Applied Digital,CoreWeave,2.35,9.25,97,5,yes,no,"SEC 8-K, 13 Nov 2025",filed,
 2026-02-04,exact,Black Pearl,Cipher Digital,"Amazon, rent guaranteed",2.0,6.125,100,5,yes,no,"amcompute.com (Ba2 Moody's, BB- Fitch)",reported_secondary,
-2026-03-04,exact,APLD ComputeCo 2,Applied Digital,unnamed investment grade,2.15,6.75,98,5,yes,no,"SEC 8-K, 4 Mar 2026",filed,
+2026-03-04,exact,APLD ComputeCo 2,Applied Digital,Oracle,2.15,6.75,98,5,yes,no,"SEC 8-K, 4 Mar 2026",filed,
 2026-04-22,exact,Core Scientific Finance I,Core Scientific,CoreWeave,3.3,7.75,99.25,5,yes,no,"SEC 8-K, 22 Apr 2026",filed,five sites
 2026-06-10,month only,Stingray,Cipher Digital,Amazon (reported),0.81,6.0,99.75,5,yes,no,"amcompute.com",reported_secondary,
 2026-06-10,month only,APLD ComputeCo 3,Applied Digital,CoreWeave,1.59,7.0,100,5,yes,no,"amcompute.com; measuredai.substack.com",reported_secondary,issued 16 June

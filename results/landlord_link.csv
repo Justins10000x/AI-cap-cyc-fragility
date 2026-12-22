@@ -1,10 +1,10 @@
-tenant,event,case,landlords_debt,landlords_seen_in_funds,landlord_loss,kind,own_debt_loss,total
-CoreWeave,default,low,10.75,2.56,2.15,loss,28.50,30.65
-CoreWeave,default,central,10.75,2.56,4.30,loss,28.50,32.80
-CoreWeave,default,high,10.75,2.56,6.45,loss,28.50,34.95
-Oracle,cut to junk,low,79.60,5.79,7.96,mark-down,0.00,7.96
-Oracle,cut to junk,central,79.60,5.79,11.94,mark-down,0.00,11.94
-Oracle,cut to junk,high,79.60,5.79,19.90,mark-down,0.00,19.90
-Oracle,default,low,79.60,5.79,15.92,loss,80.91,96.83
-Oracle,default,central,79.60,5.79,31.84,loss,80.91,112.75
-Oracle,default,high,79.60,5.79,47.76,loss,80.91,128.67
+tenant,event,case,landlords_debt,landlords_seen_in_funds,landlord_loss,drawn_mid_2026,landlord_loss_drawn,kind,own_debt_loss,total
+CoreWeave,default,low,10.75,2.56,2.15,10.75,2.15,loss,28.50,30.65
+CoreWeave,default,central,10.75,2.56,4.30,10.75,4.30,loss,28.50,32.80
+CoreWeave,default,high,10.75,2.56,6.45,10.75,6.45,loss,28.50,34.95
+Oracle,cut to junk,low,81.75,6.61,8.18,50.21,5.02,mark-down,0.00,8.18
+Oracle,cut to junk,central,81.75,6.61,12.26,50.21,7.53,mark-down,0.00,12.26
+Oracle,cut to junk,high,81.75,6.61,20.44,50.21,12.55,mark-down,0.00,20.44
+Oracle,default,low,81.75,6.61,16.35,50.21,10.04,loss,80.91,97.26
+Oracle,default,central,81.75,6.61,32.70,50.21,20.08,loss,80.91,113.61
+Oracle,default,high,81.75,6.61,49.05,50.21,30.13,loss,80.91,129.96
