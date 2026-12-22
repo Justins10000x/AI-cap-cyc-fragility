@@ -1,7 +1,7 @@
 """
 capex_season.py -- reading the big four's 2027 spending plans the day they are given (late Jan to early Feb 2027).
 
-Second version, 22 December 2026, still before any plan (audit A028). The first set fixed bands on annual growth. Two faults:
+Third version, 23 December 2026, still before any plan. The second was 22 December (audit A028). The first set fixed bands on annual growth. Two faults:
 a plan that matched analysts exactly read as bad news, and growth on the 2026 total hides what happens DURING 2027, because
 spending rose all through 2026. It also took its analyst figures for November's; they were from 5 August.
 
@@ -9,6 +9,8 @@ Inputs, added by hand to reported/capex_guidance.csv, one row per company and pe
   CY2027   the plan. Only a figure counts: words such as "significantly higher" are not entered
   CY2026   the year's actual once reported (change_vs_prior "actual"); until then the latest guidance stands
   Q4-2026  the fourth quarter's actual, on the same basis
+  Every row carries basis_code. A company counts only if all its rows carry its own code (BASIS). The first versions looked
+  for the word "lease" in the text, so "excluding finance leases" passed (Astra AS006).
 Analysts: reported/capex_estimates.csv. The median of the estimates published in the FRESH days before a company's plan.
 None that fresh: no comparison is made. Add new ones in January, before the first report.
 
@@ -16,8 +18,10 @@ The reading, fixed now
   pace     the plans over four times the fourth quarter. This decides:
              plan below 2026                      spending turns down                 towards F2 or F3
              pace under 0.95                      peaks, then falls during 2027       towards F2
-             pace 0.95 to 1.10                    levels off                          weakly towards F2
+             pace 0.95 to 1.10                    a flat plan                         no evidence either way
              pace above 1.10                      keeps rising                        towards F1 for now
+           A flat plan says little: first plans were beaten by 11 to 23% in each of 2024 to 2026, and February 2025's
+           plan had a pace of 1.08 before spending ran at 1.33 (reported/capex_first_plans.csv, printed beside the reading).
   analysts growth against the growth analysts expected of the same companies: within 5 points is "as expected".
            It says how much is news. It never changes the pace reading.
   T1a      any company below its own 2026 is stress for that light, whatever the total says
@@ -31,7 +35,7 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMPANIES = ("Microsoft", "Alphabet", "Amazon", "Meta")
 FRESH, AS_EXPECTED, FALLING, RISING = 90, 0.05, 0.95, 1.10
-BASIS = {"Amazon": "cash", "Alphabet": "capex", "Meta": "lease", "Microsoft": "lease"}   # word each basis must share
+BASIS = {"Amazon": "cash", "Alphabet": "capex", "Meta": "capex_plus_lease_principal", "Microsoft": "capex_plus_finance_leases"}
 COLS = ["company", "given_on", "plan_2027", "base_2026", "base_is", "q4_2026", "same_basis", "growth", "pace",
         "analysts_2027", "analysts_n", "source"]
 
@@ -59,11 +63,11 @@ def read(g: pd.DataFrame, est: pd.DataFrame) -> pd.DataFrame:
             continue
         actual = old[old.change_vs_prior.str.startswith("actual")]
         base, latest = (actual if len(actual) else old).iloc[-1], new.iloc[-1]
-        used = [latest.basis, base.basis] + ([q4.iloc[-1].basis] if len(q4) else [])
+        used = [latest.basis_code, base.basis_code] + ([q4.iloc[-1].basis_code] if len(q4) else [])
         q = float(q4.iloc[-1].mid) if len(q4) else float("nan")
         est_mid, n = analysts(est, co, latest.given_on)
         rows.append(dict(company=co, given_on=latest.given_on, plan_2027=latest.mid, base_2026=base.mid,
-                         base_is="actual" if len(actual) else "guidance", q4_2026=q, same_basis=all(BASIS[co] in b.lower() for b in used),
+                         base_is="actual" if len(actual) else "guidance", q4_2026=q, same_basis=all(b == BASIS[co] for b in used),
                          growth=latest.mid / base.mid - 1, pace=latest.mid / (4 * q), analysts_2027=est_mid, analysts_n=n, source=latest.source))
     return pd.DataFrame(rows, columns=COLS)
 
@@ -74,7 +78,7 @@ def verdict(t: pd.DataFrame) -> dict:
         return dict(companies=0, reading="no 2027 figure yet", meaning="", against_analysts="")
     growth = ok.plan_2027.sum() / ok.base_2026.sum() - 1
     p = ok.dropna(subset=["q4_2026"])
-    pace = p.plan_2027.sum() / (4 * p.q4_2026.sum()) if len(p) else float("nan")
+    pace = round(p.plan_2027.sum() / (4 * p.q4_2026.sum()), 9) if len(p) else float("nan")      # 0.95 and 1.10 exactly are inside
     if growth < 0:
         r = ("spending turns down", "the thesis is happening: towards F2 or F3")
     elif len(p) < len(ok):
@@ -82,12 +86,12 @@ def verdict(t: pd.DataFrame) -> dict:
     elif pace < FALLING:
         r = ("peaks, then falls during 2027", "running out of steam: towards F2")
     elif pace <= RISING:
-        r = ("levels off", "weakly towards F2")
+        r = ("a flat plan", "no evidence either way: first plans have been beaten by 11 to 23%")
     else:
         r = ("keeps rising", "towards F1 for now, with more to unwind later")
     e = ok.dropna(subset=["analysts_2027"])
     gap = float("nan") if len(e) < len(ok) else (e.plan_2027.sum() - e.analysts_2027.sum()) / e.base_2026.sum()
-    news = ("no fresh estimates" if gap != gap else "as expected" if abs(gap) <= AS_EXPECTED else "above analysts" if gap > 0 else "below analysts")
+    news = ("no fresh estimates" if gap != gap else "as expected" if abs(round(gap, 9)) <= AS_EXPECTED else "above analysts" if gap > 0 else "below analysts")
     return dict(companies=len(ok), growth=growth, pace=pace, gap=gap, reading=r[0], meaning=r[1], against_analysts=news,
                 t1a=", ".join(ok[ok.growth < 0].company) or "no")
 
@@ -102,6 +106,9 @@ def main() -> None:
     if v["companies"]:
         print(f"{v['companies']} of 4: plans {v['growth']:+.0%} on 2026, {v['pace']:.2f} times the fourth quarter's pace. "
               f"Reading: {v['reading']} ({v['meaning']}). Against analysts: {v['against_analysts']}. Below their own 2026: {v['t1a']}")
+    h = pd.read_csv(f("capex_first_plans.csv"))
+    for x in h.itertuples():
+        print(f"  first plans for {x.year} ({x.companies}): pace {x.first_plan_usd_bn / 4 / x.fourth_quarter_usd_bn:.2f}, then spent at {x.spent_usd_bn / 4 / x.fourth_quarter_usd_bn:.2f}")
     for x in t[~t.same_basis.astype(bool)].itertuples():
         print(f"NOT COUNTED: {x.company}'s figures are on different bases")
 

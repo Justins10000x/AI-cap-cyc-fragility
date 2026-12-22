@@ -1,0 +1,4 @@
+year,companies,first_plan_usd_bn,fourth_quarter_usd_bn,spent_usd_bn,source
+2024,Meta,33.5,7.9,37.3,"audit/a028b_first_plans.py (press for the plans, SEC data for the rest)"
+2025,Amazon; Alphabet; Meta,237.5,55.0,292.9,"as above"
+2026,Amazon; Alphabet; Meta,505,88.8,560,"as above; spent is October's guidance"

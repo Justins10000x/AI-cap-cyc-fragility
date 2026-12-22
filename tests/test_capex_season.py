@@ -3,13 +3,13 @@ import pytest
 
 import capex_season as c
 
-COLS = ["company", "period", "low_usd_bn", "high_usd_bn", "basis", "given_on", "change_vs_prior", "source", "grade"]
+COLS = ["company", "period", "low_usd_bn", "high_usd_bn", "basis", "given_on", "change_vs_prior", "source", "grade", "basis_code"]
 EST = pd.DataFrame([("Amazon", 2027, 319.1, "2026-12-20"), ("Amazon", 2027, 256.5, "2026-08-05"), ("Alphabet", 2027, 350.0, "2026-12-20")],
                    columns=["company", "year", "value_usd_bn", "published"])
 
 
 def g(*rows):
-    return pd.DataFrame([r + ("test", "x") for r in rows], columns=COLS)
+    return pd.DataFrame([r + ("test", "x", "cash" if r[4] == "cash capex" else "other") for r in rows], columns=COLS)
 
 
 def amazon(plan, q4=60, actual=236, basis="cash capex"):
@@ -25,7 +25,7 @@ def test_nothing_is_said_before_a_figure():
     assert run(*amazon(300)[:1])["reading"] == "no 2027 figure yet"
 
 
-@pytest.mark.parametrize("plan, want", [(235, "spending turns down"), (227, "spending turns down"), (237, "levels off"), (264, "levels off"), (265, "keeps rising")])
+@pytest.mark.parametrize("plan, want", [(235, "spending turns down"), (227, "spending turns down"), (237, "a flat plan"), (228, "spending turns down"), (264, "a flat plan"), (265, "keeps rising")])
 def test_the_pace_decides_not_the_annual_growth(plan, want):
     assert run(*amazon(plan))["reading"] == want
 
@@ -48,9 +48,14 @@ def test_without_the_fourth_quarter_there_is_no_reading():
 
 
 def test_a_change_of_basis_is_not_counted_and_words_are_refused():
-    assert run(*amazon(300, basis="including leases"))["companies"] == 0
+    assert run(*amazon(300, basis="cash capex, excluding finance leases"))["companies"] == 0
     with pytest.raises(ValueError, match="Words"):
         run(*amazon(None))
+
+
+def test_every_row_in_the_file_has_its_companys_code():
+    g = pd.read_csv("reported/capex_guidance.csv")
+    assert (g[g.company.isin(c.COMPANIES)].basis_code == g[g.company.isin(c.COMPANIES)].company.map(c.BASIS)).all()
 
 
 def test_the_current_files_read():
