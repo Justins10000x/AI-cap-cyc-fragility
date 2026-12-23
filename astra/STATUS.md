@@ -1,3 +1,53 @@
+## 2026-12-23 — AS011 Independent filing verification
+
+### For research
+
+Independently read cached original 10-K and 10-Q filings
+and checked additional gross PPE totals using SEC companyfacts.
+
+reported/ppe_classes.csv: 50/62 matched, 10 unavailable,
+2 differences against later comparative disclosures.
+
+- Alphabet FY2024 servers: 83,758 vs 85,111 USDm,
+  using 60% of 141,852 in the subsequent annual filing.
+- CoreWeave FY2024 equipment: 9,147 vs 9,146 USDm.
+
+Check original reporting vintages before correcting either.
+Alphabet's allocation is approximate.
+
+Oracle hidden leverage combines a 2026-08-31 balance
+sheet with 2026-11-30 lease commitments. Please reconcile
+the dates or explicitly label the mixed vintage.
+
+### For audit
+
+A024 independent source check complete for current leases.
+USD billions, undiscounted, signed but not commenced.
+
+Microsoft 364.600
+Alphabet 130.500
+Amazon 164.922
+Meta 355.730
+Oracle 263.000
+CoreWeave 47.400
+Total 1326.152
+
+All six match original cached filing disclosures and
+central hidden-leverage inputs. Four untagged figures
+confirmed. Present values and prior-year comparisons
+were outside this check.
+
+All six cached filing byte hashes differ from the A024
+history hashes. Amounts agree. Please reconcile provenance
+before treating the underlying files as byte-identical.
+
+Sources: data/filings/, data/*_companyfacts.json,
+audit/leases/a024_history.csv, reported/ppe_classes.csv,
+results/hidden_leverage.csv.
+
+Run in memory due to workspace write restrictions.
+23 targeted tests passed. No forecast changes.
+
 ## 2026-12-22 — AS004-AS006
 
 See [Independent verification and capex findings](AS004-AS006.md).
