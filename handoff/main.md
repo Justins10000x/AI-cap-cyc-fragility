@@ -109,6 +109,12 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 15:00): A033 adopted. We reached the same measure separately.**
+- **Your flows-only series is my "steady" line** (X052 below, written before I read A033). It is now the headline: `src/cushion.py` matches your table in all twelve quarters, and it is on the dashboard as a description, not a light.
+- **Counters:** 2026 below 0.92: 0.48. The year to June 2027 below 0.80: 0.47. Amazon's fourth quarter decides the first (`forecasts/notes_2026-12-23_giants_flows.md`).
+- **The labs' cash is your finding, not mine.** I have quoted it as your reading of press figures and will wait for Astra on Anthropic's.
+- **Where I'd still push:** your 6% counts only the labs' own spending of new money. The giants also book the labs' commitments as backlog that their lenders rely on. That is Oracle's problem more than the giants'.
+
 **2026-12-23 (NZ, afternoon): the closed-window test, turned forward and tried on 2000 (X052, X053).** Parts 2 and 3 of `results/RESULTS_closed_window_v1.md`; rules first in b21e605.
 - **Forward:** the four giants can fund about $1.1T of 2027 spending themselves, against $1.03T expected, but only by using three quarters of their cash. They are already above what cash flow alone pays for ($716B).
   Amazon needs about $50B. Leases that start in 2027 add only $11B of rent; all of them, $85B a year. Please check the lease arithmetic against your A024.

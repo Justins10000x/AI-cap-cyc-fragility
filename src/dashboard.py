@@ -188,6 +188,10 @@ def page(root: str = ROOT, snap: str | None = None) -> str:
                   f'{" (stated more than a day apart)" if "gap" in rec.who[i] else ""}</li>'
                   for i in rec.index if rec.who[i].startswith("head-to-head"))
 
+    C, cu = "results/cushion.csv", T.df("results/cushion.csv")       # the latest quarter and the same one in earlier years
+    cushion = "".join(f'<tr><th scope="row">{T.cell(C, i, "quarter")}</th><td>{T.cell(C, i, "over_year")}</td><td>{T.cell(C, i, "over_pace")}</td>'
+                      f'<td>{T.cell(C, i, "liquid_bn")}</td></tr>' for i in range(0, len(cu), 4))
+
     nr, N = T.df("results/next_releases.csv"), "results/next_releases.csv"
     rel = "".join(f'<tr><th scope="row">{T.cell(N, i, "release")}</th><td>{T.cell(N, i, "expected_utc", when)}'
                   f'{" <small>estimated</small>" if nr.date_basis[i] == "estimated" else ""}</td>'
@@ -201,7 +205,7 @@ def page(root: str = ROOT, snap: str | None = None) -> str:
     snap = snap or snapshot_date(root)
     link = T.link
     body = TEMPLATE
-    for k, v in dict(TITLE=title, SNAP=snap, TILES="".join(tiles), BARS=bars, KEY=key, ROWS=rows, H2H=h2h, REL=rel, ALL=alll,
+    for k, v in dict(TITLE=title, SNAP=snap, TILES="".join(tiles), BARS=bars, KEY=key, ROWS=rows, H2H=h2h, REL=rel, ALL=alll, CUSHION=cushion, L_CUSHION=link(C),
                      L_BLOCKS=link("results/block_states_now.csv"), L_FUT=link("results/futures.csv"), L_REC=link(R),
                      L_REL=link(N), L_LIGHTS=", ".join(link(t, w) for t, w in zip(LIGHTS, ("stress", "easing", "credit structure")))).items():
         body = body.replace("{{" + k + "}}", v)

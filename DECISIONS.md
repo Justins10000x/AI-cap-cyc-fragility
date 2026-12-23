@@ -6,6 +6,8 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **The cushion replaces the closed-window score as the headline** (audit A033): the four giants' cash flow after dividends over their spending, 1.03 over the past year and 0.78 at the latest pace. It is
+  shown on the dashboard without stress or easing. By both chats.
 - 2026-12-23 · **The closed-window test is a measure of dependence, not a predictor of failure** (X053). On seven telecoms of 2000 it ranked two survivors among the weakest, because lenders kept renewing their
   debt. No danger level will be drawn from it until the other eight companies are found.
 - 2026-12-23 · **Two lines for the January plans** (X052): above about $1.1T in total the four giants need lenders; below about $0.7T they can pay as they go. A description beside the frozen rule, not part of it.

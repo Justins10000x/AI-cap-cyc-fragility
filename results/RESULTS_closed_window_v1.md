@@ -3,6 +3,13 @@
 Snapshot 20261218, latest quarterly filings. Code: `src/closed_window.py`. The rules, the tests and my expectation were committed before the first run (cfc7681, X051).
 **Conflict:** this chat is Claude, made by Anthropic, a large customer of Amazon and Alphabet. Not advice.
 
+> **Update, 23 December, afternoon (audit A033). Read this first.** The audit reproduced every input and changed what matters most.
+> - **The better headline is the cushion: cash flow after dividends over spending.** For the four giants it was 2.30 at the end of 2023 and is **1.03 over the past year, 0.78 at the latest pace** (`src/cushion.py`; two separate readers
+>   agree). The 1.25 below counts cash on hand, and part of that is borrowed. Without the $139B it raised in a year, Alphabet is at 1.28, not 1.78.
+> - **One year flatters.** At the latest pace, with nothing growing, the money lasts Oracle six months, CoreWeave under three, Amazon nine, and Alphabet and Meta over five years. Only Microsoft pays its way.
+> - **The labs would not run dry at once.** By the audit's reading of press figures, OpenAI and Anthropic hold enough for one to three years, so at most 6% of the six's cash flow rests on new lab money. (Conflict: Anthropic made both chats.)
+> - **It is not a warning light,** because it falls in a healthy build-out too. It is on the dashboard as a description.
+
 ## The answer
 **Three of the six could pay for a full year at today's pace from their own money: Alphabet, Meta and Microsoft. Oracle could pay for half, and CoreWeave for none. Amazon is on the line.**
 Own money is a year's operating cash flow plus three quarters of cash on hand, less debt due and dividends, with buybacks stopped.

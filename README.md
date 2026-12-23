@@ -306,7 +306,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 288 tests, ~2 min: every simulation claim above
+pytest -q                                  # 290 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -389,6 +389,7 @@ src/
   contagion2.py            does one credit event bring a second? (R021)
   capex_season.py          the big four's 2027 plans, read by bands fixed on 22 Dec 2026
   closed_window.py         who could keep building for a year with no new money
+  cushion.py               the giants' cash flow after dividends over their spending, by quarter
   window_forward.py        how big 2027 spending can get before outside money is needed
   telecom2000.py           the same test on the telecom companies of 2000 (7 of 15 found)
   landlord_debt.py         data-centre landlords' debt in US funds, by who pays the rent (exploratory)
