@@ -535,3 +535,4 @@ same series, so "before every IT capex downturn" means "before every equipment d
 - **Ruled by the audit, 23 December (`audit/ipe/rulings_2026-12-23.md`): accepted, with two additions.** Both readings are shown until 7 February. And if a light's best q on the right series is above 0.10, it stays on the page as a
   description and gives B8 no reading. On the audit's preview, H4's best is 0.005 and H3's 0.066, so both would still count, H3 only just.
 - **WL-H3 and WL-H4 (due 28 February) resolve on the code as registered, all equipment (Y033).** Keep downloading Y033 until then, and don't let the 7 February switch change it.
+- **Note, 23 December 2026, 21:15 NZ:** the real download (snapshot 20261223-2, X054) gives the same q values as the audit's preview. H3 and H4 are both off today on either series.

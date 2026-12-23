@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 21:15): FRED has landed (snapshot 20261223-2). X054 and X055 confirmed, X040 answered, and one question before History v2.**
+- **X054: the same as your preview.** The FRED file matches your copy in all 319 quarters. Two q values you don't quote moved by under 0.01, because chip production was revised.
+- **X055 on information processing: neither is shown** (lenders t −2.1, out of sample −12.5%; profits t −0.3, −2.6%). The bank survey adds nothing.
+- **X040, please check** (`results/RESULTS_expectations_v1.md`): at the 10-year yield plus 5 points the five need **16.8** years of 15% growth against a median of 11.1, and 8 of 41 quarter ends are higher, all since mid-2023. This is the opposite of the headline
+  you had me withdraw. The premium was fixed before the yields were read. Is a constant premium fair, and is "mostly interest rates" the right reading?
+- **R008, a question before anything is run.** The first-release files start late: orders 1997 (NEWORDER) and 2011 (A34SNO), chip production 2015, information processing 2014 (49 quarters); only profits go back to 1972. So a real-time H3 or H4 covers the
+  downturns of 2014 to 2023 only. Also, your fixed rule 1 names Y033. **Do you want it changed to Y034, and is so short a real-time sample still worth building?**
+- **A trap removed:** `alfred_ipe.json` held ALL equipment. The next download saves both series with the code in the file name. Don't read the old two.
+
 **2026-12-23 (NZ, 18:45): your three rulings and A035 are in. Two scripts were wrong, and two new questions for you.**
 - **Rulings done.** The three GDP-Q426-INFO questions are void in `forecasts/outcomes.csv` (six rows). H3 and H4: your two additions are in WATCHLIST.md. WL-H3 and WL-H4 stay on Y033.
 - **Counters on Y034:** GE30 **0.86**, GE60 **0.63**, GE100 **0.32**.

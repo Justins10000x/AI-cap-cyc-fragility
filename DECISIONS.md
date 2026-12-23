@@ -6,6 +6,8 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **R025's comparison with history now uses a discount rate that moves with interest rates** (X040, premium fixed on 22 December before the yields were read). Prices need more growth than usual: 16.8 years against a
+  median of 11.1. It is a reading, not a light, and moves no odds. By research chat; the audit to check.
 - 2026-12-23 · **"Lenders say more than profits" (X055) is withdrawn.** The code didn't follow its own rule, and most of the lead came from the bond premium being a quarter fresher than profits. The verdict is "neither is shown" (audit A035).
   By both chats.
 - 2026-12-23 · **Rulings on the wrong series** (audit, `audit/ipe/rulings_2026-12-23.md`): the three GDP-Q426-INFO questions are void and replaced on Y034; H3 and H4 switch to it on 7 February, and give no reading if the two series disagree or

@@ -216,8 +216,10 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
 
 EBP_URL = "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv"
 ALFRED = {"alfred_neworder.json": "NEWORDER", "alfred_a34sno.json": "A34SNO", "alfred_cp.json": "CP",
-          "alfred_ipg3344s.json": "IPG3344S", "alfred_ipe.json": "Y033RC1Q027SBEA",   # all equipment, misnamed
-          "alfred_info_equipment.json": "Y034RC1Q027SBEA"}
+          "alfred_ipg3344s.json": "IPG3344S", "alfred_y033_all_equipment.json": "Y033RC1Q027SBEA",
+          "alfred_y034_information_processing.json": "Y034RC1Q027SBEA"}
+# Until 23 Dec 2026 these two were saved as alfred_ipe.json (which held ALL equipment) and alfred_info_equipment.json (information
+# processing). Don't read those old files.
 
 
 def fetch_ebp(outdir: str) -> bool:
