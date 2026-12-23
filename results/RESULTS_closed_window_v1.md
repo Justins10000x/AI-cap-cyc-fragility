@@ -56,3 +56,46 @@ operating income. For CoreWeave, $38B at 13% adds $4.9B, and it has no operating
 - **Left out, in their favour:** long-term investments, undrawn credit lines, and cuts to spending. Oracle expects its cash burn to fall to about $5B by May.
 - **Operating cash flow may include customers' prepayments.** For CoreWeave that was $6.3B of $7.2B (Astra AS002). They may not repeat.
 - **Oracle's cash flow swings** ($23B, then $6B in the last two quarters), which is why its range is wide.
+
+# Part 2: how big can the 2027 budgets get? (X052, 23 Dec 2026)
+`src/window_forward.py`. Rules and expectation committed first (b21e605). All three expectations held.
+
+**The four giants could fund about $1.1 trillion of 2027 spending themselves, a little more than analysts expect. But only by spending most of their cash pile, and they can do that once.**
+
+| $B | last four quarters | analysts, 2027 | ceiling: above it, new money is needed | steady: above it, cash is running down |
+|---|---|---|---|---|
+| Alphabet | 160 | 357 | 382 (366–399) | 184 |
+| **Amazon** | 215 | 319 | **269 (245–293)** | 190 |
+| Meta | 104 | 164 | 201 (185–217) | 142 |
+| Microsoft | 136 | 189 | 243 (210–275) | 199 |
+| **the four** | 615 | 1,029 | **1,095 (1,006–1,185)** | **716 (626–805)** |
+
+The middle case lets operating cash flow grow half as fast as last year. The range is no growth to all of it. Analysts' figures are S&P Global's of 6 September and may include leases for Meta and Microsoft.
+
+- **They are already past the steady line.** The third quarter's pace is $808B a year, above every case. The build-out now runs on savings and borrowing, not on earnings alone.
+- **Amazon is the one that must borrow.** At what analysts expect, it needs about $50B of new money in 2027 ($26B to $74B).
+- **After 2027 the cushion is gone.** If spending reaches $1.0T, three quarters of the cash pile is used, and 2028 has to be paid from cash flow or lenders. **2028, not 2027, is when a closed market would bite the giants.**
+- **For the January plans:** a total above about $1.1T means the giants themselves need lenders. Below about $0.7T they could pay as they go.
+- **Leases that start next year barely matter yet:** about $11B of rent for the six. Once all signed leases have started it is $85B a year.
+
+# Part 3: would this test have worked in 2000? (X053)
+`src/telecom2000.py`, `reported/telecom_2000.csv`. Fifteen telecom companies fixed in advance, with the outcome rule. **Figures were found for only seven, so this is a first look, not a verdict.**
+
+| fiscal 2000 | covered | covered if maturing debt rolls over | what happened |
+|---|---|---|---|
+| McLeodUSA | 0.00 | 0.00 | bankrupt, January 2002 |
+| BellSouth | 0.06 | 1.14 | survived |
+| WorldCom | 0.09 | 0.72 | bankrupt, July 2002 |
+| SBC | 0.37 or less | 0.86 | survived |
+| XO | 0.59 | 0.61 | bankrupt, June 2002 |
+| Level 3 | 0.68 | 0.68 | survived |
+| Nextel | 1.22 or less | 1.22 | survived |
+
+- **As registered, the test is a weak guide to who fails.** The failed company had the lower cover in 9 of 12 pairs. Of the four companies under 0.5, two survived.
+- **Why:** BellSouth and SBC lived on commercial paper, and lenders kept renewing it. **Needing new money is not the danger. Being refused it is.**
+- **A second version does better, 11 of 12,** by assuming maturing debt is renewed. I added it after seeing the first, so it proves nothing until it is tried on the eight missing companies.
+- **What to take back to today:** the test shows who depends on lenders, not who will fail. On the renewed-debt version Amazon is at 0.82, Oracle 0.58 and CoreWeave 0.27. Oracle and CoreWeave sit where the failures and
+  Level 3 sat, but Oracle has $26B of operating profit and those companies had none, WorldCom apart. Seven cases can't set a danger level.
+- **WorldCom's books were false.** On its restated figures, cover with debt renewed was 0.39, not 0.72. A test built on reported cash flow trusts the accounts.
+- **Weak spots:** WorldCom's spending and debt due are from memory, SBC's and Nextel's debt due is incomplete, and I knew the outcomes. Level 3 bought back notes far below face value in 2001, which some would count as a default.
+  Missing: Qwest, Global Crossing, Williams, Exodus, Winstar, AT&T, Sprint and Verizon.

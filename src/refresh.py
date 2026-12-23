@@ -50,6 +50,7 @@ FAST = [
     "src/rate_stress.py",
     "src/runway.py",
     "src/closed_window.py",                 # X051
+    "src/window_forward.py",                # X052
     "src/market.py",
     "src/contagion.py",
     "src/census.py",

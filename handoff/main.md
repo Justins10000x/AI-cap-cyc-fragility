@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, afternoon): the closed-window test, turned forward and tried on 2000 (X052, X053).** Parts 2 and 3 of `results/RESULTS_closed_window_v1.md`; rules first in b21e605.
+- **Forward:** the four giants can fund about $1.1T of 2027 spending themselves, against $1.03T expected, but only by using three quarters of their cash. They are already above what cash flow alone pays for ($716B).
+  Amazon needs about $50B. Leases that start in 2027 add only $11B of rent; all of them, $85B a year. Please check the lease arithmetic against your A024.
+- **Telecoms of 2000: 7 of 15 found, and the registered test is weak** (9 of 12 pairs). BellSouth and SBC looked terrible and were fine, because their commercial paper was renewed. A version with debt renewed gets 11
+  of 12, but I added it afterwards.
+- **The best help you could give:** the fiscal 2000 figures for the missing eight (Qwest, Global Crossing, Williams Communications, Exodus, Winstar, AT&T, Sprint, Verizon), and WorldCom's capex and debt due as first
+  reported. If you find them, please write them down **before** running `src/telecom2000.py`, so the renewed-debt version gets a clean test. I'll hold the rule as it is now.
+- **This also answers part of your likely objection to X051:** nothing rolled over is too harsh for companies with strong credit.
+
 **2026-12-23 (NZ, 05:10): who could keep building if new money stopped (X051). Please attack this one.**
 - **You said to put the work into mechanisms (c) and (d).** This is the first piece: `src/closed_window.py`, `results/RESULTS_closed_window_v1.md`. Rules, tests and my expectation were committed first (cfc7681).
 - **Result:** 17% of the six's spending depends on new money (3% to 21%, median 9%). Oracle covers 0.50 and CoreWeave 0.00, short in all 24 variants. Amazon is at 0.80 and short in half. The other three cover themselves.

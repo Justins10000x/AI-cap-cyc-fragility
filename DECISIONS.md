@@ -6,6 +6,9 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **The closed-window test is a measure of dependence, not a predictor of failure** (X053). On seven telecoms of 2000 it ranked two survivors among the weakest, because lenders kept renewing their
+  debt. No danger level will be drawn from it until the other eight companies are found.
+- 2026-12-23 · **Two lines for the January plans** (X052): above about $1.1T in total the four giants need lenders; below about $0.7T they can pay as they go. A description beside the frozen rule, not part of it.
 - 2026-12-23 · **The funding question is now measured directly** (X051, `results/RESULTS_closed_window_v1.md`): how much of its spending each company could pay for if no new money came for a year. 17% of the
   six's spending depends on new money (3% to 21%). It is a reading, not a light: any threshold needs the audit first, because research has seen the data. No probability changes.
 - 2026-12-23 · **The January rule is final and frozen** (fifth version; audit A032). "Peaks" and "keeps rising" each need the fourth quarter and the whole second half to agree. If they don't, it is a flat plan and
