@@ -11,7 +11,7 @@ B9,market co-movement,stress,1,M1 stress,
 B10,neocloud credit,stress,1,T6a neither; T9 neither; M2 stress; Y1 neither; Y8 neither,
 B11,broad credit,neither,0,T6b neither,
 B12,Oracle credit,no_reading,0,Y4 neither,
-B13,backers,no_reading,0,Y3 no_reading,
+B13,backers,no_reading,0,Y3 no_reading,Y3
 B14,private credit,no_reading,0,Y5 no_reading,
 B15,backstops,no_reading,0,Y6 neither,
 B16,off-balance-sheet,no_reading,0,Y7 no_reading,

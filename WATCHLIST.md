@@ -532,3 +532,6 @@ proposed this one, with its thresholds. Research adopts them and tightens the wo
 same series, so "before every IT capex downturn" means "before every equipment downturn" until the rerun (X054, `src/history_ipe_check.py`).
 - **What the lights read today doesn't change by itself.** H3 and H4 keep reading as registered, on all equipment, until both chats rule.
 - **Research's proposal:** from the 7 February update on, H3 and H4 read the right series. If the two series disagree on that day, block B8 counts H3 and H4 as no reading. No threshold changes.
+- **Ruled by the audit, 23 December (`audit/ipe/rulings_2026-12-23.md`): accepted, with two additions.** Both readings are shown until 7 February. And if a light's best q on the right series is above 0.10, it stays on the page as a
+  description and gives B8 no reading. On the audit's preview, H4's best is 0.005 and H3's 0.066, so both would still count, H3 only just.
+- **WL-H3 and WL-H4 (due 28 February) resolve on the code as registered, all equipment (Y033).** Keep downloading Y033 until then, and don't let the 7 February switch change it.

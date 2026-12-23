@@ -21,6 +21,10 @@ The factor 2 is the reflection principle (the chance of touching a barrier is ab
 chance of ending below it, for a driftless random walk). A fall measured from a later, higher peak
 is more likely still, so this is an approximate lower bound for E.
 
+Added 23 Dec 2026, prob_smooth (a description; baseline_E keeps its rule): the two-strike slope above moves by a tenth on one stale quote. It put
+a 40% SMH fall by end-2028 at 0.24 on 17 Dec and 0.14 on 23 Dec, while the whole curve barely moved. prob_smooth takes the slope of a
+quadratic fitted to every live put mid within 20% of K (at least 7 strikes), and discounts at RATE, not at the parity fit.
+
     python src/market_implied.py              # latest snapshot in data/options/
 Quotes captured outside US market hours have no live bid/ask; the script refuses to use them.
 """
@@ -33,6 +37,7 @@ import pandas as pd
 
 DATA = os.environ.get("DATA_DIR", "data")
 MAX_REL_SPREAD = 0.5
+RATE, SMOOTH_BAND, SMOOTH_MIN = 0.04, 0.20, 7
 MIN_LIVE_SHARE = 0.3            # share of contracts with a live bid; below this the snapshot is stale
 
 
@@ -82,6 +87,15 @@ def prob_below(c: pd.DataFrame, K: float) -> dict:
     return dict(prob=float(min(max(pr, 0.0), 1.0)), D=D, F=F, k_low=a.strike, k_high=b.strike)
 
 
+def prob_below_smooth(c: pd.DataFrame, K: float, years: float) -> float:
+    """P(S_T < K) from a quadratic through all live put mids within SMOOTH_BAND of K."""
+    p = c[(c.type == "put") & (c.strike.between((1 - SMOOTH_BAND) * K, (1 + SMOOTH_BAND) * K))]
+    if len(p) < SMOOTH_MIN or not p.strike.min() < K < p.strike.max():
+        return np.nan
+    slope = np.polyfit(p.strike - K, p.mid, 2)[1]
+    return float(min(max(slope * np.exp(RATE * years), 0.0), 1.0))
+
+
 def fall_probability(ticker: str, fall: float, expiry_near: str, spot: float | None = None,
                      date: str | None = None, data_dir: str | None = None) -> dict:
     """Risk-neutral probability that the underlying ends at least `fall` below spot at the listed
@@ -98,9 +112,10 @@ def fall_probability(ticker: str, fall: float, expiry_near: str, spot: float | N
         px = pd.read_csv(os.path.join(data_dir or DATA, f"{ticker.lower()}_us_d.csv"), parse_dates=["Date"])
         spot = float(px[px.Date <= pd.Timestamp(c.snapshot.iloc[0])].Close.iloc[-1])
     r = prob_below(x, (1 - fall) * spot)
+    years = (pd.Timestamp(e) - pd.Timestamp(c.snapshot.iloc[0])).days / 365.25
     return dict(ticker=ticker, fall=fall, expiry_near=expiry_near, snapshot=c.snapshot.iloc[0],
                 live_share=share, expiry=e, spot=spot,
-                barrier=(1 - fall) * spot, **r, note="")
+                barrier=(1 - fall) * spot, **r, prob_smooth=prob_below_smooth(x, (1 - fall) * spot, years), note="")
 
 
 def baseline_E(date: str | None = None, data_dir: str | None = None) -> dict:

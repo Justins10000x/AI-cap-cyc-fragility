@@ -1,23 +1,33 @@
-# When investment turns, do lenders pull back first, or do profits fall first? (X055, 23 Dec 2026)
+# Lenders or profits: which says more about investment a year ahead? (X055, 23 Dec 2026)
 
-`src/who_moves_first.py`; rules and verdict committed before the run (1b7ed9e). Not advice.
+`src/who_moves_first.py`. Not advice. **This page replaces a version from the same day that said "lenders matter more than profits". The audit checked it (A035) and that was wrong.**
 
-**Status: half done.** The main test is on information-processing equipment, and that series arrives with the next data download. This page covers all business equipment, 1973 to 2026.
+**Neither trigger is shown to lead investment, in either series.**
 
-**For all equipment, lenders matter more than profits.** The verdict under the fixed rule is "lenders".
+| | lenders (t) | profits (t) | out of sample, lenders | out of sample, profits | verdict |
+|---|---|---|---|---|---|
+| **Information-processing equipment** (the main test; the audit's preview from FRED's table page) | −2.1 | −0.3 | **−12.9%** | −2.3% | neither is shown |
+| All equipment, 1973 to 2026 | −4.5 | +1.2 | +13.1% | +6.7% | neither is shown |
 
-| what is known at the end of a quarter | effect on investment growth over the next year, per typical move | t |
+Out of sample, a positive figure means the forecast error fell.
+
+**What was wrong**
+- **The verdict didn't follow its own rule.** "Lenders" needed profits to add nothing out of sample. They add 6.7%.
+- **"Lenders first" was mostly "lenders' data comes out first".** The bond premium is known at once, profits a quarter late. Read on the same date, the lead goes:
+
+| all equipment | lenders (t) | profits (t) |
 |---|---|---|
-| lenders charge more beyond default risk (excess bond premium) | **−3.5 points** | −4.5 |
-| profits grew faster over the last year | +0.7 points | 1.2 |
-| investment grew faster over the last year | −0.6 points | −0.6 |
+| as registered: premium now, profits a quarter late | −4.5 | +1.2 |
+| both one quarter back | −1.5 | +2.5 |
+| both in the quarter | −3.3 | +2.7 |
 
-- **Out of sample since 1995,** adding lenders cuts the squared forecast error by 12%, and adding profits by 6.5%. Both are more than luck would usually give (t 2.2 and 2.1).
-- **So profits aren't useless. They add little once you know what lenders are doing.**
-- **The order of events is less clear.** Warnings in the two years before each of seven downturns: lenders came first in two (1990 and 2001), profits in four, and one was a tie. The profit rule is easier to set off.
-- **This is a known result** (Gilchrist and Zakrajšek, 2012). It is a check on our two triggers, not a discovery.
+- **The table of which warning came first is gone.** Each warning is on about 30% of the time, so it shows up before almost any date.
 
-**Now:** the premium averaged −0.31 in the third quarter and was −0.07 in November. **Lenders aren't pulling back in the broad market.** It has risen by about 0.2 since October. It covers all companies' bonds, so it would miss a squeeze on
-data-centre borrowers alone, which is what Y10 watches.
+**What still stands:** for all equipment, dearer credit goes with weaker investment, and a forecaster does get that number sooner. The audit finds the effect fades after 2010.
 
-**Limits:** yearly targets overlap, so there are only about 50 independent years. Investment and profits are today's revised figures. All-equipment investment includes trucks and aircraft.
+**What it means for the thesis: less than it seems.** It says broad bond-market stress hasn't been a reliable one-year warning for computer investment. It doesn't show that credit is unimportant in a bust, because the test
+covers ordinary years, and it can't see a squeeze on data-centre borrowers alone. No odds change.
+
+**Now:** the premium averaged −0.31 in the third quarter and was −0.07 in November. Lenders aren't pulling back in the broad market.
+
+**Limits:** yearly targets overlap, so there are about 50 independent years. Investment, profits and the premium are today's revised figures. The first row waits for the real download.

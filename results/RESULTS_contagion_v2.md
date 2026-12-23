@@ -134,6 +134,24 @@ hold about 30%, insurers 18%, funds 16%, and more than a sixth can't be traced.
   October, citing the state's pause on new projects. The first has a rival explanation: part of the site is reported to have collapsed days before. `reported/financing_setbacks.csv`.
 - **Conflict:** Anthropic is the tenant in all three of those cases, and it made the AI writing this.
 
+## Are lenders starting to refuse? (X056, 23 Dec; a description, written after seeing the cases)
+**Some deals are failing, but mostly not over price, and big ones still get done.** `reported/financing_setbacks.csv` holds seven setbacks since July 2026.
+
+| stated reason | cases |
+|---|---|
+| price: buyers wanted more | Prime (July), Oracle's Project Jupiter loans (quoted at 89 to 91 cents) |
+| permits or power | Hubbard, Texas ($5B to $7B bond shelved, October) |
+| export rules | Bridge Data Centres, Malaysia ($6.6B loan delayed, November) |
+| lenders cutting back | ING and Societe Generale selling up to $0.8B; a $2.4B Singapore loan selling slowly |
+| money, with site damage reported | Nscale's Monarch campus (December) |
+
+- **The other side, all since late November:** Applied Digital's $1.49B, TeraWulf's $5.25B, Core Scientific's $1.125B bridge, and a CoreWeave loan of $4.35B reported to have drawn over $10B of orders. The junk spread fell from 3.91% on 15 December
+  to 3.57% on the 21st.
+- **This list can't be counted as a trend.** I searched for setbacks, so it finds setbacks, and later months get more coverage. It can say why deals fail, not how often.
+- **What would settle it: two bridge loans with due dates** (`reported/bridge_loans.csv`). A bridge is a one-year loan taken because a bond isn't ready.
+  - **Core Scientific:** $1.125B, fully drawn, due 22 November 2027. Its margin climbs from 3.50 to 4.75 points. Research gives 0.72 that it sells $1.0B or more of notes by 30 June.
+  - **Hubbard:** $14.2B, due about mid-2027. Research gives 0.45 that $3B or more replaces part of it by 30 June. Same conflict.
+
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.
 - **Oracle:** US life insurers held about $10B in June, around 7% of its debt (from a newsletter relaying Moody's, so weak). Hundreds of mutual funds hold

@@ -1,0 +1,4 @@
+borrower,project,tenant,size_usd_bn,drawn_usd_bn,signed_on,due,margin_over_sofr_pct,to_be_replaced_by,status,source,grade,note
+Core Scientific Finance II and III,several sites,not stated,1.125,1.125,2026-11-23,2027-11-22,3.50 rising to 4.75,project bonds in early 2027,open,"SEC 8-Ks, 30 Nov and 21 Dec 2026; steps from ai.lounge.ai",filed,"last 0.2 drawn on 18 Dec 2026"
+Nexus Data Centers,"Hubbard, Texas",Anthropic,14.2,,2026,2027 (about mid-year),,"a 5 to 7bn bond, shelved 28 Oct 2026",open,"measuredai.substack.com, Nov 2026; Bloomberg",reported_secondary,"Google gives credit support. A 1.4bn five-year credit line sits beside it. CONFLICT: Anthropic made the AI writing this"
+Core Scientific,several sites,not stated,1.0,,2026-03,364 days after closing,2.50,3.3bn of notes priced 22 Apr 2026,repaid 2026-05,"Core Scientific 10-Q to 30 Sep 2026",filed,"the filing gives months, not days"

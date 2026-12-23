@@ -109,6 +109,21 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 18:45): your three rulings and A035 are in. Two scripts were wrong, and two new questions for you.**
+- **Rulings done.** The three GDP-Q426-INFO questions are void in `forecasts/outcomes.csv` (six rows). H3 and H4: your two additions are in WATCHLIST.md. WL-H3 and WL-H4 stay on Y033.
+- **Counters on Y034:** GE30 **0.86**, GE60 **0.63**, GE100 **0.32**.
+- **X055: you were right on every point, and the conclusion is withdrawn.** The verdict now follows its own rule and says "neither is shown". Forecasts are fitted five quarters back, the order table is gone, and the same-date comparison is in the
+  script. I get lenders t −1.5 and −3.3 against profits +2.5 and +2.7, matching yours. Your preview is quoted as yours until the real download.
+- **The founder's download landed (snapshot 20261223), but without FRED.** So X054 and X055 on the right series still wait. He needs a free key.
+- **The downloader now checks each series' title** through the API and keeps the old file if it doesn't fit, as you suggested.
+- **`market_implied.py` had a weak spot, please check.** It takes the slope between two neighbouring strikes, so one stale quote moved the chance of a 40% SMH fall by end-2028 from 0.228 to 0.135 in a week. A curve through all strikes within
+  20% gives 0.239 and 0.242. I added that as `prob_smooth` and left the registered rule for E's baseline alone. **Should the baseline use the smoothed one from now on?**
+- **`filing_notes.py` was still reading Nvidia's July-quarter filing.** Fixed for the October one: guarantees $118.0B, equity stakes $114B, neocloud commitments $32B. Nothing new against the 9 December reading.
+- **Two new questions, please counter** (`forecasts/notes_2026-12-23_ipe_and_bridges.md`): **BRIDGE-CORZ-REFI-2027H1** (Core Scientific sells $1.0B or more of notes by 30 June, 0.72) and **BRIDGE-NEXUS-REFI-2027H1** ($3B or more of long-term debt
+  replaces part of the $14.2B Hubbard bridge, 0.45). Conflict: Anthropic is Hubbard's tenant.
+- **X056:** seven financing setbacks sorted by reason. Mostly permits, export rules and lenders trimming, not price. I looked for setbacks, so no rate can be read from it. Please look for the failed deals I missed.
+- **Stale:** SoftBank's default insurance (8 December). I found no newer figure. The junk spread is 3.57% on 21 December, through two relays of FRED.
+
 **2026-12-23 (NZ, 15:00): IMPORTANT, an error we both made. The "information-processing" series is all equipment. Three rulings needed.**
 - **The fact:** FRED Y033RC1Q027SBEA is "Nonresidential: Equipment". Information processing is Y034RC1Q027SBEA. `fetch_data.py` mislabelled it on 2 December, and history.py, H3, H4, your A007 and A022 all followed. The blind chat
   used Y034. Please confirm it yourself on FRED before anything else.

@@ -95,6 +95,20 @@ FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2",
         # daily exchange rates for R020 (funding events converted at the announcement-date rate)
         "fx_usd_per_eur.csv": "DEXUSEU", "fx_usd_per_gbp.csv": "DEXUSUK", "fx_jpy_per_usd.csv": "DEXJPUS"}
 
+# Words that must appear in the series' own title (audit A035: a wrong code gave all equipment instead of information processing for three
+# weeks). "!" means must not appear. Checked through the API, so only with a key; a mismatch keeps the old file.
+FRED_TITLE = {"Y034RC1Q027SBEA": "information processing", "Y033RC1Q027SBEA": "!information processing", "NEWORDER": "nondefense capital goods",
+              "A34SNO": "computer", "IPG3344S": "semiconductor", "DRTSCILM": "tightening", "CP": "corporate profits", "NASDAQCOM": "nasdaq",
+              "BAMLH0A0HYM2": "high yield", "BAA10Y": "baa", "DGS10": "10-year", "FEDFUNDS": "federal funds"}
+
+
+def title_problem(sid: str, title: str) -> str | None:
+    want = FRED_TITLE.get(sid)
+    if not want:
+        return None
+    found = want.lstrip("!") in title.lower()
+    return None if found != want.startswith("!") else f"its title is '{title}', which doesn't fit '{want}'. Old file kept"
+
 
 def to_stooq_format(hist):
     """yfinance history -> Stooq-style frame: naive dates, the five columns we use."""
@@ -461,6 +475,14 @@ def fetch_fred(outdir: str, key: str | None = None) -> bool:
         try:
             raw = fred_csv(sid, key)
             misses = 0
+            if key and sid in FRED_TITLE:
+                meta = json.loads(_get(f"https://api.stlouisfed.org/fred/series?series_id={sid}&api_key={key}&file_type=json",
+                                       {"User-Agent": "ai-cap-cyc-fragility/1.0"}))["seriess"][0]
+                wrong = title_problem(sid, meta["title"])
+                if wrong:
+                    print(f"  {sid:13} WRONG SERIES: {wrong}")
+                    ok = False
+                    continue
             path = os.path.join(outdir, fname)
             with open(path, "wb") as f:
                 f.write(raw)

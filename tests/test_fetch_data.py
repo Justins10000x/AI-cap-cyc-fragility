@@ -25,3 +25,16 @@ def test_fred_gives_up_after_three_misses_and_hides_the_key(monkeypatch, tmp_pat
     monkeypatch.setattr(fd, "FRED", {f"{i}.csv": f"S{i}" for i in range(6)})
     assert not fd.fetch_fred(str(tmp_path), key="SECRET")
     assert len(calls) == 3 and "SECRET" not in capsys.readouterr().out
+
+
+def test_a_series_whose_title_does_not_fit_is_not_saved(monkeypatch, tmp_path, capsys):
+    import json
+    import fetch_data as fd
+    def get(url, headers, tries=3):
+        if "observations" in url:
+            return json.dumps(dict(observations=[dict(date="2026-01-01", value="1")])).encode()
+        return json.dumps(dict(seriess=[dict(title="Fixed Investment: Nonresidential: Equipment")])).encode()
+    monkeypatch.setattr(fd, "_get", get)
+    monkeypatch.setattr(fd, "FRED", {"ipe.csv": "Y034RC1Q027SBEA", "all.csv": "Y033RC1Q027SBEA"})
+    assert not fd.fetch_fred(str(tmp_path), key="SECRET")
+    assert not (tmp_path / "ipe.csv").exists() and (tmp_path / "all.csv").exists() and "WRONG SERIES" in capsys.readouterr().out

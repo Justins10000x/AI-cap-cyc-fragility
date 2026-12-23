@@ -34,3 +34,4 @@ openai_round_valuation_usd_bn,2026-11-06,1250,USD bn,"Bloomberg, 6 Nov 2026: abo
 orcl_cds_5y_bp,2026-11-30,371,bp,"Global Markets Investor, relayed by Yahoo Finance (30 Nov) and FinanceFeeds; entered 22 Dec",reported_secondary
 orcl_cds_5y_bp,2026-12-04,384.87,bp,"Markit data, relayed by Kotak Neo and Communications Today; entered 22 Dec",reported_secondary
 orcl_cds_5y_bp,2026-12-18,380,bp,globaldatacenterhub.com: 'near 380 basis points on Dec 18'; the audit also reports a record 420 close on 8 Dec; entered 22 Dec,reported_secondary
+us_high_yield_spread_pct,2026-12-21,3.57,%,"equibles.com and ctol.digital, both relaying FRED BAMLH0A0HYM2; the FRED page itself shows 3.65 for 18 Dec; read 23 Dec because the FRED download failed",reported_secondary

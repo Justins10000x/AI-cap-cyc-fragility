@@ -27,6 +27,12 @@ def test_forecasts_never_use_an_unfinished_target():
     assert a["n_out"] == (d.index >= w.OUT_FROM).sum()
 
 
+def test_the_verdict_names_lenders_only_if_profits_add_nothing_out_of_sample():
+    both = pd.DataFrame(dict(t=[0.0, 1.2, -4.5]), index=["own", "profits", "lenders"])
+    adds, not_ = dict(r2_out=0.07, clark_west_t=2.0), dict(r2_out=-0.02, clark_west_t=0.4)
+    assert w.verdict(both, adds, adds) == "neither is shown" and w.verdict(both, adds, not_) == "lenders"
+
+
 def test_newey_west_without_lags_is_the_white_estimate():
     r = np.random.default_rng(0); X = np.column_stack([np.ones(50), r.normal(size=50)]); y = X @ [1, 2] + r.normal(size=50)
     b, se = w.ols(y, X, 0); u = y - X @ b; A = np.linalg.inv(X.T @ X)

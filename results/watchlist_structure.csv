@@ -4,8 +4,8 @@ Y2,OpenAI's next equity raise (stress: down round or abandoned raise; easing: >=
 Y4,"Oracle's ratings (stress: any agency below investment grade, or S&P outlook cut to negative; easing: upgrade or Moody's outlook to stable)",none since registration,no event yet,Oracle credit (K),,no event yet,
 Y6,"Nvidia guarantee or capacity backstop paid, drawn or accrued",none since registration,no event yet,backstops (new),,no event yet,
 Y8,neocloud GPU- or contract-backed facilities (stress >= SOFR+600 or covenant breach; easing <= SOFR+300),none since registration,no event yet,"neocloud credit (T6, T9, M2)",,no event yet,
-Y3,"SoftBank 5-year CDS, OpenAI's largest backer",600bp (2026-12-08),neither,backers (new),month-end readings resolve; others are indicative,neither,2026-12-08
-Y5,price / NAV of the three largest listed BDCs (private credit),"average -12.3% vs NAV (2026-11-30; ARCC, OBDC, BXSL)",neither,private credit (new),,neither,2026-12-17
+Y3,"SoftBank 5-year CDS, OpenAI's largest backer",600bp (2026-12-08),stale,backers (new),month-end readings resolve; others are indicative,neither,2026-12-08
+Y5,price / NAV of the three largest listed BDCs (private credit),"average -12.3% vs NAV (2026-11-30; ARCC, OBDC, BXSL)",neither,private credit (new),,neither,2026-12-21
 Y7,off-balance-sheet build vs the five's operating cash flow (R005),n/a,waiting for data,off-balance-sheet (R005),built by R005,waiting for data,
 Y9,"Oracle 5-year CDS, the market's view of its credit (stress >= 500bp, easing <= 200bp, at a month-end)",380bp (2026-12-18),neither,Oracle credit (K),month-end readings resolve; others are indicative. Not in the 7 February update,neither,2026-12-18
 Y10,"new campus notes from data-centre landlords, junk-rated: yield at issue (stress >= 13% or a launched deal pulled, easing < 8%)","10.9% (Raylan Finance, 2026-12-16), before registration",no event yet,"neocloud credit (T6, T9, M2)",Not in the 7 February update,no event yet,

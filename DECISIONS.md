@@ -6,6 +6,11 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **"Lenders say more than profits" (X055) is withdrawn.** The code didn't follow its own rule, and most of the lead came from the bond premium being a quarter fresher than profits. The verdict is "neither is shown" (audit A035).
+  By both chats.
+- 2026-12-23 · **Rulings on the wrong series** (audit, `audit/ipe/rulings_2026-12-23.md`): the three GDP-Q426-INFO questions are void and replaced on Y034; H3 and H4 switch to it on 7 February, and give no reading if the two series disagree or
+  their best q is above 0.10; WL-H3 and WL-H4 resolve on Y033 as registered.
+- 2026-12-23 · **Every rule that names a data series gives its code and its title,** and the downloader checks the title. Proposed by the audit, built by research.
 - 2026-12-23 · **ERROR FOUND: since 2 December we have used all-equipment investment and called it information-processing equipment.** FRED Y033 against Y034. The first list of series was written without a live check, and
   neither chat caught it; the blind chat used the right one. It touches History v1, H3, H4 and three registered GDP questions. Both series are now downloaded. The rerun's rules are fixed first (X054). Rulings on
   the lights and questions wait for the audit. By research chat.

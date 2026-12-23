@@ -33,6 +33,9 @@ Code: `src/history.py` (rules fixed in its docstring before any score was comput
 > equipment: machines, trucks and aircraft as well as computers. The right series is Y034RC1Q027SBEA. What is affected: the "IT capex downturn" dates, the profit squeeze (H4) and the halving of investment
 > growth (H3). Not affected: core orders, tech orders, chip production, credit and the Nasdaq dates. The numbers below are correct for all equipment. `src/history_ipe_check.py` reruns everything on the right
 > series (X054). Found by research while starting X055; the blind chat had used the right series on 13 December.
+>
+> **What the right series says (the audit's preview, A035; to be confirmed on the real download):** H4 is stronger (before all 7 downturns, 2 false alarms in 10, q 0.005 against 0.090). H1 is stronger (0.005). **H3 loses what it was
+> registered for:** against Nasdaq bears q goes from 0.055 to 0.613. H2 weakens against capex downturns (0.037 to 0.187). Three of the eight new downturns were falls of under 1%, so H3 and H4 shouldn't be oversold.
 
 **Honest framing.** The author knows the broad history (2000–02, 2008–09), so this is not a blind
 test. The discipline available is to fix every rule in code before scoring, then report

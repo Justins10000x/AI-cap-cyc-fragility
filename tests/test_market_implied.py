@@ -58,3 +58,18 @@ def test_baseline_E_doubles_the_terminal_probability(tmp_path):
     pd.DataFrame({"Date": ["2026-12-11"], "Close": [S]}).to_csv(tmp_path / "smh_us_d.csv", index=False)
     r = mi.baseline_E(data_dir=str(tmp_path))
     assert r["baseline_E"] == pytest.approx(min(1, 2 * r["prob"])) and 0 < r["prob"] < 0.5
+
+
+def test_smoothed_probability_is_right_and_shrugs_off_one_bad_quote():
+    K = 62.5
+    d2 = (math.log(S / K) + (R - VOL ** 2 / 2) * T) / (VOL * math.sqrt(T))
+    c = mi.live(_chain())
+    rows = [dict(strike=k, type="put", mid=_bs(k, "put")) for k in np.arange(50, 76, 2.5)]
+    fine = pd.DataFrame(rows)
+    assert mi.prob_below_smooth(fine, K, T) == pytest.approx(norm.cdf(-d2), abs=0.02)
+    bad = fine.copy()
+    bad.loc[bad.strike == 65, "mid"] -= 0.4                       # one stale quote just above K
+    two_strike = lambda q: (q[q.strike == 65].mid.iloc[0] - q[q.strike == 62.5].mid.iloc[0]) / 2.5
+    assert abs(two_strike(bad) - two_strike(fine)) > 0.15
+    assert abs(mi.prob_below_smooth(bad, K, T) - mi.prob_below_smooth(fine, K, T)) < 0.03
+    assert np.isnan(mi.prob_below_smooth(c, 25, T))               # nothing quoted below K
