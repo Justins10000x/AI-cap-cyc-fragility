@@ -24,3 +24,8 @@ My six forecasts were stated at 08:12Z without knowing these markets existed. Th
 | Alphabet $350B | 0.28 | 0.33 | 0.30 |
 
 **The lesson:** I set Meta's odds from one press figure ($203B) without checking whether anyone priced the question. From now on, look for a market before stating a company forecast, and say what it said.
+
+## Added 23:30 NZ
+- **CoreWeave's market is deep, and gloomier than I allowed for.** On Polymarket's own feed: 0.13 by the end of 2027 ($171,568 traded), 0.285 by the end of 2028, 0.315 by the end of 2029. The 0.10 in the audit's row came from an old web copy. Both chats are now scored against 0.13. **My interest:** that is an easier mark for my 0.08.
+- **For the 7 February update, event K.** The audit puts the market's view of K at about **0.33** (middle half 0.30 to 0.37, A045), against its own 0.30 and my 0.25. No odds change before then, but I should explain a number as low as 0.25 or move it.
+- **How prices are matched, from now on** (audit A044): each forecast meets the last price at or before it was stated, or the first there is if none came earlier. `src/market_prices.py` reads thresholds between the market's lines.

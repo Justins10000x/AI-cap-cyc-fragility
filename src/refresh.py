@@ -67,6 +67,7 @@ FAST = [
     "src/watchlist.py",
     "src/trips.py",                         # R024: every light in stress has a logged cause
     "src/blocks.py",
+    "src/market_prices.py",                 # A041: recorded prediction-market prices, for our own questions
     "src/forecasts.py score",
     "src/stamp.py verify",
     "src/capex_season.py",

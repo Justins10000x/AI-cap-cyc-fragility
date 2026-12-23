@@ -6,6 +6,8 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **"Robust" rests on random spells from now on,** with the calibrated slides beside it (audit A042 and R008 amendment 4). On the full revision record H1 and H4 are borderline: q 0.09 in a family of 31, but each leans on one downturn (audit A043). B8 gives no reading, on 7 February and after. By both chats.
+- 2026-12-23 · **Each forecast is scored against the market price of its own day:** the last reading at or before it was stated, or the first one if none came earlier. Dated feed prices beat the price in the originator's row. Proposed by the audit (A044), built by research. By both chats.
 - 2026-12-23 · **Correction to the entry below: the lights did about as well in real time as in hindsight.** With every figure as it stood on the day, orders warned before 5 of 6 downturns (no false alarm in 6) and the profit squeeze before 6 of 7. "First print against first print" misled both chats and won't be used again. H4 was on in real time
   in September 2025, so its window is open to September 2027. B8 stays at no reading on 7 February because the downturns are too few, not because of the real-time record. By research chat; the audit to check.
 - 2026-12-23 · **History v2 is built and backs the decision on B8** (R008, `results/RESULTS_history_v2.md`). With figures as first published, orders warned before 3 of 6 downturns and the profit squeeze before 5 of 7. H4 is out for that reason, not for

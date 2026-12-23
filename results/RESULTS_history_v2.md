@@ -15,7 +15,9 @@
 - **Why "first against first" misleads.** On the day, people compare the new figure with the year-ago figure *as revised by then*. Comparing two first figures skips that revision. In 2001 the error averaged 11 points of growth, because the orders series had just been redefined; in 2006 it was 10 points the other way. Even without a redefinition
   it is a poor guide.
 - **Still not proven.** None of the 28 registered pairs passes: best q 0.22, or 0.16 by random spells, against a line of 0.10. If orders as they stood took the first prints' place, their q would be 0.19, or 0.105 by random spells. Close, not enough.
-- **It leans on single downturns.** Leave one out and the p value rises to 0.08 for orders and 0.10 for profits.
+- **The audit ran a separate test on the full record and got "borderline"** (A043; its rule was fixed before it saw any p value, but after it had seen the hits). In a family of 31 pairs both lights reach q **0.09**, the first time either has cleared 0.10 on an honest test. Its rule also asked for p of 0.05 or less with any one downturn left out. Orders get 0.079
+  without 2008, and profits 0.090 without 2019. **Close, and no.** The audit rebuilt both lights with its own code and found no month that differs.
+- **The warnings often come late:** one or two months before 2001, and in the same month for orders in 2019 and profits in 2023.
 - **The better credit measure doesn't pass either.** The bond premium above zero came before 6 of 7 downturns with 2 false alarms in 9, but it is on 44% of the time. Its q is 0.22.
 
 ## A live warning: H4 has been open since September 2025
@@ -33,7 +35,8 @@
 
 ## What follows
 - **Block B8 stays at no reading for the 7 February update.** Agreed before this run. The case is now "too few downturns to tell", not "worse in real time".
-- **For later updates, whether H1 and H4 as they stood should count is the audit's to rule,** because I have seen the answer.
+- **The audit has ruled for later updates too:** H1 and H4 are shown as descriptions, read on the day's figures, and B8 gives no reading.
+- **"Robust" rests on random spells from now on** (audit A042, `audit/r008_acceptance.md` amendment 4). The audit built 320 lights that really do warn: at the 1% level its slides found none of them, and random spells 55% to 83%. It changes no verdict here.
 - **Never compare first figures with first figures again.** Use the figures as they stood on the day.
 
 ## The rules, checked

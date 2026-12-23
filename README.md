@@ -308,7 +308,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 319 tests, ~2 min: every simulation claim above
+pytest -q                                  # 322 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -402,6 +402,7 @@ src/
   landlord_link.py         what a cut or default at CoreWeave or Oracle does to the landlords' lenders
   landlord_yields.py       what new campus notes cost, the readings behind light Y10
   tsmc_january.py          base rates for the questions on TSMC's January results
+  market_prices.py         what prediction markets say about our own questions
   big4_january.py          the same for the big four's results and 2027 spending plans
   bond_holders.py          who holds Oracle's and CoreWeave's debt, from the SEC's fund files
   dashboard.py             one page from committed tables -> results/dashboard.html (R022)

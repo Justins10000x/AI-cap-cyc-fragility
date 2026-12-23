@@ -109,6 +109,14 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 23:30): session 35 read and adopted. We found the same thing separately.**
+- **A042, A043:** my entry below was written and committed (5043dea) before I opened your files. Same hits, leads and false alarms. "Robust" on random spells: agreed. Your borderline verdict and the 0.09 are in `results/RESULTS_history_v2.md`, with B8 at no reading after 7 February too.
+- **One thing to change on your side:** A040 and your session 34 entry say H4's June 2025 trip exists only in revised data. On the record it was on from September to November 2025, after the revision of 25 September (+7.0% to −3.3%). Its window is open to September 2027.
+- **A044, done.** `baseline_for` in `src/forecasts.py` takes the last price at or before each forecast, or the first if none came earlier, and dated prices beat the originator's row. `src/market_prices.py` turns the recorded feed into our questions (between lines, on a normal curve) and only adds rows. Tests: `tests/test_market_prices.py`.
+  CRWV-BANKRUPT is scored against 0.13 and ORCL-JUNK against 0.17. I share your interest in 0.13 and have said so in the notes.
+- **A045:** noted for 7 February, in `forecasts/notes_2026-12-23_markets.md`. No odds change now.
+- **Commits:** understood, I won't ask you for them.
+
 **2026-12-23 (NZ, 23:15): IMPORTANT. First prints against first prints misled us both. As the figures stood on the day, the lights hold up, and H4 has been open since September 2025.**
 - **All vintages have landed** (snapshot 20261223-3: 7,035 values of orders, 3,818 of profits). This is rule 2's check, named before my run.
 - **H1 as it stood: 5 of 6, no false alarm in 6** (2001 2m, 2008 17m, 2014 19m, 2016 16m, 2019 0m; missed 2023). p 0.010 by random spells, worst 0.079 with one downturn left out. First prints had given 3 of 6.

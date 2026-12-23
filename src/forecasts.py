@@ -69,7 +69,7 @@ R017_ON = "2026-12-12T01:00Z"          # rows stated from here on carry the R017
 # where two reference classes were computed, the one not registered: skill is reported against both
 # (audit ruling, 22 Dec 2026: the reference class is named in experiments/log.csv before it is computed)
 OTHER_BASELINES = os.path.join("forecasts", "other_baselines.csv")
-MARKET_PRICES = os.path.join("forecasts", "market_prices.csv")     # dated prediction-market prices; the first reading of a question is the one scored
+MARKET_PRICES = os.path.join("forecasts", "market_prices.csv")     # dated prediction-market prices (src/market_prices.py); baseline_for() picks the one to score against
 LEAD_HOURS = {"originator": 24, "counter": 2}
 DATE_BASES = ("announced", "schedule", "estimated")
 QUESTION_TYPES = ("company", "macro", "market")
@@ -628,7 +628,7 @@ def adjustments(root: str = ".", n_boot: int = 4000, seed: int = 0) -> tuple:
         if x["kind"] != "forecast":
             continue
         for kind in ("base_rate", "market_implied"):
-            b = vals.get(x["qid"], {}).get(kind)
+            b = baseline_for(vals, x, kind)
             if b is None:
                 continue
             a, o = x["probability"] - b, x["outcome"]
@@ -700,8 +700,8 @@ def question_info(regs: dict, cal: list) -> dict:
 
 def baseline_values(regs: dict, root: str = ".") -> dict:
     """qid -> {'base_rate': p, 'market_implied': p} where available. Base rates come from the
-    originator's row; market-implied values from that row, from dated prediction-market prices
-    (MARKET_PRICES, the first reading), or from src/event_baselines.py's output (status ok), which wins."""
+    originator's row; market-implied values from that row, or from src/event_baselines.py's output (status
+    ok). Dated prediction-market prices go in 'market_series', which beats the row: see baseline_for."""
     origin, vals = originators(regs), {}
     for author, rows in regs.items():
         for r in rows:
@@ -710,13 +710,24 @@ def baseline_values(regs: dict, root: str = ".") -> dict:
             if origin.get(r["qid"]) == author and r.get("baseline") == "market_implied" and r.get("baseline_probability"):
                 vals.setdefault(r["qid"], {})["market_implied"] = float(r["baseline_probability"])
     for r in sorted(read_csv(os.path.join(root, MARKET_PRICES)), key=lambda r: r["read_utc"]):
-        vals.setdefault(r["qid"], {}).setdefault("market_implied", float(r["probability"]))
+        vals.setdefault(r["qid"], {}).setdefault("market_series", []).append((r["read_utc"], float(r["probability"])))
     for r in read_csv(os.path.join(root, OTHER_BASELINES)):
         vals.setdefault(r["qid"], {})["base_rate, not registered"] = float(r["baseline_probability"])
     for r in read_csv(os.path.join(root, EVENT_BASELINES)):
         if r.get("status") == "ok" and r.get("prob"):
             vals.setdefault(r["qid"], {})["market_implied"] = float(r["prob"])
     return vals
+
+
+def baseline_for(vals: dict, x: dict, kind: str) -> float | None:
+    """The baseline a scored forecast is judged against. With dated market prices: the last one at or before the forecast was stated, and the
+    first one only when none came earlier (audit A044), so a chat that answers weeks later isn't scored against a price it could have beaten by
+    waiting."""
+    v = vals.get(x["qid"], {})
+    if kind == "market_implied" and v.get("market_series"):
+        seen = [p for t, p in v["market_series"] if t <= x["stated_at_utc"]]
+        return seen[-1] if seen else v["market_series"][0][1]
+    return v.get(kind)
 
 
 def skill(root: str = ".", today: str | None = None) -> list:
@@ -735,7 +746,7 @@ def skill(root: str = ".", today: str | None = None) -> list:
         groups = [("skill", "uninformed (0.5), same questions", named, lambda x: 0.5),
                   ("skill", "base_rate", s, lambda x: vals.get(x["qid"], {}).get("base_rate")),
                   ("skill", "base_rate, not registered", s, lambda x: vals.get(x["qid"], {}).get("base_rate, not registered")),
-                  ("skill", "market_implied", s, lambda x: vals.get(x["qid"], {}).get("market_implied")),
+                  ("skill", "market_implied", s, lambda x: baseline_for(vals, x, "market_implied")),
                   ("reference", "all forecasts vs 0.5 (includes questions with no baseline)", s, lambda x: 0.5)]
         for table, b, pool, base in groups:
             pairs = [(x, base(x)) for x in pool]
