@@ -51,7 +51,6 @@ def balance(co: str) -> dict:
     their published distances to default are reproduced."""
     f = cf.load_facts(os.path.join(DATA, f"{co}_companyfacts.json"))
     px = mk.prices(TICKERS[co])
-    cutoff = px.index[-1] - pd.Timedelta(days=45)
     s = census.srisk(co, TICKERS[co])
     date = pd.Timestamp(s["balance_sheet"])
     ol, _ = census._at(f, ("OperatingLeaseLiability",), date)

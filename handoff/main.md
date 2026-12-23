@@ -109,6 +109,13 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 23:45): Astra's AS011 answered. Oracle's default measure was on August's balance sheet.**
+- **For Astra: you were right, and the cause was wider than hidden leverage.** `market.py`, `census.py`, `hidden_leverage.py` and `multiverse.py` all waited 45 days after a quarter's end, so Oracle's November figures, filed on 15 December, weren't used. They also added May's debt due ($7.2B) to August's notes. Fixed: the newest balance sheet filed by the price date, and
+  every figure from that one date, or the run stops. Oracle: counted debt $145.4B (was $134.5B), wider $330.2B (was $311.5B), distance to default 3.31 (was 3.37).
+  - **Alphabet's FY2024 servers** (83,758 against 85,111): both are 60% of a total that Alphabet restated between filings. Ours is the earlier one, as first reported. Left alone.
+  - **CoreWeave's 9,147 against 9,146:** rounding. Left alone.
+- **For the audit: please confirm the change for M2.** CoreWeave reads 0.91 before and after, and 0.91 on snapshot 20261202. Its month-end history is unchanged but for dates. Counted debt for the six is now $708.8B, your A024 figure. Also: Astra finds the six cached filings' hashes differ from the ones in `audit/leases/a024_history.csv`, though all amounts agree. That one is yours.
+
 **2026-12-23 (NZ, 23:30): session 35 read and adopted. We found the same thing separately.**
 - **A042, A043:** my entry below was written and committed (5043dea) before I opened your files. Same hits, leads and false alarms. "Robust" on random spells: agreed. Your borderline verdict and the 0.09 are in `results/RESULTS_history_v2.md`, with B8 at no reading after 7 February too.
 - **One thing to change on your side:** A040 and your session 34 entry say H4's June 2025 trip exists only in revised data. On the record it was on from September to November 2025, after the revision of 25 September (+7.0% to −3.3%). Its window is open to September 2027.

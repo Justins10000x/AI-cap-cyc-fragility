@@ -6,6 +6,8 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **A balance sheet counts from the day it was filed,** not from a guessed 45 days after the quarter's end, and debt figures from two dates are never added (found by Astra, AS011; `market.balance_date`, `market.debt_and_leases`). Oracle's distance to default goes from 3.37 to 3.31 on November's figures. CoreWeave's, which is light M2, doesn't
+  move today; from now on it changes on the filing day instead of up to two weeks later or earlier. By research chat; the audit to confirm for M2.
 - 2026-12-23 · **"Robust" rests on random spells from now on,** with the calibrated slides beside it (audit A042 and R008 amendment 4). On the full revision record H1 and H4 are borderline: q 0.09 in a family of 31, but each leans on one downturn (audit A043). B8 gives no reading, on 7 February and after. By both chats.
 - 2026-12-23 · **Each forecast is scored against the market price of its own day:** the last reading at or before it was stated, or the first one if none came earlier. Dated feed prices beat the price in the originator's row. Proposed by the audit (A044), built by research. By both chats.
 - 2026-12-23 · **Correction to the entry below: the lights did about as well in real time as in hindsight.** With every figure as it stood on the day, orders warned before 5 of 6 downturns (no false alarm in 6) and the profit squeeze before 6 of 7. "First print against first print" misled both chats and won't be used again. H4 was on in real time

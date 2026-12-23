@@ -112,8 +112,49 @@ def shares(facts: dict, cutoff=None) -> tuple[float, str]:
     raise KeyError("no share count")
 
 
+def balance_date(facts: dict, day) -> pd.Timestamp:
+    """The newest balance sheet that had been FILED by `day` (each period's first filing date). Until 23 Dec 2026 this was guessed as "45 days old
+    or more", which left Oracle on its August balance sheet after November's was filed on 15 December (found by Astra, AS011)."""
+    first = {}
+    for tag in ("StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "Liabilities", "Assets"):
+        for units in facts.get(tag, {}).get("units", {}).values():
+            for o in units:
+                if o.get("form", "").startswith(("10-", "20-F", "S-1", "424")):
+                    e = o["end"]
+                    first[e] = min(first.get(e, "9999"), o["filed"])
+    ends = [e for e, f in first.items() if f <= pd.Timestamp(day).strftime("%Y-%m-%d")]
+    if not ends:
+        raise ValueError(f"no balance sheet filed by {pd.Timestamp(day).date()}")
+    return pd.Timestamp(max(ends))
+
+
 DEBT = {"crwv": ("DebtInstrumentCarryingAmount", "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"),
-        "orcl": ("LongTermNotesAndLoans", "DebtCurrent")}
+        "orcl": ("LongTermNotesAndLoans", ("NotesPayableCurrent", "DebtCurrent"))}     # quarterly filings use the first, yearly ones the second
+
+
+def at_date(facts: dict, tags, date) -> float:
+    """The figure at exactly this balance date, from the first tag that has one. An older figure is never used in its place: Oracle's debt due was
+    May's $7.2B in September's and December's sums."""
+    tags = (tags,) if isinstance(tags, str) else tags
+    for t in tags:
+        s = cf.instant(facts, t)
+        if date in s.index and s[date] == s[date]:
+            return float(s[date])
+    raise ValueError(f"none of {tags} at {pd.Timestamp(date).date()}")
+
+
+def debt_and_leases(co: str, facts: dict, cutoff) -> tuple:
+    """(debt, due within a year, operating and finance leases, their part due within a year) at one balance date"""
+    debt_tag, due_tag = DEBT[co]
+    debt, due = at_date(facts, debt_tag, cutoff), at_date(facts, due_tag, cutoff)
+    if co == "orcl":
+        debt = debt + due           # Oracle's notes tag is the non-current part
+    def lease(tag):
+        try:
+            return at_date(facts, tag, cutoff)
+        except ValueError:
+            return 0.0
+    return debt, due, lease("OperatingLeaseLiability") + lease("FinanceLeaseLiability"), lease("OperatingLeaseLiabilityCurrent") + lease("FinanceLeaseLiabilityCurrent")
 
 
 def borrower_dd(co: str, ticker: str, r: float, asof=None) -> dict:
@@ -124,24 +165,17 @@ def borrower_dd(co: str, ticker: str, r: float, asof=None) -> dict:
     ret = np.log(px).diff().dropna().tail(252)
     sigma_E = ret.std() * np.sqrt(252)
     mu = float(px.iloc[-1] / px.iloc[-253] - 1) if len(px) > 253 else float(np.exp(ret.sum()) - 1)
-    cutoff = px.index[-1] - pd.Timedelta(days=45)   # point in time: only balance sheets likely filed by then
+    cutoff = balance_date(f, px.index[-1])          # point in time: the newest balance sheet filed by then
     n, n_src = shares(f, cutoff)
     E = px.iloc[-1] * n
-    debt_tag, due_tag = DEBT[co]
-    pit = lambda tag: cf.instant(f, tag)[lambda s: s.index <= cutoff].iloc[-1]
-    debt, due = pit(debt_tag), pit(due_tag)
-    if co == "orcl":
-        debt = debt + due           # Oracle's notes tag is the non-current part
+    debt, due, leases, lease_due = debt_and_leases(co, f, cutoff)
     F = default_point(due, debt)
     m, nv = merton(E, sigma_E, F, r), naive_dd(E, sigma_E, F, mu)
     # variant: leases counted as debt (operating + finance lease liabilities, current parts due in 12m)
-    lease = lambda tag: (lambda s: float(s.iloc[-1]) if len(s) else 0.0)(cf.instant(f, tag)[lambda s: s.index <= cutoff])
-    leases = lease("OperatingLeaseLiability") + lease("FinanceLeaseLiability")
-    lease_due = lease("OperatingLeaseLiabilityCurrent") + lease("FinanceLeaseLiabilityCurrent")
     F_l = default_point(due + lease_due, debt + leases)
     m_l = merton(E, sigma_E, F_l, r)
     return dict(company=co, price_date=str(px.index[-1].date()), price=px.iloc[-1], shares=n, shares_source=n_src,
-                equity=E, sigma_E=sigma_E, total_debt=debt, due_12m=due, default_point=F, r=r, mu=mu,
+                balance_sheet=str(cutoff.date()), equity=E, sigma_E=sigma_E, total_debt=debt, due_12m=due, default_point=F, r=r, mu=mu,
                 merton_dd=m["dd"], merton_pd=m["pd"], merton_converged=m["converged"], asset_vol=m["sigma_V"],
                 naive_dd=nv["dd"], naive_pd=nv["pd"], leases=leases, default_point_with_leases=F_l,
                 merton_dd_with_leases=m_l["dd"])
@@ -199,7 +233,7 @@ if __name__ == "__main__":
         if trend:
             T = pd.DataFrame(trend).set_index("date")
             T.to_csv("results/market_crwv_dd_trend.csv")
-            print("\nCoreWeave, month-ends (debt and shares as filed at least 45 days earlier):")
+            print("\nCoreWeave, month-ends (debt and shares as filed by then):")
             print(T.assign(equity=T.equity / 1e9).round(2).tail(8).to_string())
     print(f"\nCDS cross-check: CoreWeave 5y CDS 1,268bp (5 Nov 2026) -> ~{cds_implied_hazard(1268):.0%} a year "
           f"implied default intensity at 40% recovery")

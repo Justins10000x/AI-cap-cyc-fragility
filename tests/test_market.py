@@ -1,6 +1,7 @@
 """Data-free tests for src/market.py."""
 import numpy as np
 import pandas as pd
+import pytest
 from scipy.stats import norm
 
 import market as mk
@@ -50,3 +51,21 @@ def test_breadth_ratio_vs_peak():
     spy = pd.Series(100.0, index=idx)
     b = mk.breadth(rsp, spy)
     assert np.isclose(b.ratio_vs_peak.iloc[-1], 110 / 120 - 1)
+
+
+def _facts(rows):
+    return {t: {"units": {"USD": [dict(end=e, filed=f, form="10-Q", val=v) for e, f, v in r]}} for t, r in rows.items()}
+
+
+def test_the_newest_filed_balance_sheet_is_used_and_no_older_debt_is_mixed_in():
+    import market as mk
+    f = _facts({"StockholdersEquity": [("2026-08-31", "2026-09-11", 1), ("2026-11-30", "2026-12-15", 2)],
+                "LongTermNotesAndLoans": [("2026-08-31", "2026-09-11", 100.0), ("2026-11-30", "2026-12-15", 120.0)],
+                "NotesPayableCurrent": [("2026-08-31", "2026-09-11", 7.0), ("2026-11-30", "2026-12-15", 9.0)],
+                "DebtCurrent": [("2026-05-31", "2026-06-22", 5.0)]})
+    assert str(mk.balance_date(f, "2026-12-14").date()) == "2026-08-31" and str(mk.balance_date(f, "2026-12-15").date()) == "2026-11-30"
+    d = mk.balance_date(f, "2026-12-21")
+    assert mk.debt_and_leases("orcl", f, d)[:2] == (129.0, 9.0)
+    del f["NotesPayableCurrent"]
+    with pytest.raises(ValueError, match="none of"):
+        mk.debt_and_leases("orcl", f, d)                       # May's figure is not used in its place

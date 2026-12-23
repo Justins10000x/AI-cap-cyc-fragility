@@ -24,7 +24,8 @@ from __future__ import annotations
 import argparse, datetime as dt, hashlib, json, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"snapshots", "__pycache__", "nport"}   # nport: large SEC fund files with checksums of their own (bond_holders.py)
+SKIP_DIRS = {"snapshots", "__pycache__", "nport", "markets"}   # nport: large SEC fund files with checksums of their own (bond_holders.py);
+                                                             # markets: betting prices, a dated log kept in forecasts/market_prices.csv
 
 
 def paths(data_dir: str | None = None, manifest_dir: str | None = None) -> tuple[str, str, str]:

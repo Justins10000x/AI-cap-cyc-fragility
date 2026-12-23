@@ -135,18 +135,12 @@ def dd_spec(co: str, ticker: str, r: float, vol_window: int, default_point: str,
         px = px[px.index <= pd.Timestamp(asof)]
     ret = np.log(px).diff().dropna().tail(vol_window)
     sigma_E = ret.std() * np.sqrt(252)
-    cutoff = px.index[-1] - pd.Timedelta(days=45)
+    cutoff = mk.balance_date(f, px.index[-1])
     n, _ = mk.shares(f, cutoff)
     E = px.iloc[-1] * n
-    debt_tag, due_tag = mk.DEBT[co]
-    pit = lambda tag: cf.instant(f, tag)[lambda s: s.index <= cutoff].iloc[-1]
-    debt, due = pit(debt_tag), pit(due_tag)
-    if co == "orcl":
-        debt = debt + due
+    debt, due, lease_debt, lease_due = mk.debt_and_leases(co, f, cutoff)
     if leases == "included":
-        lease = lambda tag: (lambda s: float(s.iloc[-1]) if len(s) else 0.0)(cf.instant(f, tag)[lambda s: s.index <= cutoff])
-        debt = debt + lease("OperatingLeaseLiability") + lease("FinanceLeaseLiability")
-        due = due + lease("OperatingLeaseLiabilityCurrent") + lease("FinanceLeaseLiabilityCurrent")
+        debt, due = debt + lease_debt, due + lease_due
     F = mk.default_point(due, debt) if default_point == "kmv" else debt
     return float(mk.merton(E, sigma_E, F, r)["dd"]), str(px.index[-1].date())
 

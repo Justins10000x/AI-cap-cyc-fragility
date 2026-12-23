@@ -170,7 +170,7 @@ def srisk(co: str, ticker: str, asof=None, window: int = 252) -> dict:
         px, spy = px[px.index <= pd.Timestamp(asof)], spy[spy.index <= pd.Timestamp(asof)]
     r = pd.concat([np.log(px).diff(), np.log(spy).diff()], axis=1, keys=["x", "m"]).dropna().tail(window)
     beta = float(np.cov(r.x, r.m)[0, 1] / np.var(r.m, ddof=1))
-    cutoff = px.index[-1] - pd.Timedelta(days=45)            # balance sheets likely filed by then
+    cutoff = mk.balance_date(f, px.index[-1])                # the newest balance sheet filed by then
     n, _ = mk.shares(f, cutoff)
     E = float(px.iloc[-1] * n)
     ends = sorted({e for t in ("LongTermDebt", "LongTermDebtNoncurrent", "LongTermNotesAndLoans", "DebtInstrumentCarryingAmount")

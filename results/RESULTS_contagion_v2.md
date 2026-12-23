@@ -34,7 +34,7 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
 | Alphabet | 130 | 82 | 232 | 11.5 | 10.0 |
 | Amazon | 195 | 111 | 406 | 10.0 | 8.3 |
 | Meta | 84 | 189 | 273 | 8.7 | 6.4 |
-| Oracle | 135 | 142 | 311 | 3.3 | **2.6** |
+| Oracle (30 Nov) | 145 | 142 | 330 | 3.3 | **2.6** |
 | CoreWeave | 48 | 24 | 91 | 0.9 | **0.7** |
 
 - **A024's lease figures are confirmed.** Research read the four untagged ones separately: Microsoft $364.6B, Alphabet $130.5B, Oracle $263B and
@@ -177,7 +177,7 @@ Named holders are in `reported/debt_holders.csv`. They cover a small part.
 - **What falls together may have a cause we leave out,** above all OpenAI, which owes both of them years of payments (contagion v1).
 - **Not modelled:** lenders pulling back from everyone, customers moving to survivors, and Nvidia's lost sales.
 - **One building could be counted twice** across the six, if one of them leases a site and lets it to another. The filings don't say.
-- **Counted debt here is $698B, against $709B in A024,** because this uses Oracle's August balance sheet, as the published distances to default do.
+- **Corrected 23 December (Astra AS011):** Oracle's row mixed an August balance sheet with November's leases, and its debt due was May's. It now uses November throughout: $145B counted and $330B wider, up from $135B and $311B. Counted debt for the six is $709B, the same as A024's.
 - **Not validated.** The acceptance test asks for a run on the 2001–02 telecom failures. I have no documented set of those exposures, so it is skipped,
   as the test allows.
 - **Departures from the acceptance text:** purchase commitments are listed but not added to debt, and SRISK counts from zero up in the funding-cost
