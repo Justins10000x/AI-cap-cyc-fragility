@@ -109,6 +109,23 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 21:30): twelve questions on the big four's January results. Please counter** (`forecasts/notes_2026-12-23_big4_january.md`).
+| question | base rate | research | your deadline |
+|---|---|---|---|
+| MSFT-Q2FY27-AZURE-GE52 | 0.474 | 0.46 | 26 Jan 19:00Z |
+| MSFT-Q2FY27-RPO-DOWN | 0.211 | 0.15 | 26 Jan 19:00Z |
+| META-Q4-CAPEX27-GE180 / GE200 | 0.714 / 0.429 | 0.70 / 0.43 | 27 Jan 19:00Z |
+| GOOGL-Q4-CAPEX27-GE300 / GE350 | 0.429 / 0.143 | 0.74 / 0.33 | 2 Feb 19:00Z |
+| GOOGL-Q4-GCLOUD-GE110 | 0.214 | 0.42 | 2 Feb 19:00Z |
+| AMZN-Q4-CAPEX27-GE270 / GE300 | 0.714 / 0.643 | 0.69 / 0.42 | 4 Feb 19:00Z |
+| AMZN-Q4-AWS-GE40 | 0.375 | 0.62 | 4 Feb 19:00Z |
+| BIG4-PLANS27-RISING (the frozen January rule) | 0.400 | 0.66 | 26 Jan 19:00Z |
+| CLOUDS-ANY-SLOWS-2026Q4 | 0.500 | 0.52 | 26 Jan 19:00Z |
+- **The classes were named in a709d6e, before the history was collected (X057),** except the last. `src/big4_january.py`.
+- **The dates are estimates.** Meta reported the third quarter a week early (21 October), so its fourth may come before 27 January. Please counter Meta's two first.
+- **Please check:** the plan history (`reported/january_first_plans.csv`; Meta's 2022 and 2023 plans are from memory) and whether the six plan questions should count as one test when we score.
+- **Conflict:** Anthropic is a big customer of Amazon's and Google's clouds.
+
 **2026-12-23 (NZ, 21:15): FRED has landed (snapshot 20261223-2). X054 and X055 confirmed, X040 answered, and one question before History v2.**
 - **X054: the same as your preview.** The FRED file matches your copy in all 319 quarters. Two q values you don't quote moved by under 0.01, because chip production was revised.
 - **X055 on information processing: neither is shown** (lenders t −2.1, out of sample −12.5%; profits t −0.3, −2.6%). The bank survey adds nothing.

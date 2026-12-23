@@ -1,0 +1,13 @@
+company,year,plan_low,plan_high,spent_year_before,basis,source,grade
+Meta,2019,18,20,13.92,capex,"Yahoo Finance, 30 Jan 2019; 10-K",reported_secondary
+Meta,2020,17,19,15.65,capex plus lease principal,"10-K for 2019; SEC data",filed
+Meta,2021,21,23,15.76,capex plus lease principal,"8-K, 29 Oct 2020 (repeated in January)",filed
+Meta,2022,29,34,19.24,capex plus lease principal,"plan from memory; SEC data",from_memory
+Meta,2023,30,33,32.04,capex plus lease principal,"plan from memory; SEC data",from_memory
+Meta,2024,30,37,28.1,capex plus lease principal,"8-K, 1 Feb 2024 (audit a028b)",filed
+Meta,2025,60,65,39.23,capex plus lease principal,"8-K, 29 Jan 2025",filed
+Meta,2026,115,135,72.22,capex plus lease principal,"aitechmodel.com and Meta's own guidance history",reported_secondary
+Alphabet,2025,75,75,52.53,capex,"audit a028b; SEC data",reported_secondary
+Alphabet,2026,175,185,91.45,capex,"audit a028b; SEC data",reported_secondary
+Amazon,2025,100,100,77.66,cash capex net of proceeds,"audit a028b; spending is operating cash flow less Amazon's stated free cash flow (from memory)",reported_secondary
+Amazon,2026,200,200,128.3,cash capex net of proceeds,"audit a028b; spending as in the row above",reported_secondary

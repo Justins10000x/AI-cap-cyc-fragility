@@ -1,0 +1,40 @@
+# AWS and Google Cloud revenue, $ million; Azure growth and the top of Microsoft's own guide, constant currency, %. Sources: AWS 2020 on detailed-charts.com and sqmagazine.co.uk, before that from memory (years sum to the filed totals);
+# Google Cloud from memory to 2025 (quarters sum to the filed annual totals; three of them checked on ycharts.com), 2026 from press, the third quarter rounded to 0.1bn; Azure growth technetmagazine.com and vaasblock.com; guides from Sep 2024 vaasblock.com,
+# Sep 2023 and Jun 2024 Yahoo and Morningstar, the other guides before Sep 2024 from memory
+quarter,aws_usd_mn,google_cloud_usd_mn,azure_cc_pct,azure_guide_top_pct
+2018Q1,5442,,,
+2018Q2,6105,,,
+2018Q3,6679,,,
+2018Q4,7430,,,
+2019Q1,7696,1825,,
+2019Q2,8381,2100,,
+2019Q3,8995,2379,,
+2019Q4,9954,2614,,
+2020Q1,10219,2777,,
+2020Q2,10808,3007,,
+2020Q3,11601,3444,,
+2020Q4,12742,3831,,
+2021Q1,13503,4047,,
+2021Q2,14809,4628,,
+2021Q3,16110,4990,,
+2021Q4,17780,5541,,
+2022Q1,18441,5821,,
+2022Q2,19739,6276,,
+2022Q3,20538,6868,42,43
+2022Q4,21378,7315,38,37
+2023Q1,21354,7454,31,31
+2023Q2,22140,8031,27,27
+2023Q3,23059,8411,28,26
+2023Q4,24204,9192,28,27
+2024Q1,25037,9574,31,28
+2024Q2,26281,10347,30,31
+2024Q3,27452,11353,34,29
+2024Q4,28786,11955,31,32
+2025Q1,29267,12260,35,32
+2025Q2,30873,13624,39,35
+2025Q3,33006,15157,39,37
+2025Q4,35579,17664,38,37
+2026Q1,37587,20028,39,38
+2026Q2,42232,24800,43,40
+2026Q3,45984,30700,48,45
+2026Q4,,,,50
