@@ -6,6 +6,7 @@ Verizon,no,audit,0.000,0.749,survived
 BellSouth,no,research,0.056,1.138,survived
 Williams Communications,yes,audit,0.083,0.083,"bankruptcy, April 2002 (from memory)"
 WorldCom,yes,research,0.090,0.717,"bankruptcy, July 2002"
+Global Crossing,yes,audit,0.193,0.426,"bankruptcy, January 2002 (from memory)"
 SBC,no,research,0.373,0.864,survived
 Sprint,no,audit,0.397,0.566,survived
 Exodus,yes,audit,0.485,0.528,"bankruptcy, September 2001 (from memory)"

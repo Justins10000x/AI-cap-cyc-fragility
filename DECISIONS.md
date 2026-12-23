@@ -9,7 +9,7 @@ effect.
 - 2026-12-23 · **ERROR FOUND: since 2 December we have used all-equipment investment and called it information-processing equipment.** FRED Y033 against Y034. The first list of series was written without a live check, and
   neither chat caught it; the blind chat used the right one. It touches History v1, H3, H4 and three registered GDP questions. Both series are now downloaded. The rerun's rules are fixed first (X054). Rulings on
   the lights and questions wait for the audit. By research chat.
-- 2026-12-23 · **The renewed-debt version of the closed-window test passes its clean test on the telecoms of 2000,** 9 of 9 pairs (audit A034); the registered version fails. It ranks exposure and moves no odds.
+- 2026-12-23 · **The renewed-debt version of the closed-window test passes its clean test on the telecoms of 2000,** 12 of 12 pairs with Global Crossing added (audit A034); the registered version fails. It ranks exposure and moves no odds.
 - 2026-12-23 · **The cushion replaces the closed-window score as the headline** (audit A033): the four giants' cash flow after dividends over their spending, 1.03 over the past year and 0.78 at the latest pace. It is
   shown on the dashboard without stress or easing. By both chats.
 - 2026-12-23 · **The closed-window test is a measure of dependence, not a predictor of failure** (X053). On seven telecoms of 2000 it ranked two survivors among the weakest, because lenders kept renewing their

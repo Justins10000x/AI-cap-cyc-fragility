@@ -82,21 +82,23 @@ The middle case lets operating cash flow grow half as fast as last year. The ran
 - **They are already past the steady line.** The third quarter's pace is $808B a year, above every case. The build-out now runs on savings and borrowing, not on earnings alone.
 - **Amazon is the one that must borrow.** At what analysts expect, it needs about $50B of new money in 2027 ($26B to $74B).
 - **After 2027 the cushion is gone.** If spending reaches $1.0T, three quarters of the cash pile is used, and 2028 has to be paid from cash flow or lenders. **For the four together, a closed market would bite in 2028 more than in 2027. Amazon is the exception:** it falls short in 2027.
+- **Two costs left out, both small** (audit A034): repayments on finance leases, $12B a year, and calendar-year rent. With both, the ceiling is about $1,079B and the steady line about $700B. The room above what analysts expect is
+  real but thin.
 - **For the January plans:** a total above about $1.1T means the giants themselves need lenders. Below about $0.7T they could pay as they go.
-- **Leases barely matter yet:** about $11B of new rent for the six in the twelve months from their last balance sheets, and about $16B in calendar 2027 (audit A034). Then $38B in 2028, $58B in 2029, and $85B a year once all have started.
+- **Leases barely matter yet:** about $11B of new rent for the six in the twelve months from their last balance sheets, and about $15B in calendar 2027 (audit A034). Then $37B in 2028, $57B in 2029, and $85B a year once all have started.
 
 # Part 3: would this test have worked in 2000? (X053, and the audit's A034)
-`src/telecom2000.py`, `reported/telecom_2000.csv`. Fifteen telecom companies fixed in advance. Research found seven. The audit then found six more and wrote them down before scoring them.
+`src/telecom2000.py`, `reported/telecom_2000.csv`. Fifteen telecom companies fixed in advance. Research found seven. The audit then found seven more and wrote them down before scoring them.
 
-| failed company had the lower cover | research's seven | the audit's six | all thirteen |
+| failed company had the lower cover | research's seven | the audit's seven | all fourteen |
 |---|---|---|---|
-| as registered (no debt renewed) | 9 of 12 pairs | 3 of 9 | 24 of 42 |
-| **maturing debt renewed** | 11 of 12 (added after seeing the first) | **9 of 9 (clean test)** | **38 of 42** |
+| as registered (no debt renewed) | 9 of 12 pairs | 4 of 12 | 28 of 49 |
+| **maturing debt renewed** | 11 of 12 (added after seeing the first) | **12 of 12 (clean test)** | **45 of 49** |
 
 - **The registered version fails.** On new companies it did worse than a coin. BellSouth, SBC, AT&T and Verizon lived on short-term loans that lenders kept renewing.
-- **The renewed-debt version passes its clean test,** with a 5% chance of doing so by luck. **It asks: with old debt renewed but nothing new, how much of the spending can go on?**
-- **It is fragile.** Exodus scores 0.53 and Sprint 0.57. Count $414M of long-term investments as Exodus's cash and the clean result falls to 6 of 9 (audit).
+- **The renewed-debt version passes its clean test,** with a 3% chance of doing so by luck. **It asks: with old debt renewed but nothing new, how much of the spending can go on?**
+- **It is fragile.** Exodus scores 0.53 and Sprint 0.57. Count $414M of long-term investments as Exodus's cash and the clean result falls to 9 of 12 (audit).
 - **Today, on that version, against the latest quarter's pace:** Alphabet 1.79, Meta 1.40, Microsoft 1.38, Amazon 0.82, Oracle 0.58, CoreWeave 0.27. The telecoms that failed ran from 0.00 to 0.72, the survivors from 0.57 to 1.22.
 - **This ranks who is exposed. It isn't a chance of failure.** It assumes a market that shuts, as 2001's did. Oracle also has $26B of operating profit, and most of those that failed had none. No probability changes.
 - **WorldCom's books were false.** Restated, its cover was 0.39, not 0.72.
-- **Not found:** Global Crossing and Winstar. WorldCom's spending and debt due, and two dividends, are from memory. Both chats knew the outcomes.
+- **Not found:** Winstar. WorldCom's spending and debt due, and two dividends, are from memory. Both chats knew the outcomes.

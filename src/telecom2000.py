@@ -4,7 +4,7 @@ telecom2000.py -- would the closed-window test have picked out the telecom compa
 The list, the outcome (bankruptcy or distressed exchange by the end of 2003) and the measure were fixed before any figure was read:
 own money over spending on fiscal 2000 figures, as in closed_window.py's central case, with spending = the year's total.
   rank     share of (failed, survived) pairs in which the failed company had the lower cover. 0.5 is chance
-A second version, with maturing debt rolled over, was added after seeing the first on research's seven. The audit then found six more,
+A second version, with maturing debt rolled over, was added after seeing the first on research's seven. The audit then found seven more,
 wrote them down and hashed them before scoring (A034): that is the second version's clean test. Missing companies are counted, not replaced.
 
     python3 src/telecom2000.py      -> results/telecom_2000.csv
@@ -33,7 +33,7 @@ def main() -> None:
     have[["company", "failed", "found_by", "covered", "covered_if_rolled", "outcome"]].to_csv("results/telecom_2000.csv", index=False, float_format="%.3f")
     print(have[["company", "failed", "covered", "covered_if_rolled"]].round(2).to_string(index=False))
     for c in ("covered", "covered_if_rolled"):
-        for who, x in (("research's seven", have[have.found_by == "research"]), ("audit's six", have[have.found_by == "audit"]), ("all", have)):
+        for who, x in (("research's seven", have[have.found_by == "research"]), ("audit's seven", have[have.found_by == "audit"]), ("all", have)):
             s, n = rank(x, c)
             print(f"{c}, {who}: failed lower in {s:g} of {n} pairs ({s / n:.0%})")
     for lo, hi in ((0, .5), (.5, 1), (1, 99)):
