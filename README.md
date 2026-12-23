@@ -308,7 +308,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 318 tests, ~2 min: every simulation claim above
+pytest -q                                  # 319 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -397,7 +397,7 @@ src/
   who_moves_first.py       when investment turns, lenders or profits first?
   history_ipe_check.py     History v1 rerun on the right investment series
   history_spell_test.py    is the history test honest? random lights with the same rhythm
-  history_v2.py            the same lights with figures as first published, and the bond premium (R008)
+  history_v2.py            the same lights with every figure as it stood that day, and the bond premium (R008)
   landlord_debt.py         data-centre landlords' debt in US funds, by who pays the rent (exploratory)
   landlord_link.py         what a cut or default at CoreWeave or Oracle does to the landlords' lenders
   landlord_yields.py       what new campus notes cost, the readings behind light Y10

@@ -73,3 +73,13 @@ def test_a_vintage_is_the_series_as_it_stood_that_day():
                      + [dict(date=t, v=(200.0 if t < pd.Timestamp("2000-04-01") else 100.0), a=pd.Timestamp("2001-06-11"), b=pd.Timestamp("2200-01-01")) for t in months(16)])
     s = v.as_vintage(d, v.below_year_ago, pd.date_range("2001-05-31", "2001-06-30", freq="ME"))
     assert s.tolist() == [0.0, 1.0]                                # the revision of 11 June doubled early 2000
+
+
+def test_first_prints_can_miss_what_people_saw():
+    """The year-ago figure is revised up before the comparison: people see a fall, first prints don't."""
+    i = months(15)
+    out = pd.Timestamp("2001-04-10")
+    first = pd.DataFrame(dict(v=[100.0] * 12 + [105] * 3, rel=[out] * 15), index=i)
+    seen = pd.DataFrame(dict(date=i, v=[120.0] * 12 + [105] * 3, a=out, b=pd.Timestamp("2200-01-01")))
+    t = pd.DatetimeIndex(["2001-04-30"])
+    assert v.as_first_known(first, v.below_year_ago, t).iloc[0] == 0 and v.as_vintage(seen, v.below_year_ago, t).iloc[0] == 1

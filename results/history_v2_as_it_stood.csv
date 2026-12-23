@@ -1,0 +1,7 @@
+light,data,n_events,hits,hits_a_month_or_more_ahead,false_alarms,episodes,open_since,p_spells,p_worst_without_one,leads
+orders (H1),today's figures,6,5,4,1,8,,0.0110,0.1030,2001-06 6m; 2008-09 11m; 2014-03 18m; 2019-09 2m; 2023-03 0m
+orders (H1),first prints against first prints,6,3,3,1,7,,0.3607,0.5534,2014-03 20m; 2016-09 16m; 2023-03 8m
+orders (H1),every figure as it stood that day,6,5,4,0,6,,0.0105,0.0790,2001-06 2m; 2008-09 17m; 2014-03 19m; 2016-09 16m; 2019-09 0m
+profit squeeze (H4),today's figures,7,7,7,2,10,2025-06,0.0012,0.0220,1990-06 9m; 2001-06 12m; 2008-09 18m; 2014-03 12m; 2016-09 15m; 2019-09 21m; 2023-03 3m
+profit squeeze (H4),first prints against first prints,7,5,5,1,8,,0.0182,0.1397,1990-06 10m; 2001-06 1m; 2008-09 4m; 2016-09 18m; 2019-09 18m
+profit squeeze (H4),every figure as it stood that day,7,6,5,2,9,2025-09,0.0167,0.1040,1990-06 10m; 2001-06 1m; 2008-09 4m; 2016-09 6m; 2019-09 18m; 2023-03 0m

@@ -332,6 +332,25 @@ def first_against_today(S: pd.DataFrame, d: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def as_it_stood(S: pd.DataFrame, ev: dict, n: int = 4000, seed: int = 61) -> pd.DataFrame:
+    """Orders and the squeeze against capex downturns on three kinds of data, with the worst p by random spells when one downturn is dropped. The rows on
+    all vintages were named before the run; this side-by-side table was added after it (23 Dec 2026)."""
+    rows, rng = [], np.random.default_rng(seed)
+    for light, kinds in (("orders (H1)", ("orders_core", "orders_core_rt", "orders_core_vintage")), ("profit squeeze (H4)", ("earnings_squeeze", "squeeze_half_rt", "squeeze_vintage"))):
+        for name, data in zip(kinds, ("today's figures", "first prints against first prints", "every figure as it stood that day")):
+            if name not in S:
+                continue
+            x = S[name].dropna()
+            v = (x.values.astype(float) == 1).astype(int)
+            L = [st.random_light(v, rng) for _ in range(n)]
+            r = h.score(S[name], ev["capex"])
+            leads = [int(z.split()[1][:-1]) for z in r["leads"].split("; ")] if r["leads"] else []
+            drop = [pair(S[name], [e for e in ev["capex"] if e != g], L, published=False)["p_spells"] for g in ev["capex"]]
+            rows.append(dict(light=light, data=data, n_events=r["n_events"], hits=r["hits"], hits_a_month_or_more_ahead=sum(k >= 1 for k in leads), false_alarms=r["false_alarms"], episodes=r["episodes"],
+                             open_since=r["open_episodes"], p_spells=pair(S[name], ev["capex"], L, published=False)["p_spells"], p_worst_without_one=max(drop), leads=r["leads"]))
+    return pd.DataFrame(rows)
+
+
 LAG = {"orders_tech": 1, "orders_core": 1, "supplier_decel": 1, "capex_decel": 1, "earnings_squeeze": 2, "ebp_above_zero": 1, "ebp_rise": 1}
 
 
@@ -397,6 +416,7 @@ def main() -> None:
     l = leave_one_out(S, ev, t); save(l, "leave_one_out"); print("\nleave one downturn out\n" + l.round(3).to_string(index=False))
     c = controls(S, d["ipe"], ev["capex"]); save(c, "controls"); print("\nhot but safe\n" + c.round(3).to_string(index=False))
     f = first_against_today(S, d); save(f, "first_figures"); print("\nfirst figures against today's\n" + f.round(3).to_string(index=False))
+    w = as_it_stood(S, ev); save(w, "as_it_stood"); print("\nthree kinds of data\n" + w.round(4).to_string(index=False))
     a = around(S, ev); save(a, "choices"); print("\n72 choice sets\n" + a.round(3).to_string(index=False))
 
 

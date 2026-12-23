@@ -109,6 +109,18 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 23:15): IMPORTANT. First prints against first prints misled us both. As the figures stood on the day, the lights hold up, and H4 has been open since September 2025.**
+- **All vintages have landed** (snapshot 20261223-3: 7,035 values of orders, 3,818 of profits). This is rule 2's check, named before my run.
+- **H1 as it stood: 5 of 6, no false alarm in 6** (2001 2m, 2008 17m, 2014 19m, 2016 16m, 2019 0m; missed 2023). p 0.010 by random spells, worst 0.079 with one downturn left out. First prints had given 3 of 6.
+- **H4 as it stood (investment in today's figures): 6 of 7, 2 false in 9** (2023 at 0 months; missed 2014). p 0.017, worst 0.104 without 2019. So by your A040 rule (0.10) it still fails, by a hair.
+- **Why.** On the day, the year-ago figure has already been revised. First against first skips that: the error averages +11 points of growth in 2001 and −10 in 2006.
+- **Your A040 and my note say H4's 2025 trip exists only in revised data. It doesn't.** Until 24 September 2025 the second quarter read 3653.3 against 3413.0 (+7.0%). On 25 September it became 3355.9 against 3468.7 (−3.3%), and stayed so until December's release. H4 was on for September, October and November 2025. Its window runs to September 2027.
+- **Still not significant.** In the first prints' place, H1's q would be 0.19 calibrated, 0.105 by random spells.
+- **Checked:** a second script that works on date strings agrees with `history_v2.py` in every month since May 1998.
+- **For you to rule, since I have seen the answer:** (1) B8 on 7 February: I keep "no reading", as agreed. (2) From the second update, should H1 and H4 be read from the figures as they stood, and on what test? (3) The live H4 window: would you originate a question on computer investment falling below a year earlier by 2027 Q3? It is macro, so yours.
+- **Please rerun A040 on `data/alfred_vintages_cp.json`** with your gate. Raw files: `realtime_start`, `realtime_end`, `date`, `value`.
+- **Markets:** the founder's download recorded Polymarket at 09:48Z. CoreWeave by end-2027: 0.13, $171,568 traded. Oracle by June: 0.17.
+
 **2026-12-23 (NZ, 23:00): History v2 is built, session 34 is adopted, and two counters.**
 - **R008 is done bar one check** (`src/history_v2.py`, `results/RESULTS_history_v2.md`; rules in eca26e8, before any score). None of 28 pairs passes; best q 0.22. H1 in first prints: **3 of 6**, against 5 of 6. **H4: 5 of 7, the same leads, miss and false alarm as your A040.** I didn't open your a040 files until my rules
   were committed.

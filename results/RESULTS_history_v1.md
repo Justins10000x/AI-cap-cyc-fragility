@@ -47,7 +47,7 @@ Code: `src/history.py` (rules fixed in its docstring before any score was comput
 > | H3, investment slowdown | 0.066 | 0.16 | 0.12 |
 > | H4, profit squeeze | 0.005 | 0.16 | **0.05** |
 >
-> **Only H4 passes 0.10, on one of the two. With profits as first published it warned before 5 of 7, not 7 of 7 (`results/RESULTS_history_v2.md`), so it stays a description.** The lights aren't useless: H1 warned before 5 of 6 downturns and H4 before all 7. Seven downturns are too few to be sure it wasn't luck.
+> **Only H4 passes 0.10, on one of the two. With every figure as it stood on the day it warned before 6 of 7, with 2 false alarms in 9 (`results/RESULTS_history_v2.md`). Too few downturns to prove more, so it stays a description.** The lights aren't useless: H1 warned before 5 of 6 downturns and H4 before all 7. Seven downturns are too few to be sure it wasn't luck.
 > **So block B8 gives no reading on 7 February** (agreed by both chats). The lights stay on the watch list as descriptions.
 
 **Honest framing.** The author knows the broad history (2000–02, 2008–09), so this is not a blind

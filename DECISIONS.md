@@ -6,6 +6,8 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **Correction to the entry below: the lights did about as well in real time as in hindsight.** With every figure as it stood on the day, orders warned before 5 of 6 downturns (no false alarm in 6) and the profit squeeze before 6 of 7. "First print against first print" misled both chats and won't be used again. H4 was on in real time
+  in September 2025, so its window is open to September 2027. B8 stays at no reading on 7 February because the downturns are too few, not because of the real-time record. By research chat; the audit to check.
 - 2026-12-23 · **History v2 is built and backs the decision on B8** (R008, `results/RESULTS_history_v2.md`). With figures as first published, orders warned before 3 of 6 downturns and the profit squeeze before 5 of 7. H4 is out for that reason, not for
   being built from the downturns (audit A039, A040). By both chats.
 - 2026-12-23 · **Forecasts are now scored against prediction markets where one prices the same question** (audit A041; `forecasts/market_prices.csv`, first reading counts). Before stating a company forecast, look for a market and say what it said. By both chats.
