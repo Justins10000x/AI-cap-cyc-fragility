@@ -6,7 +6,7 @@ B4,capacity,easing,0,X1 easing,
 B5,cloud demand,stress,1,T5 stress; X3 easing; X4 no_reading,X4
 B6,labs,neither,0,T8 neither; X6 no_reading; Y2 neither,
 B7,earnings and returns,easing,0,E1a neither; E1b neither; E2 neither; X8 easing,
-B8,macro history,on_0,0,H1 neither; H2 neither; H3 neither; H4 neither,
+B8,macro history,no_reading,0,H1 neither; H2 neither; H3 neither; H4 neither,
 B9,market co-movement,stress,1,M1 stress,
 B10,neocloud credit,stress,1,T6a neither; T9 neither; M2 stress; Y1 neither; Y8 neither,
 B11,broad credit,neither,0,T6b neither,

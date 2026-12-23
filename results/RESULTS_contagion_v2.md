@@ -41,6 +41,7 @@ of $1,326B of signed leases that haven't started ($772B; $582B to $938B on other
   CoreWeave $47.4B. All match.
 - **Its discount rate holds up.** Oracle's own started leases imply 6.0–6.6%; A024 used 6.5%.
 - **Guarantees, at their maximum:** Nvidia $118.0B, Alphabet $70.8B, Meta $41.5B. Counting them moves no one near default.
+  S&P cut Nvidia from AA to AA- on 22 December, outlook negative, over governance and export investigations. Still strong, but it stands behind weaker borrowers.
 - **Found while reading: the market values Oracle's debt at 78 cents on the dollar** ($105.5B against $134.9B, 30 Nov). It was 89 cents in May
   ($114.4B of $128.1B). Part of that is low coupons on long bonds. Its November notes pay 7.00% to 8.65%.
 
@@ -135,22 +136,23 @@ hold about 30%, insurers 18%, funds 16%, and more than a sixth can't be traced.
 - **Conflict:** Anthropic is the tenant in all three of those cases, and it made the AI writing this.
 
 ## Are lenders starting to refuse? (X056, 23 Dec; a description, written after seeing the cases)
-**Some deals are failing, but mostly not over price, and big ones still get done.** `reported/financing_setbacks.csv` holds seven setbacks since July 2026.
+**Some deals are failing or selling cheaply, for price, permits and export rules in similar numbers, and big ones still get done.** `reported/financing_setbacks.csv` holds ten since July 2026, three of them added by the audit.
 
 | stated reason | cases |
 |---|---|
-| price: buyers wanted more | Prime (July), Oracle's Project Jupiter loans (quoted at 89 to 91 cents) |
-| permits or power | Hubbard, Texas ($5B to $7B bond shelved, October) |
+| price: buyers wanted more | Prime (July); Oracle's Project Jupiter loans at 89 to 91 cents (September) and in the mid-80s (HSBC's sale, November); Volta's $3.7B chip loan, sold at 95 cents (October) |
+| permits or power | Hubbard, Texas ($5B to $7B bond shelved, October). Texas has since resumed air-permit reviews (audit) |
 | export rules | Bridge Data Centres, Malaysia ($6.6B loan delayed, November) |
 | lenders cutting back | ING and Societe Generale selling up to $0.8B; a $2.4B Singapore loan selling slowly |
-| money, with site damage reported | Nscale's Monarch campus (December) |
+| something broke | Compass ($0.38B put off after a cooling failure, November); Nscale's Monarch campus (December, money also short) |
 
+- **A shut window leaves no failed deals.** No junk-rated AI notes were sold between September and 7 December (audit).
 - **The other side, all since late November:** Applied Digital's $1.49B, TeraWulf's $5.25B, Core Scientific's $1.125B bridge, and a CoreWeave loan of $4.35B reported to have drawn over $10B of orders. The junk spread fell from 3.91% on 15 December
   to 3.57% on the 21st.
 - **This list can't be counted as a trend.** I searched for setbacks, so it finds setbacks, and later months get more coverage. It can say why deals fail, not how often.
 - **What would settle it: two bridge loans with due dates** (`reported/bridge_loans.csv`). A bridge is a one-year loan taken because a bond isn't ready.
-  - **Core Scientific:** $1.125B, fully drawn, due 22 November 2027. Its margin climbs from 3.50 to 4.75 points. Research gives 0.72 that it sells $1.0B or more of notes by 30 June.
-  - **Hubbard:** $14.2B, due about mid-2027. Research gives 0.45 that $3B or more replaces part of it by 30 June. Same conflict.
+  - **Core Scientific:** $1.125B, fully drawn, due 22 November 2027. Its margin climbs from 3.50 to 4.75 points. Chance it sells $1.0B or more of notes by 30 June: research 0.72, audit 0.67.
+  - **Hubbard:** $14.2B, due about mid-2027. Chance $3B or more replaces part of it by 30 June: research 0.45, audit 0.50. Same conflict.
 
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.

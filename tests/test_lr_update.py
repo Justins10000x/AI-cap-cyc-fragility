@@ -76,7 +76,13 @@ def test_block_states_from_light_states():
     lights = {"T6a": "neither", "T9": "neither", "M2": "stress", "Y1": "neither", "Y8": "easing"}
     assert bk.block_state(m["B10"], lights) == ("stress", 1)                  # stress beats easing
     assert bk.block_state(m["B10"], {**lights, "M2": "neither"}) == ("easing", 0)
-    assert bk.block_state(m["B8"], {"H1": "stress", "H2": "stress", "H3": "neither", "H4": "neither"}) == ("on_2plus", 2)
+    h = {"H1": "stress", "H2": "stress", "H3": "neither", "H4": "neither"}
+    assert bk.block_state(m["B8"], h) == ("no_reading", 2)                    # ruled out on 23 Dec 2026 (A038)
+    ruled, bk.RULED_OUT = bk.RULED_OUT, set()
+    try:
+        assert bk.block_state(m["B8"], h) == ("on_2plus", 2)
+    finally:
+        bk.RULED_OUT = ruled
     assert bk.block_state(m["B14"], {"Y5": "no_reading"}) == ("no_reading", 0)
     assert bk.block_state(m["B5"], {"T5": "neither", "X3": "easing", "X4": "neither"}) == ("neither", 0)
 

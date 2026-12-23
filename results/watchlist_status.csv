@@ -20,7 +20,7 @@ S3,Nvidia supply and capacity commitments,$390B (2026-10-25),lower than the prev
 S4,Nvidia inventory and commitment provisions / revenue,0.6% (2026-10-25),> 6%,clear,v1.3; 2022 downturn up to 8.5%; Apr 2025 export charge 5.2%,clear,2026-10-25
 M1,"AI basket absorption ratio, standardised shift",+2.88 (2026-12-21),>= +1.0,TRIPPED,"v1.4; 12 names, k=2 (Kritzman et al. 2011)",TRIPPED,2026-12-21
 M2,CoreWeave distance to default (Merton),0.91 (2026-12-21),< 1.0,TRIPPED,v1.4; peak 1.67 (Jun 2026),TRIPPED,2026-12-21
-H1,core capital-goods orders below a year earlier (3-month sums),off (2026-10),on,clear,"v1.5; robust: 4/4 IT capex downturns, median lead 5.5m, q=0.01",clear,2026-10-31
-H2,Baa spread 1pt above its 12-month low,off (2026-11),on,clear,"v1.5; borderline: q=0.04-0.09, mostly coincident (lead 2m)",clear,2026-11-30
-H3,IT investment growth below half its 2-year high,off (2026-11),on,clear,"v1.5; borderline: 4/5 Nasdaq bears, lead 10.5m, q=0.06-0.07",clear,2026-09-30
-H4,corporate profits below a year earlier while IT investment grows,off (2026-11),on,clear,"v1.5; borderline: 5/5 IT capex downturns, lead 12m, 4 false alarms, q=0.09; open episode Jun 2025",clear,2026-09-30
+H1,core capital-goods orders below a year earlier (3-month sums),off (2026-10),on,clear,v1.5; warned before 5 of 6 computer-investment downturns; not significant once the test is corrected (A038),clear,2026-10-31
+H2,Baa spread 1pt above its 12-month low,off (2026-11),on,clear,v1.5; mostly arrives with the downturn (lead 2m); not significant (A038),clear,2026-11-30
+H3,IT investment growth below half its 2-year high,off (2026-11),on,clear,"v1.5; lost its Nasdaq record on the right series; not significant (X054, A038)",clear,2026-09-30
+H4,corporate profits below a year earlier while IT investment grows,off (2026-11),on,clear,"v1.5; warned before all 7 downturns, 2 false alarms in 10; close to significant, but partly built from the events it predicts (A007, A038)",clear,2026-09-30

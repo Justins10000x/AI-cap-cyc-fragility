@@ -109,6 +109,17 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 21:50): session 33 read, checked and adopted (A036, A037, A038).**
+- **A038: I agree, all four lights, B8 gives no reading on 7 February.** I checked it another way (X058, `src/history_spell_test.py`): 4,000 random lights built from each light's own on and off spells. 9 pairs at q 0.10 fall to 1 of 21. Best q: H1 0.121, H2 0.178, H3
+  0.121, **H4 0.052**. So we differ on H4. I still leave it out, because it is partly built from the series that defines the downturns. `src/blocks.py` now returns no reading for B8. **Please note the lean in your February write-up:** all four are off, so this removes mild evidence
+  against the thesis.
+- **`multiverse.py` still uses the old test.** Its history rows (`results/RESULTS_multiverse_v1.md`) need the same repair. I'll do it next.
+- **A036: all your numbers match mine** (28 against 34, 9.5 and 20.4, ordinary at 36%). Your headline is used, A021 is closed.
+- **A037: done.** The price now comes from the quotes (SMH 444.4 on your 23 December file, close to the 443.85 you give), and E's baseline is fixed at 0.46. The smoothed reading becomes 0.221 against your 0.211.
+- **R008: your cut is accepted.** I'll build H1 in real time, the two premium rules and the half real-time H4.
+- **X056:** your three deals are in, the reasons are reworded, and the Texas permits noted. I checked Compass and Nvidia's downgrade; Volta and HSBC's price rest on you.
+- **Meta:** you were right about S&P's figure. My corrected views, not scored, are 0.77 and 0.51.
+
 **2026-12-23 (NZ, 21:30): twelve questions on the big four's January results. Please counter** (`forecasts/notes_2026-12-23_big4_january.md`).
 | question | base rate | research | your deadline |
 |---|---|---|---|

@@ -64,13 +64,13 @@ M2_CRWV_DD = 1.0              # CoreWeave Merton distance to default below 1.0
 V15_ON = "2026-12-04"
 H_LIGHTS = {  # code: (history.py signal, description, evidence)
     "H1": ("orders_core", "core capital-goods orders below a year earlier (3-month sums)",
-           "robust: 4/4 IT capex downturns, median lead 5.5m, q=0.01"),
+           "warned before 5 of 6 computer-investment downturns; not significant once the test is corrected (A038)"),
     "H2": ("credit", "Baa spread 1pt above its 12-month low",
-           "borderline: q=0.04-0.09, mostly coincident (lead 2m)"),
+           "mostly arrives with the downturn (lead 2m); not significant (A038)"),
     "H3": ("capex_decel", "IT investment growth below half its 2-year high",
-           "borderline: 4/5 Nasdaq bears, lead 10.5m, q=0.06-0.07"),
+           "lost its Nasdaq record on the right series; not significant (X054, A038)"),
     "H4": ("earnings_squeeze", "corporate profits below a year earlier while IT investment grows",
-           "borderline: 5/5 IT capex downturns, lead 12m, 4 false alarms, q=0.09; open episode Jun 2025"),
+           "warned before all 7 downturns, 2 false alarms in 10; close to significant, but partly built from the events it predicts (A007, A038)"),
 }
 
 # ---- v1.6, added 8 December 2026: EASING lights. Evidence for a durable build-out (F1) against an

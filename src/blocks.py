@@ -98,11 +98,18 @@ def light_states(root: str = ROOT, with_latest: bool = False) -> dict:
     return {k: (v, latest.get(k, "")) for k, v in out.items()} if with_latest else out
 
 
+# Blocks that give no reading by ruling, whatever their lights say. B8 (H1 to H4): none passes q 0.10 once the null test is corrected
+# (audit A038, research X058; agreed 23 Dec 2026, before the 7 February update).
+RULED_OUT = {"B8"}
+
+
 def block_state(block: dict, lights: dict) -> tuple:
     """(state, number of lights in stress) for one block."""
     codes = block["light_list"]
     st = {c: lights.get(c, "no_reading") for c in codes}
     n_stress = sum(v == "stress" for v in st.values())
+    if block["block"] in RULED_OUT:
+        return "no_reading", n_stress
     if all(v == "no_reading" for v in st.values()):
         return "no_reading", 0
     b = block["block"]

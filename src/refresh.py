@@ -75,6 +75,7 @@ FAST = [
 ]
 SLOW = [
     "src/history.py",
+    "src/history_spell_test.py",            # X058
     "src/multiverse.py returns contagion dd summary",
     "src/oos_realtime.py",
     "src/nvda_valuation.py",

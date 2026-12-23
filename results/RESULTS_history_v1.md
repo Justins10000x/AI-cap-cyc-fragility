@@ -36,6 +36,19 @@ Code: `src/history.py` (rules fixed in its docstring before any score was comput
 >
 > **What the right series says (snapshot 20261223-2, `results/history_ipe_check.csv`; the audit's preview, A035, was the same):** H4 is stronger (before all 7 downturns, 2 false alarms in 10, q 0.005 against 0.090). H1 is stronger (0.005). **H3 loses what it was
 > registered for:** against Nasdaq bears q goes from 0.055 to 0.613. H2 weakens against capex downturns (0.037 to 0.187). Three of the eight new downturns were falls of under 1%, so H3 and H4 shouldn't be oversold.
+>
+> **SECOND CORRECTION, 23 December 2026: the significance test was too generous, and "robust" no longer holds for any light (audit A038).** The test slid each light's history by 24 months or more and never by less, so it left out the slides
+> most likely to score as well as the real one. Its small p values are too small, and the q values rest on those. Two repairs, on the right series:
+>
+> | best q | published method | audit: calibrated slides | research: random spells (X058, `src/history_spell_test.py`) |
+> |---|---|---|---|
+> | H1, orders | 0.005 | 0.16 | 0.12 |
+> | H2, bond spread | 0.066 | 0.16 | 0.18 |
+> | H3, investment slowdown | 0.066 | 0.16 | 0.12 |
+> | H4, profit squeeze | 0.005 | 0.16 | **0.05** |
+>
+> **Only H4 passes 0.10, on one of the two, and H4 is partly built from the series that defines the downturns.** The lights aren't useless: H1 warned before 5 of 6 downturns and H4 before all 7. Seven downturns are too few to be sure it wasn't luck.
+> **So block B8 gives no reading on 7 February** (agreed by both chats). The lights stay on the watch list as descriptions.
 
 **Honest framing.** The author knows the broad history (2000–02, 2008–09), so this is not a blind
 test. The discipline available is to fix every rule in code before scoring, then report

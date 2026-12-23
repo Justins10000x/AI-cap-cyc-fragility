@@ -109,13 +109,33 @@ def fall_probability(ticker: str, fall: float, expiry_near: str, spot: float | N
     e = exps[0]
     x = live(c[c.expiration == e])
     if spot is None:
-        px = pd.read_csv(os.path.join(data_dir or DATA, f"{ticker.lower()}_us_d.csv"), parse_dates=["Date"])
-        spot = float(px[px.Date <= pd.Timestamp(c.snapshot.iloc[0])].Close.iloc[-1])
+        spot = implied_spot(c)
+        if spot != spot:
+            px = pd.read_csv(os.path.join(data_dir or DATA, f"{ticker.lower()}_us_d.csv"), parse_dates=["Date"])
+            spot = float(px[px.Date <= pd.Timestamp(c.snapshot.iloc[0])].Close.iloc[-1])
     r = prob_below(x, (1 - fall) * spot)
     years = (pd.Timestamp(e) - pd.Timestamp(c.snapshot.iloc[0])).days / 365.25
     return dict(ticker=ticker, fall=fall, expiry_near=expiry_near, snapshot=c.snapshot.iloc[0],
                 live_share=share, expiry=e, spot=spot,
                 barrier=(1 - fall) * spot, **r, prob_smooth=prob_below_smooth(x, (1 - fall) * spot, years), note="")
+
+
+E_BASELINE = 0.46     # fixed 23 Dec 2026 (audit A037): twice the 0.228 of the first usable snapshot, 17 Dec. The 11 December rule named no
+                      # snapshot. baseline_E() below is still computed, to show how much the two-strike rule moves
+
+
+def implied_spot(c: pd.DataFrame) -> float:
+    """The price inside the quotes themselves: strike + call - put at the nearest expiry, median of the 5 strikes where call and put are
+    closest. A chain fetched after the close belongs to a later session than the last price on file (audit A037: SMH 444, not 466)."""
+    x = live(c)
+    for e in sorted(x.expiration.unique()):
+        y = x[x.expiration == e]
+        k = y[y.type == "call"].groupby("strike").mid.first() - y[y.type == "put"].groupby("strike").mid.first()
+        k = k.dropna()
+        if len(k) >= 5:
+            near = k[k.abs().sort_values().index[:5]]
+            return float(np.median(near.index.values + near.values))
+    return float("nan")
 
 
 def baseline_E(date: str | None = None, data_dir: str | None = None) -> dict:
@@ -126,7 +146,7 @@ def baseline_E(date: str | None = None, data_dir: str | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    rows = [baseline_E()]
+    rows = [dict(baseline_E(), baseline_E_fixed=E_BASELINE)]
     for t, fall, near in (("NVDA", 0.40, "2027-12-31"), ("ORCL", 0.40, "2027-12-31"), ("CRWV", 0.40, "2027-12-31"),
                           ("CRWV", 0.90, "2028-12-31"), ("SMH", 0.40, "2027-12-31")):
         try:

@@ -536,3 +536,6 @@ same series, so "before every IT capex downturn" means "before every equipment d
   description and gives B8 no reading. On the audit's preview, H4's best is 0.005 and H3's 0.066, so both would still count, H3 only just.
 - **WL-H3 and WL-H4 (due 28 February) resolve on the code as registered, all equipment (Y033).** Keep downloading Y033 until then, and don't let the 7 February switch change it.
 - **Note, 23 December 2026, 21:15 NZ:** the real download (snapshot 20261223-2, X054) gives the same q values as the audit's preview. H3 and H4 are both off today on either series.
+- **Ruling, 23 December 2026, evening (audit A038, agreed by research after its own check, X058): block B8 gives no reading at the 7 February update.** The significance test in `src/history.py` was too generous. Corrected, the best q is 0.16 for
+  each of H1 to H4 by the audit's method, and 0.12, 0.18, 0.12 and 0.05 by research's. "Robust" and "borderline" in the v1.5 table are withdrawn. The four rules don't change, and WL-H3 and WL-H4 still resolve on them.
+  **Which way this leans:** all four are off, so leaving them out removes mild evidence against the thesis.

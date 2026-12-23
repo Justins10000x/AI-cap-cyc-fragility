@@ -20,20 +20,26 @@ A history rate about 1.2 points lower makes today ordinary, and 2 points lower m
 were lower for much of that period.
 
 ## With a discount rate that moves with interest rates (X040, 23 December 2026)
-**Prices now need more growth than usual, not less.** Each date is valued at that day's 10-year Treasury yield plus 5 points, a premium fixed on
-22 December before any yield was read. Closes of 21 December; the 10-year yield was 5.02%, so today's rate is 10.0%.
+**At today's interest rates, prices need somewhat more growth than usual. That is because rates rose, not because prices ran ahead of profits.**
+(Headline corrected the same day on audit A036; the first version said "more than usual" and "mostly interest rates".)
 
-| | years of 15% growth needed today | median since 2016 | past quarter ends at or above today |
+Each date is valued at that day's 10-year Treasury yield plus 5 points, a premium fixed on 22 December before any yield was read. Closes of
+21 December; the 10-year yield was 5.02%, so today's rate is 10.0%.
+
+| the five | today | median since 2016 | past quarter ends at or above today |
 |---|---|---|---|
-| the five, moving rate | **16.8** | 11.1 | 8 of 41 (20%) |
-| the five, constant 9% | 13.1 | 16.2 | 36 of 41 (88%) |
+| years of 15% growth needed, moving rate | **16.8** | 11.1 | 8 of 41 (20%), all since mid-2023 |
+| years needed, constant 9% | 13.1 | 16.2 | 36 of 41 (88%) |
+| price over after-tax operating profit | **28** | 34 | 88% |
+| 10-year yield plus 5 points | 10.0% | 7.7% | 2% |
 
-- **All eight higher readings are since mid-2023.** Against those last fourteen quarter ends alone, today is about the middle. So the change is mostly
-  interest rates: the yield went from under 1% in 2020 to 5%, and prices didn't fall to match.
-- **It doesn't hinge on the 5 points** (checked afterwards): with 4 to 6, today is above the median every time, and 12% to 20% of past quarters are higher.
-- **By company** (also afterwards): Alphabet and Meta stand out, with about 10% of past quarters higher. Amazon and Nvidia are lower than usual for them.
-- **What it can't say:** the premium investors ask for isn't really constant, and 41 overlapping quarters are few. High readings in 2023 and 2024 were followed by
-  rising prices and profits, so this is no timing signal. **It is a reading of how much has to go right. No odds change.**
+- **It is all interest rates.** Against profits, prices are lower than at 88% of past quarter ends. At today's price and the usual rate the five would
+  need 9.5 years; at the usual price and today's rate, 20.4.
+- **The answer depends on how much of a rise in yields reaches the rate investors use,** which nobody can check. If all of it does, 20% of past quarters are at or
+  above today; if half, 32%; if none, 88%. At 36%, today is exactly ordinary. Trying premiums of 4 to 6 points, as I first did, doesn't test this.
+- **With a premium that moves** (Damodaran's yearly estimates, audit), today needs 14.0 years against 12.2, and 29% of past quarters are at or above it.
+- **What it can't say:** 41 quarters hold about four independent readings, and it is one change of regime, in 2023. High readings then were followed by rising
+  prices and profits. **No timing signal, and no odds change.**
 
 ## At a constant 9%, closes of 16 December
 All the history columns below use a constant 9%.
@@ -51,8 +57,8 @@ All the history columns below use a constant 9%.
 CoreWeave has no reading: its operating income is about zero.
 
 ## What it means for the three hypotheses
-- **It doesn't separate them.** With a rate that moves, prices ask for more than usual (X040), which leaves more room to fall if profits slow. It
-  says nothing about whether they will.
+- **It doesn't separate them.** With a rate that moves, prices ask for somewhat more than usual (X040), because rates rose. That leaves
+  more room to fall if profits slow, and says nothing about whether they will.
 - **It isn't evidence for an earnings trigger either.** At 20% lower profit the five need 15.5 years, still under the
   9% median.
 - **The profits themselves are flattered.** Depreciation is growing 37–129% a year at the five, faster than

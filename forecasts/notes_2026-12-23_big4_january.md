@@ -36,3 +36,8 @@ Classes named before the history was collected (X057), except the last, added af
 - **Any of the three slowing, 0.52.** The base rate is 0.50. AWS and Google are each about one in three.
 
 **What would count against the thesis:** plans at the top of these ranges with all three clouds speeding up. **What would support it:** a flat or falling plan, or a backlog that falls again.
+
+## Corrected views, 23 December evening (not scored)
+After the audit's counters (`audit/forecast_notes_2026-12-23d.md`). It found S&P's forecast for Meta in 2027, above $225B and made after the third quarter, which I had missed; I had used $203B.
+- **META-Q4-CAPEX27-GE180: 0.77** (stated 0.70). **META-Q4-CAPEX27-GE200: 0.51** (stated 0.43).
+- **Scoring, agreed:** four tests, one per company release, each the average of its questions. The two combined questions go with Amazon's.

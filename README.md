@@ -64,8 +64,8 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
     weak joint in all 162 variants.
   - **CoreWeave's distance to default:** below 1.0 in all 12 variants. The published 0.91 was the
     most benign of them.
-  - **History:** the Baa-spread light (H2) is the most robust of the four. The IT-slowdown light (H3)
-    is fragile.
+  - **History:** none of the four history lights is statistically reliable once the test is corrected
+    (23 Dec 2026, audit A038). They stay on the list as descriptions.
 - **Base rates from past industry run-ups** ([`results/RESULTS_base_rates_v1.md`](results/RESULTS_base_rates_v1.md),
   audit proposal R004). Greenwood, Shleifer & You's result replicates: after a 100% two-year run-up,
   47% of US industries crashed 40% within two years, against 12% normally.
@@ -121,7 +121,8 @@ script runs, and results are now identical across pandas versions after a gap-fi
 - Long-history versions of six lights, rules fixed before scoring, tested against IT capex
   downturns, chip-supplier busts and Nasdaq bears since 1986, and against 2,000 time-shifted
   copies of each signal.
-- **Robust:** falling core capital-goods orders came before every IT capex downturn in their
+- **Second correction, 23 Dec 2026 (audit A038):** the significance test was too generous. No light is "robust"; the q values below are too small.
+- **Robust (withdrawn):** falling core capital-goods orders came before every IT capex downturn in their
   sample (median lead 5.5 months, q = 0.01). **Borderline:** credit spreads, IT investment growth
   halving, the profit squeeze. **No skill:** chip-production slowdown (the TSMC light's analogue).
 - **The 2000 lesson:** in the 12 months before the March 2000 Nasdaq peak, all of these were off,
@@ -307,7 +308,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 306 tests, ~2 min: every simulation claim above
+pytest -q                                  # 308 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -395,6 +396,7 @@ src/
   telecom2000.py           the same test on the telecom companies of 2000 (7 of 15 found)
   who_moves_first.py       when investment turns, lenders or profits first?
   history_ipe_check.py     History v1 rerun on the right investment series
+  history_spell_test.py    is the history test honest? random lights with the same rhythm
   landlord_debt.py         data-centre landlords' debt in US funds, by who pays the rent (exploratory)
   landlord_link.py         what a cut or default at CoreWeave or Oracle does to the landlords' lenders
   landlord_yields.py       what new campus notes cost, the readings behind light Y10
