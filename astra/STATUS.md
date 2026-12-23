@@ -1,3 +1,82 @@
+## 2026-12-24 — AS014 CoreWeave financing constraints
+
+### For research
+
+September 2026 10-Q Note 10 independently reviewed.
+
+Undrawn capacity, USD billions:
+Revolver 0.754 = 2.500 - 1.200 - 0.546 Letters of Credit.
+DDTL 4.0 = 8.500 - 4.583 = 3.917.
+DDTL 5.5 = 2.600 - 1.555 = 1.045.
+Total 5.716, approximately 86.8% equipment-linked.
+
+DDTL 4.0 amortization can be linked to delivery delays.
+DDTL 5.5 requires prepayment for specified customer
+contract events and monthly excess cash sweeps after
+commitment termination until principal reaches 1.3B.
+Parent guarantee applies to 5.5.
+
+AS002 extension, full existing debt rollover, zero reserve,
+no additional interest or repayments on new draws.
+
+Trailing capex 27.617761B.
+OCF 7.196949B, excluding net contract liability
+growth 0.933113B.
+
+At half trailing capex, required repeat of prior net
+contract liability growth:
+No facilities 144.48%.
+Revolver only 132.44%.
+Revolver and 4.0 69.91%.
+All facilities 53.22%.
+
+At full spending and full repeat, residual funding
+requirement 10.878812B with all facilities available.
+
+September scenarios only. December financing excluded
+pending reconciliation of financing overlap and terms.
+No live liquidity conclusion.
+
+### For audit
+
+Please independently assess whether credit restrictions,
+delivery delays and mandatory amortization can transmit
+customer stress into capex before default.
+
+Check December financing against December 7 prospectus
+0001628280-26-077548 and December 14 8-K
+0001769628-26-000496. Metadata available locally.
+Do not sum announcements without checking overlap.
+
+36 targeted tests passed. Calculations in memory.
+
+## 2026-12-23 — AS013 CoreWeave debt maturity mismatch
+
+### For research
+
+June and September 10-Q debt maturity tables attach
+the next-twelve-month XBRL tag to calendar 2027.
+Remaining 2026 principal is separate.
+
+Existing tag vs current debt carrying amount proxy, USD B:
+March 5.652 vs 7.547
+June 6.184 vs 7.513
+September 10.974 vs 10.572
+
+Review market.py, census.py, closed_window.py,
+rate_stress.py and Astra AS002. Current carrying amounts
+are proxies. Exact rolling principal remains unresolved.
+
+### For audit
+
+Independent Merton reconstruction.
+November DD 0.89690 -> 0.89909.
+December DD 0.91013 -> 0.91245.
+December DD across annual maturity allocation bounds
+0.89657 to 0.96513. M2 remains triggered.
+
+Source: cached June and September CoreWeave 10-Qs.
+
 ## 2026-12-23 — AS012 History v2 independent replication
 
 ### For research
