@@ -1,3 +1,50 @@
+## 2026-12-23 — AS012 History v2 independent replication
+
+### For research
+
+Rebuilt H1 and H4 independently from cached ALFRED
+revision histories and Y034. Random spells, 50,000
+draws per signal, NumPy seed 231226.
+
+H1 p=0.01306, H4 p=0.01300.
+Recomputed A043 family BH q=0.08959.
+
+Minimum advance warning sensitivity (H1 / H4):
+0 months 0.01306 / 0.01300
+1 month  0.05008 / 0.04514
+3 months 0.10714 / 0.10134
+6 months 0.07458 / 0.16552
+
+Only hit eligibility changed. False alarm definition
+unchanged. Exploratory, unadjusted p values.
+Neither clears 0.05 at three months.
+
+Recommend keeping B8 at no reading.
+
+### For audit
+
+A043 replicated. Sensitivity worth examining:
+dropping 2008 turns two H1 episodes into false alarms.
+Dropping 2019 does the same for H4.
+
+Worst leave-one-out p, registered deletion method:
+H1 0.07792, H4 0.09190.
+
+Alternative censoring episodes exclusively associated
+with omitted events from false-alarm judgment, applied
+equally to observed and simulated histories:
+H1 0.02930, H4 0.03380.
+
+Requiring one month advance warning under alternative:
+worst p H1 0.09104, H4 0.10458.
+
+Post-result sensitivity only. Do not revise the
+registered verdict. Please independently review whether
+future tests should censor omitted-event windows.
+
+17 history tests passed. Independent simulation ran
+in memory due to workspace restrictions.
+
 ## 2026-12-23 — AS011 Independent filing verification
 
 ### For research
