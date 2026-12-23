@@ -222,6 +222,43 @@ ALFRED = {"alfred_neworder.json": "NEWORDER", "alfred_a34sno.json": "A34SNO", "a
 # processing). Don't read those old files.
 
 
+# Prediction markets that price our questions (audit A041). No key needed. Read before each deadline, so forecasts can be scored against them.
+POLYMARKET = ("meta-2027-capex-guidance-above", "amazon-2027-capex-guidance-above", "alphabet-2027-capex-guidance-above",
+              "oracle-downgraded-to-junk-by-moodys-or-sp-by", "coreweave-announces-bankruptcy-by")
+
+
+def fetch_markets(outdir: str, now=None) -> bool:
+    """data/markets/<UTC day>.csv: one row per line of each market. A second run on a day adds rows; nothing is overwritten."""
+    import csv
+    from datetime import datetime, timezone
+    now = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%MZ")
+    rows, ok = [], True
+    for slug in POLYMARKET:
+        try:
+            ev = json.loads(_get(f"https://gamma-api.polymarket.com/events?slug={slug}", {"User-Agent": "ai-cap-cyc-fragility/1.0"}))
+            if not ev:
+                raise RuntimeError("no such market any more")
+            for m in ev[0]["markets"]:
+                yes = dict(zip(json.loads(m["outcomes"]), json.loads(m["outcomePrices"]))).get("Yes")
+                rows.append([now, "Polymarket", slug, m["question"], yes, m.get("bestBid"), m.get("bestAsk"), round(float(m.get("volume") or 0))])
+        except Exception as e:                       # keep going on one bad market
+            ok = False
+            print(f"  {slug} FAILED: {e}")
+    if rows:
+        os.makedirs(os.path.join(outdir, "markets"), exist_ok=True)
+        path = os.path.join(outdir, "markets", now[:10] + ".csv")
+        new = not os.path.exists(path)
+        with open(path, "a", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            if new:
+                w.writerow(["read_utc", "venue", "event", "question", "yes", "bid", "ask", "volume_usd"])
+            w.writerows(rows)
+        for r in rows:
+            print(f"  {float(r[4]):5.0%}  {r[3]}  (${r[7]:,} traded)")
+        print(f"  -> {path}")
+    return ok
+
+
 # History v2 (R008): orders and profits as they stood on every day, for what a light would have shown at the time
 VINTAGES = ("NEWORDER", "CP")
 
@@ -533,14 +570,17 @@ def main() -> int:
     ap.add_argument("--outdir", default="data")
     ap.add_argument("--no-snapshot", action="store_true",
                     help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
-    ap.add_argument("--only", choices=["options", "macro"],
-                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot")
+    ap.add_argument("--only", choices=["options", "macro", "markets"],
+                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot; markets: just prediction-market prices")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     if a.only == "options":
         print("Option chains only (Yahoo Finance), for the market-implied baselines:")
         return 0 if fetch_options(a.outdir) else 1
 
+    if a.only == "markets":
+        print("Prediction markets:")
+        return 0 if fetch_markets(a.outdir) else 1
     if a.only == "macro":
         print("Macro (FRED) only:")
         good = fetch_fred(a.outdir)
@@ -565,7 +605,8 @@ def main() -> int:
              ("ALFRED first releases", None, lambda: fetch_alfred(a.outdir) & fetch_vintages(a.outdir)),
              ("FRED macro", "Macro (FRED):", lambda: fetch_fred(a.outdir)),
              ("option chains", "Option chains (Yahoo Finance; R018's market-implied baselines):",
-              lambda: fetch_options(a.outdir))]
+              lambda: fetch_options(a.outdir)),
+             ("prediction markets", "Prediction markets (Polymarket):", lambda: fetch_markets(a.outdir))]
     ok = {}
     for name, title, fn in steps:
         if title:

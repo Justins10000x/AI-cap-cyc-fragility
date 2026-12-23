@@ -59,6 +59,9 @@ with like.
    This headline errs toward *less* stress, the opposite of the bias found in the other two.
 4. **History: the "robust" and "borderline" labels need revising.**
 
+   > **Withdrawn, 23 December 2026.** This table uses a significance test that was too generous (audit A038) and all-equipment investment. With the corrected test on the right series, none of the 72 variants gives q at or below 0.10 for any
+   > light (`results/RESULTS_history_v2.md`, `results/history_v2_choices.csv`). The advice below to give H2 full weight is withdrawn too: block B8 gives no reading on 7 February.
+
    | light | variants with q ≤ 0.05 | variants with q ≤ 0.10 | label so far | revised |
    |---|---|---|---|---|
    | H1: core orders vs capex downturns | 56% | 81% | robust | moderately robust |

@@ -203,6 +203,9 @@ def pair(s: pd.Series, events: list, lights: list | None = None, n_null: int = 2
     s = s.dropna()
     if len(s) < 72:
         return None
+    if len(s) != (s.index[-1].to_period("M") - s.index[0].to_period("M")).n + 1:      # blanked months: a history with a hole can't be slid
+        r = h.score(s, events)
+        return dict(skill=h.skill(r), p_calibrated=np.nan, p_best=np.nan) if r["n_events"] else None
     ep, ei = positions(s, events)
     if not len(ei):
         return None

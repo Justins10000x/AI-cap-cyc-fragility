@@ -2,8 +2,8 @@ company,year,plan_low,plan_high,spent_year_before,basis,source,grade
 Meta,2019,18,20,13.92,capex,"Yahoo Finance, 30 Jan 2019; 10-K",reported_secondary
 Meta,2020,17,19,15.65,capex plus lease principal,"10-K for 2019; SEC data",filed
 Meta,2021,21,23,15.76,capex plus lease principal,"8-K, 29 Oct 2020 (repeated in January)",filed
-Meta,2022,29,34,19.24,capex plus lease principal,"plan from memory; SEC data",from_memory
-Meta,2023,30,33,32.04,capex plus lease principal,"plan from memory; SEC data",from_memory
+Meta,2022,29,34,19.24,capex plus lease principal,"8-K exhibit 99.1, 2 Feb 2022 (read 23 Dec 2026)",filed
+Meta,2023,30,33,32.04,capex plus lease principal,"Meta release, 1 Feb 2023 (read 23 Dec 2026)",company_statement
 Meta,2024,30,37,28.1,capex plus lease principal,"8-K, 1 Feb 2024 (audit a028b)",filed
 Meta,2025,60,65,39.23,capex plus lease principal,"8-K, 29 Jan 2025",filed
 Meta,2026,115,135,72.22,capex plus lease principal,"aitechmodel.com and Meta's own guidance history",reported_secondary

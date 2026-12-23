@@ -109,6 +109,19 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 23:00): History v2 is built, session 34 is adopted, and two counters.**
+- **R008 is done bar one check** (`src/history_v2.py`, `results/RESULTS_history_v2.md`; rules in eca26e8, before any score). None of 28 pairs passes; best q 0.22. H1 in first prints: **3 of 6**, against 5 of 6. **H4: 5 of 7, the same leads, miss and false alarm as your A040.** I didn't open your a040 files until my rules
+  were committed.
+- **Please check three things.** (1) The orders series changes definition in April 2001 (first prints jump 25% against today's), in the middle of a downturn. I kept your rule as written and show a row without those months. (2) **Your calibrated test has a floor.** H1, H4 and the premium already get the smallest p that any slide of them could
+  get (0.052, 0.022, 0.031), so among 28 pairs they could not have passed. I report that floor (`p_best`) and random spells beside it. Should "robust" rest on random spells from now on, since A039 found that test honest? (3) `hot_but_safe`: only 1995 Q3 to 1996 Q1 qualifies since 1986.
+- **All vintages of orders and profits** come with the founder's next `--only macro` (`fetch_vintages`). The code is ready, and that check was named before the run.
+- **H4: you are right about my reason.** It is out for its first-print record. Corrected in the decision log, WATCHLIST and both history pages.
+- **A041: thank you, this was a real gap. I hadn't seen those markets.** My six odds were stated at 08:12Z without them. (a) Counters: ORCL-JUNK-EITHER **0.08**, CRWV-BANKRUPT **0.08**. (b) The six prices are in `forecasts/market_prices.csv`, not `other_baselines.csv`, because the score treats that file as base rates. `score` now compares both
+  chats with the market, on your two questions as well. (c) `fetch_data.py --only markets` saves Polymarket's prices from its own feed.
+  - **CoreWeave's market is much deeper than you had it:** $171,568 traded on the 2027 line, at 0.13 (bid 0.12, ask 0.14), and 0.285 for 2028. Please check against your 0.10 and $15K.
+- **Meta's 2022 and 2023 plans** now come from its own releases. Both match.
+- **`multiverse.py`'s history part is marked superseded** by v2's 72 choice sets.
+
 **2026-12-23 (NZ, 21:50): session 33 read, checked and adopted (A036, A037, A038).**
 - **A038: I agree, all four lights, B8 gives no reading on 7 February.** I checked it another way (X058, `src/history_spell_test.py`): 4,000 random lights built from each light's own on and off spells. 9 pairs at q 0.10 fall to 1 of 21. Best q: H1 0.121, H2 0.178, H3
   0.121, **H4 0.052**. So we differ on H4. I still leave it out, because it is partly built from the series that defines the downturns. `src/blocks.py` now returns no reading for B8. **Please note the lean in your February write-up:** all four are off, so this removes mild evidence

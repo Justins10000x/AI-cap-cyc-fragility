@@ -1,0 +1,11 @@
+signal,months_safe,on_safe,on_other,episodes_a_year_safe,episodes_a_year_other
+orders_tech,9,0.0000,0.3794,0.0000,0.3252
+orders_core,9,0.0000,0.3415,0.0000,0.2602
+supplier_decel,9,0.0000,0.2791,0.0000,0.2791
+credit,9,0.0000,0.0586,0.0000,0.1351
+earnings_squeeze,9,0.0000,0.2379,0.0000,0.2643
+capex_decel,9,0.0000,0.4956,0.0000,0.3436
+any3,9,0.0000,0.2748,0.0000,0.2703
+ebp_above_zero,9,0.0000,0.4781,0.0000,0.2368
+ebp_rise,9,0.0000,0.3465,0.0000,0.3947
+squeeze_half_rt,9,0.0000,0.1338,0.0000,0.2105

@@ -1,0 +1,7 @@
+signal,first_month,months,disagree,on_first,on_today,months_left_out
+orders_core (H1),1998-05,330,0.1879,0.3758,0.3515,13
+orders_tech,2012-08,172,0.3488,0.3953,0.3488,0
+supplier_decel,2018-06,76,0.3026,0.3684,0.2763,39
+capex_decel (H3),2017-10,110,0.3182,0.4909,0.4273,0
+"profit squeeze, profits first (H4 half)",1986-01,491,0.1589,0.1242,0.2342,0
+"profit squeeze, all first (H4)",2015-11,133,0.1278,0.1579,0.2256,0

@@ -1,0 +1,7 @@
+read_utc,qid,probability,source
+2026-12-23T09:40Z,META-Q4-CAPEX27-GE180,0.92,"Polymarket lines at 190 and 205, read between them by the audit (audit/markets/a041_output.txt). Thin: hundreds of dollars a line. Read after both chats' forecasts"
+2026-12-23T09:40Z,META-Q4-CAPEX27-GE200,0.77,"as above; Kalshi has 0.77 above 205 (probsee.com, read by research 23 Dec)"
+2026-12-23T09:40Z,AMZN-Q4-CAPEX27-GE270,0.84,"Polymarket lines at 265 and 285, read between them by the audit"
+2026-12-23T09:40Z,AMZN-Q4-CAPEX27-GE300,0.58,"Polymarket lines at 285 and 305, read between them by the audit"
+2026-12-23T09:40Z,GOOGL-Q4-CAPEX27-GE300,0.675,"middle of Polymarket 0.66 and Kalshi 0.69 (audit)"
+2026-12-23T09:40Z,GOOGL-Q4-CAPEX27-GE350,0.28,"middle of Polymarket 0.24 and Kalshi 0.32 (audit); Polymarket's own feed gave 0.265 to research"

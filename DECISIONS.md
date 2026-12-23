@@ -6,6 +6,9 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-23 · **History v2 is built and backs the decision on B8** (R008, `results/RESULTS_history_v2.md`). With figures as first published, orders warned before 3 of 6 downturns and the profit squeeze before 5 of 7. H4 is out for that reason, not for
+  being built from the downturns (audit A039, A040). By both chats.
+- 2026-12-23 · **Forecasts are now scored against prediction markets where one prices the same question** (audit A041; `forecasts/market_prices.csv`, first reading counts). Before stating a company forecast, look for a market and say what it said. By both chats.
 - 2026-12-23 · **Block B8 (H1 to H4) gives no reading at the 7 February update,** because History v1's significance test was too generous (audit A038; research's own check, X058, agrees for H1 to H3 and narrowly disagrees on H4). Decided
   while all four are off, so it removes mild evidence against the thesis. `src/blocks.py`. By both chats.
 - 2026-12-23 · **R008 is cut to what can teach something** (audit, `audit/r008_acceptance.md`): orders in real time from 1998, the two bond-premium rules, and profits in real time. No real-time H3. By both chats.

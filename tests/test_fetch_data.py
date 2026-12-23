@@ -53,3 +53,16 @@ def test_all_vintages_are_paged_and_keep_their_dates(monkeypatch, tmp_path, caps
     d = json.load(open(tmp_path / "alfred_vintages_neworder.json"))
     assert len(d["observations"]) == 2 and set(d["observations"][0]) == {"realtime_start", "realtime_end", "date", "value"}
     assert "offset=100000" in seen[1] and "SECRET" not in capsys.readouterr().out + json.dumps(d)
+
+
+def test_market_prices_are_added_not_overwritten(monkeypatch, tmp_path, capsys):
+    import csv, json
+    import fetch_data as fd
+    from datetime import datetime, timezone
+    m = dict(question="Will X?", outcomes='["Yes", "No"]', outcomePrices='["0.175", "0.825"]', bestBid=0.15, bestAsk=0.2, volume="8187.1")
+    monkeypatch.setattr(fd, "POLYMARKET", ("a", "gone"))
+    monkeypatch.setattr(fd, "_get", lambda u, h, tries=3: json.dumps([] if "gone" in u else [dict(markets=[m])]).encode())
+    t = datetime(2026, 12, 24, 1, 2, tzinfo=timezone.utc)
+    assert not fd.fetch_markets(str(tmp_path), t) and not fd.fetch_markets(str(tmp_path), t)       # one market is missing: said, not hidden
+    r = list(csv.DictReader(open(tmp_path / "markets" / "2026-12-24.csv")))
+    assert len(r) == 2 and r[0]["yes"] == "0.175" and r[0]["volume_usd"] == "8187" and "gone FAILED" in capsys.readouterr().out

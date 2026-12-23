@@ -69,6 +69,7 @@ R017_ON = "2026-12-12T01:00Z"          # rows stated from here on carry the R017
 # where two reference classes were computed, the one not registered: skill is reported against both
 # (audit ruling, 22 Dec 2026: the reference class is named in experiments/log.csv before it is computed)
 OTHER_BASELINES = os.path.join("forecasts", "other_baselines.csv")
+MARKET_PRICES = os.path.join("forecasts", "market_prices.csv")     # dated prediction-market prices; the first reading of a question is the one scored
 LEAD_HOURS = {"originator": 24, "counter": 2}
 DATE_BASES = ("announced", "schedule", "estimated")
 QUESTION_TYPES = ("company", "macro", "market")
@@ -699,12 +700,17 @@ def question_info(regs: dict, cal: list) -> dict:
 
 def baseline_values(regs: dict, root: str = ".") -> dict:
     """qid -> {'base_rate': p, 'market_implied': p} where available. Base rates come from the
-    originator's row; market-implied values from src/event_baselines.py's output (status ok)."""
+    originator's row; market-implied values from that row, from dated prediction-market prices
+    (MARKET_PRICES, the first reading), or from src/event_baselines.py's output (status ok), which wins."""
     origin, vals = originators(regs), {}
     for author, rows in regs.items():
         for r in rows:
             if origin.get(r["qid"]) == author and r.get("baseline") == "base_rate" and r.get("baseline_probability"):
                 vals.setdefault(r["qid"], {})["base_rate"] = float(r["baseline_probability"])
+            if origin.get(r["qid"]) == author and r.get("baseline") == "market_implied" and r.get("baseline_probability"):
+                vals.setdefault(r["qid"], {})["market_implied"] = float(r["baseline_probability"])
+    for r in sorted(read_csv(os.path.join(root, MARKET_PRICES)), key=lambda r: r["read_utc"]):
+        vals.setdefault(r["qid"], {}).setdefault("market_implied", float(r["probability"]))
     for r in read_csv(os.path.join(root, OTHER_BASELINES)):
         vals.setdefault(r["qid"], {})["base_rate, not registered"] = float(r["baseline_probability"])
     for r in read_csv(os.path.join(root, EVENT_BASELINES)):

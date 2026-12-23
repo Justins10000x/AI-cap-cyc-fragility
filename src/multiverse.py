@@ -9,7 +9,8 @@ harness varies the measurement feeding them and reports how often each status ho
 
     python src/multiverse.py returns contagion dd     # seconds
     python src/multiverse.py history                  # 72 specifications; resumes from its cache,
-                                                      # stopping after --max-seconds (default 150)
+                                                      # stopping after --max-seconds (default 150). SUPERSEDED 23 Dec 2026 by history_v2.py: this part
+                                                      # uses v1's significance test, which is too generous (audit A038), and all equipment
     python src/multiverse.py summary                  # results/multiverse_summary.csv
 Data come from DATA_DIR (default data/). To check the pass condition (current choices reproduce
 the published headline exactly), run with DATA_DIR=data/snapshots/20261202.

@@ -539,3 +539,5 @@ same series, so "before every IT capex downturn" means "before every equipment d
 - **Ruling, 23 December 2026, evening (audit A038, agreed by research after its own check, X058): block B8 gives no reading at the 7 February update.** The significance test in `src/history.py` was too generous. Corrected, the best q is 0.16 for
   each of H1 to H4 by the audit's method, and 0.12, 0.18, 0.12 and 0.05 by research's. "Robust" and "borderline" in the v1.5 table are withdrawn. The four rules don't change, and WL-H3 and WL-H4 still resolve on them.
   **Which way this leans:** all four are off, so leaving them out removes mild evidence against the thesis.
+- **Note, 23 December 2026, night (R008, `results/RESULTS_history_v2.md`; audit A040): H4's trip of June 2025 exists only in revised data.** The first figures then showed profits up 12% to 13% on the year. With figures as first published, H4 warned before 5 of 7 downturns
+  and H1 before 3 of 6. This is why H4 stays a description, not that it is built from the series that defines the downturns.

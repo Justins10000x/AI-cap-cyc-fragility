@@ -41,3 +41,5 @@ Classes named before the history was collected (X057), except the last, added af
 After the audit's counters (`audit/forecast_notes_2026-12-23d.md`). It found S&P's forecast for Meta in 2027, above $225B and made after the third quarter, which I had missed; I had used $203B.
 - **META-Q4-CAPEX27-GE180: 0.77** (stated 0.70). **META-Q4-CAPEX27-GE200: 0.51** (stated 0.43).
 - **Scoring, agreed:** four tests, one per company release, each the average of its questions. The two combined questions go with Amazon's.
+
+**Later the same evening:** betting markets put Meta and Amazon higher still. Views now, not scored, are in `forecasts/notes_2026-12-23_markets.md`.
