@@ -85,7 +85,9 @@ FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2",
         "hist_ip_semiconductors.csv": "IPG3344S",          # industrial production: semiconductors & components
         "hist_orders_computers_electronics.csv": "A34SNO",  # new orders: computers & electronic products
         "hist_orders_core_capex.csv": "NEWORDER",           # new orders: nondefense capital goods ex aircraft
-        "hist_invest_info_equipment.csv": "Y033RC1Q027SBEA",  # private investment: information processing equipment
+        "hist_invest_info_equipment.csv": "Y033RC1Q027SBEA",  # MISNAMED: this is investment in ALL equipment (found 23 Dec 2026)
+        "hist_invest_ipe.csv": "Y034RC1Q027SBEA",           # private investment: information processing equipment
+        "hist_sloos_ci_large.csv": "DRTSCILM",              # banks tightening business-loan standards, net %, large firms, from 1990
         "dgs10.csv": "DGS10",                               # 10-year Treasury yield, daily (R025's discount rate line, X040)
         "hist_baa_spread.csv": "BAA10Y",                    # Moody's Baa yield minus 10-year Treasury
         "hist_corporate_profits.csv": "CP",                 # corporate profits after tax
@@ -200,7 +202,8 @@ def fetch_options(outdir: str, yf=None, now=None) -> bool:
 
 EBP_URL = "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv"
 ALFRED = {"alfred_neworder.json": "NEWORDER", "alfred_a34sno.json": "A34SNO", "alfred_cp.json": "CP",
-          "alfred_ipg3344s.json": "IPG3344S", "alfred_ipe.json": "Y033RC1Q027SBEA"}
+          "alfred_ipg3344s.json": "IPG3344S", "alfred_ipe.json": "Y033RC1Q027SBEA",   # all equipment, misnamed
+          "alfred_info_equipment.json": "Y034RC1Q027SBEA"}
 
 
 def fetch_ebp(outdir: str) -> bool:
@@ -457,13 +460,17 @@ def main() -> int:
     ap.add_argument("--outdir", default="data")
     ap.add_argument("--no-snapshot", action="store_true",
                     help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
-    ap.add_argument("--only", choices=["options"],
-                    help="options: just the option chains, fast, for the snapshot before an event (R018)")
+    ap.add_argument("--only", choices=["options", "macro"],
+                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED, no snapshot")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     if a.only == "options":
         print("Option chains only (Yahoo Finance), for the market-implied baselines:")
         return 0 if fetch_options(a.outdir) else 1
+
+    if a.only == "macro":
+        print("Macro (FRED) only:")
+        return 0 if fetch_fred(a.outdir) else 1
 
     steps = [("prices", "Prices (Yahoo Finance via yfinance):", lambda: fetch_prices(a.outdir)),
              ("SEC company facts", "Fundamentals (SEC EDGAR):", lambda: fetch_sec(a.outdir, a.sec_contact)),
