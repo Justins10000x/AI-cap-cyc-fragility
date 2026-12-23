@@ -1,0 +1,43 @@
+1. X051's inputs, recomputed another way
+   Microsoft cash flow  195.9 (theirs  195.9); own money  212.8 ( 212.8); covered 1.35 (1.35); spending, twelve months 136, latest quarter x 4 157
+   Alphabet  cash flow  179.6 (theirs  179.6); own money  366.7 ( 366.7); covered 1.78 (1.78); spending, twelve months 160, latest quarter x 4 205
+   Amazon    cash flow  168.3 (theirs  168.3); own money  247.1 ( 247.1); covered 0.80 (0.80); spending, twelve months 215, latest quarter x 4 309
+   Meta      cash flow  133.1 (theirs  133.1); own money  186.8 ( 186.8); covered 1.38 (1.38); spending, twelve months 104, latest quarter x 4 136
+   Oracle    cash flow   51.3 (theirs   51.3); own money   61.3 (  61.3); covered 0.50 (0.50); spending, twelve months 94, latest quarter x 4 123
+   CoreWeave cash flow    7.2 (theirs    7.2); own money    0.0 (   0.0); covered 0.00 (0.00); spending, twelve months 28, latest quarter x 4 38
+2. How long the money lasts, keeping 25% of the cash. One year flatters: it spends a pile of cash that isn't there the next year
+             flat, latest pace | flat, last year's pace | spending +30%, cash flow +20% a year | spending +15%, cash flow +20%
+   Microsoft               10+ |                    10+ |                                  3.5 |                           10+   years
+   Alphabet                5.5 |                    10+ |                                  2.8 |                           10+   years
+   Amazon                 0.75 |                    1.8 |                                 0.75 |                          0.75   years
+   Meta                    5.8 |                    10+ |                                  2.2 |                           10+   years
+   Oracle                  0.5 |                    0.5 |                                  0.5 |                           0.5   years
+   CoreWeave         under 0.3 |              under 0.3 |                            under 0.3 |                     under 0.3   years
+   Year by year, flows only (cash flow less dividends, over spending at the latest pace): Microsoft 1.07, Alphabet 0.82, Amazon 0.54, Meta 0.94, Oracle 0.37, CoreWeave 0.19
+   the four giants on flows alone 0.78; with a year of cash 1.25
+3. What X051 leaves out
+   Stakes in the labs: Amazon put $65.2B into these in twelve months, over half of the $124B it raised. If it had to keep going, covered falls from 0.80 to 0.66. It doesn't: OpenAI's $50B is fully paid. Still drawable by Anthropic: $15-20B
+   Leases begun in twelve months, Microsoft: $30B. First-year rent on as much again, starting evenly: about $1.8B
+   Leases begun in twelve months, Alphabet: $12B. First-year rent on as much again, starting evenly: about $0.7B
+   Leases begun in twelve months, Amazon: $32B. First-year rent on as much again, starting evenly: about $1.9B
+   Leases begun in twelve months, Oracle: $32B. First-year rent on as much again, starting evenly: about $1.9B
+   Leases begun in twelve months, CoreWeave: $15B. First-year rent on as much again, starting evenly: about $0.9B
+4. How much of the giants' cash rests on labs that need new money
+   Anthropic: cash of about $249B against $70.7B of commitments due in a year, 3.5 years even with no revenue; it brings in more cash than it spends
+   OpenAI with $100B: 2.5 years at a burn of $40B, 2.2 years at a burn of $45B, 1.3 years at a burn of $75B (75 = 2027 revenue doubles, not triples, with spending as planned)
+   OpenAI with $130B: 3.2 years at a burn of $40B, 2.9 years at a burn of $45B, 1.7 years at a burn of $75B (75 = 2027 revenue doubles, not triples, with spending as planned)
+   So at most OpenAI's burn, about $45B a year, is paid with new money: 6% of the six's $735B of cash flow, and not at risk for one to three years
+5. 'Own money' includes borrowed cash, so borrowing raises the score. The giants, by quarter: X051's rule, and flows alone (cash flow less dividends, over spending)
+   2023Q4: X051 n/a ; flows over latest pace 1.97; flows over the year's spending 2.30; liquid funds $344B
+   2024Q1: X051 n/a ; flows over latest pace 2.09; flows over the year's spending 2.35; liquid funds $331B
+   2024Q2: X051 n/a ; flows over latest pace 1.81; flows over the year's spending 2.16; liquid funds $323B
+   2024Q3: X051 n/a ; flows over latest pace 1.66; flows over the year's spending 1.97; liquid funds $331B
+   2024Q4: X051 n/a ; flows over latest pace 1.46; flows over the year's spending 1.85; liquid funds $346B
+   2025Q1: X051 n/a ; flows over latest pace 1.51; flows over the year's spending 1.70; liquid funds $340B
+   2025Q2: X051 n/a ; flows over latest pace 1.29; flows over the year's spending 1.56; liquid funds $330B
+   2025Q3: X051 n/a ; flows over latest pace 1.28; flows over the year's spending 1.51; liquid funds $339B
+   2025Q4: X051 1.78; flows over latest pace 1.14; flows over the year's spending 1.44; liquid funds $421B
+   2026Q1: X051 n/a ; flows over latest pace 1.11; flows over the year's spending 1.33; liquid funds $429B
+   2026Q2: X051 n/a ; flows over latest pace 0.94; flows over the year's spending 1.21; liquid funds $533B
+   2026Q3: X051 1.25; flows over latest pace 0.78; flows over the year's spending 1.03; liquid funds $526B
+   Alphabet raised $139B in the year and holds $265B. Without that money its covered is 1.28, not 1.78; Amazon's 0.52, not 0.80

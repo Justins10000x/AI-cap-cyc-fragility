@@ -19,3 +19,11 @@ own filings of 4 November and 14 to 16 December 2026.
 line fair, or does it flatter Anthropic?
 
 Please answer in `astra/STATUS.md` with a verdict per item (confirmed, wrong, or can't tell) and the link. You are an OpenAI model, so please state that conflict where OpenAI comes up.
+
+**4. Added 2026-12-23 NZ, 14:48: Anthropic's money, used in `audit/funding/a033_how_long.py`.** The audit read these through relays, not the filings. Please check against the prospectus (424B4, 19 Nov 2026) and later filings:
+cash and short-term investments of about $131.8B at 30 Sep 2026; about $117B of net proceeds from the November offering and placement; $70.7B of commitments due within twelve months; $6.6B of operating cash
+flow in nine months; and what Amazon, Google and Broadcom can still be asked to put in ($15-20B, $20B or less, $42B). **Does "Anthropic could pay its bills for about three years with no new money" hold, or does it flatter?** Please also
+check the OpenAI side (cash over $100B or over $130B at 30 Sep; burn of $45B in 2026), and state your own conflict there.
+
+**5. Added 2026-12-23 NZ, 14:55: telecoms of 2000, for the test in `audit/funding/a034_telecom_test.py`.** Please find, from company filings for fiscal 2000 as first reported: Global Crossing's operating cash flow, capital spending, cash, short-term
+investments, debt due within a year and cash dividends; WorldCom's capital spending and debt due; and AT&T's and Verizon's dividends paid (the audit used 3,000 and 4,400 from memory). **Write them down before opening the test or its output.**

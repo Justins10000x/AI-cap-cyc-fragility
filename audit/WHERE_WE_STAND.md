@@ -1,4 +1,4 @@
-# Where we stand: 22 December 2026
+# Where we stand: 23 December 2026
 
 One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
 advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
@@ -26,11 +26,17 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **Spending:** no big company has cut its plans by more than 3%.
 - **Revenue is catching up:** OpenAI's and Anthropic's revenue, the only AI revenue we can count, covers about half of what the AI capital costs, up
   from an estimated 29% in the first quarter.
+- **The AI labs have money for now:** Anthropic holds about $249B and OpenAI over $100B, enough to pay their bills for one to three years (press figures).
 
 **Straining**
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.
+- **The giants' cushion is nearly gone:** cash flow at Microsoft, Alphabet, Amazon and Meta covered their spending 2.3 times in late 2023, and 1.03 times in the past
+  year. At the latest pace it covers 78%. They still hold $526B of cash, part of it borrowed.
+- **History says that kind of gap matters if lenders walk away.** Of 13 telecom companies in 2000, five of the seven whose cash flow covered little of their spending
+  had failed by 2003, against one of the other six. At the latest pace Oracle, CoreWeave and Amazon are in the low group. Amazon is far stronger in other ways, and lenders haven't walked away. The dividing line was
+  chosen after seeing the data, so treat this as a comparison, not a forecast.
 - **Promises off the balance sheet:** the big five and CoreWeave have signed $1.3T of data-centre and other leases that haven't started, up from $0.6T a
   year ago. For Oracle and CoreWeave that is 5 to 7 years of cash flow.
 - **One failure could bring another:** a rough model puts the chance that Oracle follows CoreWeave within a year at about 1 in 4, and the reverse at about 1 in
@@ -82,4 +88,4 @@ These were set on 7 December and are judgement, not model output. The first sche
 **Where each number comes from.** Probabilities: `HYPOTHESES.md`, both registers (R001 rows; the three futures follow from C, K and both).
 Lights: `results/watchlist_*.csv` and `WATCHLIST.md`, snapshot 20261218. Revenue against cost: `forecasts/a1_prints/2026Q3.json` and
 `results/RESULTS_revenue_adequacy_v1.md` (the first-quarter figure is an unfrozen estimate). CoreWeave debt: its 10-Q for September.
-Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`, `audit/holders/a026_review.md`, `audit/holders/a029_output_2026q3.txt`, `audit/lenders/a030_output.txt`. Oracle's insurance: `audit/a027_output.txt`. Leases: `audit/leases/a024_review.md`. One failure and another: `results/RESULTS_contagion_v2.md`, `audit/a025b_output.txt`. Scores: `src/forecasts.py score`.
+Oracle: its 10-Q for November and `audit/outcomes.csv`. Lenders: `audit/bdc/a027_review.md`, `audit/holders/a026_review.md`, `audit/holders/a029_output_2026q3.txt`, `audit/lenders/a030_output.txt`. Oracle's insurance: `audit/a027_output.txt`. Leases: `audit/leases/a024_review.md`. Cushion and labs' cash: `audit/funding/a033_output.txt`. One failure and another: `results/RESULTS_contagion_v2.md`, `audit/a025b_output.txt`. Scores: `src/forecasts.py score`.
