@@ -18,6 +18,9 @@ giants (25% each); the audit rates it likelier (30% against 20%).
 
 These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February.
 
+**An outside check:** small prediction markets put CoreWeave's bankruptcy by the end of 2028 at 22 to 27%. With our own range for Oracle added, that makes a credit bust about 30% likely,
+close to both our figures. The same markets expect bigger 2027 budgets from Meta and Amazon than we do.
+
 ## What we see
 
 **Holding up**
@@ -29,6 +32,8 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **The AI labs have money for now:** Anthropic holds about $249B and OpenAI over $100B, enough to pay their bills for one to three years (press figures).
 
 **Straining**
+- **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of
+  our three futures.
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.
@@ -76,7 +81,7 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **Prices need somewhat more growth than usual, and the reason is interest rates.** Against profits, the big five are cheaper than at most dates since 2016. But the 10-year
   Treasury yield is 5%, so the same price needs more growth to justify it. How much more depends on an assumption nobody can check (audit A036).
 - **Four long-history warning lights are weaker than we thought.** Orders, bond spreads, equipment investment and profits looked reliable since 1986, but the test was too
-  generous. Corrected, none passes. There have been too few downturns to tell (audit A038).
+  generous. Corrected, three fail. The profits one passes on today's figures but not on the figures first published at the time (audits A038 to A040).
 
 ## Dates that matter
 

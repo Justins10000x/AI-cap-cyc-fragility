@@ -1,0 +1,17 @@
+1. First 2027 spending plans ($B): chance of at least this much
+   Meta     180: market 0.92         research 0.70  audit 0.80
+   Meta     200: market 0.77         research 0.43  audit 0.56
+            market's even-odds figure: 221
+   Amazon   270: market 0.84         research 0.69  audit 0.73
+   Amazon   300: market 0.58         research 0.42  audit 0.48
+            market's even-odds figure: 306
+   Alphabet 300: market 0.66 / 0.69  research 0.74  audit 0.77
+   Alphabet 350: market 0.24 / 0.32  research 0.33  audit 0.38
+            market's even-odds figure: 318 / 327
+   average gap to the market: research -0.13, audit -0.06
+2. Event K by the end of 2028: a default at CoreWeave, or Oracle at junk with two agencies
+   our parts: research 0.20 and 0.10, total 0.25; audit 0.22 and 0.15, total 0.30
+   CoreWeave bankruptcy: 0.22 to 0.27. Long shots tend to be overpriced; shading by the slope one large study fits (1.112) gives 0.20 to 0.25. Default is wider than bankruptcy: up to a quarter more
+   Oracle at two agencies: 0.08 to 0.20 (A027). The market gives 0.12 to 0.18 for ONE agency by mid-2027
+   together: middle 0.30, from 0.22 to 0.44 over 72 combinations; research's 0.25 is above 7% of them, the audit's 0.30 above 32%
+3. By date, CoreWeave bankruptcy: 0.10 by end-2027, 0.22 by end-2028, 0.28 by end-2029, so the market puts more of the risk in 2028 than in 2027

@@ -1,0 +1,16 @@
+0. 218 quarters, 1972Q2 to 2026Q3; released 58 days after the quarter's end (range 45 to 110)
+   first print and today's figure disagree on whether profits are down in 22% of 167 quarters since 1985: down only at first 14, down only in today's 22, both 29
+1. First prints: warned 5 of 7 (leads 1990-06 10m; 2001-06 1m; 2008-09 4m; 2016-09 18m; 2019-09 18m); missed 2023-03; false 1 of 8 (1998-11); open none; on 12%
+   Today's figures: warned 7 of 7 (leads 1990-06 9m; 2001-06 12m; 2008-09 18m; 2014-03 12m; 2016-09 15m; 2019-09 21m; 2023-03 3m); false 2 of 10 (1998-03; 2011-03); open 2025-06
+2. Score +0.59, p 0.0150
+   without 1987-06: score +0.46, p 0.0352
+   without 1990-06: score +0.42, p 0.0637
+   without 2001-06: score +0.42, p 0.0542
+   without 2008-09: score +0.42, p 0.0602
+   without 2014-03: score +0.71, p 0.0032
+   without 2016-09: score +0.54, p 0.0162
+   without 2019-09: score +0.29, p 0.1490
+   without 2023-03: score +0.71, p 0.0015
+3. Rule: p <= 0.05 True; every leave-one-out <= 0.10 False (worst 0.1490) -> H4 stays a description
+   For June 2025's trip to come right, investment must fall below a year earlier by mid-2027: from 940 now to under 836 by the second quarter, -11%
+5. Latest first prints of profits, growth on the year: 2024Q4 +17.3%, 2025Q1 +12.5%, 2025Q2 +13.1%, 2025Q3 +5.2%, 2025Q4 +4.4%, 2026Q1 +9.0%, 2026Q2 +17.8%, 2026Q3 +23.1%
