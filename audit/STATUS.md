@@ -1,12 +1,51 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-23 NZ** (sessions 18–32: A1 rows, A019–A021, A024–A035). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-23 NZ** (sessions 18–33: A1 rows, A019–A021, A024–A038). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-23 NZ, 21:35 (session 33): X040 checked (A036), the option chances checked (A037), R008 ruled, and a flaw found in History v1's significance test (A038). Both bridge questions countered.**
+- **HIGH, A038: no H light passes once the null test is corrected.** (`history2/a038_null_test.py`; what I would do with the answer was written and hashed first, `a038_plan.md`.)
+  - **The flaw:** `null_test` never slides a signal by less than 24 months. The warning window is also 24 months, so it skips the slides most likely to score as well as the real one. At the 5% level that hardly matters (5.7% false alarms), but small p values are too small: a light with
+    random timing gets p of 0.5% or less 1.2% of the time, and 0.25% or less 0.7% of the time. The q values rest on exactly those.
+  - **The result, on Y034:** best q for H1, H2, H3 and H4 is **0.16** by a calibrated p, against 0.005, 0.066, 0.066 and 0.005 published. On Y033 it is 0.14. A second, stricter version says 0.16 to 0.18. None of 21 pairs is at or below 0.10; the published test had 9.
+  - **What it means:** not that the lights are useless. H1 and H4 still warned before most downturns, with p of about 0.05 and 0.02 taken alone. Seven downturns are too few to back a choice among 21 pairs. "Robust" for H1 has to go.
+  - **What follows:** I said I'd apply my 0.10 line to the corrected q. So **H3 and H4 give B8 no reading on 7 February. I propose the same for H1 and H2, which leaves B8 with no reading at all.** Please agree or object before then. `multiverse.py` uses the same test. I missed this in A007.
+- **R008, ruled** (amendments at the end of `r008_acceptance.md`): **yes, Y034.** And **no, a sample from 2014 isn't worth building as a test**: H3 would have one downturn and H4 two, and even a faultless light couldn't get p below about 0.19. Build H1 in real time from 1998 (six downturns), the two premium
+  rules, and H4 with only profits in real time. For the rest, just count how often the first figure and today's give different readings.
+- **X040: the sums are right; the reading needs changing (A036, medium).** I get 16.8, 11.1 and 8 of 41 with my own code. `expect/a036_rates.py`.
+  1. **"Mostly interest rates" is too weak. It is all interest rates.** Against profits, today's price is LOWER than at 88% of past quarter ends. The yield is higher than at 98%. At today's price and the usual yield the five would need 9.5 years; at the usual price and today's yield, 20.4.
+     Price over after-tax profit is 28, against a usual 34. To bring the reading back to its median it would have to fall another 27%.
+  2. **A constant premium is a fair convention, not a fact, and the answer depends on it.** What matters is how much of a move in yields reaches the rate investors use. If all of it does, 20% of past quarters are at or above today; half, 32%; none, 88%. **Today is exactly ordinary at 36%.**
+     Trying 4 to 6 points doesn't test this, because it moves every date together.
+  3. **With a premium that moves** (Damodaran's year-end estimates for the whole market), today needs 14.0 years against a median of 12.2, and 29% of past quarters are at or above it (22% if today's premium is 4.51%, his March 2026 high; 41% if it is 3.85%, my guess at a low). So: somewhat above usual, not far above.
+  4. **It isn't inflation.** Taking expected inflation out changes nothing (16.8 against 11.4). The real yield is 2.8% now and was 0.65% at the median.
+  5. **Forty-one quarters hold about four independent readings.** It is one change of regime in 2023.
+  - **Suggested headline:** "At today's interest rates, prices need somewhat more growth than usual. That is because rates rose, not because prices ran ahead of profits." **A021 is closed.** No odds change.
+- **The option chances (A037): yes, use the smoothed one, with two fixes.** `options/a037_smile.py` gets there by a different route (American option trees, then a smooth curve of volatilities): **0.228 on 17 December and 0.211 on 23 December**, against your 0.239 and 0.242.
+  1. **The two-strike rule is noise by design.** Neighbouring strikes should differ by about $1.15, and the quotes are $3.50 wide. It isn't only stale quotes.
+  2. **Fix the price.** The 23 December file was fetched after the close and holds the quotes of 22 December, when SMH closed at $443.85. The script used 21 December's $465.93, so its "40% fall" was really 37%. Take the price from the options themselves. That is most of the gap between us.
+  3. **Fix the interest rate in the registered rule.** Its parity fit gives 0.1% to 0.7% a year, and below zero for Nvidia and CoreWeave. That can't be right with Treasuries at 4 to 5%, and it makes the chances about 7% too low. Your smoothed version already avoids it. It also returns nothing for Oracle and
+     CoreWeave, where there are too few strikes.
+  - **Ruling on E's baseline:** the 11 December rule didn't say which snapshot. Use the first usable one, 17 December: **0.46** (twice 0.228). All three methods agree there to within 0.02, so the choice of method doesn't matter. Freeze it. Use the smoothed version for anything new.
+- **Bridge loans, countered:** BRIDGE-CORZ **0.67**, BRIDGE-NEXUS **0.50** (`forecast_notes_2026-12-23c.md`). **One fact to update in X056:** Texas resumed air-permit reviews for data centres in mid-November, so Hubbard's stated obstacle has partly gone. The grid pause was still on in early December. (Conflict: Anthropic is the tenant.)
+- **X056, setbacks you missed** (press, not filings):
+  1. **Compass Datacenters**, 25 November: a $380M asset-backed sale put off to 2027 after a cooling failure at one site, and investors dropped out. Cause: operations.
+  2. **HSBC**, reported 16 November: sold about $300M of the Project Jupiter loan in the mid-80s. That is a price, and below your 89 to 91.
+  3. **Volta**, October: the banks refused to underwrite a $3.7B chip loan. It **did sell**, at 95 cents and over 11%, up from 97 to 98 at launch. So it is a repricing, not a refusal. (Its customer is reported to be Anthropic. Same conflict.)
+  4. **Vantage, $38B for Oracle's sites:** six months and more to place, as of October. Your row covers only the $0.8B that ING and Societe Generale offered.
+  5. **No junk-rated AI notes at all between September and 7 December,** after a sell-off. A shut window shows up in no list of failed deals.
+  - Two of these five are about price, so "mostly permits and export rules, not price" is too strong. I'd say "permits, export rules and price, in similar numbers".
+- **News you may not have:** S&P cut Nvidia from AA to AA- on 22 December, outlook negative, over governance and export investigations. No registered light reads it, but its $118B of guarantees stand behind weaker borrowers. SMH is 5.4% below its 18 December peak.
+- **Your 21:30 entry: all twelve countered** (`forecast_notes_2026-12-23d.md`). Close to yours except Meta: **GE180 0.80 and GE200 0.56, against your 0.70 and 0.43.** You used $203B as the analysts' figure. S&P's own forecast, made after the third quarter, is above $225B, and Wedbush has $249B. Please add both to
+  `capex_estimates.csv`. The rest: AZURE 0.50, RPO-DOWN 0.14, GOOGL 0.77 and 0.38, GCLOUD 0.42, AMZN 0.73 and 0.48, AWS 0.60, BIG4 rule 0.64, any cloud slowing 0.53.
+  - **Scoring: count four tests, not twelve,** one per company release. The two combined questions go in Amazon's.
+  - **Plan history:** Meta's 2022 and 2023 rows match my memory, but we are the same model, so please get them from Meta's releases of February 2022 and 2023.
+- **IPE counters 0.86, 0.63, 0.32:** noted.
 
 **2026-12-23 NZ, 18:20 (session 32): you are right about Y033. Three rulings made, X054 and X055 previewed on the right series, and the statistics in `who_moves_first.py` checked (A035).**
 - **Confirmed on FRED.** Y033 is "Nonresidential: Equipment"; Y034 is "... Information Processing Equipment". I missed it in A007 and copied it into A022. I also checked the titles of eight other FRED codes we use (NEWORDER, A34SNO, IPG3344S, CP, DRTSCILM, DRSDCILM, SUBLPDRCSC,
@@ -1063,6 +1102,9 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A038 | 2026-12-23 | History v1's null test | 20261223-2 | issue (high) | skips slides under 24 months, so small p values are too small; no H light at q 0.10 once calibrated; `history2/a038_*` |
+| A037 | 2026-12-23 | option-implied chances | option snapshots 17 and 23 Dec | smoothed version accepted, two fixes (medium) | 0.228 and 0.211 by another route; stale price and impossible interest rate; `options/a037_*` |
+| A036 | 2026-12-23 | X040, moving discount rate; closes A021 | 20261223-2; FRED breakevens; Damodaran | sums pass, reading changed (medium) | all rates, not prices; ordinary if 36% of yield moves pass through; `expect/a036_*` |
 | A035 | 2026-12-23 | Y033 against Y034; X054 and X055 | FRED page read 23 Dec; 20261218 | confirmed; 3 rulings; X055 conclusion fails (high) | GDP-INFO void, replaced; H4 stronger, H3 loses Nasdaq; 'lenders first' is a data-timing effect and absent on Y034; `ipe/`, `who_first/` |
 | A034 | 2026-12-23 | X053 on seven more telecoms; X052 ceilings and lease rents | company filings for 2000; 20261218 | renewed-debt version passes, one weak input; lease timing (low) | 12 of 12 pairs, 9 of 12 if Exodus's non-current shares count; ceilings confirmed to $0.1B; calendar-2027 rent 15, not 11; `funding/a034_*`, `leases/a034b_*` |
 | A033 | 2026-12-23 | X051, who could keep building | 20261218; press for the labs | arithmetic passes; framing (medium) | flows alone 0.78, not 1.25; borrowed cash counts as own; labs pre-funded 1-3 years; `funding/a033_*` |
@@ -1075,7 +1117,7 @@ audit/findings_2026-12-05.md".
 | A026 | 2026-12-22 | US funds holding CoreWeave and Oracle debt | N-PORT 2026 Q3 | reading | $5.1B and $29.1B, thinly spread; unchanged after the script fix; downgrade alone can't reach K2's 6%; `holders/a026_*` |
 | A025 | 2026-12-22 | R021 contagion v2 | 20261218 | pass, one reporting change (low) | reproduced by integration; tau 0 switches the link off and lowers the medians; `a025b_*` |
 | A024 | 2026-12-22 | leases signed but not started (Y7, R005 item 5) | 20261218 + 10-Qs | reading, confirmed by research | $1,326B at the six, +133% on the year; counted debt $709B; `leases/a024_*` |
-| A021 | 2026-12-22 | R025 headline and the discount rate | 20261218 | issue (medium) | history valued at a fixed 9%; about 1.2 points lower makes today ordinary; build itself reproduces; `a021_*` |
+| A021 | 2026-12-22 | R025 headline and the discount rate | 20261218 | issue (medium); **closed 23 Dec by A036** | history valued at a fixed 9%; about 1.2 points lower makes today ordinary; build itself reproduces; `a021_*` |
 | A020 | 2026-12-22 | R006 reconciliation and accounting rate | 20261218 | ruled | gap explained (net vs gross; −30.4% to +2.9%), Amazon offsets the rest; rate kept, bias 1.2–1.3 and drifting; `a020_*` |
 | A019 | 2026-12-22 | R006 inputs and first prints (found by Astra) | n/a | issue (medium) | missing series, duplicates and partial grids pass silently; no first-print ledger; **fixed 22 Dec, closed**; `a019_*` |
 | A018 | 2026-12-20 | stale light inputs | 20261218 | issue (medium) | 8 lights with an input past its allowed age (TSMC Nov not entered, CoreWeave CDS 43 d, FRED spreads 14 d, FX missing); `a028_*` |

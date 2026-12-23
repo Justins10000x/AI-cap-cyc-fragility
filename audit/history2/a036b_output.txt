@@ -1,0 +1,7 @@
+Downturns on Y034: 1987-06, 1990-06, 2001-06, 2008-09, 2014-03, 2016-09, 2019-09, 2023-03
+   orders_core                                NEWORDER    from 1997-03, usable 1998-05: 342 months, 6 downturns (2001-06, 2008-09, 2014-03, 2016-09, 2019-09, 2023-03); revised data get 5 of 6, false 0 of 7, p 0.00; a perfect signal gets p 0.000
+   orders_tech                                A34SNO      from 2011-07, usable 2012-09: 170 months, 3 downturns (2016-09, 2019-09, 2023-03); revised data get 1 of 3, false 0 of 4, p 0.78; a perfect signal gets p 0.000
+   supplier_decel                             IPG3344S    from 2015-03, usable 2017-04: 116 months, 2 downturns (2019-09, 2023-03); revised data get 1 of 2, false 0 of 2, p 0.64; a perfect signal gets p 0.000
+   capex_decel                                Y034        from 2014-10, usable 2017-10: 110 months, 1 downturns (2023-03); revised data get 1 of 1, false 0 of 3, p 0.27; a perfect signal gets p 0.000
+   earnings_squeeze                           Y034 and CP from 2014-10, usable 2015-10: 134 months, 2 downturns (2019-09, 2023-03); revised data get 2 of 2, false 0 of 3, p 0.53; a perfect signal gets p 0.000
+   earnings_squeeze, profits real-time only   CP          from 1972-08, usable 1986-03: 489 months, 7 downturns (1990-06, 2001-06, 2008-09, 2014-03, 2016-09, 2019-09, 2023-03); revised data get 7 of 7, false 2 of 10, p 0.00; a perfect signal gets p 0.000

@@ -37,6 +37,8 @@ These were set on 7 December and are judgement, not model output. The first sche
 - **History says that kind of gap matters if lenders walk away.** Of 14 telecom companies in 2000, six of the eight whose cash flow covered little of their spending
   had failed by 2003, against one of the other six. At the latest pace Oracle, CoreWeave and Amazon are in the low group. Amazon is far stronger in other ways, and lenders haven't walked away. The dividing line was
   chosen after seeing the data, so treat this as a comparison, not a forecast.
+- **Nvidia:** S&P cut its credit rating one step to AA- on 22 December, over governance and export investigations. That is still a strong rating, but Nvidia guarantees up to $118B
+  of others' obligations.
 - **Promises off the balance sheet:** the big five and CoreWeave have signed $1.3T of data-centre and other leases that haven't started, up from $0.6T a
   year ago. For Oracle and CoreWeave that is 5 to 7 years of cash flow.
 - **One failure could bring another:** a rough model puts the chance that Oracle follows CoreWeave within a year at about 1 in 4, and the reverse at about 1 in
@@ -71,7 +73,10 @@ These were set on 7 December and are judgement, not model output. The first sche
   now paying part of its landlord's interest. (Anthropic made the AI that writes this page.)
 - **All three forecasters are the same AI model,** so agreement between them is weak evidence. A second AI, from OpenAI, checks the work but
   doesn't forecast.
-- **We can't yet say whether prices are high.** The first attempt depended too much on the interest rate assumed and was withdrawn (audit A021).
+- **Prices need somewhat more growth than usual, and the reason is interest rates.** Against profits, the big five are cheaper than at most dates since 2016. But the 10-year
+  Treasury yield is 5%, so the same price needs more growth to justify it. How much more depends on an assumption nobody can check (audit A036).
+- **Four long-history warning lights are weaker than we thought.** Orders, bond spreads, equipment investment and profits looked reliable since 1986, but the test was too
+  generous. Corrected, none passes. There have been too few downturns to tell (audit A038).
 
 ## Dates that matter
 

@@ -63,3 +63,13 @@ published; v2 sits beside them.
 
 - **Credit-market sentiment in the López-Salido–Stein–Zakrajšek sense** needs issuance data by
   credit quality, which free sources don't carry. It is dropped rather than approximated badly.
+
+## Amendments, 23 December 2026 (asked by research; written before any real-time result was seen)
+
+1. **Y033 becomes Y034** in rule 1, and wherever these rules say "IT investment": the capex events in rule 3 (now X054's dates) and the hot-but-safe windows in rule 7. The old series is used once more, in must-pass 2, because
+   that test only checks that the code reproduces v1.
+2. **Build the real-time version only where it can teach something** (`history2/a036b_power.py`, `a038_null_test.py`):
+   - **Yes:** H1 (orders, NEWORDER): real time from May 1998, six downturns. The two excess-bond-premium rules, as planned. H4 with **profits in real time and investment revised**, from 1986, labelled "half real-time" and kept in rule 4's "not a test" table.
+   - **No:** H3, a fully real-time H4, A34SNO and chip production. They would cover one to three downturns. Even a light that warned before each one and was never wrong couldn't get p below about 0.15.
+   - **For those four, report only** how often the first figure and today's figure give a different on/off reading, over the months both exist. That says how far to trust the reading on the day. It is a description, with no p value.
+3. **Rule 6: the p value must be calibrated** (A038). Report, beside the published one, the share of all slides, including those under 24 months, that would earn a published p at least as small. The q values use the calibrated p. "Robust" in rule 8 means that q.

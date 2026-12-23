@@ -1,0 +1,31 @@
+0. Rebuilt: yield 5.02% (median 2.74%, low 0.66%); value over after-tax profit 28.1 (median 33.9)
+   10-year yield + 5 points                                   today  16.8  median  11.1  at or above today  8 of 41 (20%)
+   above today: 2023-06-30, 2023-09-30, 2024-03-31, 2024-06-30, 2024-12-31, 2025-09-30, 2025-12-31, 2026-09-30
+1. Prices or rates? Years of 15% growth needed
+   usual price, usual rate 12.0 | today's price, usual rate 9.5 | usual price, today's rate 20.4 | today's price, today's rate 16.8
+   today's price is above 12% of past quarter ends; today's yield is above 98%
+   across the 41 quarters, the reading moves with the yield (correlation +0.86) more than with the price (+0.07)
+2. How much of a move in yields reaches the discount rate? Today at 10.0% in each case; 100% is X040, 0% is one rate for all
+   0% passes through                                          today  16.8  median  20.4  at or above today 36 of 41 (88%)
+   25% passes through                                         today  16.8  median  18.3  at or above today 30 of 41 (73%)
+   40% passes through                                         today  16.8  median  16.7  at or above today 18 of 41 (44%)
+   50% passes through                                         today  16.8  median  15.2  at or above today 13 of 41 (32%)
+   60% passes through                                         today  16.8  median  14.7  at or above today 12 of 41 (29%)
+   75% passes through                                         today  16.8  median  13.5  at or above today 10 of 41 (24%)
+   100% passes through                                        today  16.8  median  11.1  at or above today  8 of 41 (20%)
+   today is exactly the median when 36% passes through
+3. A premium that moves: Damodaran's for the whole market, joined by straight lines between year-ends and held at the end-2025 figure in 2026
+   10-year yield + the market's premium (today 9.2%)          today  14.0  median  12.2  at or above today 12 of 41 (29%)
+   the same, with today's premium at 3.85%                    today  12.7  median  12.2  at or above today 17 of 41 (41%)
+   the same, with today's premium at 4.51%                    today  15.0  median  12.2  at or above today  9 of 41 (22%)
+   the premium's correlation with the yield, year-ends 2016-2025: -0.10
+4. Inflation. The same sum with long-run growth and the 15% moving with expected inflation (breakeven), so only the real yield matters
+   breakeven 2.20% now, median 2.20%; real yield 2.82% now, median 0.65%
+   growth and rate both move with expected inflation          today  16.8  median  11.4  at or above today  6 of 41 (15%)
+5. How many separate episodes?
+   one quarter to the next, correlation 0.81: 41 quarters carry about 4 independent readings
+   from mid-2023: 8 of 14 at or above today, median 16.9; before: 0 of 27, median 10.0
+   price alone (one rate for all), from mid-2023: 86% at or above today
+6. What the reading is worth in money: the fall in price that would bring today back to its own median
+   X040: -27%
+   half passes through: -8%

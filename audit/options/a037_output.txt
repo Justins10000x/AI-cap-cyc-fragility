@@ -1,0 +1,20 @@
+
+2026-12-08: fetched 2026-12-08T11:18:08Z, outside market hours, no live quotes: not used
+
+2026-12-17: fetched 2026-12-17T16:10:21Z; expiry 2028-12-15 (2.00 years); price in the options 456.3; price the script uses 467.0 (close of 2026-12-17)
+   registered: 0.228 between strikes 280 and 285; parity's discount factor 0.986, an interest rate of 0.7%
+   puts near the strike (bid/ask, last trade): 240 15.25/18.35 12-11; 245 16/19.35 12-03; 250 17/20.35 12-07; 255 17.95/21.35 12-10; 260 18.9/22.4 12-10; 265 19.95/23.5 12-02; 270 21.05/24.5 12-15; 275 22.1/25.8 12-14; 280 23.3/26.95 12-14; 285 24.6/27.9 12-16; 290 25.65/28.85 12-10; 295 26.85/29.7 11-27; 300 27.9/31.3 12-15; 305 17/22 09-16; 310 30.75/34.25 12-15; 315 32.1/35.55 12-14; 320 33.45/37.5 12-09
+   slope between each pair of neighbours within 20%: -2.02 to 2.60, 4% negative (impossible if quotes were clean)
+   T1's quadratic, by width: 10% 0.126, 15% 0.219, 20% 0.239, 25% 0.244, 30% 0.248, 40% 0.249
+   own, rate 3.5%: 0.236 at the script's strike, 0.227 at 60% of the options' own price (volatility 46%, 41 puts)
+   own, rate 4.0%: 0.237 at the script's strike, 0.228 at 60% of the options' own price (volatility 47%, 41 puts)
+   own, rate 4.5%: 0.238 at the script's strike, 0.229 at 60% of the options' own price (volatility 47%, 41 puts)
+
+2026-12-23: fetched 2026-12-23T05:15:05Z; expiry 2028-12-15 (1.98 years); price in the options 444.4; price the script uses 465.9 (close of 2026-12-21)
+   registered: 0.135 between strikes 275 and 280; parity's discount factor 0.998, an interest rate of 0.1%
+   puts near the strike (bid/ask, last trade): 240 13.2/16.8 12-11; 245 14.2/17.65 12-22; 250 15.9/18.05 12-22; 255 16.05/20 12-22; 260 16.8/20.5 12-17; 265 17.75/21.55 12-02; 270 18.9/23 12-15; 275 20.45/23.65 12-18; 280 20.9/24.55 12-22; 285 22.1/25.9 12-16; 290 22.7/27.15 12-10; 295 24.35/28.5 11-27; 300 26.5/29.4 12-22; 305 26.85/30.75 12-21; 310 28.25/32.25 12-21; 315 29.35/33.6 12-17; 320 31.65/34.95 12-09
+   slope between each pair of neighbours within 20%: 0.11 to 0.36, 0% negative (impossible if quotes were clean)
+   T1's quadratic, by width: 10% 0.238, 15% 0.241, 20% 0.242, 25% 0.242, 30% 0.242, 40% 0.243
+   own, rate 3.5%: 0.229 at the script's strike, 0.210 at 60% of the options' own price (volatility 44%, 40 puts)
+   own, rate 4.0%: 0.230 at the script's strike, 0.211 at 60% of the options' own price (volatility 45%, 40 puts)
+   own, rate 4.5%: 0.230 at the script's strike, 0.212 at 60% of the options' own price (volatility 45%, 40 puts)
