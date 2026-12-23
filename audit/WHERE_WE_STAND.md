@@ -34,7 +34,7 @@ These were set on 7 December and are judgement, not model output. The first sche
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.
 - **The giants' cushion is nearly gone:** cash flow at Microsoft, Alphabet, Amazon and Meta covered their spending 2.3 times in late 2023, and 1.03 times in the past
   year. At the latest pace it covers 78%. They still hold $526B of cash, part of it borrowed.
-- **History says that kind of gap matters if lenders walk away.** Of 13 telecom companies in 2000, five of the seven whose cash flow covered little of their spending
+- **History says that kind of gap matters if lenders walk away.** Of 14 telecom companies in 2000, six of the eight whose cash flow covered little of their spending
   had failed by 2003, against one of the other six. At the latest pace Oracle, CoreWeave and Amazon are in the low group. Amazon is far stronger in other ways, and lenders haven't walked away. The dividing line was
   chosen after seeing the data, so treat this as a comparison, not a forecast.
 - **Promises off the balance sheet:** the big five and CoreWeave have signed $1.3T of data-centre and other leases that haven't started, up from $0.6T a

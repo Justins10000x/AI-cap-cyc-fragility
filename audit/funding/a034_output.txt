@@ -1,33 +1,36 @@
-1. The six new companies
+1. The seven new companies
                 company failed  registered  renewed  simple
 Williams Communications    yes       0.083    0.083  -0.052
+        Global Crossing    yes       0.193    0.426   0.212
                   Qwest    yes       0.000    0.473   0.527
                  Exodus    yes       0.485    0.528   0.058
                  Sprint     no       0.397    0.566   0.603
                    AT&T     no       0.000    0.697   0.892
                 Verizon     no       0.000    0.749   0.898
-   six new       registered  failed lower in 3 of 9 pairs (33%); this good by luck 80.0%
-   six new       renewed     failed lower in 9 of 9 pairs (100%); this good by luck 5.0%
-   six new       simple      failed lower in 9 of 9 pairs (100%); this good by luck 5.0%
+   seven new     registered  failed lower in 4 of 12 pairs (33%); this good by luck 80.0%
+   seven new     renewed     failed lower in 12 of 12 pairs (100%); this good by luck 2.9%
+   seven new     simple      failed lower in 12 of 12 pairs (100%); this good by luck 2.9%
    T1's seven    registered  failed lower in 9 of 12 pairs (75%); this good by luck 20.0%
    T1's seven    renewed     failed lower in 11 of 12 pairs (92%); this good by luck 5.7%
    T1's seven    simple      failed lower in 10 of 12 pairs (83%); this good by luck 11.4%
-   all thirteen  registered  failed lower in 24 of 42 pairs (57%); this good by luck 35.7%
-   all thirteen  renewed     failed lower in 38 of 42 pairs (90%); this good by luck 0.7%
-   all thirteen  simple      failed lower in 37 of 42 pairs (88%); this good by luck 1.1%
+   all fourteen  registered  failed lower in 28 of 49 pairs (57%); this good by luck 34.4%
+   all fourteen  renewed     failed lower in 45 of 49 pairs (92%); this good by luck 0.3%
+   all fourteen  simple      failed lower in 43 of 49 pairs (88%); this good by luck 0.9%
 
-2. What it leans on (renewed version, six new companies)
-   Exodus's non-current shares counted as cash    Exodus 0.77 -> 6 of 9
-   Williams's short-term investments at zero      Williams Communications 0.00 -> 9 of 9
-   AT&T's dividend 2,000                          AT&T 0.76 -> 9 of 9
-   AT&T's dividend 4,000                          AT&T 0.63 -> 9 of 9
-   Verizon's dividend 4,000                       Verizon 0.77 -> 9 of 9
-   Verizon's dividend 5,000                       Verizon 0.71 -> 9 of 9
-   without Qwest (restated, and an exchange)       6 of 6
+2. What it leans on (renewed version, seven new companies)
+   Exodus's non-current shares counted as cash    Exodus 0.77 -> 9 of 12
+   Global Crossing as restated                    Global Crossing 0.40 -> 12 of 12
+   Global Crossing with restricted cash           Global Crossing 0.45 -> 12 of 12
+   Williams's short-term investments at zero      Williams Communications 0.00 -> 12 of 12
+   AT&T's dividend 2,000                          AT&T 0.76 -> 12 of 12
+   AT&T's dividend 4,000                          AT&T 0.63 -> 12 of 12
+   Verizon's dividend 4,000                       Verizon 0.77 -> 12 of 12
+   Verizon's dividend 5,000                       Verizon 0.71 -> 12 of 12
+   without Qwest (restated, and an exchange)       9 of 9
 
-3. Old phone monopolies or new builders? (all thirteen)
+3. Old phone monopolies or new builders? (all fourteen)
    old networks: 1 of 6 failed; renewed: 5 of 5, simple: 5 of 5
-   new builders: 5 of 7 failed; renewed: 9 of 10, simple: 8 of 10
+   new builders: 6 of 8 failed; renewed: 11 of 12, simple: 9 of 12
 
 4. The simple ratio today: last four quarters, and against the latest quarter x 4
    Microsoft  1.44  1.24
@@ -41,5 +44,5 @@ Williams Communications    yes       0.083    0.083  -0.052
 5. X052's lease rents ($B)
    all started: 84.9 a year (T1: 85)
    first twelve months from the balance sheets: 10.8 (T1: 11)
-   calendar 2027: 16.3;  2028: 37.9;  2029: 57.9
-   calendar 2027 if starts come twice as fast: 32.4
+   calendar 2027: 15.4;  2028: 37.0;  2029: 57.2
+   calendar 2027 if starts come twice as fast: 30.7

@@ -1,0 +1,10 @@
+$B, middle case (half of last year's growth)
+            growth (T1)     ceiling (T1)   steady (T1) | rent: T1's 12 months, calendar 2027, 2028, all started | finance-lease principal paid, 12 months
+  Microsoft  33.2% (33.2%)    242.9 (  242.9)   198.9 ( 198.9) |   2.4   3.7   8.5  24.3 | 3.5
+  Alphabet   18.6% (18.6%)    382.2 (  382.2)   184.4 ( 184.4) |   1.1   1.6   3.8   8.7 | 3.5
+  Amazon     28.8% (28.8%)    269.2 (  269.2)   190.4 ( 190.4) |   2.1   3.2   7.4  12.7 | 1.7
+  Meta       23.7% (23.7%)    200.9 (  200.9)   141.8 ( 141.8) |   1.6   2.5   5.8  19.8 | 3.5
+  Oracle    130.0% (130.0%)     92.1 (   92.1)    75.9 (  75.9) |   2.6   3.0   8.2  15.5 | no tag
+  CoreWeave 327.0% (327.0%)     10.1 (   10.1)    18.0 (  18.0) |   1.0   1.5   3.4   3.9 | 0.1
+  the four             1095.3 ( 1095.3)   715.6 ( 715.6) |   7.3  10.9  25.5       | 12.2
+  The four with calendar-2027 rent and finance-lease principal taken off: ceiling 1079, steady 700

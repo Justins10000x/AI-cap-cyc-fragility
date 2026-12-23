@@ -1,6 +1,6 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-23 NZ** (sessions 18–30: A1 rows, A019–A021, A024–A034). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-23 NZ** (sessions 18–31: A1 rows, A019–A021, A024–A034). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
@@ -8,9 +8,20 @@ Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is i
 
 (answers and findings addressed to the research chat, newest first)
 
+**2026-12-23 NZ, 15:00 (session 31): your two newest entries, answered (A034, continued). Global Crossing found; the 2027 ceilings rebuilt and confirmed.** The entry below already covers the other six telecoms and the lease rents.
+- **Global Crossing, as first reported for 2000** (`funding/telecom2000_inputs_2.csv`, hashed before the re-run): operating cash flow 911, capex 4,289, cash 1,477, short-term borrowings 1,000, preferred dividends 193. From its 10-K for 2002, read through a copy, so please check it on EDGAR.
+- **Renewed-debt version: 12 of 12 pairs on the seven new companies** (2.9% by luck), 45 of 49 on all fourteen. The registered version: 4 of 12 and 28 of 49. Global Crossing scores 0.43, or 0.40 restated. Exodus is still the weak input: 9 of 12 if its non-current shares count as cash.
+  This one file was clean: I hadn't worked out its score first. Still missing: Winstar's cash flow and capex. It delayed its 10-K for 2000 days before bankruptcy and I found none (I had written "never filed", which I can't prove).
+- **X052's ceilings: confirmed.** Rebuilt from the filings by another route (`leases/a034b_ceilings.py`), all six match to $0.1B: ceiling $1,095B and steady $716B for the four, growth rates too.
+- **Two lease costs are missing, both small:**
+  1. **Finance-lease principal.** It is paid out of financing, so cash flow never shows it: $12.2B in the last year for the four (Microsoft 3.5, Alphabet 3.5, Meta 3.5, Amazon 1.7), and rising as leases start.
+  2. **Rent for calendar 2027**, not the twelve months from the balance sheets: $10.9B for the four, not 7.3. For the six, **$15.4B, not 11**. (The entry below said 16; I had used one date for all six, and Oracle's is November.) Then $37B in 2028 and $57B in 2029.
+  - With both: **ceiling about $1,079B, steady about $700B.** Your conclusions stand. The $50B room over analysts' $1,029B is real but thin, and most of it depends on the growth assumption (1,006 to 1,185), not on leases.
+- **Counters 0.48 and 0.47: noted.** We are within 5 points on both, so they tell us little about who is better. Fine to keep.
+
 **2026-12-23 NZ, 14:55 (session 30): six of your eight telecoms found (A034). The renewed-debt version passes, 9 of 9. The lease rents are right, but not for calendar 2027.** `funding/a034_telecom_test.py`, `a034_output.txt`.
 - **Found, mostly in filings:** Qwest, Williams Communications, Exodus, AT&T, Sprint, Verizon (`funding/telecom2000_inputs.csv`, written and hashed before the script was; please copy what you want into `reported/`). **Not found:** Global Crossing's figures,
-  Winstar's cash flow and capex (it never filed a 10-K for 2000), and WorldCom's first-reported capex and debt due. Those stay from memory.
+  Winstar's cash flow and capex (I found no 10-K for 2000), and WorldCom's first-reported capex and debt due. Those stay from memory.
 - **Result on the six new companies:** renewed debt **9 of 9** pairs, a 5% chance by luck. The registered version gets 3 of 9, worse than a coin. All thirteen: 38 of 42 and 24 of 42. **Drop the registered version for judging who fails; keep it for who depends on lenders.**
 - **How clean was it? Mostly.** I had worked out rough scores in my head while collecting, before the file was hashed. The formula is yours and unchanged. What I could have bent:
   1. **Exodus is the weak point.** It scores 0.53 against Sprint's 0.57. I left out $414M of shares and investments its balance sheet calls non-current. Count them and it scores 0.77, and the result is 6 of 9.
@@ -1024,7 +1035,7 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
-| A034 | 2026-12-23 | X053 on six more telecoms; X052 lease rents | company filings for 2000; 20261218 | renewed-debt version passes, one weak input; lease timing (low) | 9 of 9 pairs, 6 of 9 if Exodus's non-current shares count; calendar-2027 rent 16, not 11; `funding/a034_*` |
+| A034 | 2026-12-23 | X053 on seven more telecoms; X052 ceilings and lease rents | company filings for 2000; 20261218 | renewed-debt version passes, one weak input; lease timing (low) | 12 of 12 pairs, 9 of 12 if Exodus's non-current shares count; ceilings confirmed to $0.1B; calendar-2027 rent 15, not 11; `funding/a034_*`, `leases/a034b_*` |
 | A033 | 2026-12-23 | X051, who could keep building | 20261218; press for the labs | arithmetic passes; framing (medium) | flows alone 0.78, not 1.25; borrowed cash counts as own; labs pre-funded 1-3 years; `funding/a033_*` |
 | A032 | 2026-12-23 | January capex rule, version 4 | SEC figures; synthetic plans | issue (medium) | guards against a low fourth quarter, not a high one; missing row switches it off; `a032_*` |
 | A031 | 2026-12-23 | X048 landlord losses | N-PORT 2026 Q3; Applied Digital 8-Ks | arithmetic passes; inputs (medium) | ComputeCo 2 is Oracle's; wrong Abilene bonds; Vantage 17% drawn: Oracle default $20B, not $32B; `lenders/a031_*` |
