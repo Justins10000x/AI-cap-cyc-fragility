@@ -1,0 +1,19 @@
+IT capex downturns, published: 1987-12, 1990-06, 2001-06, 2008-03, 2016-03, 2019-12
+IT capex downturns, right: 1987-06, 1990-06, 2001-06, 2008-09, 2014-03, 2016-09, 2019-09, 2023-03
+          signal    event  hits_published  hits_right  n_events_published  n_events_right  false_alarms_published  false_alarms_right  episodes_published  episodes_right  skill_published  skill_right  q_skill_published  q_skill_right
+            any3    capex               4           6                   5               7                       4                   3                   9              10            0.356        0.557              0.075          0.088
+            any3   equity               4           3                   5               5                       4                   5                   9              10            0.356        0.100              0.090          0.264
+            any3 supplier               3           3                   3               3                       5                   7                   9              10            0.444        0.300              0.090          0.187
+     capex_decel    capex               5           7                   5               7                       5                   4                  10              13            0.500        0.692              0.128          0.066
+     capex_decel   equity               4           3                   5               5                       4                   7                  10              13            0.400        0.062              0.055          0.613
+     capex_decel supplier               3           3                   3               3                       7                   8                  10              13            0.300        0.385              0.136          0.066
+          credit    capex               3           3                   5               7                       1                   1                   5               5            0.400        0.229              0.037          0.187
+earnings_squeeze    capex               5           7                   5               7                       4                   2                  10              10            0.600        0.800              0.090          0.005
+earnings_squeeze   equity               4           4                   5               5                       5                   5                  10              10            0.300        0.300              0.136          0.186
+earnings_squeeze supplier               3           3                   3               3                       7                   7                  10              10            0.300        0.300              0.150          0.187
+     orders_core    capex               4           5                   4               6                       3                   1                   8               8            0.625        0.708              0.010          0.005
+     orders_tech    capex               3           3                   4               6                       7                   4                  10              10            0.050        0.100              0.513          0.676
+  supplier_decel    capex               3           5                   5               7                       6                   4                  10              10            0.000        0.314              0.513          0.249
+H3 now: published off, right off (as of 2026-11); same reading in 75% of months
+H4 now: published off, right off (as of 2026-11); same reading in 97% of months
+growth on the year: all equipment +20.2%; information-processing +41.7% (half its 2-year high: 17.9%); on the quarter +12.4%

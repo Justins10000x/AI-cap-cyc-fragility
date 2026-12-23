@@ -1,0 +1,21 @@
+1. How deep was each downturn? Lowest growth on the year in the two years from its start
+   1987-06 -0.9%, 1990-06 -4.9%, 2001-06 -18.1%, 2008-09 -15.8%, 2014-03 -0.5%, 2016-09 -0.3%, 2019-09 -7.7%, 2023-03 -2.4%
+   H3, downturns of 0% or worse: warned 7 of 7; false alarms 4 of 13; skill 0.69, p 0.017
+   H4, downturns of 0% or worse: warned 7 of 7; false alarms 2 of 10; skill 0.80, p 0.000
+   H3, downturns of -1% or worse: warned 5 of 5; false alarms 7 of 13; skill 0.46, p 0.113
+   H4, downturns of -1% or worse: warned 5 of 5; false alarms 4 of 10; skill 0.60, p 0.000
+   H3, downturns of -3% or worse: warned 4 of 4; false alarms 9 of 13; skill 0.31, p 0.202
+   H4, downturns of -3% or worse: warned 4 of 4; false alarms 5 of 10; skill 0.50, p 0.019
+   H3, downturns of -5% or worse: warned 3 of 3; false alarms 10 of 13; skill 0.23, p 0.291
+   H4, downturns of -5% or worse: warned 3 of 3; false alarms 6 of 10; skill 0.40, p 0.029
+2. X055 on the right series
+   as registered                                        lenders -2.9 pts t -2.13 | profits -0.2 pts t -0.29 | n 211
+   lenders one quarter older, as profits are            lenders -1.4 pts t -0.90 | profits +0.4 pts t  0.50 | n 210
+   without quarters whose year touches 2008-09          lenders -3.2 pts t -2.29 | profits -0.2 pts t -0.24 | n 199
+   1973 to 1994                                         lenders -4.7 pts t -5.19 | profits -0.7 pts t -0.56 | n 88
+   1995 on                                              lenders -3.4 pts t -2.01 | profits -0.5 pts t -0.56 | n 123
+   out of sample, lenders: R2 -0.125 t 1.23; against a plain average -0.084
+   out of sample, profits: R2 -0.026 t 0.40; against a plain average -0.009
+3. What would switch each light on with the fourth-quarter figure, given today's third quarter
+   H3 on all equipment: growth on the year below 10.1%, so a fall of 6.0% or more in the quarter; quarters since 1986 with a fall that big: 3
+   H3 on information processing: growth on the year below 20.9%, so a fall of 7.4% or more in the quarter; quarters since 1986 with a fall that big: 1

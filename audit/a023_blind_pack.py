@@ -14,6 +14,9 @@ resolved = {r["qid"] for p in ("audit/outcomes.csv", "forecasts/outcomes.csv") f
 cal = {r["release_id"]: r for r in rows("forecasts/calendar.csv")}
 for r in rows("audit/calendar_qids.csv"):
     if r.get("expected_utc"): cal.setdefault(r["release_id"], {})["expected_utc"] = r["expected_utc"]
+# ruled void by the originator, void not yet entered by the resolver (audit/ipe/rulings_2026-12-23.md)
+VOIDED = {"GDP-Q426-INFO-GE20", "GDP-Q426-INFO-GE40", "GDP-Q426-INFO-GE60"}
+resolved |= VOIDED
 qs = {}
 for p in ("forecasts/register.csv", "audit/register.csv"):
     for r in rows(p):

@@ -1,0 +1,36 @@
+
+information-processing equipment: 1973Q1 to 2025Q3. Verdict: neither is shown
+          coef      t    n
+own      0.013  1.388  211
+profits -0.002 -0.285  211
+lenders -0.029 -2.131  211
+  out of sample, added to own growth: lenders R2 -0.129 (t 1.20); profits R2 -0.023 (t 0.40); 123 quarters
+downturn  lenders_months_before  profits_months_before
+ 1975-09                     19                      6
+ 1982-12                     23                     24
+ 1985-12                     16                      9
+ 1987-06                     15                     24
+ 1990-06                     24                      9
+ 2001-06                     15                     12
+ 2008-09                     14                     18
+ 2014-03                     21                     12
+ 2016-09                     14                     15
+ 2019-09                     24                     21
+ 2023-03                     22                      3
+  now (2026Q3): own growth +28.3%, profits +23.6%, lenders -0.31
+
+all equipment: 1973Q1 to 2025Q3. Verdict: lenders
+          coef      t    n
+own     -0.006 -0.566  211
+profits  0.007  1.247  211
+lenders -0.035 -4.502  211
+  out of sample, added to own growth: lenders R2 +0.122 (t 2.23); profits R2 +0.065 (t 2.09); 123 quarters
+downturn  lenders_months_before  profits_months_before
+ 1982-06                     24                     24
+ 1987-12                     21                     24
+ 1990-06                     24                      9
+ 2001-06                     15                     12
+ 2008-03                      8                     12
+ 2016-03                      8                      9
+ 2019-12                     13                     24
+  now (2026Q3): own growth +15.2%, profits +23.6%, lenders -0.31
