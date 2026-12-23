@@ -1,0 +1,19 @@
+latest 2026-07-01 940.159; growth on the year +41.7%, on the quarter +12.4%
+Growth on the year below a year earlier in at least one of the next four quarters
+   any quarter since 1948: 98 of 311 quarters (1 separate spells); rule of succession 0.316
+   any quarter since 1986: 55 of 159 quarters (1 separate spells); rule of succession 0.348
+   growth of 15% or more now, since 1948: 15 of 75 quarters (18 separate spells); rule of succession 0.208
+   growth of 20% or more now, since 1948: 6 of 43 quarters (16 separate spells); rule of succession 0.156
+   growth of 25% or more now, since 1948: 3 of 18 quarters (10 separate spells); rule of succession 0.200
+Growth on the year below 15% in at least one of the next four quarters
+   any quarter since 1948: 274 of 311 quarters (1 separate spells); rule of succession 0.879
+   any quarter since 1986: 155 of 159 quarters (1 separate spells); rule of succession 0.969
+   growth of 15% or more now, since 1948: 48 of 75 quarters (18 separate spells); rule of succession 0.636
+   growth of 20% or more now, since 1948: 27 of 43 quarters (16 separate spells); rule of succession 0.622
+   growth of 25% or more now, since 1948: 10 of 18 quarters (10 separate spells); rule of succession 0.550
+   spells of growth of 20% or more: 1950-07, 1952-01, 1953-07, 1955-07, 1957-07, 1960-01, 1962-01, 1965-07, 1966-01, 1969-07, 1973-04, 1976-07, 1978-01, 1981-10, 1983-10, 2025-01
+What each quarter must fall below ($B a year): below a year earlier / growth under 15%
+   2026Q4: 720 (-23% from now) / 828 (-12%)
+   2027Q1: 796 (-15% from now) / 915 (-3%)
+   2027Q2: 836 (-11% from now) / 962 (+2%)
+   2027Q3: 940 (+0% from now) / 1081 (+15%)

@@ -76,3 +76,8 @@ published; v2 sits beside them.
 
 4. **"Robust" rests on random spells (X058's method), added 23 December 2026, evening** (`history2/a043_ruling.md`, `a042_check_v2.py`). Report the calibrated slides beside them. Reason: both tests are honest, but slides can't reach the small p values
    that 28 pairs need, even for a light that works. It changes no verdict in v2.
+
+5. **Two changes for FUTURE tests only, added 24 December 2026** (Astra AS012; `history2/a049_output.txt`).
+   - **Leaving a downturn out must leave its warnings out too.** The old way drops the downturn but keeps the light's warning of it, which then counts as a false alarm. That asks "what if it had never happened?" The question is "what if we hadn't looked at it?" So warnings whose only downturn was dropped aren't judged, for the real light and the random ones alike.
+   - **A warning counts only if it comes at least one month ahead.** A light that comes on in the same month as the downturn is not a warning.
+   - **Written after seeing what each does to H1 and H4, so neither can change their verdict.** The first helps them (worst p 0.028 and 0.034, against 0.077 and 0.092). The second hurts them (0.050 and 0.046 with every downturn in). Together the worst p is 0.092 and 0.106, so they would still fail. Both stay "borderline".

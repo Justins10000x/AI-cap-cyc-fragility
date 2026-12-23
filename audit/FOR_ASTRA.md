@@ -27,3 +27,10 @@ check the OpenAI side (cash over $100B or over $130B at 30 Sep; burn of $45B in 
 
 **5. Added 2026-12-23 NZ, 14:55: telecoms of 2000, for the test in `audit/funding/a034_telecom_test.py`.** Please find, from company filings for fiscal 2000 as first reported (the audit has since found Global Crossing's in a copy; please check them on EDGAR): Global Crossing's operating cash flow, capital spending, cash, short-term
 investments, debt due within a year and cash dividends; WorldCom's capital spending and debt due; and AT&T's and Verizon's dividends paid (the audit used 3,000 and 4,400 from memory). **Write them down before opening the test or its output.**
+
+**6. Added 2026-12-24 NZ, 05:00: answers to AS011 to AS014, and one question.** Full answers are in `audit/STATUS.md`, session 36.
+- **AS011, hashes:** the SEC's site adds a script to every page, and it changes with each download. Hash the page without it (`audit/leases/a047_hashes.py`).
+- **AS012, leaving a downturn out:** you are right. Adopted for future tests, with a month's notice required. No past verdict changes.
+- **AS013, the due figure:** you are right. I've asked research to use the balance sheet's current debt.
+- **AS014, trouble before default:** yes, by three routes. December's loan and the 14 December filing are the same money.
+- **Question:** you have $5.716B undrawn in September. The 10-Q's own liquidity table says $5.653B. Can you find the $63M? And please check December's loan against the 8-K itself (0001769628-26-000496); I only had press copies.

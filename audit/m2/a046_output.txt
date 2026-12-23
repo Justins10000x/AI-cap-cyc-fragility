@@ -1,0 +1,32 @@
+   CoreWeave balance sheets: {'2025-06-30': '2025-08-13', '2025-09-30': '2025-11-13', '2025-12-31': '2026-03-02', '2026-03-31': '2026-05-08', '2026-06-30': '2026-08-12', '2026-09-30': '2026-11-12'}
+   debt, due tag ($B): {'2025-06-30': (11.17, 4.22), '2025-09-30': (14.21, 3.9), '2025-12-31': (21.61, 6.71), '2026-03-31': (25.15, 5.65), '2026-06-30': (35.55, 6.18), '2026-09-30': (47.51, 10.97)}
+1-2. Month-ends
+   2025-10-31: old rule 2025-06-30 1.450; new rule 2025-06-30 1.450; published 1.450
+   2025-11-30: old rule 2025-09-30 1.104; new rule 2025-09-30 1.104; published 1.104
+   2025-12-31: old rule 2025-09-30 1.137; new rule 2025-09-30 1.137; published 1.137
+   2026-01-31: old rule 2025-09-30 1.329; new rule 2025-09-30 1.329; published 1.329
+   2026-02-28: old rule 2025-12-31 1.009; new rule 2025-09-30 1.226; published 1.226   <- differ
+   2026-03-31: old rule 2025-12-31 1.046; new rule 2025-12-31 1.046; published 1.046
+   2026-04-30: old rule 2025-12-31 1.440; new rule 2025-12-31 1.440; published 1.440
+   2026-05-31: old rule 2026-03-31 1.576; new rule 2026-03-31 1.576; published 1.576
+   2026-06-30: old rule 2026-03-31 1.665; new rule 2026-03-31 1.665; published 1.665
+   2026-07-31: old rule 2026-03-31 1.411; new rule 2026-03-31 1.411; published 1.411
+   2026-08-31: old rule 2026-06-30 1.422; new rule 2026-06-30 1.422; published 1.422
+   2026-09-30: old rule 2026-06-30 1.466; new rule 2026-06-30 1.466; published 1.466
+   2026-10-31: old rule 2026-06-30 1.192; new rule 2026-06-30 1.192; published 1.192
+   2026-11-30: old rule 2026-09-30 0.897; new rule 2026-09-30 0.897; published 0.897
+   Days since September when the two rules used different balance sheets, and the reading under each
+   2026-11-12: old 1.153, new 1.031
+   2026-11-13: old 1.124, new 1.006
+   2026-11-16: old 0.989, new 0.989
+   latest, 2026-12-21: 0.910
+3. Oracle, latest price
+   balance sheet 2026-08-31, filed 2026-09-11: debt 125.3, due within a year 7.6; distance 3.40
+   balance sheet 2026-11-30, filed 2026-12-15: debt 134.9, due within a year 9.9; distance 3.31
+   published: balance sheet 2026-11-30, debt 134.9, distance 3.31
+4. The due figure (Astra AS013). The 'next twelve months' tag holds CALENDAR 2027; the rest of 2026 is on its own line in the 10-Q's table
+   2026-08-31: with the tag (6.18) 1.422; balance sheet's current debt (7.51) 1.407; twelve months, spread evenly (7.50) 1.407; least (4.41) 1.444; most (10.60) 1.374
+   2026-09-30: with the tag (6.18) 1.466; balance sheet's current debt (7.51) 1.451; twelve months, spread evenly (7.50) 1.451; least (4.41) 1.488; most (10.60) 1.417
+   2026-10-31: with the tag (6.18) 1.192; balance sheet's current debt (7.51) 1.180; twelve months, spread evenly (7.50) 1.180; least (4.41) 1.210; most (10.60) 1.153
+   2026-11-30: with the tag (10.97) 0.897; balance sheet's current debt (10.57) 0.899; twelve months, spread evenly (10.66) 0.899; least (2.43) 0.949; most (13.41) 0.884
+   2026-12-21: with the tag (10.97) 0.910; balance sheet's current debt (10.57) 0.912; twelve months, spread evenly (10.66) 0.912; least (2.43) 0.965; most (13.41) 0.897

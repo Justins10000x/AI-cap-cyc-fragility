@@ -1,4 +1,4 @@
-# Where we stand: 23 December 2026
+# Where we stand: 24 December 2026
 
 One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
 advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
@@ -81,7 +81,8 @@ a little above both our figures. The same markets expect bigger 2027 budgets fro
 - **Prices need somewhat more growth than usual, and the reason is interest rates.** Against profits, the big five are cheaper than at most dates since 2016. But the 10-year
   Treasury yield is 5%, so the same price needs more growth to justify it. How much more depends on an assumption nobody can check (audit A036).
 - **No long-history warning light is proven.** Four looked reliable since 1986, but the test was too generous. Two still come close, business orders and company profits, judged on what
-  people could see at the time. Each leans on a single past downturn, and they often warn late. Both are off now (audits A038 to A043).
+  people could see at the time. Each leans on a single past downturn, and they often warn late. Both are off now, but the
+  profits one was on from September to November 2025, so by its own record a downturn in computer investment could still follow until September 2027 (audits A038 to A049).
 
 ## Dates that matter
 

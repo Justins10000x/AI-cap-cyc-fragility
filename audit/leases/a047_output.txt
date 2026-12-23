@@ -1,0 +1,20 @@
+1. The same filing saved on different days
+   crwv_10-K_2026-03-02.htm: 7 copies, 2 different pages, 1 once the script is removed
+   nvda_10-K_2026-02-25.htm: 7 copies, 2 different pages, 1 once the script is removed
+   filings with more than one version of the page: 2; identical once the script is removed: 2
+   the script: <script type="text/javascript"  src="/8ySZY16DADjCvW7QTA/GEEzmVDwtGLQJbYN/eVAlAg/Vxo-/GlhjXjQ"></script>...
+   pages with the script: 140 of 140
+2. A024's filings, read again from the saved copies
+   msft  2026-09-30 10-Q A024    364.6  saved copy    364.6  same
+   msft  2026-06-30 10-K A024    329.1  saved copy    329.1  same
+   googl 2026-09-30 10-Q A024    130.5  saved copy    130.5  same
+   googl 2025-12-31 10-K A024     58.5  saved copy     58.5  same
+   amzn  2026-09-30 10-Q A024  164.922  saved copy  164.922  same
+   amzn  2025-12-31 10-K A024   96.373  saved copy   96.373  same
+   meta  2026-09-30 10-Q A024   355.73  saved copy   355.73  same
+   meta  2025-12-31 10-K A024   103.77  saved copy        -  A024 took it from the SEC tag; the sentence in the saved copy says 103.77 too
+   orcl  2026-11-30 10-Q A024    263.0  saved copy    263.0  same
+   orcl  2026-05-31 10-K A024    260.0  saved copy    260.0  same
+   crwv  2026-09-30 10-Q A024     47.4  saved copy     47.4  same
+   crwv  2026-06-30 10-Q A024     35.5  saved copy     35.5  same
+   crwv  2025-12-31 10-K A024        -  saved copy        -  no amount in A024 either (two different amounts: 38.5, 8.8)

@@ -3,6 +3,7 @@ The founder runs it on the Mac, because the audit's shell can't reach sec.gov. S
     python3 audit/leases/a024_fetch.py --sec-contact "Your Name you@example.com"
 For each of the six companies it downloads the last 9 10-Qs/10-Ks, finds the one sentence (or, for Amazon, the table row) that gives
 the amount, and writes audit/leases/a024_history.csv with the figure, the sentence, the accession number and the file's SHA-256.
+The SHA-256 is of the page without the script the SEC's site adds at the end, which changes with every download (A047).
 It fails closed: no match, or two different amounts, is written as an error, never as a number. The filings are not kept."""
 import argparse, csv, hashlib, html, json, os, re, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -13,6 +14,7 @@ PAT = {"msft": [r"additional leases[^.]{0,80}not yet commenced of " + B, r"addit
        "orcl": [B + r" of additional lease commitments"],
        "crwv": [r"estimated future undiscounted lease payments associated with such leases is " + B],
        "amzn": [r"Leases not yet commenced\s*(?:\(\d\))?\s*((?:\$?\s*[\d,]+\s+){3,})"]}
+TAIL = re.compile(rb'<script[^>]*src="/[^"]{20,}"[^>]*>\s*</script>(?=\s*</body>\s*</html>\s*$)', re.I)
 def text(raw):
     t = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(ix:header|script|style).*?</\1>", " ", raw.decode("utf-8", "ignore"))))
     return re.sub(r"\s+", " ", t)
@@ -47,7 +49,7 @@ def main():
         for i in idx:
             url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['accessionNumber'][i].replace('-', '')}/{r['primaryDocument'][i]}"
             try:
-                raw = get(url, a.sec_contact); amt, s = find(co, text(raw)); sha = hashlib.sha256(raw).hexdigest()
+                raw = get(url, a.sec_contact); amt, s = find(co, text(raw)); sha = hashlib.sha256(TAIL.sub(b"", raw)).hexdigest()
             except Exception as e: amt, s, sha = None, f"download failed: {e}", ""
             rows.append(dict(company=co, period=r["reportDate"][i], form=r["form"][i], filed=r["filingDate"][i], usd_bn="" if amt is None else amt,
                              status="ok" if amt is not None else s, sentence=s if amt is not None else "", accession=r["accessionNumber"][i], url=url, sha256=sha))

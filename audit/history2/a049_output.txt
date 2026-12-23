@@ -1,0 +1,13 @@
+H1: all downturns p 0.0122; with a month's notice at least 0.0501
+   as registered: worst 0.0769, without 2008-09
+   warnings of the left-out downturn not judged: worst 0.0280, without 2016-09
+   that, and a month's notice at least: worst 0.0919, without 2016-09
+H4, gate on the random lights: all downturns p 0.0123; with a month's notice at least 0.0463
+   as registered: worst 0.0924, without 2019-09
+   warnings of the left-out downturn not judged: worst 0.0338, without 2019-09
+   that, and a month's notice at least: worst 0.1064, without 2019-09
+H4, no gate: all downturns p 0.0172; with a month's notice at least 0.0652
+   as registered: worst 0.1086, without 2019-09
+   warnings of the left-out downturn not judged: worst 0.0460, without 2019-09
+   that, and a month's notice at least: worst 0.1341, without 2019-09
+H4 on, since 2020: 2023-03, 2023-04, 2025-09, 2025-10, 2025-11
