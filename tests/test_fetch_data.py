@@ -1,0 +1,27 @@
+
+
+def test_fred_through_the_api_gives_the_same_file_as_the_web_page(monkeypatch, tmp_path, capsys):
+    import json
+    import pandas as pd
+    import fetch_data as fd
+    seen = []
+    def get(url, headers, tries=3):
+        seen.append(url)
+        return json.dumps(dict(observations=[dict(date="2026-01-01", value="1.5"), dict(date="2026-02-01", value=".")])).encode()
+    monkeypatch.setattr(fd, "_get", get)
+    monkeypatch.setattr(fd, "FRED", {"a.csv": "AAA"})
+    assert fd.fetch_fred(str(tmp_path), key="SECRET") and "api.stlouisfed.org" in seen[0]
+    s = pd.read_csv(tmp_path / "a.csv", index_col=0)
+    assert list(s.columns) == ["AAA"] and s.index.name == "observation_date" and s.AAA.iloc[0] == 1.5 and s.AAA.isna().iloc[1]
+
+
+def test_fred_gives_up_after_three_misses_and_hides_the_key(monkeypatch, tmp_path, capsys):
+    import fetch_data as fd
+    calls = []
+    def get(url, headers, tries=3):
+        calls.append(url)
+        raise RuntimeError(f"HTTP 400 for {url}")
+    monkeypatch.setattr(fd, "_get", get)
+    monkeypatch.setattr(fd, "FRED", {f"{i}.csv": f"S{i}" for i in range(6)})
+    assert not fd.fetch_fred(str(tmp_path), key="SECRET")
+    assert len(calls) == 3 and "SECRET" not in capsys.readouterr().out

@@ -436,20 +436,39 @@ def fetch_filings(outdir: str, contact: str | None) -> bool:
     return ok
 
 
-def fetch_fred(outdir: str) -> bool:
-    ok = True
+def fred_csv(sid: str, key: str | None) -> bytes:
+    """One series as FRED's own CSV (observation_date, <ID>; blank = missing). With a key it uses the official API: FRED's web page
+    stopped answering scripts in December 2026. Without one it tries the web page."""
+    ua = {"User-Agent": "ai-cap-cyc-fragility/1.0"}
+    if not key:
+        return _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", ua)
+    raw = _get(f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={key}&file_type=json", ua)
+    obs = json.loads(raw)["observations"]
+    if not obs:
+        raise RuntimeError("no observations")
+    return (f"observation_date,{sid}\n" + "".join(f"{o['date']},{'' if o['value'] == '.' else o['value']}\n" for o in obs)).encode()
+
+
+def fetch_fred(outdir: str, key: str | None = None) -> bool:
+    key = key or os.environ.get("FRED_API_KEY")
+    if not key:
+        print("  no FRED_API_KEY in this shell: trying FRED's web page, which has stopped answering scripts. A key is free")
+    ok, misses = True, 0
     for fname, sid in FRED.items():
-        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+        if misses == 3:
+            print("  FRED isn't answering: stopped after three failures in a row")
+            return False
         try:
-            raw = _get(url, {"User-Agent": "ai-cap-cyc-fragility/1.0"})
+            raw = fred_csv(sid, key)
+            misses = 0
             path = os.path.join(outdir, fname)
             with open(path, "wb") as f:
                 f.write(raw)
             rows = raw.count(b"\n") - 1          # no backslash inside f-string: py<3.12
             print(f"  {sid:13} {rows:>6} rows -> {path}")
-        except Exception as e:
-            ok = False
-            print(f"  {sid:13} FAILED: {e}")
+        except Exception as e:                       # never print the key
+            ok, misses = False, misses + 1
+            print(f"  {sid:13} FAILED: {str(e).replace(key, '***') if key else e}")
     return ok
 
 
@@ -461,7 +480,7 @@ def main() -> int:
     ap.add_argument("--no-snapshot", action="store_true",
                     help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
     ap.add_argument("--only", choices=["options", "macro"],
-                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED, no snapshot")
+                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     if a.only == "options":
@@ -470,7 +489,14 @@ def main() -> int:
 
     if a.only == "macro":
         print("Macro (FRED) only:")
-        return 0 if fetch_fred(a.outdir) else 1
+        good = fetch_fred(a.outdir)
+        first = fetch_alfred(a.outdir)
+        if good and not a.no_snapshot:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import snapshot
+            label = snapshot.make(note="fetch_data.py --only macro" + ("" if first else " (failed: ALFRED first releases)"), data_dir=a.outdir)
+            print(f"Data snapshot {label} saved")
+        return 0 if good else 1
 
     steps = [("prices", "Prices (Yahoo Finance via yfinance):", lambda: fetch_prices(a.outdir)),
              ("SEC company facts", "Fundamentals (SEC EDGAR):", lambda: fetch_sec(a.outdir, a.sec_contact)),
