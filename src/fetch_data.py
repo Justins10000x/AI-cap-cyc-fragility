@@ -222,6 +222,36 @@ ALFRED = {"alfred_neworder.json": "NEWORDER", "alfred_a34sno.json": "A34SNO", "a
 # processing). Don't read those old files.
 
 
+# History v2 (R008): orders and profits as they stood on every day, for what a light would have shown at the time
+VINTAGES = ("NEWORDER", "CP")
+
+
+def fetch_vintages(outdir: str, key: str | None = None) -> bool:
+    key = key or os.environ.get("FRED_API_KEY")
+    if not key:
+        print("  skipped: set FRED_API_KEY first")
+        return False
+    ok = True
+    for sid in VINTAGES:
+        rows, off = [], 0
+        try:
+            while True:
+                d = json.loads(_get(f"https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={key}&file_type=json"
+                                    f"&realtime_start=1776-07-04&realtime_end=9999-12-31&output_type=1&limit=100000&offset={off}", {"User-Agent": "ai-cap-cyc-fragility/1.0"}))
+                rows += d["observations"]
+                off += 100000
+                if off >= d.get("count", len(rows)):
+                    break
+            path = os.path.join(outdir, f"alfred_vintages_{sid.lower()}.json")
+            with open(path, "w") as f:
+                json.dump(dict(series=sid, observations=[{k: o[k] for k in ("realtime_start", "realtime_end", "date", "value")} for o in rows]), f)
+            print(f"  {sid:13} {len(rows):>6} values over all vintages -> {path}")
+        except Exception as e:                       # never print the key
+            ok = False
+            print(f"  {sid:13} vintages FAILED: {str(e).replace(key, '***')}")
+    return ok
+
+
 def fetch_ebp(outdir: str) -> bool:
     try:
         raw = _get(EBP_URL, {"User-Agent": "ai-cap-cyc-fragility/1.0"})
@@ -514,7 +544,7 @@ def main() -> int:
     if a.only == "macro":
         print("Macro (FRED) only:")
         good = fetch_fred(a.outdir)
-        first = fetch_alfred(a.outdir)
+        first = fetch_alfred(a.outdir) & fetch_vintages(a.outdir)
         if good and not a.no_snapshot:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import snapshot
@@ -532,7 +562,7 @@ def main() -> int:
              ("French portfolios", "Industry portfolios (Ken French data library):", lambda: fetch_french(a.outdir)),
              ("EBP", "History v2 inputs: excess bond premium (Federal Reserve), first releases (FRED API):",
               lambda: fetch_ebp(a.outdir)),
-             ("ALFRED first releases", None, lambda: fetch_alfred(a.outdir)),
+             ("ALFRED first releases", None, lambda: fetch_alfred(a.outdir) & fetch_vintages(a.outdir)),
              ("FRED macro", "Macro (FRED):", lambda: fetch_fred(a.outdir)),
              ("option chains", "Option chains (Yahoo Finance; R018's market-implied baselines):",
               lambda: fetch_options(a.outdir))]

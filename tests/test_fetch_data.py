@@ -38,3 +38,18 @@ def test_a_series_whose_title_does_not_fit_is_not_saved(monkeypatch, tmp_path, c
     monkeypatch.setattr(fd, "FRED", {"ipe.csv": "Y034RC1Q027SBEA", "all.csv": "Y033RC1Q027SBEA"})
     assert not fd.fetch_fred(str(tmp_path), key="SECRET")
     assert not (tmp_path / "ipe.csv").exists() and (tmp_path / "all.csv").exists() and "WRONG SERIES" in capsys.readouterr().out
+
+
+def test_all_vintages_are_paged_and_keep_their_dates(monkeypatch, tmp_path, capsys):
+    import json
+    import fetch_data as fd
+    seen = []
+    def get(url, headers, tries=3):
+        seen.append(url)
+        o = dict(realtime_start="2001-01-05", realtime_end="9999-12-31", date="2000-11-01", value="7", extra="x")
+        return json.dumps(dict(count=150000, observations=[o])).encode()
+    monkeypatch.setattr(fd, "_get", get)
+    assert fd.fetch_vintages(str(tmp_path), key="SECRET")
+    d = json.load(open(tmp_path / "alfred_vintages_neworder.json"))
+    assert len(d["observations"]) == 2 and set(d["observations"][0]) == {"realtime_start", "realtime_end", "date", "value"}
+    assert "offset=100000" in seen[1] and "SECRET" not in capsys.readouterr().out + json.dumps(d)
