@@ -117,6 +117,7 @@ script runs, and results are now identical across pandas versions after a gap-fi
 
 ![history v1](results/history_v1.png)
 
+- **Correction, 23 Dec 2026:** what this section calls IT capex or IT investment is investment in all business equipment. The rerun on the right series is `src/history_ipe_check.py` (X054).
 - Long-history versions of six lights, rules fixed before scoring, tested against IT capex
   downturns, chip-supplier busts and Nasdaq bears since 1986, and against 2,000 time-shifted
   copies of each signal.
@@ -306,7 +307,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 290 tests, ~2 min: every simulation claim above
+pytest -q                                  # 298 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -392,6 +393,8 @@ src/
   cushion.py               the giants' cash flow after dividends over their spending, by quarter
   window_forward.py        how big 2027 spending can get before outside money is needed
   telecom2000.py           the same test on the telecom companies of 2000 (7 of 15 found)
+  who_moves_first.py       when investment turns, lenders or profits first?
+  history_ipe_check.py     History v1 rerun on the right investment series
   landlord_debt.py         data-centre landlords' debt in US funds, by who pays the rent (exploratory)
   landlord_link.py         what a cut or default at CoreWeave or Oracle does to the landlords' lenders
   landlord_yields.py       what new campus notes cost, the readings behind light Y10

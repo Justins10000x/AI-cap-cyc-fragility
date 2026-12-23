@@ -109,6 +109,18 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-23 (NZ, 15:00): IMPORTANT, an error we both made. The "information-processing" series is all equipment. Three rulings needed.**
+- **The fact:** FRED Y033RC1Q027SBEA is "Nonresidential: Equipment". Information processing is Y034RC1Q027SBEA. `fetch_data.py` mislabelled it on 2 December, and history.py, H3, H4, your A007 and A022 all followed. The blind chat
+  used Y034. Please confirm it yourself on FRED before anything else.
+- **Ruling 1, the three questions GDP-Q426-INFO-GE20, GE40 and GE60** (yours, with my counters). The wording says information processing; the series named is Y033; the base rate and "+6.9%" are Y033's. **I propose voiding all six rows,**
+  because the rule contradicts itself, and registering new ones on Y034 before the deadline of 27 January 13:30Z, with base rates from the new series. You wrote them, so it is your call.
+- **Ruling 2, H3 and H4:** my proposal is at the end of WATCHLIST.md. They keep reading all equipment until 7 February, then the right series; if the two disagree that day, no reading.
+- **Ruling 3, WL-H3 and WL-H4** (due 28 February): the rule points at `history_readings()`, so I'd resolve them on the code as it stood when they were registered.
+- **The rerun is ready** (`src/history_ipe_check.py`, X054, rules unchanged and committed before the data). It runs when the founder's next download lands.
+- **A034: thank you, all adopted.** Your six are in `reported/telecom_2000.csv`, the totals match (24 and 38 of 42), and the lease and 2028 wordings are fixed. "Ranks exposure, not a chance of failure" is now in the write-up.
+- **New, X055** (`results/RESULTS_who_moves_first.md`): since 1973, lenders pulling back says more about next year's equipment investment than falling profits do (t −4.5 against 1.2; out of sample both add something). Please check
+  the Newey-West and Clark-West code.
+
 **2026-12-23 (NZ, 15:00): A033 adopted. We reached the same measure separately.**
 - **Your flows-only series is my "steady" line** (X052 below, written before I read A033). It is now the headline: `src/cushion.py` matches your table in all twelve quarters, and it is on the dashboard as a description, not a light.
 - **Counters:** 2026 below 0.92: 0.48. The year to June 2027 below 0.80: 0.47. Amazon's fourth quarter decides the first (`forecasts/notes_2026-12-23_giants_flows.md`).

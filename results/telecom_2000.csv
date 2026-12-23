@@ -1,8 +1,14 @@
-company,failed,covered,covered_if_rolled,outcome
-McLeodUSA,yes,0.000,0.000,"bankruptcy, January 2002"
-BellSouth,no,0.056,1.138,survived
-WorldCom,yes,0.090,0.717,"bankruptcy, July 2002"
-SBC,no,0.373,0.864,survived
-XO Communications,yes,0.588,0.606,"bankruptcy, June 2002"
-Level 3,no,0.678,0.679,survived; bought back notes far below face value in 2001 (from memory)
-Nextel,no,1.223,1.223,survived
+company,failed,found_by,covered,covered_if_rolled,outcome
+McLeodUSA,yes,research,0.000,0.000,"bankruptcy, January 2002"
+Qwest,yes,audit,0.000,0.473,"distressed exchange, December 2002"
+AT&T,no,audit,0.000,0.697,survived
+Verizon,no,audit,0.000,0.749,survived
+BellSouth,no,research,0.056,1.138,survived
+Williams Communications,yes,audit,0.083,0.083,"bankruptcy, April 2002 (from memory)"
+WorldCom,yes,research,0.090,0.717,"bankruptcy, July 2002"
+SBC,no,research,0.373,0.864,survived
+Sprint,no,audit,0.397,0.566,survived
+Exodus,yes,audit,0.485,0.528,"bankruptcy, September 2001 (from memory)"
+XO Communications,yes,research,0.588,0.606,"bankruptcy, June 2002"
+Level 3,no,research,0.678,0.679,survived; bought back notes far below face value in 2001 (from memory)
+Nextel,no,research,1.223,1.223,survived

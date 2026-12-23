@@ -52,6 +52,8 @@ FAST = [
     "src/closed_window.py",                 # X051
     "src/window_forward.py",                # X052
     "src/cushion.py",                       # audit A033
+    "src/who_moves_first.py",               # X055
+    "src/history_ipe_check.py",             # X054
     "src/market.py",
     "src/contagion.py",
     "src/census.py",

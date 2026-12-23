@@ -525,3 +525,10 @@ proposed this one, with its thresholds. Research adopts them and tightens the wo
 - **Conflict:** Anthropic, which made the AI writing this, is the tenant behind the latest note and pays part of its interest.
 - **Ruling, 23 Dec 2026 (asked by the audit, before any deal tested it):** "postponed" is read literally. If a named source reports a launched sale as postponed or put on hold, that is stress, even if it prices
   later. A change in the expected pricing day that nobody calls a postponement is not. The audit's odds: stress 0.24, easing 0.32.
+
+## Correction, 23 December 2026: H1 to H4 were tested on the wrong investment series
+
+**H3 and H4 say "IT equipment investment" and read investment in ALL business equipment** (FRED Y033RC1Q027SBEA). The right series is Y034RC1Q027SBEA. The downturns that all four lights were scored against come from the
+same series, so "before every IT capex downturn" means "before every equipment downturn" until the rerun (X054, `src/history_ipe_check.py`).
+- **What the lights read today doesn't change by itself.** H3 and H4 keep reading as registered, on all equipment, until both chats rule.
+- **Research's proposal:** from the 7 February update on, H3 and H4 read the right series. If the two series disagree on that day, block B8 counts H3 and H4 as no reading. No threshold changes.

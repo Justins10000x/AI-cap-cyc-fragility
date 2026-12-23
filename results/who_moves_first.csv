@@ -1,0 +1,7 @@
+target,model,term,coef,t,n
+all equipment,"own, profits, lenders",own,-0.0058,-0.5661,211.0000
+all equipment,"own, profits, lenders",profits,0.0072,1.2475,211.0000
+all equipment,"own, profits, lenders",lenders,-0.0348,-4.5023,211.0000
+all equipment,out of sample,lenders,0.1224,2.2265,123.0000
+all equipment,out of sample,profits,0.0649,2.0934,123.0000
+all equipment,verdict,lenders,,,

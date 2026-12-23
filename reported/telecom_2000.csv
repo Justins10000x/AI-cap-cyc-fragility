@@ -1,16 +1,16 @@
-company,failed,outcome,ocf,capex,liquid,due,dividends,source,grade,note
-WorldCom,yes,"bankruptcy, July 2002",7666,11484,761,7200,0,"figures as first reported: scribd.com/document/243330905 for cash flow and cash; capex and debt due from memory (SEC 10-K filed 2004 gives 11.7bn of capex, restated)",mixed; two from memory,"restated in 2004: cash flow 4,227 and cash 382. The restatement was a fraud"
-XO Communications,yes,"bankruptcy, June 2002",-559.4,1380.6,1861.0,24.8,0,SEC 10-K for 2000,filed,due is capital leases only; no cash dividend found
-McLeodUSA,yes,"bankruptcy, January 2002",-83.2,1239.3,80.4,27.3,0,"SEC 10-K for 2001, 2000 column",filed,"54.4 of preferred dividends charged, cash payment not confirmed"
-Level 3,no,"survived; bought back notes far below face value in 2001 (from memory)",1000,5900,4011,7,0,SEC 10-K for 2000,filed,"cash flow and capex rounded in the text. Some would call the 2001 buyback a distressed exchange"
-Nextel,no,survived,800,3520,4674,0,0,SEC 10-K for 2000,filed,"debt due not found and set to 0, so cover is an upper bound"
-SBC,no,survived,14299,13124,643,6437,3443,"SEC annual report exhibit for 2000",filed,"cash flow is its free cash flow plus capex. Due is commercial paper only, so cover is an upper bound"
-BellSouth,no,survived,8590,6995,1061,7569,1427,"SEC 10-K405 for 2001, 2000 column",filed,
-Qwest,yes,distressed exchange Dec 2002 (from memory),,,,,,not found,missing,counts as failed under the rule
-Global Crossing,yes,"bankruptcy, January 2002 (from memory)",,,,,,not found,missing,
-Williams Communications,yes,"bankruptcy, April 2002 (from memory)",,,,,,not found,missing,
-Exodus,yes,"bankruptcy, September 2001 (from memory)",,,,,,not found,missing,
-Winstar,yes,"bankruptcy, April 2001 (from memory)",,,,,,not found,missing,
-AT&T,no,survived,,,,,,not found,missing,
-Sprint,no,survived,,,,,,not found,missing,
-Verizon,no,survived,,,,,,not found,missing,
+company,failed,outcome,ocf,capex,liquid,due,dividends,source,grade,note,found_by
+WorldCom,yes,"bankruptcy, July 2002",7666,11484,761,7200,0,"figures as first reported: scribd.com/document/243330905 for cash flow and cash; capex and debt due from memory (SEC 10-K filed 2004 gives 11.7bn of capex, restated)",mixed; two from memory,"restated in 2004: cash flow 4,227 and cash 382. The restatement was a fraud",research
+XO Communications,yes,"bankruptcy, June 2002",-559.4,1380.6,1861.0,24.8,0,SEC 10-K for 2000,filed,due is capital leases only; no cash dividend found,research
+McLeodUSA,yes,"bankruptcy, January 2002",-83.2,1239.3,80.4,27.3,0,"SEC 10-K for 2001, 2000 column",filed,"54.4 of preferred dividends charged, cash payment not confirmed",research
+Level 3,no,survived; bought back notes far below face value in 2001 (from memory),1000,5900,4011,7,0,SEC 10-K for 2000,filed,cash flow and capex rounded in the text. Some would call the 2001 buyback a distressed exchange,research
+Nextel,no,survived,800,3520,4674,0,0,SEC 10-K for 2000,filed,"debt due not found and set to 0, so cover is an upper bound",research
+SBC,no,survived,14299,13124,643,6437,3443,SEC annual report exhibit for 2000,filed,"cash flow is its free cash flow plus capex. Due is commercial paper only, so cover is an upper bound",research
+BellSouth,no,survived,8590,6995,1061,7569,1427,"SEC 10-K405 for 2001, 2000 column",filed,,research
+Qwest,yes,"distressed exchange, December 2002",3762,7135,207,3616,542,"SEC 10-K for 2002 (0001047469-03-033514), 2000 column",filed; restated,restated for false accounting; first-reported 2000 figures not found,audit
+Global Crossing,yes,"bankruptcy, January 2002 (from memory)",,,,,,not found,missing,"cash flow, capex, cash and debt due not found",
+Williams Communications,yes,"bankruptcy, April 2002 (from memory)",-176.9,3390.3,609.1,0,0,"SEC 10-K for 2001 (0000950134-02-003048), 2000 column",filed,"liquid = 213.9 cash + 395.2 short-term investments, part of them shares",audit
+Exodus,yes,"bankruptcy, September 2001 (from memory)",74.6,1284.2,805.0,55.5,0,SEC 10-K for 2000 (0001012870-01-001433),filed,due = 7.2 loans + 48.3 capital leases. Left out: 87.4 restricted cash and 413.5 shares and investments shown as non-current,audit
+Winstar,yes,"bankruptcy, April 2001 (from memory)",,,,,,not found,missing,never filed a 10-K for 2000. 1999 cash flow was -275.6 on capex of 612.1,
+AT&T,no,survived,13307,14924,126,31947,3000,"AT&T Wireless exchange-offer prospectus 2001, consolidated 2000",filed; dividends from memory,dividends about 3000 from memory; only 0.6975 a share declared was found,audit
+Sprint,no,survived,4315,7152,239,1205,448,"SEC 10-K for 2000 (0000950131-01-001515), consolidated",filed,,audit
+Verizon,no,survived,15827,17633,2370,14838,4400,SEC 10-K405 for 2000 (0000950109-01-000760); cash 757 and short-term 1613 from 10-Qs of 2001,filed; dividends from memory,dividends about 4400 from memory,audit

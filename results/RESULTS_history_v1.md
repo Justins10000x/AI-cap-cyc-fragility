@@ -29,6 +29,11 @@ three kinds of downturn:
 Code: `src/history.py` (rules fixed in its docstring before any score was computed), figure
 `src/make_figure_history.py`, tests `tests/test_history.py` (5). Data: FRED, downloaded 2 Dec 2026.
 
+> **CORRECTION, 23 December 2026: the wrong series was used.** This page says "information-processing equipment" throughout, but the data are FRED Y033RC1Q027SBEA, investment in **all** business
+> equipment: machines, trucks and aircraft as well as computers. The right series is Y034RC1Q027SBEA. What is affected: the "IT capex downturn" dates, the profit squeeze (H4) and the halving of investment
+> growth (H3). Not affected: core orders, tech orders, chip production, credit and the Nasdaq dates. The numbers below are correct for all equipment. `src/history_ipe_check.py` reruns everything on the right
+> series (X054). Found by research while starting X055; the blind chat had used the right series on 13 December.
+
 **Honest framing.** The author knows the broad history (2000–02, 2008–09), so this is not a blind
 test. The discipline available is to fix every rule in code before scoring, then report
 everything, including the signals that fail and the choices that move the results.
