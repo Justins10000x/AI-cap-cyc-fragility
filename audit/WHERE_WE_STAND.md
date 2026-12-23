@@ -18,8 +18,8 @@ giants (25% each); the audit rates it likelier (30% against 20%).
 
 These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February.
 
-**An outside check:** small prediction markets put CoreWeave's bankruptcy by the end of 2028 at 22 to 27%. With our own range for Oracle added, that makes a credit bust about 30% likely,
-close to both our figures. The same markets expect bigger 2027 budgets from Meta and Amazon than we do.
+**An outside check:** a small prediction market prices CoreWeave's bankruptcy by the end of 2028 at about 28%. With our own range for Oracle added, a credit bust comes to about 33%,
+a little above both our figures. The same markets expect bigger 2027 budgets from Meta and Amazon than we do.
 
 ## What we see
 
@@ -80,8 +80,8 @@ close to both our figures. The same markets expect bigger 2027 budgets from Meta
   doesn't forecast.
 - **Prices need somewhat more growth than usual, and the reason is interest rates.** Against profits, the big five are cheaper than at most dates since 2016. But the 10-year
   Treasury yield is 5%, so the same price needs more growth to justify it. How much more depends on an assumption nobody can check (audit A036).
-- **Four long-history warning lights are weaker than we thought.** Orders, bond spreads, equipment investment and profits looked reliable since 1986, but the test was too
-  generous. Corrected, three fail. The profits one passes on today's figures but not on the figures first published at the time (audits A038 to A040).
+- **No long-history warning light is proven.** Four looked reliable since 1986, but the test was too generous. Two still come close, business orders and company profits, judged on what
+  people could see at the time. Each leans on a single past downturn, and they often warn late. Both are off now (audits A038 to A043).
 
 ## Dates that matter
 

@@ -1,0 +1,7 @@
+   by end-2027: 0.130 (bid 0.12, ask 0.14), $171,568 traded
+   by end-2028: 0.285 (bid 0.26, ask 0.31), $125,717 traded
+   by end-2029: 0.315 (bid 0.31, ask 0.32), $166,854 traded
+   2028 as it stands 0.285; if No is cheap only because money is tied up for two years at 4%, 0.225; shaded for long shots 0.264 and 0.202
+   event K: middle 0.33, from 0.22 to 0.45 over 72 combinations; middle half 0.30 to 0.37
+   research's 0.25 is above 6% of them, the audit's 0.30 above 29%
+   CoreWeave alone: ours 0.20 and 0.22 for any default, against 0.20 to 0.28 for bankruptcy only

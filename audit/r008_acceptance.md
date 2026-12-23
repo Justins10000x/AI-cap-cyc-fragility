@@ -73,3 +73,6 @@ published; v2 sits beside them.
    - **No:** H3, a fully real-time H4, A34SNO and chip production. They would cover one to three downturns. Even a light that warned before each one and was never wrong couldn't get p below about 0.15.
    - **For those four, report only** how often the first figure and today's figure give a different on/off reading, over the months both exist. That says how far to trust the reading on the day. It is a description, with no p value.
 3. **Rule 6: the p value must be calibrated** (A038). Report, beside the published one, the share of all slides, including those under 24 months, that would earn a published p at least as small. The q values use the calibrated p. "Robust" in rule 8 means that q.
+
+4. **"Robust" rests on random spells (X058's method), added 23 December 2026, evening** (`history2/a043_ruling.md`, `a042_check_v2.py`). Report the calibrated slides beside them. Reason: both tests are honest, but slides can't reach the small p values
+   that 28 pairs need, even for a light that works. It changes no verdict in v2.

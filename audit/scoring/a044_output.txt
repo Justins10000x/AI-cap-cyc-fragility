@@ -1,0 +1,5 @@
+releases used for clustering: {'META-Q4-CAPEX27-GE180': 'meta-q4-2026', 'META-Q4-CAPEX27-GE200': 'meta-q4-2026', 'GOOGL-Q4-CAPEX27-GE300': 'googl-q4-2026', 'GOOGL-Q4-CAPEX27-GE350': 'googl-q4-2026', 'AMZN-Q4-CAPEX27-GE270': 'amzn-q4-2026', 'AMZN-Q4-CAPEX27-GE300': 'amzn-q4-2026', 'CRWV-BANKRUPT-2027': 'CRWV-BANKRUPT-2027', 'ORCL-JUNK-EITHER-2027H1': 'ORCL-JUNK-EITHER-2027H1'}
+research  n 8 (expected 8); Brier 0.10959 by hand 0.10959; market 0.08097 by hand 0.08097; skill -0.354 by hand -0.354
+audit     n 8 (expected 8); Brier 0.09300 by hand 0.09300; market 0.08097 by hand 0.08097; skill -0.149 by hand -0.149
+which price is used for my two questions: {'CRWV-BANKRUPT-2027': 0.1, 'ORCL-JUNK-EITHER-2027H1': 0.18}
+blind chat rows on these questions today: []

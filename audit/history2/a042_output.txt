@@ -1,0 +1,29 @@
+1-2. Rebuilt with separate code
+   orders_core_rt       months 343; different 0; one has a reading and the other doesn't 0
+                        capex: warned 3 of 6 (2014-03 20m; 2016-09 16m; 2023-03 8m); missed none, late 2001-06; 2008-09; 2019-09; false 1 of 7 (2006-02); from 1998-05
+   squeeze_half_rt      months 491; different 0; one has a reading and the other doesn't 0
+                        capex: warned 5 of 7 (1990-06 10m; 2001-06 1m; 2008-09 4m; 2016-09 18m; 2019-09 18m); missed 2023-03, late 2014-03; false 1 of 8 (1998-11); from 1986-01
+   orders_core_vintage  months 357; different 0; one has a reading and the other doesn't 0
+                        capex: warned 5 of 6 (2001-06 2m; 2008-09 17m; 2014-03 19m; 2016-09 16m; 2019-09 0m); missed 2023-03, late none; false 0 of 6 (none); from 1997-03
+   squeeze_vintage      months 491; different 0; one has a reading and the other doesn't 0
+                        capex: warned 6 of 7 (1990-06 10m; 2001-06 1m; 2008-09 4m; 2016-09 6m; 2019-09 18m; 2023-03 0m); missed 2014-03, late none; false 2 of 9 (1991-12; 1998-08); from 1986-01
+   orders: first prints 357 from 1997-02, vintages 6747 values over 722 release days from 1997-03-06
+3. Honest, and able to see? Lights with random timing, and lights that really do warn. Against capex downturns, 5% level and 0.5% level
+  light's rhythm  false 5% slides  false 5% spells  false 2% slides  false 2% spells  sees 5% slides  sees 5% spells  sees 1% slides  sees 1% spells
+     orders_core            0.040            0.040            0.008            0.012           0.450           0.900             0.0           0.550
+earnings_squeeze            0.020            0.040            0.004            0.012           0.888           0.950             0.0           0.825
+  ebp_above_zero            0.048            0.048            0.020            0.024           0.925           0.962             0.0           0.788
+          credit            0.028            0.020            0.004            0.000           0.762           0.962             0.0           0.812
+4. The floor: smallest p by each method, a light with the same rhythm that warned before every downturn and was never wrong
+   orders_core        random spells reaching a perfect score of 1: 0.0000
+   earnings_squeeze   random spells reaching a perfect score of 1: 0.0000
+   ebp_above_zero     random spells reaching a perfect score of 1: 0.0000
+   orders_core_rt     random spells reaching a perfect score of 1: 0.0025
+   to get q 0.10 alone among 28 pairs, p must be 0.0036 or less
+5. Under each method
+   p_calibrated: best q 0.224; pairs at 0.10 or less: 0; lowest p's ebp_above_zero equity 0.0265, ebp_above_zero capex 0.0305, credit supplier 0.0355
+   p_spells: best q 0.157; pairs at 0.10 or less: 0; lowest p's orders_core capex 0.0105, ebp_above_zero capex 0.0112, ebp_above_zero equity 0.0257
+
+real	1m0.782s
+user	1m0.709s
+sys	0m0.035s

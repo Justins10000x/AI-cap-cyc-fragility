@@ -1,0 +1,27 @@
+   H1 orders  capex    warned 5 of 6 (2001-06 2m; 2008-09 17m; 2014-03 19m; 2016-09 16m; 2019-09 0m), false 0 of 6, on 22%; score +0.83, p 0.01305
+   H1 orders  supplier warned 3 of 3 (2001-12 8m; 2008-12 20m; 2015-06 1m), false 2 of 6, on 22%; score +0.67, p 0.01445
+   H1 orders  equity   warned 2 of 4 (2007-10 6m; 2020-02 5m), false 4 of 6, on 22%; score -0.17, p 0.59162
+   H4 profits capex    warned 6 of 7 (1990-06 10m; 2001-06 1m; 2008-09 4m; 2016-09 6m; 2019-09 18m; 2023-03 0m), false 2 of 9, on 10%; score +0.63, p 0.01265
+   H4 profits supplier warned 2 of 3 (2001-12 7m; 2008-12 7m), false 6 of 9, on 10%; score +0.00, p 0.16619
+   H4 profits equity   warned 3 of 5 (1989-10 2m; 2000-03 19m; 2020-02 23m), false 4 of 9, on 10%; score +0.16, p 0.24419
+   family of 31: orders_core capex q 0.090; ebp_above_zero capex q 0.090; H1 orders capex q 0.090; H1 orders supplier q 0.090; H4 profits capex q 0.090
+      H1 orders without 1987-06: score +0.83, p 0.0102
+      H1 orders without 1990-06: score +0.83, p 0.0102
+      H1 orders without 2001-06: score +0.63, p 0.0186
+      H1 orders without 2008-09: score +0.47, p 0.0790
+      H1 orders without 2014-03: score +0.63, p 0.0368
+      H1 orders without 2016-09: score +0.63, p 0.0540
+      H1 orders without 2019-09: score +0.63, p 0.0410
+      H1 orders without 2023-03: score +1.00, p 0.0008
+   H1 orders: q 0.090, worst p with one left out 0.0790 -> does not pass
+      H4 profits without 1987-06: score +0.63, p 0.0104
+      H4 profits without 1990-06: score +0.50, p 0.0436
+      H4 profits without 2001-06: score +0.50, p 0.0322
+      H4 profits without 2008-09: score +0.50, p 0.0338
+      H4 profits without 2014-03: score +0.78, p 0.0030
+      H4 profits without 2016-09: score +0.50, p 0.0426
+      H4 profits without 2019-09: score +0.39, p 0.0902
+      H4 profits without 2023-03: score +0.50, p 0.0346
+   H4 profits: q 0.090, worst p with one left out 0.0902 -> does not pass
+What each light says now, on the record: H1 off, H4 off at 2026-11; H1's last spell on: 2020-08
+On or off, share of months that differ: first prints against the record 21%; today's figures against the record 20%
