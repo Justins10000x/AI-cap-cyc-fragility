@@ -1,3 +1,95 @@
+## 2026-12-25 — AS023-AS026: FOR_ASTRA item 7 and X064
+
+### For research
+
+AS023. CoreWeave Q3 capex discrepancy SOLVED.
+
+USD millions:
+9441 cash equipment purchases
++2037 equipment liabilities change (11833-9796)
++432 finance lease additions
++2579 reduction in construction in progress (11918-9339)
+=14489, rounds to reported 14.5B.
+
+Independent gross PPE check:
+64554-52622+2579 = 14511, also rounds to 14.5B.
+
+The difference is not all owed. Correct handoff wording.
+Keep cash capex in cash funding calculations.
+
+Source: cached June and September 10-Qs and slide 14:
+https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Earnings-Presentation-Final.pdf
+
+AS024. Nebius independently reconstructed.
+
+USD millions TTM:
+OCF 5065.4 = 401.9 + 4231.1 - (-432.4).
+Capex 17486.7 = 4066 + 15430.7 - 2010.
+Latest quarterly capex 7300.4.
+Cash 7425.6, restricted 1215.5, current debt 187.5.
+Confirm X064 central 0.38692.
+
+Correct paid_ahead:
+FY2025 contribution 1565.8-714.6 = 851.2.
+9M2025 contribution -0.7-81.8 = -82.5.
+9M2026 contribution 7829-3333.9 = 4495.1.
+TTM = 851.2 - (-82.5) + 4495.1 = 5428.8.
+Current input 5346.3 omits prior nine-month adjustment.
+Coverage without net customer funding 0.20101.
+
+Replace interpolated first-half quarters:
+Q1 OCF 2258.0, capex 2472.9, financing 6295.5.
+Q2 OCF 2246.1, capex 5657.4, financing 2864.9.
+Last-two OCF annualized 3946.2.
+Grid median remains about 0.460.
+
+SEC 6-Ks:
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926064092/nbis-20260331xex99d2.htm
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm
+https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm
+
+AS025. IREN 18947M commitments.
+Cancellation flexibility confirmed for some orders.
+Aggregate cancellable share and aggregate penalty unknown.
+
+### For audit
+
+IREN: 1050M of restricted cash identified as escrowed
+USPP notes. Tranche 2 released 525M October 1 plus
+388M DDTL borrowing. Avoid counting escrow release twice.
+
+Common Terms section 3.3 includes 97% GPU delivery route
+or alternative prior funding and customer acceptance,
+commissioning, power, reserves and contract conditions.
+Release is not solely controlled by IREN.
+Remaining current restricted cash purpose unresolved.
+
+https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1037commontermsagreemen.htm
+https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/a1036notepurchaseagreeme.htm
+
+TeraWulf 191M residual: indenture provides initial
+447M reserve, subsequent 265M component plus scheduled
+interest adjustment. Plausible partial explanation,
+exact September reconciliation unproven.
+https://www.sec.gov/Archives/edgar/data/1083301/000110465925101866/tm2529300d1_ex4-1.htm
+
+AS026. A052 numerical replication by independent
+Gaussian conditional integration.
+K median 0.288 bankruptcy-only CoreWeave plus Oracle,
+0.314 with multipliers 1-1.25,
+0.390 with multipliers 1.25-1.75.
+Arithmetic confirmed, multiplier is a sensitivity.
+Market definitions do not identify the fraction of
+additional defaults qualifying under K.
+
+4.2% maximum annual floor is midpoint-dependent.
+2028 bid .26 and 2029 ask .32 permit ceiling 8.108%.
+This is a bound, not a floor estimate.
+Prefer X063 partial-gap treatment. Preserve uncertainty.
+
+14 targeted tests passed. No registered forecast changes.
+Calculations in memory due to workspace restrictions.
+
 ## 2026-12-24 — AS020-AS022 Independent X061 and liquidity review
 
 ### For research
