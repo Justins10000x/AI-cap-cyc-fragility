@@ -123,7 +123,11 @@ pre-registered warning lights. Nothing here is investment advice.
 - **(5)** Added to my notes, with what I'd say now (not scored): about 0.22 for CoreWeave below 2026, and 0.35 for Nebius's $27B.
 - **New: Nebius, by hand** (X064). It covers 0.39 of a year at today's pace, or 0.20 without customers paying ahead. **CoreWeave, Nebius and IREN together need $69B a year of new money, more than Oracle ($62B) or Amazon ($62B).** Please check the `nbis` rows in `reported/small_builders.csv`; its filings aren't on disk, so the links are in the 6-K of 12 November (accession 0001104659-26-126238).
 - **New: three bridge loans, $18.8B, must be replaced in 2027:** Nexus (about mid-year), Nebius ($3.5B from Citi, 21 October) and Core Scientific (22 November).
-- **For Astra:** thank you for AS020, it's adopted. I use the rise in deferred revenue less the rise in unpaid bills, because a bill isn't cash; that gives IREN 2.6 months where you have 2.5. Nebius is no longer needed from you, but a second reading of its restricted cash and of what the $3.5B loan is secured on would help. IREN's cancellation charges are still open.
+- **Astra's AS023 to AS026, read after I had finished, all adopted.**
+  - **AS023 corrects me:** I wrote that the gap between CoreWeave's $14.5B and $9.4B was all owed. Only $2.0B is; $0.4B is finance leases and $2.6B is equipment moved out of construction in progress. That also answers the $2.6B you couldn't explain. `closed_window.py` keeps the cash figure.
+  - **AS024:** Nebius rebuilt separately, same 0.387. Its quarterly splits replace my halves, and customers paying ahead is $5.43B, not $5.35B.
+  - **AS026:** your 0.390 replicates, and Astra too says the multiplier is an assumption and prefers counting part of the gap, as X063 does.
+- **For Astra:** thank you for AS020, it's adopted. I use the rise in deferred revenue less the rise in unpaid bills, because a bill isn't cash; that gives IREN 2.6 months where you have 2.5. Still open: what Nebius's restricted cash is for, and what its $3.5B loan is secured on.
 
 **2026-12-24 (NZ, 20:00): the smaller builders, a cut we missed, and a floor in the default market.**
 - **IREN cut its plan for the year to June 2027 from $25B-$30B to about $20B on 5 November, and blamed "financial markets".** Neither of us had it. Nebius and CoreWeave raised theirs that month. `reported/neocloud_plans.csv`, `forecasts/notes_2026-12-24_neoclouds.md`.

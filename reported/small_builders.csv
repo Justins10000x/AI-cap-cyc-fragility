@@ -45,16 +45,16 @@ eqix,for_building,2026-09-30,1,10-Q to 30 Sep 2026,filed,current part
 dlr,for_building,2026-09-30,0,10-Q to 30 Sep 2026,filed,purpose not stated
 nbis,for_building,2026-09-30,851.5,6-K of 12 Nov 2026,filed,the part in other current assets; the purpose isn't said. The other 364.0 is long-term
 nbis,ocf,2025-12-31,834.3,20-F for 2025; 6-K of 12 Nov 2026,filed,the year (401.9) less nine months (-432.4)
-nbis,ocf,2026-03-31,2252.05,6-K of 12 Nov 2026,filed,nine months (4231.1) less the third quarter (-273.0); halved
-nbis,ocf,2026-06-30,2252.05,6-K of 12 Nov 2026,filed,as above
+nbis,ocf,2026-03-31,2258.0,6-Ks for the first and second quarters of 2026,filed,as read by Astra (AS024); the four quarters sum to our totals
+nbis,ocf,2026-06-30,2246.1,6-Ks for the first and second quarters of 2026,filed,as read by Astra (AS024); the four quarters sum to our totals
 nbis,ocf,2026-09-30,-273.0,6-K of 12 Nov 2026,filed,as printed
 nbis,capex,2025-12-31,2056.0,20-F for 2025; 6-K of 12 Nov 2026,filed,the year (4066.0) less nine months (2010.0)
-nbis,capex,2026-03-31,4065.15,6-K of 12 Nov 2026,filed,nine months (15430.7) less the third quarter (7300.4); halved
-nbis,capex,2026-06-30,4065.15,6-K of 12 Nov 2026,filed,as above
+nbis,capex,2026-03-31,2472.9,6-Ks for the first and second quarters of 2026,filed,as read by Astra (AS024); the four quarters sum to our totals
+nbis,capex,2026-06-30,5657.4,6-Ks for the first and second quarters of 2026,filed,as read by Astra (AS024); the four quarters sum to our totals
 nbis,capex,2026-09-30,7300.4,6-K of 12 Nov 2026,filed,as printed; property and intangibles
 nbis,fin,2025-12-31,106.4,20-F for 2025; 6-K of 12 Nov 2026,filed,the year (5125.5) less nine months (5019.1)
-nbis,fin,2026-03-31,4580.2,6-K of 12 Nov 2026,filed,nine months (16618.0) less the third quarter (7457.6); halved
-nbis,fin,2026-06-30,4580.2,6-K of 12 Nov 2026,filed,as above
+nbis,fin,2026-03-31,6295.5,6-Ks for the first and second quarters of 2026,filed,as read by Astra (AS024); the four quarters sum to our totals
+nbis,fin,2026-06-30,2864.9,6-Ks for the first and second quarters of 2026,filed,as read by Astra (AS024); the four quarters sum to our totals
 nbis,fin,2026-09-30,7457.6,6-K of 12 Nov 2026,filed,as printed
 nbis,cash,2026-09-30,7425.6,6-K of 12 Nov 2026,filed,as printed
 nbis,all_cash,2026-09-30,8641.1,6-K of 12 Nov 2026,filed,cash plus restricted cash of 1215.5
@@ -63,4 +63,4 @@ nbis,promised,2026-09-30,2731.5,6-K of 12 Nov 2026,filed,purchase commitments th
 nbis,raised_since,2026-10-22,3500,6-K of 12 Nov 2026,filed,364-day loan from Citi; whether it is drawn isn't said
 nbis,due_since,2027-10-21,3500,6-K of 12 Nov 2026,filed,the same loan falls due
 iren,paid_ahead,2026-09-30,2242.8,10-K to 30 Jun 2026 and 10-Q to 30 Sep 2026,filed,a year's rise in deferred revenue (2464.2) less the rise in receivables (221.4): bills not yet paid aren't cash
-nbis,paid_ahead,2026-09-30,5346.3,20-F for 2025; 6-K of 12 Nov 2026,filed,nine months: 7829.0 less 3333.9; and 2025: 1565.8 less 714.6 (nearly all of it in the last quarter)
+nbis,paid_ahead,2026-09-30,5428.8,20-F for 2025; 6-K of 12 Nov 2026,filed,a year's rise in deferred revenue less the rise in receivables: 2025 (851.2) less its first nine months (-82.5) plus nine months of 2026 (4495.1). Corrected by Astra (AS024)

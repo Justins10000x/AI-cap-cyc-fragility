@@ -31,7 +31,7 @@ SECOND VERSION (25 December 2026, X064), after the audit's A051 and Astra's AS02
     aside to finish a building") holds for two-thirds of it. The rest is reserves for debt payments and security for power contracts.
   - IREN's share sale after September (630m) was missed and is in. TeraWulf's December notes are priced but not closed, so they have a column of their own.
   - without_paid_ahead: IREN's and Nebius's cash flow is mostly customers paying before they are served. That money comes with new orders and could stop too.
-  - Nebius is added, by hand from its 6-Ks. Two quarters are half-years split in two, which only touches the "last two quarters" variants.
+  - Nebius is added, by hand from its 6-Ks. Astra rebuilt it independently and got the same 0.387 (AS024); two of its quarterly splits are used here.
   - 72 variants: restricted cash for building only, all of it, or none.
 
     python3 src/small_builders.py      -> results/small_builders.csv, small_builders_grid.csv

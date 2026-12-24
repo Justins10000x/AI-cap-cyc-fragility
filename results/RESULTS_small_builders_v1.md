@@ -50,8 +50,8 @@ Right: the size (the five spend 4% of what the six giants do), and buildings rat
 
 ## Limits
 - **The range is wide.** Over 72 variants: Applied Digital 0.19 to 0.87, Cipher 0.00 to 0.92, Core Scientific 0.23 to 1.18, IREN 0.17 to 1.18, Nebius 0.26 to 0.78, TeraWulf 0.00 to 0.73. All six are below 1 in the middle variant (0.29 to 0.69).
-- **Nebius is read by hand,** from its 6-Ks and its 2025 annual report. It doesn't say what its restricted cash is for; I count the part it calls current ($0.85B). Its short-term loan from Citi is netted out, because it falls due within a year and may not be drawn.
+- **Nebius is read by hand,** from its 6-Ks and its 2025 annual report. Astra rebuilt it separately and gets the same 0.39 and 0.20 (AS024). It doesn't say what its restricted cash is for; I count the part it calls current ($0.85B). Its short-term loan from Citi is netted out, because it falls due within a year and may not be drawn.
 - **It plans to speed up.** Nebius's $40B-$45B for 2027 is about half as much again as the pace used here.
 - What customers paid ahead is the rise in deferred revenue less the rise in unpaid bills. The audit and Astra use the first alone for IREN, which gives two and a half months; mine gives 2.6.
 - Departures from the first rules are listed in the script. IREN's chips sit on a line of their own that the usual tag misses.
-- CoreWeave's own count of its third-quarter spending is $14.5B; it had paid $9.4B in cash. The audit finds that what it owes for equipment rose by $2.0B to $11.8B in the quarter, and can't explain another $2.6B. `closed_window.py` uses the cash figure, so it understates what CoreWeave needs.
+- CoreWeave counts $14.5B of spending in its third quarter and paid $9.4B in cash. Astra has solved the gap (AS023): $2.0B more is owed to suppliers, $0.4B is new finance leases, and $2.6B is equipment moved out of construction in progress, so bought in earlier quarters. So the cash figure in `closed_window.py` is the right one, and only the $2.0B is a new bill. (Corrects my earlier line that the whole gap was owed.)
