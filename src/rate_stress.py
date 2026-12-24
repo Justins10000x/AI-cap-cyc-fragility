@@ -19,6 +19,7 @@ from __future__ import annotations
 import os
 import pandas as pd
 import circular_funding as cf
+import current_debt
 import runway
 from hyperscalers import DEBT_TAG, NAMES
 
@@ -28,8 +29,7 @@ INTEREST = {"msft": "InterestExpenseNonoperating", "googl": "InterestExpenseNono
             "amzn": "InterestExpenseNonoperating", "meta": "InterestExpenseDebt",
             "orcl": "InterestExpense", "crwv": "InterestExpenseDebt"}
 DUE_12M = {"msft": "LongTermDebtCurrent", "googl": "LongTermDebtCurrent", "amzn": "LongTermDebtCurrent",
-           "meta": "LongTermDebtCurrent", "orcl": "NotesPayableCurrent",   # DebtCurrent is tagged only at year-end
-           "crwv": "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"}
+           "meta": "LongTermDebtCurrent", "orcl": "NotesPayableCurrent"}   # DebtCurrent is tagged only at year-end. CoreWeave: current_debt.crwv
 DEBT = dict(DEBT_TAG, crwv="DebtInstrumentCarryingAmount")
 LABEL = dict(NAMES, crwv="CoreWeave")
 
@@ -56,7 +56,7 @@ def borrower(co: str) -> dict:
     op = cf.quarterly(f, "OperatingIncomeLoss").tail(4)
     intr = cf.quarterly(f, INTEREST[co])
     debt = latest(cf.instant(f, DEBT[co]), op.index[-1], f"{co} debt")
-    due = latest(cf.instant(f, DUE_12M[co]), op.index[-1], f"{co} debt due")
+    due = latest(current_debt.crwv(f, DATA) if co == "crwv" else cf.instant(f, DUE_12M[co]), op.index[-1], f"{co} debt due")
     if co == "crwv":
         q = pd.DataFrame({"capex": cf.quarterly(f, "PaymentsToAcquirePropertyPlantAndEquipment"),
                           "ocf": cf.quarterly(f, "NetCashProvidedByUsedInOperatingActivities")}).dropna().tail(2)

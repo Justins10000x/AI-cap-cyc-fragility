@@ -19,7 +19,7 @@ S2,"Nvidia cash conversion, ex investment gains",0.79 (2026-10-25),< 0.70,clear,
 S3,Nvidia supply and capacity commitments,$390B (2026-10-25),lower than the previous quarter-end,clear,v1.3; 95 -> 119 -> 279 -> 390,clear,2026-10-25
 S4,Nvidia inventory and commitment provisions / revenue,0.6% (2026-10-25),> 6%,clear,v1.3; 2022 downturn up to 8.5%; Apr 2025 export charge 5.2%,clear,2026-10-25
 M1,"AI basket absorption ratio, standardised shift",+2.88 (2026-12-21),>= +1.0,TRIPPED,"v1.4; 12 names, k=2 (Kritzman et al. 2011)",TRIPPED,2026-12-21
-M2,CoreWeave distance to default (Merton),0.91 (2026-12-21),< 1.0,TRIPPED,v1.4; peak 1.67 (Jun 2026),TRIPPED,2026-12-21
+M2,CoreWeave distance to default (Merton),0.91 (2026-12-21),< 1.0,TRIPPED,v1.4; peak 1.63 (Jun 2026),TRIPPED,2026-12-21
 H1,core capital-goods orders below a year earlier (3-month sums),off (2026-10),on,clear,v1.5; warned before 5 of 6 computer-investment downturns; not significant once the test is corrected (A038),clear,2026-10-31
 H2,Baa spread 1pt above its 12-month low,off (2026-11),on,clear,v1.5; mostly arrives with the downturn (lead 2m); not significant (A038),clear,2026-11-30
 H3,IT investment growth below half its 2-year high,off (2026-11),on,clear,"v1.5; lost its Nasdaq record on the right series; not significant (X054, A038)",clear,2026-09-30

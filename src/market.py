@@ -128,7 +128,7 @@ def balance_date(facts: dict, day) -> pd.Timestamp:
     return pd.Timestamp(max(ends))
 
 
-DEBT = {"crwv": ("DebtInstrumentCarryingAmount", "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"),
+DEBT = {"crwv": ("DebtInstrumentCarryingAmount", None),                              # due within a year: current_debt.crwv
         "orcl": ("LongTermNotesAndLoans", ("NotesPayableCurrent", "DebtCurrent"))}     # quarterly filings use the first, yearly ones the second
 
 
@@ -146,7 +146,15 @@ def at_date(facts: dict, tags, date) -> float:
 def debt_and_leases(co: str, facts: dict, cutoff) -> tuple:
     """(debt, due within a year, operating and finance leases, their part due within a year) at one balance date"""
     debt_tag, due_tag = DEBT[co]
-    debt, due = at_date(facts, debt_tag, cutoff), at_date(facts, due_tag, cutoff)
+    debt = at_date(facts, debt_tag, cutoff)
+    if co == "crwv":
+        import current_debt
+        s = current_debt.crwv(facts, DATA)
+        if cutoff not in s.index:
+            raise ValueError(f"no current debt for CoreWeave at {pd.Timestamp(cutoff).date()}: download its newest filing")
+        due = float(s[cutoff])
+    else:
+        due = at_date(facts, due_tag, cutoff)
     if co == "orcl":
         debt = debt + due           # Oracle's notes tag is the non-current part
     def lease(tag):

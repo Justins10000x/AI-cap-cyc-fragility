@@ -21,7 +21,7 @@ Usage (repo root; standard library only, so any python3 works):
 fetch_data.py calls `make` automatically after every download.
 """
 from __future__ import annotations
-import argparse, datetime as dt, hashlib, json, os, shutil, sys
+import argparse, datetime as dt, hashlib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"snapshots", "__pycache__", "nport", "markets"}   # nport: large SEC fund files with checksums of their own (bond_holders.py);
@@ -41,6 +41,25 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
+# The SEC's site adds a script to the end of every page it serves, and its address changes with each download (audit A047, which found the pattern).
+SEC_SCRIPT = re.compile(rb'<script[^>]*src="/[^"]{20,}"[^>]*>\s*</script>(?=\s*</body>\s*</html>\s*$)', re.I)
+
+
+def content_sha256(path: str) -> str | None:
+    """For a saved SEC page, the hash without that script: the one that can be repeated on another day. None for any other file."""
+    if not path.endswith((".htm", ".html")):
+        return None
+    with open(path, "rb") as f:
+        return hashlib.sha256(SEC_SCRIPT.sub(b"", f.read())).hexdigest()
+
+
+def entry(path: str) -> dict:
+    """sha256 is of the file as saved, which shows whether our copy has been altered. content_sha256 says whether two copies hold the same filing."""
+    e = dict(sha256=sha256(path), bytes=os.path.getsize(path))
+    c = content_sha256(path)
+    return dict(e, content_sha256=c) if c else e
+
+
 def data_files(base: str) -> list[str]:
     """Relative paths of every data file under base, excluding snapshots/ and hidden files."""
     out = []
@@ -53,8 +72,7 @@ def data_files(base: str) -> list[str]:
 
 
 def manifest_for(base: str, label: str, note: str = "") -> dict:
-    files = {r: dict(sha256=sha256(os.path.join(base, r)), bytes=os.path.getsize(os.path.join(base, r)))
-             for r in data_files(base)}
+    files = {r: entry(os.path.join(base, r)) for r in data_files(base)}
     return dict(label=label, created=dt.datetime.now().isoformat(timespec="seconds"), note=note,
                 n_files=len(files), total_bytes=sum(v["bytes"] for v in files.values()), files=files)
 
@@ -111,15 +129,16 @@ def verify(label: str, data_dir: str | None = None, manifest_dir: str | None = N
 
 
 def current(data_dir: str | None = None, manifest_dir: str | None = None) -> str | None:
-    """Label of the newest snapshot whose files exactly match data/ now, or None."""
+    """Label of the newest snapshot whose files match data/ now, or None. A filing downloaded again matches if only the SEC's script differs."""
     data, _, mans = paths(data_dir, manifest_dir)
     if not os.path.isdir(mans):
         return None
-    now = {r: sha256(os.path.join(data, r)) for r in data_files(data)}
+    now = {r: entry(os.path.join(data, r)) for r in data_files(data)}
+    same = lambda a, b: a["sha256"] == b["sha256"] or ("content_sha256" in b and a.get("content_sha256") == b["content_sha256"])
     for f in sorted(os.listdir(mans), reverse=True):
         if f.endswith(".json"):
             man = json.load(open(os.path.join(mans, f)))
-            if {r: m["sha256"] for r, m in man["files"].items()} == now:
+            if man["files"].keys() == now.keys() and all(same(now[r], m) for r, m in man["files"].items()):
                 return man["label"]
     return None
 

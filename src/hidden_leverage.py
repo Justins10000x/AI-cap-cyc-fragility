@@ -61,7 +61,7 @@ def balance(co: str) -> dict:
     if co in mk.DEBT:
         b = mk.borrower_dd(co, TICKERS[co], risk_free())
         return dict(out, due=b["due_12m"] / 1e9, F=b["default_point"] / 1e9, sigma_E=b["sigma_E"])
-    due, _ = census._at(f, census.PRINCIPAL, date)
+    due, _ = census.principal_due(co, f, date)
     due = 0.0 if due != due else due / 1e9
     return dict(out, due=due, F=mk.default_point(due, out["D1"]))
 

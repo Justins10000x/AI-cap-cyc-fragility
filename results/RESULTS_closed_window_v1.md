@@ -3,6 +3,8 @@
 Snapshot 20261218, latest quarterly filings. Code: `src/closed_window.py`. The rules, the tests and my expectation were committed before the first run (cfc7681, X051).
 **Conflict:** this chat is Claude, made by Anthropic, a large customer of Amazon and Alphabet. Not advice.
 
+> **Update, 24 December.** CoreWeave's debt due is now its balance sheet's current debt ($10.57B, was $10.97B). Its own money covered 0.00 of spending in 2026 Q1 and 0.14 in Q2 (was 0.07 and 0.19). It still covers none today.
+
 > **Update, 23 December, afternoon (audit A033). Read this first.** The audit reproduced every input and changed what matters most.
 > - **The better headline is the cushion: cash flow after dividends over spending.** For the four giants it was 2.30 at the end of 2023 and is **1.03 over the past year, 0.78 at the latest pace** (`src/cushion.py`; two separate readers
 >   agree). The 1.25 below counts cash on hand, and part of that is borrowed. Without the $139B it raised in a year, Alphabet is at 1.28, not 1.78.

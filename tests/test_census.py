@@ -27,7 +27,8 @@ def test_headline_weights_by_debt_and_counts_untagged():
 
 # Hand-checked on 9 Dec 2026 from the raw company facts: trailing four quarters = last fiscal year
 # - year-to-date a year ago + year-to-date now; principal due as tagged at the quarter-end.
-HAND = {("crwv", "2026-09-30"): dict(ocf_4q=7_196_949_000, interest_cash_4q=1_650_876_000, principal_due=10_974_000_000, minsky="speculative",
+# CoreWeave's due corrected 24 Dec: the two current debt lines of its 10-Q, 9,183 + 1,389 (AS013, A046).
+HAND = {("crwv", "2026-09-30"): dict(ocf_4q=7_196_949_000, interest_cash_4q=1_650_876_000, principal_due=10_572_000_000, minsky="speculative",
                                      # A013 (12 Dec): expense 2,105,051,000 + capitalised 313,958,000; prepayments 6,263,836,000
                                      interest_4q=2_419_009_000, ocf_ex_deferred_revenue_4q=933_113_000, minsky_ex_prepayments="Ponzi"),
         ("meta", "2026-09-30"): dict(ocf_4q=133_087_000_000, interest_4q=1_461_000_000, principal_due=2_747_000_000, minsky="hedge"),

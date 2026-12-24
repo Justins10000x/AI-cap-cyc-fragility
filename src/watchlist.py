@@ -519,7 +519,7 @@ def evaluate(r: pd.DataFrame, g: pd.DataFrame, earn: pd.DataFrame | None = None,
         f">= +{M1_AR_SHIFT:.1f}", None if a is None else a >= M1_AR_SHIFT, "v1.4; 12 names, k=2 (Kritzman et al. 2011)")
     dd = mkt.get("crwv_dd")
     row("M2", "CoreWeave distance to default (Merton)", "n/a" if dd is None else f"{dd:.2f} ({mkt['crwv_dd_date']})",
-        f"< {M2_CRWV_DD:.1f}", None if dd is None else dd < M2_CRWV_DD, "v1.4; peak 1.67 (Jun 2026)")
+        f"< {M2_CRWV_DD:.1f}", None if dd is None else dd < M2_CRWV_DD, "v1.4; peak 1.63 (Jun 2026)")
 
     # v1.5 (4 Dec 2026): long-history analogues, tested in history.py
     for code, (col, desc, evidence) in H_LIGHTS.items():

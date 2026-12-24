@@ -27,6 +27,7 @@ import os
 import pandas as pd
 
 import circular_funding as cf
+import current_debt
 from hyperscalers import CAPEX_TAG, NAMES, OCF_TAG
 from runway import BUYBACK, DIV, ST_INV
 
@@ -36,7 +37,7 @@ CAPEX = dict(CAPEX_TAG, crwv="PaymentsToAcquirePropertyPlantAndEquipment")
 SHORT = dict(ST_INV, crwv="MarketableSecuritiesCurrent")
 DIVS = dict(DIV, crwv=[])
 DUE = {"msft": "LongTermDebtCurrent", "googl": "LongTermDebtCurrent", "amzn": "LongTermDebtCurrent", "meta": "LongTermDebtCurrent",
-       "orcl": "NotesPayableCurrent", "crwv": "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"}
+       "orcl": "NotesPayableCurrent"}               # CoreWeave: current_debt.crwv
 CENTRAL = dict(ocf="last 4", capex="latest", kept=0.25, rolled=0.0)
 GRID = [dict(zip(("ocf", "capex", "kept", "rolled"), v)) for v in itertools.product(("last 4", "last 2"), ("latest", "last 4"), (0.0, 0.25, 0.5), (0.0, 1.0))]
 
@@ -51,7 +52,7 @@ def panel(co: str) -> pd.DataFrame:
     pooled = [x for t in DIVS[co] if t in f for x in f[t]["units"]["USD"]]
     p["dividends"] = cf.quarterly({"_d": {"units": {"USD": pooled}}}, "_d") if pooled else 0.0
     p["liquid"] = cf.instant(f, "CashAndCashEquivalentsAtCarryingValue") + cf.instant(f, SHORT[co]).reindex(p.index).fillna(0.0)
-    p["due"] = cf.instant(f, DUE[co])
+    p["due"] = current_debt.crwv(f, DATA) if co == "crwv" else cf.instant(f, DUE[co])
     return p.sort_index() / 1e9
 
 

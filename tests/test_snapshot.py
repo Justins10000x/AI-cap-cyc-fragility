@@ -43,3 +43,14 @@ def test_fund_files_do_not_count_as_market_data(tmp_path):
     os.makedirs(os.path.join(d, "nport"))
     open(os.path.join(d, "nport", "2026q3_nport.zip"), "w").write("big")
     assert sn.current(d, m) == "20261202"
+
+
+def test_a_filing_downloaded_again_is_the_same_filing(tmp_path):
+    import snapshot as s
+    page = lambda k: b"<html><body><p>10-Q</p><script type=\"text/javascript\" src=\"/" + k * 30 + b"\"></script></body></html>\n"
+    a, b, c = (tmp_path / n for n in ("a.htm", "b.htm", "c.htm"))
+    a.write_bytes(page(b"x")); b.write_bytes(page(b"y")); c.write_bytes(page(b"y").replace(b"10-Q", b"10-K"))
+    A, B, C = (s.entry(str(f)) for f in (a, b, c))
+    assert A["sha256"] != B["sha256"] and A["content_sha256"] == B["content_sha256"] != C["content_sha256"]
+    j = tmp_path / "x.json"; j.write_text("{}")
+    assert "content_sha256" not in s.entry(str(j))

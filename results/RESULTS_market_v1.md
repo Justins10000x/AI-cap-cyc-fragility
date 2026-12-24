@@ -1,5 +1,7 @@
 # Market v1: fragility read from prices (2–3 December 2026)
 
+> **Update, 24 December 2026.** CoreWeave's debt due within a year is $10.6B in September and $7.5B in June, not the $11.0B and $6.2B below, which came from a tag that covers calendar 2027 (Astra AS013, audit A046). Distance to default at 21 December is 0.912, and its June peak is 1.63, not 1.67. It still fell below 1.0 on 16 November.
+
 **What this adds.** Filings arrive quarterly and late; prices move daily. This adds three standard
 measures of fragility read from market prices. Data: Yahoo Finance prices to 1 Dec 2026 (via
 `fetch_data.py`), SEC filings including CoreWeave's September-quarter 10-Q (filed 12 Nov). Code:

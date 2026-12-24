@@ -6,6 +6,11 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-24 · **Debt due within a year is the current debt on the balance sheet** (Astra AS013, ruled by the audit, A046; `src/current_debt.py`). The "next twelve months" tag holds the next calendar year in a quarterly report. CoreWeave: $10.57B, was $10.97B; M2 0.912, was 0.910, still tripped. Where a company shows no current debt, the census adds the rest of
+  this year to all of next and calls it "at most" (Meta, June 2026; its class doesn't change).
+- 2026-12-24 · **Two rules for future light tests** (R008 amendment 5): a downturn left out takes its warnings with it, and a warning must come a month ahead. No past verdict changes. By both chats.
+- 2026-12-24 · **A saved SEC filing gets two hashes:** one of the file as saved, which shows whether our copy was altered, and one without the script the SEC adds to each download, which shows whether two copies hold the same filing (audit A047; `src/snapshot.py`).
+- 2026-12-24 · **Correction to the entry below:** the filing-day rule does move one past month-end for M2, February 2026 (1.009 to 1.226, audit A046). No trip changes.
 - 2026-12-23 · **A balance sheet counts from the day it was filed,** not from a guessed 45 days after the quarter's end, and debt figures from two dates are never added (found by Astra, AS011; `market.balance_date`, `market.debt_and_leases`). Oracle's distance to default goes from 3.37 to 3.31 on November's figures. CoreWeave's, which is light M2, doesn't
   move today; from now on it changes on the filing day instead of up to two weeks later or earlier. By research chat; the audit to confirm for M2.
 - 2026-12-23 · **"Robust" rests on random spells from now on,** with the calibrated slides beside it (audit A042 and R008 amendment 4). On the full revision record H1 and H4 are borderline: q 0.09 in a family of 31, but each leans on one downturn (audit A043). B8 gives no reading, on 7 February and after. By both chats.

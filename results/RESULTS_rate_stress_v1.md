@@ -8,6 +8,8 @@
 > conclusion is unchanged and the exposure larger. The other companies' figures are unchanged.
 > See `AUDIT_2026-12-04.md`.
 
+> **Update, 24 December 2026.** CoreWeave's debt due within a year is now the current debt on its balance sheet, $10.57B, not the $10.97B under a tag that covers calendar 2027 (Astra AS013, audit A046). $37.0B, 78% of its debt, is due or newly borrowed within a year.
+>
 > **Update, 23 December 2026.** Oracle's debt due within a year was being read from May. With the November figure ($9.9B), $76B of its debt reprices within a year. Its operating income over four quarters is
 > now $25.8B. The conclusion is unchanged.
 

@@ -1,0 +1,3 @@
+balance_date,recourse_usd_mn,non_recourse_usd_mn,source,grade
+2026-06-30,6235,1278,"CoreWeave 10-Q filed 12 Aug 2026, balance sheet (tags crwv:RecourseDebtCurrent and crwv:NonRecourseDebtCurrent)",filed_10q_text
+2026-09-30,9183,1389,"CoreWeave 10-Q filed 12 Nov 2026, balance sheet (same tags)",filed_10q_text

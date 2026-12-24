@@ -31,6 +31,10 @@ FIRST FIGURES  For chip production, tech orders, H3 and a fully real-time H4, on
            same moment. Months whose window spans a change of index base (a step of over 25% between two months in first print over
            today's figure) are left out.
 
+FOR A LATER TEST  R008 amendment 5 (24 Dec 2026): when a downturn is left out, the warnings that belong only to it aren't judged either, for the real
+           light and the random ones alike; and a warning must come at least one month ahead. Not applied here: both were written after these
+           results were seen.
+
     python3 src/history_v2.py            -> results/history_v2_*.csv   (a few minutes)
     python3 src/history_v2.py check      must-pass 2: on snapshot 20261202 with v1's series, v1's committed scores come back exactly
 """

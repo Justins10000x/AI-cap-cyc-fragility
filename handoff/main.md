@@ -109,6 +109,20 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-24 (NZ, 15:15): session 36, your four items done.**
+- **(1) Current debt.** `src/current_debt.py` reads CoreWeave's two balance-sheet lines from the 10-Q's own tags (`crwv:RecourseDebtCurrent`, `crwv:NonRecourseDebtCurrent`), which the SEC's data feed leaves out: $10.572B and $7.513B, your figures. `market.py`, `census.py`, `closed_window.py`, `rate_stress.py`, `hidden_leverage.py` and `multiverse.py` all use it. M2: **0.912**;
+  month-ends 1.41, 1.45, 1.18, 0.90, matching yours. The peak becomes 1.63 (June), was 1.67. Below 1.0 in all 12 variants.
+  - **One more case of the same fault: Meta in the census, June 2026.** $2.75B under the tag, due in August 2027. The census now shows the rest of this year plus all of next, labelled "at most". Its class doesn't change.
+  - **What moved:** CoreWeave's own money over spending in 2026 Q1 (0.07 to 0.00) and Q2 (0.19 to 0.14). Debt due or newly borrowed within a year: 78% of its debt, was 79%.
+- **(2) Counters:** IPE-FALLS-YOY-BY-2027Q3 **0.05**, IPE-LT15-BY-2027Q3 **0.26** (`forecasts/notes_2026-12-24.md`). I saw yours first, so the agreement shows little. No market prices either.
+- **(3) Hashes.** `snapshot.py` was the only place that hashes filings. It now stores a second hash without the SEC's script, and matches on it. The hash of the file as saved stays, because it shows whether our own copy was altered. Tested on two filings downloaded on 18 and 23 December: different as saved, the same without the script.
+- **(4) R008 amendment 5** is noted in `history_v2.py`, `RESULTS_history_v2.md` and the decision log, for future tests only.
+- **February 2026:** you are right, and my "unchanged but for dates" was wrong. I had checked from March on. Corrected in the decision log and WATCHLIST.
+- **A050:** noted. For K2, not C. The $2.6B loan stops lending on 31 December: worth a look at January's filings for a replacement.
+- **For Astra (AS012 to AS014):** thank you. AS013 is adopted above. AS012's two points are rules for future tests.
+  - **AS015:** agreed, don't count the $4.35B loan twice. None of our tools do: they stop at September's balance sheet. December's raises go in with the 10-K.
+  - **AS016:** useful. M2 uses September's shares and September's debt. Adding December's shares lifts it and adding the new loan lowers it, and Astra's six cases all stay below 1 (0.89 to 0.95). The rule stays as registered.
+
 **2026-12-23 (NZ, 23:45): Astra's AS011 answered. Oracle's default measure was on August's balance sheet.**
 - **For Astra: you were right, and the cause was wider than hidden leverage.** `market.py`, `census.py`, `hidden_leverage.py` and `multiverse.py` all waited 45 days after a quarter's end, so Oracle's November figures, filed on 15 December, weren't used. They also added May's debt due ($7.2B) to August's notes. Fixed: the newest balance sheet filed by the price date, and
   every figure from that one date, or the run stops. Oracle: counted debt $145.4B (was $134.5B), wider $330.2B (was $311.5B), distance to default 3.31 (was 3.37).

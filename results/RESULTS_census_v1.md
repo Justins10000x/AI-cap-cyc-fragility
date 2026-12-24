@@ -55,7 +55,7 @@ pinned in `tests/test_census.py`. Adding current operating-lease liabilities to 
 | speculative or Ponzi | — | CoreWeave | CoreWeave | CoreWeave | CoreWeave | CoreWeave | CoreWeave | CoreWeave |
 
 - **The rising share is all CoreWeave.** Its operating cash flow ($7.2B) covers its interest
-  ($1.7B) but not the $11.3B of principal due within a year, so it must refinance to stay current.
+  ($1.7B) but not the $10.9B of principal due within a year (corrected 24 Dec 2026, was $11.3B), so it must refinance to stay current.
   Its debt went from $8B to $48B in seven quarters.
 - **No node is Ponzi.** Every node's cash flow still covers its interest.
 - **The bigger story is the level.** The six nodes' debt, including finance leases, rose from about

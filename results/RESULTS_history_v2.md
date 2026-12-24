@@ -39,6 +39,12 @@
 - **"Robust" rests on random spells from now on** (audit A042, `audit/r008_acceptance.md` amendment 4). The audit built 320 lights that really do warn: at the 1% level its slides found none of them, and random spells 55% to 83%. It changes no verdict here.
 - **Never compare first figures with first figures again.** Use the figures as they stood on the day.
 
+## For future tests only (R008 amendment 5, 24 December 2026)
+Astra and the audit found two faults in how v2 judges a light. **They were written after seeing what each does to H1 and H4, so no verdict here changes.**
+- **Leaving a downturn out must leave its warnings out too.** v2 keeps the warning, which then counts as a false alarm.
+- **A warning counts only if it comes at least a month ahead.** v2 counts one in the same month (H1 in 2019, H4 in 2023).
+- With both, the worst p with one downturn left out is 0.092 for H1 and 0.106 for H4 (audit A049). They would still not pass.
+
 ## The rules, checked
 | rule | result |
 |---|---|

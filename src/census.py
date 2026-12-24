@@ -24,9 +24,11 @@ Tag rules, fixed before computing (the first tag with a value is used; the one u
   variant       operating cash flow excluding increases in deferred revenue
                 (IncreaseDecreaseInContractWithCustomerLiability), so customer prepayments don't
                 carry a node's class (A013)
-  principal due LongTermDebtCurrent, DebtCurrent, NotesPayableCurrent,
-                LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths; plus
-                FinanceLeaseLiabilityCurrent ("n/t" if not tagged)
+  principal due LongTermDebtCurrent, DebtCurrent, NotesPayableCurrent; CoreWeave's two balance-sheet
+                lines since June 2026 (current_debt.py); then the "next twelve months" maturity tag. In a
+                quarterly report that tag holds the next calendar year (Astra AS013, 24 Dec 2026), so
+                the rest of this year is added and the figure is labelled "at most";
+                plus FinanceLeaseLiabilityCurrent ("n/t" if not tagged)
   debt          LongTermDebt; else LongTermDebtNoncurrent + LongTermDebtCurrent; else
                 LongTermNotesAndLoans + NotesPayableCurrent/DebtCurrent; else
                 DebtInstrumentCarryingAmount; plus FinanceLeaseLiability
@@ -40,14 +42,14 @@ import numpy as np
 import pandas as pd
 
 import circular_funding as cf
+import current_debt
 
 DATA = os.environ.get("DATA_DIR", "data")
 REPORTED = os.environ.get("REPORTED_DIR", "reported")
 K_PRUDENTIAL, MARKET_FALL = 0.08, 0.40
 INTEREST_CASH = ("InterestPaidNet", "InterestPaid")
 INTEREST_EXPENSE = ("InterestExpenseNonoperating", "InterestExpense", "InterestExpenseDebt")
-PRINCIPAL = ("LongTermDebtCurrent", "DebtCurrent", "NotesPayableCurrent",
-             "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths")
+PRINCIPAL = ("LongTermDebtCurrent", "DebtCurrent", "NotesPayableCurrent")
 
 
 def nodes(path: str = None) -> pd.DataFrame:
@@ -62,6 +64,21 @@ def _at(facts: dict, tags, date) -> tuple:
         if date in s.index and s[date] == s[date]:
             return float(s[date]), t
     return np.nan, "n/t"
+
+
+def principal_due(co: str, facts: dict, date) -> tuple:
+    """(debt due within a year at this balance date, where it comes from)"""
+    v, t = _at(facts, PRINCIPAL, date)
+    if v != v and co == "crwv":
+        s = current_debt.crwv(facts, DATA, REPORTED)
+        if date in s.index:
+            return float(s[date]), "RecourseDebtCurrent + NonRecourseDebtCurrent (filing)"
+    if v != v:
+        v, t = _at(facts, (current_debt.NEXT,), date)
+        rest = cf.instant(facts, current_debt.REST)
+        if v == v and date in rest.index:                    # a quarterly report: NEXT is the next calendar year, REST what is left of this one
+            v, t = v + float(rest[date]), "at most: rest of this year + all of next (maturity tags)"
+    return v, t
 
 
 def _q4(facts: dict, tag: str, date) -> float:
@@ -126,7 +143,7 @@ def node_quarters(co: str, n_quarters: int = 8) -> pd.DataFrame:
         it, it_tag = interest_4q(f, d)
         ic, ic_tag = interest_cash_4q(f, d)
         dr = _q4(f, "IncreaseDecreaseInContractWithCustomerLiability", d)
-        pr, pr_tag = _at(f, PRINCIPAL, d)
+        pr, pr_tag = principal_due(co, f, d)
         flc, flc_tag = _at(f, ("FinanceLeaseLiabilityCurrent",), d)
         olc, _ = _at(f, ("OperatingLeaseLiabilityCurrent",), d)
         due = pr + (0.0 if flc != flc else flc)

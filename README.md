@@ -92,7 +92,7 @@ The whole project was re-run on the repo's own code and the 2 Dec data: 82 tests
 script runs, and results are now identical across pandas versions after a gap-filling fix. See
 [`AUDIT_2026-12-04.md`](AUDIT_2026-12-04.md):
 - **CoreWeave's September quarter** made four write-ups stale, all worse: debt $47.5B, 79% of it
-  due or newly borrowed within a year. Dated updates were added.
+  due or newly borrowed within a year (78% since the 24 Dec correction). Dated updates were added.
 - **Counting leases as debt** lowers distance to default: CoreWeave 0.82, Oracle 2.99.
 - **OpenAI's September-quarter revenue** was about $10B, up 49%, and its 2026 plan is within reach,
   which is evidence against the thesis and recorded as such. In the same quarter, Microsoft booked
@@ -308,7 +308,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 323 tests, ~2 min: every simulation claim above
+pytest -q                                  # 327 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -403,6 +403,8 @@ src/
   landlord_yields.py       what new campus notes cost, the readings behind light Y10
   tsmc_january.py          base rates for the questions on TSMC's January results
   market_prices.py         what prediction markets say about our own questions
+  current_debt.py          debt due within a year, as the balance sheet shows it
+  investment_draws.py      check on two forecasts: computer investment falling or slowing by autumn 2027
   big4_january.py          the same for the big four's results and 2027 spending plans
   bond_holders.py          who holds Oracle's and CoreWeave's debt, from the SEC's fund files
   dashboard.py             one page from committed tables -> results/dashboard.html (R022)
