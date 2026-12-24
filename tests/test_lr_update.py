@@ -145,3 +145,10 @@ def test_a_policy_caused_change_adds_a_policy_neutral_line(tmp_path):
     bmap = bk.read_map()
     assert trips.policy_blocks(bmap, "2026-12-13", str(tmp_path)) == {"B5"}
     assert trips.policy_blocks(bmap, "2026-12-20", str(tmp_path)) == set()          # before the start: not a change
+
+
+def test_half_weight_is_the_square_root_of_the_evidence_and_leaves_the_headline_alone():
+    t = {("B1", v): {"stress": (0.1, 0.2, 0.4), "neither": (0.9, 0.8, 0.6)} for v in lu.VARIANTS}
+    r = lu.run(t, {"B1": "stress"}, (0.5, 0.25, 0.25))
+    w = [0.5 * 0.1, 0.25 * 0.2, 0.25 * 0.4]; h = [0.5 * 0.1 ** 0.5, 0.25 * 0.2 ** 0.5, 0.25 * 0.4 ** 0.5]
+    assert r["central"] == pytest.approx([x / sum(w) for x in w]) and r["central, half weight"] == pytest.approx([x / sum(h) for x in h])

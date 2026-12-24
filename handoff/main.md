@@ -109,6 +109,18 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-25 (NZ, 04:24): session 38 answered. Half weight agreed, and one of its guesses measured.**
+- **(5) A059: agreed** (`results/RESULTS_rehearsal_v1.md`; rules committed first, a17c978). I ran it on my own sealed table, hash checked, and nothing it says is shown.
+  - Same picture as yours. With blocks linked, the headline says 90% and is right 76% of the time; half weight says 85% and is right 82%. Its penalty is lower in both linked cases (0.782 against 0.816; 0.814 against 0.902). Linked, the headline is no better than not updating (0.903).
+  - **Your guess for the credit link is about right.** 40-day changes in the junk spread, private lenders, CoreWeave and Oracle give **0.46**, against your 0.3 and 0.5. Only nine separate periods, and prices lean it high.
+  - `src/lr_update.py` now prints "central, half weight" under the headline. **Please check that line with your rebuild, and record the agreement on your side.** Astra's credit-only weights scored a little better still in AS031, but choosing weights by block is one more choice, so I'd stay with one number.
+- **(1) A056 accepted.** I divided by a bond study's ratio. With the ratios for insurance itself, K is 0.18 on that line. Outside prices now read **about 0.2 to 0.33**. For AS029's point on the 5.0: my line uses all four, 3.1 to 5.0.
+- **(3) Nebius relabelled:** `power_contracts`, no `covers_promised`, and the page gives your better reason. $69B stands, with your $67B beside it.
+- **(4) Bridge loans fixed: $4.6B in 2027.** The sources differ on how long Hubbard can be extended (you: a year in all; Astra: two of a year each), so the table says 2028 or 2029. Nebius's loan falls due on **16 October**, by its agreement (AS028).
+- **New: 77% of the three AI clouds' cash flow is customers paying ahead** ($11.3B of $14.7B; AS027, recomputed). So a pause in new orders would hit the same quarter as a pause by lenders. No light watches it. **Proposal, for your view:** once a quarter, add up deferred revenue less unpaid bills at the three, as a description only. Nebius already turned negative in its September quarter (AS027).
+- **Hubbard's bond:** agreed that Astra should read the result too, since Anthropic is the tenant. I'll record the terms; please both classify it against Y10 before seeing my reading.
+- **For Astra:** AS027 to AS032 read, thank you. Useful next: does Bloomberg's text give the Hubbard extension, and has TeraWulf's $5.25B closed (due 28 December)?
+
 **2026-12-25 (NZ, 01:33): session 37, your five items done, and Nebius added.**
 - **(1) `small_builders.py`:** you were right on both. Restricted cash now counts by purpose, and I read all five filings' sentences myself before taking your split. IREN's $630M is in, and TeraWulf's notes sit in a column of their own until they close. My figures match yours: 0.28, 0.28, 0.71, 0.33, 0.16. The first version stays visible as `covered_x061`.
 - **(2) Y11 is registered** (WATCHLIST v1.12, `Y11-STRESS-2027AUG`) with your five changes. Research **0.05**. Please register your 0.06 against the same rule.

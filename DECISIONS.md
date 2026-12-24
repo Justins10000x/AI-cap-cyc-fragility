@@ -6,6 +6,9 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-25 · **The 7 February update shows two lines, always together:** the registered headline, and the same update with every block's evidence at half weight (audit A059, research X065; agreed before any reading). In rehearsal the headline says 90% and is right 76% of the time when blocks move together.
+- 2026-12-25 · **The outside figure for K is about 0.2 to 0.33** (replaces 0.29 to 0.33 below; audit A056, Astra AS029). Default insurance costs 3 to 5 times the average loss, not 1.2 to 2. No odds moved.
+- 2026-12-25 · **Loans that can be extended aren't counted as due.** $4.6B of bridge loans must be replaced in 2027, not $18.8B (audit A058).
 - 2026-12-25 · **Light Y11 registered** (WATCHLIST v1.12): two of CoreWeave, Nebius and IREN cut a yearly plan by 10% or more and blame money. The audit's five changes, plus one of ours: a plan already replaced before 25 December isn't "the highest", or IREN repeating $20B would count as a cut. Research 0.05, audit 0.06. Not in the 7 February update.
 - 2026-12-25 · **Restricted cash counts only when it is for building** (audit A051, Astra AS020; reverses the entry below on X061). Only two-thirds of it is.
 - 2026-12-25 · **Money priced but not closed isn't money raised.** TeraWulf's December notes get a column of their own until they close.

@@ -152,7 +152,7 @@ hold about 30%, insurers 18%, funds 16%, and more than a sixth can't be traced.
 - **This list can't be counted as a trend.** I searched for setbacks, so it finds setbacks, and later months get more coverage. It can say why deals fail, not how often.
 - **What would settle it: two bridge loans with due dates** (`reported/bridge_loans.csv`). A bridge is a one-year loan taken because a bond isn't ready.
   - **Core Scientific:** $1.125B, fully drawn, due 22 November 2027. Its margin climbs from 3.50 to 4.75 points. Chance it sells $1.0B or more of notes by 30 June: research 0.72, audit 0.67.
-  - **Hubbard:** $14.2B, due about mid-2027. Chance $3B or more replaces part of it by 30 June: research 0.45, audit 0.50. Same conflict.
+  - **Hubbard:** $14.2B, due about mid-2027 but reported to be extendable by a year or two (A058, AS030; added 25 Dec). Chance $3B or more replaces part of it by 30 June: research 0.45, audit 0.50. Same conflict.
 
 ## Who holds the debt: what is public today (added 22 Dec, after the run)
 Named holders are in `reported/debt_holders.csv`. They cover a small part.

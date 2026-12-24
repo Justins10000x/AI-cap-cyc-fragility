@@ -59,8 +59,8 @@ nbis,fin,2026-09-30,7457.6,6-K of 12 Nov 2026,filed,as printed
 nbis,cash,2026-09-30,7425.6,6-K of 12 Nov 2026,filed,as printed
 nbis,all_cash,2026-09-30,8641.1,6-K of 12 Nov 2026,filed,cash plus restricted cash of 1215.5
 nbis,due,2026-09-30,187.5,6-K of 12 Nov 2026,filed,Debt; current
-nbis,promised,2026-09-30,2731.5,6-K of 12 Nov 2026,filed,purchase commitments that can't be cancelled. Leases not yet started (13.2bn) are on top
-nbis,raised_since,2026-10-22,3500,6-K of 12 Nov 2026,filed,364-day loan from Citi; whether it is drawn isn't said
-nbis,due_since,2027-10-21,3500,6-K of 12 Nov 2026,filed,the same loan falls due
+nbis,power_contracts,2026-09-30,2731.5,6-K of 12 Nov 2026,filed,purchases that can't be cancelled; mainly power and running past 2030; 242.5 due within a year (audit A058). Not comparable with IREN's 18947 of chips and construction
+nbis,raised_since,2026-10-17,3500,6-K 0001104659-26-117978 (agreement) and 6-K of 12 Nov 2026,filed,loan from Citi secured on the assets of three borrowing subsidiaries; whether it is drawn isn't said (AS028)
+nbis,due_since,2027-10-16,3500,6-K 0001104659-26-117978 (agreement),filed,its maturity date in the agreement; the accounts say 364 days from 22 October
 iren,paid_ahead,2026-09-30,2242.8,10-K to 30 Jun 2026 and 10-Q to 30 Sep 2026,filed,a year's rise in deferred revenue (2464.2) less the rise in receivables (221.4): bills not yet paid aren't cash
 nbis,paid_ahead,2026-09-30,5428.8,20-F for 2025; 6-K of 12 Nov 2026,filed,a year's rise in deferred revenue less the rise in receivables: 2025 (851.2) less its first nine months (-82.5) plus nine months of 2026 (4495.1). Corrected by Astra (AS024)

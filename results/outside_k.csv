@@ -1,7 +1,9 @@
 what,source,low,quarter,middle,three_quarters,high
 coreweave,"Polymarket, floor from safest names",0.240,0.261,0.274,0.303,0.343
 coreweave,"Polymarket, floor from AI companies without much debt",0.228,0.239,0.246,0.256,0.273
-coreweave,"default insurance, 1180bp on 2026-12-17",0.157,0.180,0.218,0.247,0.282
+coreweave,"default insurance, 1180bp on 2026-12-17, divided by 1.2 to 2.0 (bonds)",0.157,0.180,0.218,0.247,0.282
+coreweave,"default insurance, 1180bp on 2026-12-17, divided by 3.1 to 5.0 (insurance itself)",0.066,0.076,0.090,0.105,0.120
 K,"Polymarket, floor from safest names",0.257,0.309,0.334,0.366,0.441
 K,"Polymarket, floor from AI companies without much debt",0.247,0.283,0.306,0.334,0.388
-K,"default insurance, 1180bp on 2026-12-17",0.185,0.251,0.285,0.318,0.395
+K,"default insurance, 1180bp on 2026-12-17, divided by 1.2 to 2.0 (bonds)",0.185,0.251,0.285,0.318,0.395
+K,"default insurance, 1180bp on 2026-12-17, divided by 3.1 to 5.0 (insurance itself)",0.115,0.156,0.183,0.230,0.277

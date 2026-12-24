@@ -21,10 +21,10 @@ Snapshot 20261223-3 and Nebius's 6-Ks of 12 November. Code: `src/small_builders.
 Own money counts restricted cash that is for building, three quarters of free cash and a year's cash flow, less debt due and dividends.
 
 ## What it means
-- **The three AI clouds need more new money than Oracle or Amazon.** At today's pace CoreWeave, Nebius and IREN spend $86B a year, and $69B of it isn't covered. The same test gives $62B each for Oracle and Amazon (`RESULTS_closed_window_v1.md`).
-- **Their customers are now a main lender.** Nearly all the cash flow at IREN and Nebius is customers paying before they are served. Without it they have two to three months, not four or five. That money comes with new orders, so it would slow just when lenders do.
+- **The three AI clouds need more new money than Oracle or Amazon.** At today's pace CoreWeave, Nebius and IREN spend $86B a year, and $69B of it isn't covered ($67B if CoreWeave's restricted cash is counted too, audit A058). The same test gives $62B each for Oracle and Amazon (`RESULTS_closed_window_v1.md`).
+- **Their customers are now a main lender.** Over the past year $11.3B of the three AI clouds' $14.7B of cash flow, 77%, was customers paying before they are served: half of it at CoreWeave, nearly all at IREN and Nebius (AS027; recomputed here). Without it IREN and Nebius have two to three months, not four or five. That money comes with new orders, so it would slow just when lenders do.
 - **The danger is unfinished buildings, not debt falling due.** Debt due within a year is 11% of TeraWulf's debt, 10% of IREN's and 2% or less elsewhere. If money stopped, orders for chips and buildings would stop well before anyone defaulted. That matches the audit's A050 and Astra's AS014.
-- **Nebius can slow down more easily than IREN.** It has $2.7B of purchases it can't cancel, against IREN's $18.9B of commitments (some of which can be cancelled for a charge). But it has also signed $13.2B of leases that haven't started.
+- **Nebius can slow down more easily than IREN.** It says it orders servers shortly before they are installed, and only $0.2B of purchases it can't cancel fall due within a year. IREN has $18.9B of chips and construction on order (some can be cancelled for a charge). But Nebius has also signed $13.2B of leases that haven't started. (Corrected 25 Dec: I had set Nebius's $2.7B of long power contracts beside IREN's orders, A058.)
 - **A low number isn't a warning by itself.** Digital Realty, a sound old landlord, scores zero, because it pays out its profits and borrows to build. What sets the builders apart is cash flow: the two old landlords earn about 60% of what they spend, the six between -8% and 21%.
 
 ## When lenders have to say yes again
@@ -33,11 +33,11 @@ Own money counts restricted cash that is for building, three quarters of free ca
 | 31 December 2026 | CoreWeave | its $2.6B loan stops lending |
 | 31 December 2026 | IREN | last day to draw on its $2.4B of 9% chip loans |
 | early 2027 | Core Scientific | project bonds to replace its bridge loan |
-| about mid-2027 | Nexus (Texas; Anthropic's site) | a $14.2B construction loan; the bond meant to replace it was shelved in October |
-| 21 October 2027 | Nebius | a $3.5B, 364-day loan from Citi falls due |
+| about mid-2027 | Nexus (Texas; Anthropic's site) | a $14.2B construction loan. **It can be extended,** to about mid-2028 or mid-2029; reports differ. The bond meant to replace it was shelved in October and may be launched in January |
+| 16 October 2027 | Nebius | a one-year, $3.5B loan from Citi falls due; it isn't known to be drawn |
 | 22 November 2027 | Core Scientific | its $1.1B, 364-day loan falls due |
 
-The three bridge loans, $18.8B in all, need to be replaced in 2027 (`reported/bridge_loans.csv`).
+**$4.6B must be replaced in 2027:** Nebius and Core Scientific (`reported/bridge_loans.csv`). (Corrected 25 Dec, audit A058: I said $18.8B, but Texas can be extended.)
 
 ## The first cut blamed on money
 **On 5 November IREN cut its plan for the year to June 2027 from $25B-$30B to about $20B.** Its co-CEO said it was "purely and simply financial markets". Of the $15B left to spend it had $9B lined up; $6B still had to be raised.

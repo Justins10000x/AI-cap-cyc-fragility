@@ -22,6 +22,10 @@ The update, at each update date t:
   - Seen before sealing (DECISIONS 2026-12-18): a block whose state changed between the start and
     a chat's sealing, so that chat saw the change, counts 1 : 1 : 1 in that chat's headline
     posterior. The posterior with the block is reported second, labelled.
+  - Half weight (agreed 25 December 2026, before any reading; audit A059, research X065): the central run is shown again with every
+    block's evidence at half weight (each capped likelihood to the power 0.5). The update treats the blocks as independent, but one bad
+    month moves several at once, so the headline sounds too sure: in rehearsal it says about 90% and is right about 75% of the time.
+    The registered headline doesn't change; the two are always shown together.
 Posteriors are records, not forecasts (HYPOTHESES.md); only C, K, K2 and E are scored.
 
     python src/lr_update.py check <tables.csv>                  # validate a table file before sealing
@@ -44,6 +48,7 @@ VARIANTS = ("low", "central", "high")
 CAP = 4.0
 UNINFORMATIVE = 1.5
 TOP_K = 3
+HALF = 0.5                    # weight on every block's evidence in the second line (A059, X065)
 CREDIT_BLOCKS = {"B10", "B11", "B12", "B13", "B14", "B15", "B16"}     # Y-type: stress favours F3
 FIRST_UPDATE = "2027-02-07T23:59Z"
 # blocks each chat saw change state between the start (13 Dec 13:23Z) and its sealing
@@ -100,10 +105,10 @@ def likelihood(tables: dict, block: str, variant: str, state: str) -> tuple:
     return capped(tables[(block, variant)][state])
 
 
-def posterior(prior: tuple, likelihoods: list) -> tuple:
+def posterior(prior: tuple, likelihoods: list, weight: float = 1.0) -> tuple:
     w = list(prior)
     for l in likelihoods:
-        w = [a * b for a, b in zip(w, l)]
+        w = [a * b ** weight for a, b in zip(w, l)]
     s = sum(w)
     return tuple(x / s for x in w)
 
@@ -143,6 +148,7 @@ def run(tables: dict, states: dict, prior: tuple, seen: set = frozenset(), polic
         out[f"corner {F}"] = posterior(prior, ls)
     top = top_blocks(tables)
     out["central, top 3 blocks"] = posterior(prior, [likelihood(tables, b, "central", states[b]) for b in top if b in states])
+    out["central, half weight"] = posterior(prior, [likelihood(tables, b, "central", s) for b, s in states.items()], HALF)
     out["central, with seen blocks"] = posterior(prior, [likelihood(tables, b, "central", s) for b, s in full.items()])
     out["seen"] = sorted(seen)
     out["policy"] = sorted(policy)
@@ -191,7 +197,7 @@ if __name__ == "__main__":
         for name, prior in PRIORS.items():
             r = run(t, states, prior, SEEN_BEFORE_SEALING[author], pol)
             print(f"prior {name}: " + "; ".join(f"{k} " + "/".join(f"{x:.2f}" for x in r[k])
-                                                for k in (*VARIANTS, "corner F1", "corner F2", "corner F3", "central, top 3 blocks",
+                                                for k in (*VARIANTS, "central, half weight", "corner F1", "corner F2", "corner F3", "central, top 3 blocks",
                                                           "central, with seen blocks")))
             if r["policy"]:
                 print(f"  central, policy-neutral ({', '.join(r['policy'])} at 1:1:1; R024, causes in reported/trips.csv): "

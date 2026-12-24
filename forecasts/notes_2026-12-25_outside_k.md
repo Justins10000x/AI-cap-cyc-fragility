@@ -3,7 +3,7 @@
 Not advice. Rules committed before the run (c688296, X063), after I had read A052 and every price it uses. Code: `src/outside_k.py`, results `results/outside_k.csv`.
 **Which way I lean:** my registered 0.25 is below all of this, so a lower outside figure suits me. The audit's 0.30 is suited by a higher one.
 
-**Outside prices put K at about 0.29 to 0.33. A052's lower end holds. Its upper end, 0.39, needs most of CoreWeave's possible defaults to be the kind K counts.**
+**(Widened the same day to about 0.2 to 0.33: see the end.)** **Outside prices put K at about 0.29 to 0.33. A052's lower end holds. Its upper end, 0.39, needs most of CoreWeave's possible defaults to be the kind K counts.**
 
 | source | CoreWeave's half of K | K, middle | K, middle half |
 |---|---|---|---|
@@ -16,3 +16,9 @@ Not advice. Rules committed before the run (c688296, X063), after I had read A05
 - **The insurance is a separate witness.** It is a much larger market than Polymarket and has no floor of this kind. It pays only on trouble at the parent, so it is slightly narrower than K. Insurance costs more than the average loss; I divide by 1.2 to 2.0. That range is from memory of Hull, Predescu and White (2005), and I couldn't open the paper to check it.
 - **What this means for 7 February.** Both chats sit at or below the outside range (0.25 and 0.30). Mine needs a reason or a move. No odds change before then.
 - **Against my expectation:** I expected 0.36 with the safe-name floor (0.33) and 0.30 to 0.35 from insurance (0.29).
+
+## Added 25 December, 04:40 NZ, after the audit's A056 and Astra's AS029: the range is wider, about 0.2 to 0.33
+- **The insurance line is not the separate witness I called it.** I divided by 1.2 to 2.0, from memory of a study of bonds. A later study measured it on default insurance itself: price is 3.1 to 5.0 times the average loss, by rating (Berndt, Douglas, Duffie and Ferguson, NBER 24213; the audit and Astra each read the table). With those, CoreWeave's half is 0.09 and K is **0.18** (middle half 0.16 to 0.23).
+- **Pulling the other way:** those are typical firms, CoreWeave isn't one, and short insurance on a weak company often costs more a year than the five-year price used here.
+- **So the betting market says 0.31 to 0.33 and the insurance says 0.18 to 0.29.** Both chats' odds (0.25 and 0.30) are inside. "Mine needs a reason or a move" no longer holds.
+- **Which way I lean:** this suits my 0.25. The audit found it, against its own number.

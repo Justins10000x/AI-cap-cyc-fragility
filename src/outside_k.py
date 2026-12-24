@@ -16,6 +16,9 @@ Rules fixed before the first run (experiments/log.csv X063), after reading A052 
      to the end of 2028, divided by 1.2, 1.5 or 2.0, because insurance costs more than the average loss. (The range is from memory of Hull, Predescu and White, 2005, for B and
      weaker names; I could not open the paper.) It pays on bankruptcy and missed payments at the parent, so it is a little narrower than K.
 
+ADDED 25 December, after the run and the audit's A056: the insurance line is also divided by 3.1, 3.5, 4.4 and 5.0, the medians by rating (Ca-C, Caa, B, Ba) that Berndt, Douglas, Duffie
+and Ferguson measured on default insurance itself (NBER 24213, Table 3, as read separately by the audit and Astra). My 1.2 to 2.0 came from a study of bonds.
+
 WHICH WAY I LEAN: my registered 0.25 is below all of this, so a lower outside figure suits me. No odds move before 7 February.
 
     python3 src/outside_k.py      -> results/outside_k.csv
@@ -35,6 +38,7 @@ AI = ("Safe Superintelligence", "Cohere", "Mistral AI", "Thinking Machines", "Re
 T27, T28 = 1.02, 2.02                      # years from 24 December 2026
 FLOOR_BANKRUPT = (0.034, 0.042)            # a year, A052: anything larger makes bankruptcy less likely by 2029 than by 2028
 ORACLE, LINK, SHARE = (0.08, 0.13, 0.20), (0.3, 0.5, 0.7), (0.25, 0.5, 0.75)
+PRICE_OVER_LOSS = {"divided by 1.2 to 2.0 (bonds)": (1.2, 1.5, 2.0), "divided by 3.1 to 5.0 (insurance itself)": (3.1, 3.5, 4.4, 5.0)}
 
 
 def either(a: float, b: float, rho: float) -> float:
@@ -77,9 +81,10 @@ def main() -> None:
             c = b28 + sh * (by_2028(d27, b27, b28, how) - b28)
             rows.append(dict(source=f"Polymarket, floor from {name}", coreweave=c, K=either(c, o, r)))
     c = pd.read_csv("reported/watchlist_readings.csv"); c = c[c.indicator == "crwv_cds_5y_bp"].sort_values("date").iloc[-1]
-    for rec, ra, o, r in itertools.product((0.3, 0.4), (1.2, 1.5, 2.0), ORACLE, LINK):
-        p = insurance(float(c.value), rec, ra)
-        rows.append(dict(source=f"default insurance, {float(c.value):.0f}bp on {c.date}", coreweave=p, K=either(p, o, r)))
+    for (name, ratios), rec, o, r in itertools.product(PRICE_OVER_LOSS.items(), (0.3, 0.4), ORACLE, LINK):
+        for ra in ratios:
+            p = insurance(float(c.value), rec, ra)
+            rows.append(dict(source=f"default insurance, {float(c.value):.0f}bp on {c.date}, {name}", coreweave=p, K=either(p, o, r)))
     R = pd.DataFrame(rows)
     q = lambda x: pd.Series({"low": x.min(), "quarter": x.quantile(.25), "middle": x.median(), "three_quarters": x.quantile(.75), "high": x.max()})
     out = pd.concat({k: R.groupby("source", sort=False)[k].apply(q).unstack() for k in ("coreweave", "K")}, names=["what"]).reset_index()
