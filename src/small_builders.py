@@ -26,6 +26,14 @@ DEPARTURES, all made while reading the filings and before any ratio was computed
   3. A third reading adds loans signed but not drawn and prepayments signed but not received, because IREN's own plan leans on them.
   4. Applied Digital and TeraWulf state no total for signed commitments, so they have no "promised" figure.
 
+SECOND VERSION (25 December 2026, X064), after the audit's A051 and Astra's AS020. The rule above is kept as registered; column covered_x061 still shows it.
+  - Restricted cash counts only if the filing says it is for building, or expects to release it within a year. The first version's reason ("most of it is bond money set
+    aside to finish a building") holds for two-thirds of it. The rest is reserves for debt payments and security for power contracts.
+  - IREN's share sale after September (630m) was missed and is in. TeraWulf's December notes are priced but not closed, so they have a column of their own.
+  - without_paid_ahead: IREN's and Nebius's cash flow is mostly customers paying before they are served. That money comes with new orders and could stop too.
+  - Nebius is added, by hand from its 6-Ks. Two quarters are half-years split in two, which only touches the "last two quarters" variants.
+  - 72 variants: restricted cash for building only, all of it, or none.
+
     python3 src/small_builders.py      -> results/small_builders.csv, small_builders_grid.csv
 """
 from __future__ import annotations
@@ -40,14 +48,15 @@ import circular_funding as cf
 DATA = os.environ.get("DATA_DIR", "data")
 READ = os.path.join(os.environ.get("REPORTED_DIR", "reported"), "small_builders.csv")
 BUILDERS = {"apld": "Applied Digital", "cifr": "Cipher", "corz": "Core Scientific", "iren": "IREN", "wulf": "TeraWulf"}
+ADDED = {"nbis": "Nebius"}                      # not in the SEC feed: every figure is read by hand
 CONTROL = {"dlr": "Digital Realty", "eqix": "Equinix"}
 PPE = "PaymentsToAcquirePropertyPlantAndEquipment"
 CAPEX = dict.fromkeys(BUILDERS, PPE) | {"apld": "PaymentsToAcquireProductiveAssets", "dlr": "PaymentsToDevelopRealEstateAssets", "eqix": "PaymentsToAcquireOtherPropertyPlantAndEquipment"}
 DIVS = ("PaymentsOfDividends", "PaymentsOfDividendsPreferredStockAndPreferenceStock")
 ALL_CASH = "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
 ALL_CASH_OLD = "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations"
-CENTRAL = dict(ocf="last 4", capex="latest", kept=0.25, restricted=True, rolled=0.0)
-GRID = [dict(zip(CENTRAL, v)) for v in itertools.product(("last 4", "last 2"), ("latest", "last 4"), (0.0, 0.25, 0.5), (True, False), (0.0, 1.0))]
+CENTRAL = dict(ocf="last 4", capex="latest", kept=0.25, restricted="for building", rolled=0.0)
+GRID = [dict(zip(CENTRAL, v)) for v in itertools.product(("last 4", "last 2"), ("latest", "last 4"), (0.0, 0.25, 0.5), ("for building", "all", "none"), (0.0, 1.0))]
 
 
 def read_by_hand(path: str = READ) -> pd.DataFrame:
@@ -56,10 +65,10 @@ def read_by_hand(path: str = READ) -> pd.DataFrame:
 
 def panel(co: str, hand: pd.DataFrame) -> pd.DataFrame:
     """Quarterly inputs in $M, the filings' own figures added where the SEC feed has none (or, for capex, misses a line)"""
-    f = cf.load_facts(os.path.join(DATA, f"census_{co}_companyfacts.json"))
+    f = {} if co in ADDED else cf.load_facts(os.path.join(DATA, f"census_{co}_companyfacts.json"))
     q = lambda t: cf.quarterly(f, t) / 1e6 if t in f else pd.Series(dtype=float)
     i = lambda t: cf.instant(f, t) / 1e6 if t in f else pd.Series(dtype=float)
-    p = pd.DataFrame({"ocf": q("NetCashProvidedByUsedInOperatingActivities"), "capex": q(CAPEX[co]), "fin": q("NetCashProvidedByUsedInFinancingActivities"),
+    p = pd.DataFrame({"ocf": q("NetCashProvidedByUsedInOperatingActivities"), "capex": q(CAPEX.get(co)), "fin": q("NetCashProvidedByUsedInFinancingActivities"),
                       "dividends": next((s for s in map(q, DIVS) if len(s) and s.index[-1] >= pd.Timestamp("2026-03-01")), pd.Series(dtype=float))})
     mine = hand[hand.company == co]
     for r in mine[mine.item.isin(["ocf", "capex", "fin", "dividends"])].itertuples():
@@ -78,19 +87,20 @@ def panel(co: str, hand: pd.DataFrame) -> pd.DataFrame:
     if co == "eqix":
         p["cash"] += i("ShortTermInvestments").reindex(p.index).fillna(0.0)
     p["restricted"] = pd.Series({**total.to_dict(), **one("all_cash")}).reindex(p.index) - pd.Series({**cash.to_dict(), **one("cash")}).reindex(p.index)
-    p["due"] = pd.Series(one("due")).reindex(p.index)
+    p["for_building"], p["due"] = (pd.Series(one(k), dtype=float).reindex(p.index) for k in ("for_building", "due"))
     return p
 
 
-def fund(p: pd.DataFrame, ocf: str, capex: str, kept: float, restricted: bool, rolled: float, extra: float = 0.0) -> dict:
+def fund(p: pd.DataFrame, ocf: str, capex: str, kept: float, restricted: str, rolled: float, extra: float = 0.0) -> dict:
     """One case at the panel's last quarter. extra: money raised since, less debt from it that falls due"""
     four, last = p.tail(4), p.iloc[-1]
-    if len(four) < 4 or (four.index[-1] - four.index[0]).days > 300 or last[["cash", "restricted", "due"]].isna().any():
+    if len(four) < 4 or (four.index[-1] - four.index[0]).days > 300 or last[["cash", "restricted", "for_building", "due"]].isna().any():
         raise ValueError("four quarters in a row and a full balance sheet are needed")
     cash = four.ocf.sum() if ocf == "last 4" else 2 * p.ocf.tail(2).sum()
     spend = 4 * last.capex if capex == "latest" else four.capex.sum()
-    own = max(0.0, cash + last.cash * (1 - kept) + restricted * last.restricted - last.due * (1 - rolled) - four.dividends.sum() + extra)
-    return dict(cash_flow=cash, free_cash=last.cash, restricted_cash=last.restricted, due=last.due, dividends=four.dividends.sum(), own_money=own, spending=spend,
+    counted = {"for building": last.for_building, "all": last.restricted, "none": 0.0}[restricted]
+    own = max(0.0, cash + last.cash * (1 - kept) + counted - last.due * (1 - rolled) - four.dividends.sum() + extra)
+    return dict(cash_flow=cash, free_cash=last.cash, restricted_cash=last.restricted, for_building=counted, due=last.due, dividends=four.dividends.sum(), own_money=own, spending=spend,
                 covered=own / spend, at_risk=max(0.0, spend - own))
 
 
@@ -99,14 +109,17 @@ def main() -> None:
     since = hand.pivot_table(index="company", columns="item", values="usd_mn", aggfunc="sum")
     get = lambda c, k: float(since.at[c, k]) if k in since and since.at[c, k] == since.at[c, k] else 0.0
     rows, grid = [], []
-    for c, name in {**BUILDERS, **CONTROL}.items():
+    for c, name in {**BUILDERS, **ADDED, **CONTROL}.items():
         p = panel(c, hand)
         a = fund(p, **CENTRAL)
         new = get(c, "raised_since") - get(c, "due_since")
         b, d = fund(p, **CENTRAL, extra=new), fund(p, **CENTRAL, extra=new + get(c, "undrawn"))
+        deal, ahead = fund(p, **CENTRAL, extra=new + get(c, "priced_not_closed")), fund(p, **CENTRAL, extra=-get(c, "paid_ahead"))
+        old = fund(p, **{**CENTRAL, "restricted": "all"})
         promised = get(c, "promised") or np.nan
-        rows.append(dict(company=name, group="builder" if c in BUILDERS else "control", as_of=p.index[-1].date(), **a, months=12 * a["covered"], promised=promised,
+        rows.append(dict(company=name, group="builder" if c in BUILDERS else "added" if c in ADDED else "control", as_of=p.index[-1].date(), **a, months=12 * a["covered"], promised=promised,
                          covers_promised=a["own_money"] / promised, cash_flow_over_spending=a["cash_flow"] / a["spending"], covered_with_raised_since=b["covered"], covered_with_undrawn_too=d["covered"],
+                         covered_if_priced_deals_close=deal["covered"], without_paid_ahead=ahead["covered"], covered_x061=old["covered"],
                          raised_last_year=float(p.fin.tail(4).sum() + p.dividends.tail(4).sum())))
         grid += [dict(company=name, **k, covered=fund(p, **k)["covered"]) for k in GRID]
     R, G = pd.DataFrame(rows), pd.DataFrame(grid)

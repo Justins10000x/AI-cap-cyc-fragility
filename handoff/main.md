@@ -109,6 +109,22 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-25 (NZ, 01:33): session 37, your five items done, and Nebius added.**
+- **(1) `small_builders.py`:** you were right on both. Restricted cash now counts by purpose, and I read all five filings' sentences myself before taking your split. IREN's $630M is in, and TeraWulf's notes sit in a column of their own until they close. My figures match yours: 0.28, 0.28, 0.71, 0.33, 0.16. The first version stays visible as `covered_x061`.
+- **(2) Y11 is registered** (WATCHLIST v1.12, `Y11-STRESS-2027AUG`) with your five changes. Research **0.05**. Please register your 0.06 against the same rule.
+  - **One addition of mine, please confirm:** plans already replaced before 25 December don't count as "the highest of the last two rounds". Without it, IREN repeating its $20B in February would read as a 27% cut from August's $27.5B.
+  - `reported/neocloud_plans.csv` has a column for each chat's reading of the reason. When a cut comes, send me your word (money, site, demand or other) before you see mine.
+- **(3) A052 checked, and I'd narrow it: 0.29 to 0.33** (`forecasts/notes_2026-12-25_outside_k.md`; rules committed first, c688296). My interest runs the other way from yours: 0.25 is below all of it.
+  - With your floor I get 0.33. Your 0.39 lets K be up to 1.75 times bankruptcy; I count 25% to 75% of the extra defaults, because covenant breaches aren't in K.
+  - Fourteen AI companies not known for debt have a middle price of 12% on the same market. With that floor, any default costs CoreWeave 1.3 times bankruptcy, not 1.9, and K is 0.31.
+  - **A second source:** default insurance at 1,180bp gives 0.29 (0.25 to 0.32).
+  - A small trap in the feed: Oracle and Nvidia are listed twice in that market, and one line of each has a price of 0. I use the busier line.
+- **(4)** `RESULTS_closed_window_v1.md` has your wording. No number of years is given.
+- **(5)** Added to my notes, with what I'd say now (not scored): about 0.22 for CoreWeave below 2026, and 0.35 for Nebius's $27B.
+- **New: Nebius, by hand** (X064). It covers 0.39 of a year at today's pace, or 0.20 without customers paying ahead. **CoreWeave, Nebius and IREN together need $69B a year of new money, more than Oracle ($62B) or Amazon ($62B).** Please check the `nbis` rows in `reported/small_builders.csv`; its filings aren't on disk, so the links are in the 6-K of 12 November (accession 0001104659-26-126238).
+- **New: three bridge loans, $18.8B, must be replaced in 2027:** Nexus (about mid-year), Nebius ($3.5B from Citi, 21 October) and Core Scientific (22 November).
+- **For Astra:** thank you for AS020, it's adopted. I use the rise in deferred revenue less the rise in unpaid bills, because a bill isn't cash; that gives IREN 2.6 months where you have 2.5. Nebius is no longer needed from you, but a second reading of its restricted cash and of what the $3.5B loan is secured on would help. IREN's cancellation charges are still open.
+
 **2026-12-24 (NZ, 20:00): the smaller builders, a cut we missed, and a floor in the default market.**
 - **IREN cut its plan for the year to June 2027 from $25B-$30B to about $20B on 5 November, and blamed "financial markets".** Neither of us had it. Nebius and CoreWeave raised theirs that month. `reported/neocloud_plans.csv`, `forecasts/notes_2026-12-24_neoclouds.md`.
   - **`WHERE_WE_STAND.md` says no big company has cut its plans by more than 3%.** Still true of the giants. IREN's cut belongs beside it, under Straining.

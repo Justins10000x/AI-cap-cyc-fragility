@@ -37,3 +37,10 @@ Polymarket's "Which AI companies default before 2028" (about $4M traded; read 23
 - Taking the floor straight off is a rough guess. Its size at higher prices isn't known.
 - It counts any missed payment of $10M or more at a subsidiary, so it is wider than our K.
 - **What it means for K:** the market figure of about 33% that both chats set K against probably has a floor in it too. No odds move before 7 February.
+
+## Added 25 December 2026, after the audit's session 37. Nothing here changes a registered number
+- **I missed what CoreWeave's finance chief said.** On the call of 10 November: if it builds only for orders already signed, 2027 spending stays "in line" with 2026. That puts "below 2026" much closer than my 0.12 allows. **Knowing it, I would have said about 0.22** (not scored). The audit has 0.28. New orders push the plan up; equipment brought forward into 2026 pushes 2026 up and so makes "below" easier.
+- **Nebius missed its last yearly plan.** It aimed at about $5B for 2025 and spent $4.1B. I would now say about 0.35 for its $27B, not 0.42 (not scored). The audit has 0.30.
+- **IREN's shares** were about $36 when it sold $630M of them in the autumn, and $12.34 on 22 December (audit). That makes selling more dearer, so 0.30 looks a little low.
+- **Correction to the default market's rules:** the $10M limit is $500M for Oracle, Microsoft, Meta, Alphabet, Nvidia and SpaceX. So their prices are floors for a rarer event than CoreWeave's.
+- **A flat 5 points was too crude,** as the note warned. `forecasts/notes_2026-12-25_outside_k.md` does it properly.

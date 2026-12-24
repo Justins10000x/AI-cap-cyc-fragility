@@ -6,6 +6,11 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-25 · **Light Y11 registered** (WATCHLIST v1.12): two of CoreWeave, Nebius and IREN cut a yearly plan by 10% or more and blame money. The audit's five changes, plus one of ours: a plan already replaced before 25 December isn't "the highest", or IREN repeating $20B would count as a cut. Research 0.05, audit 0.06. Not in the 7 February update.
+- 2026-12-25 · **Restricted cash counts only when it is for building** (audit A051, Astra AS020; reverses the entry below on X061). Only two-thirds of it is.
+- 2026-12-25 · **Money priced but not closed isn't money raised.** TeraWulf's December notes get a column of their own until they close.
+- 2026-12-25 · **The outside figure for K is 0.29 to 0.33** by our reading (X063), against the audit's 0.31 to 0.39. Default insurance is added as a second source, so it no longer rests on one betting market. No odds moved.
+- 2026-12-25 · **No number of years for the labs' cash** (audit A053, Astra AS017). Bills grow, so cash is compared with signed commitments to a date.
 - 2026-12-24 · **The AI clouds' own spending plans are tracked** (CoreWeave, Nebius, IREN; `reported/neocloud_plans.csv`), after we missed IREN's cut of 5 November for seven weeks. Four questions registered for February.
 - 2026-12-24 · **Prices on the default market are read with their floor.** Polymarket has Microsoft at 4% and Nvidia at 6% for a default by the end of 2027, so about 5 points of each price isn't a real chance of default. No odds moved.
 - 2026-12-24 · **Restricted cash counts in full for the small builders, and not for the giants** (X061): theirs is mostly bond money set aside to finish a building.

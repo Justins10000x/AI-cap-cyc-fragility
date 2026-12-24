@@ -29,9 +29,38 @@ apld,raised_since,2026-12-11,1424.5,SEC 8-K of 11 Dec 2026,filed,1490 of 8.5% no
 cifr,raised_since,2026-10-16,760.3,10-Q to 30 Sep 2026,filed,850 of 0% convertible notes less 89.7 of capped calls. Fees not deducted
 corz,raised_since,2026-12-18,1125,SEC 8-Ks of 30 Nov and 21 Dec 2026,filed,364-day bridge loan; fully drawn
 corz,due_since,2027-11-22,1125,SEC 8-Ks of 30 Nov and 21 Dec 2026,filed,the same loan falls due
-wulf,raised_since,2026-12-28,5118.8,company release of 16 Dec 2026,company,PRICED; NOT YET CLOSED: 5250 of 10.25% notes at 97.5; to close 28 Dec. For a new campus leased to Anthropic so spending will rise too. CONFLICT: Anthropic made the AI writing this
+wulf,priced_not_closed,2026-12-28,5118.8,company release of 16 Dec 2026,company,5250 of 10.25% notes at 97.5; to close 28 Dec. For a new campus leased to Anthropic so spending will rise too. CONFLICT: Anthropic made the AI writing this
 apld,undrawn,2026-08-31,106.6,10-Q to 31 Aug 2026,filed,revolver 430 less 82.4 drawn and 241 of letters of credit
 cifr,undrawn,2026-09-30,9.4,10-Q to 30 Sep 2026,filed,revolver capped at 50 until its first two sites open; less 40.6 of letters of credit
 corz,undrawn,2026-09-30,100,10-Q to 30 Sep 2026,filed,revolver
 iren,undrawn,2026-09-30,3200,results presentation of 5 Nov 2026,company,chip loans signed but not drawn; and customer prepayments signed but not received
 wulf,undrawn,2026-09-30,176,10-Q to 30 Sep 2026,filed,revolver 250 less 74 of letters of credit
+iren,raised_since,2026-10-30,630,10-Q to 30 Sep 2026,filed,17.4 million shares sold in the market after 30 September; before costs (note 25; missed at first; found by the audit A051)
+apld,for_building,2026-08-31,0,10-Q to 31 Aug 2026,filed,the filing: 'debt service reserves and letters of credit secured by cash'
+cifr,for_building,2026-09-30,1719.403,10-Q to 30 Sep 2026,filed,current part: note money for named sites; the other 477 is debt service and security for power contracts
+corz,for_building,2026-09-30,489.703,10-Q to 30 Sep 2026,filed,837.603 less the 347.9 debt service reserve on its 7.75% notes; the rest is in escrow for building
+iren,for_building,2026-09-30,2208,10-Q to 30 Sep 2026,filed,reserve accounts for loans and letters of credit; expected to be released within a year
+wulf,for_building,2026-09-30,191.402,10-Q to 30 Sep 2026,filed,current 486.702 less 295.3 of security for a power company; what the rest is for isn't said
+eqix,for_building,2026-09-30,1,10-Q to 30 Sep 2026,filed,current part
+dlr,for_building,2026-09-30,0,10-Q to 30 Sep 2026,filed,purpose not stated
+nbis,for_building,2026-09-30,851.5,6-K of 12 Nov 2026,filed,the part in other current assets; the purpose isn't said. The other 364.0 is long-term
+nbis,ocf,2025-12-31,834.3,20-F for 2025; 6-K of 12 Nov 2026,filed,the year (401.9) less nine months (-432.4)
+nbis,ocf,2026-03-31,2252.05,6-K of 12 Nov 2026,filed,nine months (4231.1) less the third quarter (-273.0); halved
+nbis,ocf,2026-06-30,2252.05,6-K of 12 Nov 2026,filed,as above
+nbis,ocf,2026-09-30,-273.0,6-K of 12 Nov 2026,filed,as printed
+nbis,capex,2025-12-31,2056.0,20-F for 2025; 6-K of 12 Nov 2026,filed,the year (4066.0) less nine months (2010.0)
+nbis,capex,2026-03-31,4065.15,6-K of 12 Nov 2026,filed,nine months (15430.7) less the third quarter (7300.4); halved
+nbis,capex,2026-06-30,4065.15,6-K of 12 Nov 2026,filed,as above
+nbis,capex,2026-09-30,7300.4,6-K of 12 Nov 2026,filed,as printed; property and intangibles
+nbis,fin,2025-12-31,106.4,20-F for 2025; 6-K of 12 Nov 2026,filed,the year (5125.5) less nine months (5019.1)
+nbis,fin,2026-03-31,4580.2,6-K of 12 Nov 2026,filed,nine months (16618.0) less the third quarter (7457.6); halved
+nbis,fin,2026-06-30,4580.2,6-K of 12 Nov 2026,filed,as above
+nbis,fin,2026-09-30,7457.6,6-K of 12 Nov 2026,filed,as printed
+nbis,cash,2026-09-30,7425.6,6-K of 12 Nov 2026,filed,as printed
+nbis,all_cash,2026-09-30,8641.1,6-K of 12 Nov 2026,filed,cash plus restricted cash of 1215.5
+nbis,due,2026-09-30,187.5,6-K of 12 Nov 2026,filed,Debt; current
+nbis,promised,2026-09-30,2731.5,6-K of 12 Nov 2026,filed,purchase commitments that can't be cancelled. Leases not yet started (13.2bn) are on top
+nbis,raised_since,2026-10-22,3500,6-K of 12 Nov 2026,filed,364-day loan from Citi; whether it is drawn isn't said
+nbis,due_since,2027-10-21,3500,6-K of 12 Nov 2026,filed,the same loan falls due
+iren,paid_ahead,2026-09-30,2242.8,10-K to 30 Jun 2026 and 10-Q to 30 Sep 2026,filed,a year's rise in deferred revenue (2464.2) less the rise in receivables (221.4): bills not yet paid aren't cash
+nbis,paid_ahead,2026-09-30,5346.3,20-F for 2025; 6-K of 12 Nov 2026,filed,nine months: 7829.0 less 3333.9; and 2025: 1565.8 less 714.6 (nearly all of it in the last quarter)

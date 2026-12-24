@@ -112,6 +112,7 @@ V17_ON = "2026-12-08"
 Y3_SOFTBANK_CDS = (350.0, 700.0)     # bp, month-end: easing below 350, stress above 700
 Y9_ORACLE_CDS = (200.0, 500.0)       # bp, month-end (v1.10, 22 Dec 2026): easing at or below 200, stress at or above 500
 Y5_DISCOUNT = (0.05, 0.20)           # three largest listed BDCs, average discount to NAV: easing < 5%, stress >= 20%
+V112_ON, Y11_CUT, Y11_END = "2026-12-24", 0.10, "2027-08-31"   # v1.12: only cuts announced after this day; 10% below the highest plan of the last two rounds
 V111_ON, Y10_YIELD = "2026-12-22", (8.0, 13.0)   # v1.11: only deals priced after this day; easing below 8%, stress at or above 13%
 BDC_CANDIDATES = ("ARCC", "OBDC", "BXSL", "FSK", "GBDC", "MAIN")
 Y_LIGHTS = {  # code: (signal, kind, block)
@@ -124,6 +125,7 @@ Y_LIGHTS = {  # code: (signal, kind, block)
     "Y7": ("off-balance-sheet build vs the five's operating cash flow (R005)", "reading", "off-balance-sheet (R005)"),
     "Y9": ("Oracle 5-year CDS, the market's view of its credit (stress >= 500bp, easing <= 200bp, at a month-end)", "reading", "Oracle credit (K)"),
     "Y10": ("new campus notes from data-centre landlords, junk-rated: yield at issue (stress >= 13% or a launched deal pulled, easing < 8%)", "event", "neocloud credit (T6, T9, M2)"),
+    "Y11": ("AI clouds (CoreWeave, Nebius, IREN) cut a standing yearly spending plan by 10% or more and blame money (stress: two of the three within two results rounds in a row)", "event", "neocloud credit (T6, T9, M2)"),
     "Y8": ("neocloud GPU- or contract-backed facilities (stress >= SOFR+600 or covenant breach; easing <= SOFR+300)", "event", "neocloud credit (T6, T9, M2)"),
 }
 
@@ -180,7 +182,35 @@ def bdc_discount(data_dir: str = None, registered_on: str = V17_ON) -> tuple:
     return top, (r.mean(axis=1) - 1)
 
 
-def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | None = None, notes: pd.DataFrame | None = None) -> pd.DataFrame:
+def plan_cuts(plans: pd.DataFrame, after: str = V112_ON, size: float = Y11_CUT) -> pd.DataFrame:
+    """Y11: every plan announced after that day whose midpoint is `size` or more below the highest plan in force at the end of either of the last two results rounds, or just
+    before it. A round is a calendar quarter. What a plan was before the light began doesn't count, so repeating a plan is never a cut. An empty plan is a withdrawn one."""
+    p = plans[plans.given_on.fillna("").str.len() == 10].copy()
+    p["on"], p["mid"] = pd.to_datetime(p.given_on), ((p.low_usd_bn + p.high_usd_bn) / 2).fillna(0.0)
+    rows, start = [], pd.Timestamp(after)
+    for (co, period), g in p.sort_values("on").groupby(["company", "period"], sort=False):
+        s = g.set_index("on").mid
+        for x in g[(g.on > start) & (g.on <= pd.Timestamp(Y11_END))].itertuples():
+            rd = x.on.to_period("Q")
+            stood = [s[s.index <= max((rd - k).end_time, start)] for k in (1, 2)] + [s[(s.index < x.on)]]
+            ref = max((q.iloc[-1] for q in stood if len(q)), default=0.0)
+            if ref > 0 and x.mid <= (1 - size) * ref + 1e-9:
+                rows.append(dict(company=co, period=period, on=x.on, round=rd.ordinal, before=ref, after=x.mid, research=x.cause_research, audit=x.cause_audit))
+    return pd.DataFrame(rows, columns=["company", "period", "on", "round", "before", "after", "research", "audit"])
+
+
+def y11(plans: pd.DataFrame) -> tuple:
+    """(status, latest, note). Both chats must have read money as a reason."""
+    c = plan_cuts(plans)
+    money = c[(c.research == "money") & (c.audit == "money")]
+    pairs = any(a.company != b.company and abs(a.round - b.round) <= 1 for a in money.itertuples() for b in money.itertuples())
+    say = lambda t: "; ".join(f"{x.company} {x.on.date()}: ${x.before:g}B to ${x.after:g}B" for x in t.itertuples())
+    rest = c.drop(money.index)
+    note = "Not in the 7 February update. One before the rule: IREN, 5 Nov 2026" + (f". Cuts for other or unclear reasons: {say(rest)}" if len(rest) else "")
+    return "STRESS" if pairs else "neither" if len(money) else "no event yet", say(money) or "none since registration", note
+
+
+def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | None = None, notes: pd.DataFrame | None = None, plans: pd.DataFrame | None = None) -> pd.DataFrame:
     """v1.7 lights on the latest readings and on events dated after V17_ON. notes: qualifying campus notes (Y10)."""
     out = []
     def row(code, latest, status, note=""):
@@ -225,6 +255,10 @@ def structure(r: pd.DataFrame, events: pd.DataFrame | None = None, bdc: tuple | 
     row("Y10", "n/a" if last is None else f"{last.yield_pct:.1f}% ({last.issuer}, {last.date.date()})" + ("" if len(new) else ", before registration"),
         "STRESS" if len(pulled) or (new.yield_pct >= Y10_YIELD[1]).any() else "easing" if (new.yield_pct < Y10_YIELD[0]).any() else
         "neither" if len(new) else "no event yet", "; ".join(pulled.description) or "Not in the 7 February update")
+    if plans is None:
+        plans = pd.read_csv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reported", "neocloud_plans.csv"))
+    st, latest, note = y11(plans)
+    row("Y11", latest, st, note)
     return pd.DataFrame(out)
 
 

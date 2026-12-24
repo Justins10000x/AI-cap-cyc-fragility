@@ -88,10 +88,12 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
 ## The smaller builders, and the first cut blamed on money (24 Dec 2026)
 
-- **If new money stopped, four of the five smaller builders have about four months of building paid for** (Applied Digital, Cipher, IREN,
-  TeraWulf; Core Scientific has ten). Little of their debt falls due soon, so the danger is unfinished buildings and cancelled chip orders.
+- **If new money stopped, five of six smaller builders have two to five months of building paid for** (Nebius, IREN, Applied Digital, Cipher,
+  TeraWulf; Core Scientific has nine). Little of their debt falls due soon, so the danger is unfinished buildings and cancelled chip orders.
+- **The three AI clouds, CoreWeave, Nebius and IREN, need $69B of new money a year, more than Oracle or Amazon.** Their customers paying ahead
+  are a large part of the cash they do have. (Corrected and extended 25 Dec, audit A051.)
 - **IREN cut its spending plan on 5 November by $5B to $10B and blamed financial markets.** We missed it for seven weeks. Nebius and
-  CoreWeave raised theirs, so it is one of three. Their plans are now tracked, with four questions for February.
+  CoreWeave raised theirs, so it is one of three. Light Y11 now watches for the next cuts, with four questions for February.
 - Two old landlords look no better on the same measure. What differs is cash flow: 60% of spending, against 21% at best.
 - `results/RESULTS_small_builders_v1.md`, `reported/neocloud_plans.csv`, `forecasts/notes_2026-12-24_neoclouds.md`.
 
@@ -317,7 +319,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 330 tests, ~2 min: every simulation claim above
+pytest -q                                  # 344 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -413,7 +415,8 @@ src/
   tsmc_january.py          base rates for the questions on TSMC's January results
   market_prices.py         what prediction markets say about our own questions
   current_debt.py          debt due within a year, as the balance sheet shows it
-  small_builders.py        if new money stopped: how far the five smaller data-centre builders get, with two old landlords as the control
+  small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
+  outside_k.py             what betting markets and default insurance say about a CoreWeave or Oracle failure
   investment_draws.py      check on two forecasts: computer investment falling or slowing by autumn 2027
   big4_january.py          the same for the big four's results and 2027 spending plans
   bond_holders.py          who holds Oracle's and CoreWeave's debt, from the SEC's fund files

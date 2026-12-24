@@ -9,7 +9,7 @@ Snapshot 20261218, latest quarterly filings. Code: `src/closed_window.py`. The r
 > - **The better headline is the cushion: cash flow after dividends over spending.** For the four giants it was 2.30 at the end of 2023 and is **1.03 over the past year, 0.78 at the latest pace** (`src/cushion.py`; two separate readers
 >   agree). The 1.25 below counts cash on hand, and part of that is borrowed. Without the $139B it raised in a year, Alphabet is at 1.28, not 1.78.
 > - **One year flatters.** At the latest pace, with nothing growing, the money lasts Oracle six months, CoreWeave under three, Amazon nine, and Alphabet and Meta over five years. Only Microsoft pays its way.
-> - **The labs would not run dry at once.** By the audit's reading of press figures, OpenAI and Anthropic hold enough for one to three years, so at most 6% of the six's cash flow rests on new lab money. (Conflict: Anthropic made both chats.)
+> - **The labs would not run dry at once.** Anthropic's cash covers its signed commitments to the end of 2027 about 2.4 times, and 54% of those to 2030. OpenAI's position is known only from press figures. At most 6% of the six's cash flow rests on new lab money. (Corrected 25 Dec 2026, audit A053 and Astra AS017: this line gave a number of years, which isn't supported.) (Conflict: Anthropic made both chats.)
 > - **It is not a warning light,** because it falls in a healthy build-out too. It is on the dashboard as a description.
 
 ## The answer

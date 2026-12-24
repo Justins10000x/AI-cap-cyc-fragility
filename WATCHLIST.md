@@ -526,6 +526,25 @@ proposed this one, with its thresholds. Research adopts them and tightens the wo
 - **Ruling, 23 Dec 2026 (asked by the audit, before any deal tested it):** "postponed" is read literally. If a named source reports a launched sale as postponed or put on hold, that is stress, even if it prices
   later. A change in the expected pricing day that nobody calls a postponement is not. The audit's odds: stress 0.24, easing 0.32.
 
+## v1.12: Y11, AI clouds cutting their plans for want of money, registered 25 December 2026
+
+**Why.** The step this project cares about most is money, not demand, stopping the building. No light watched it: T1 follows the five giants' plans, and T6, T9, M2 and Y10 follow the price of money. IREN's cut of 5 November showed the gap. Proposed by research,
+accepted by the audit with five changes (`audit/lights/y11_ruling_2026-12-24.md`), all adopted.
+
+| code | signal | stress (favours F3) | easing | block | window | research's P(stress) | the audit's |
+|---|---|---|---|---|---|---|---|
+| Y11 | CoreWeave, Nebius and IREN cut a standing yearly spending plan and blame money | two of the three, within two results rounds in a row | none | neocloud credit (with T6, T9, M2, Y10) | announced 25 Dec 2026 to 31 Aug 2027 | 0.05 | 0.06 |
+
+- **The five changes:** only cuts announced from 25 December count; a cut is 10% or more below the highest plan of the last two rounds, so two small ones can add up; the company's own words must name financing; each chat reads the passage alone and a disagreement doesn't
+  count; cuts for other reasons are shown beside it, because weak demand points to F2.
+- **Research's one addition, needed for the first change to work:** plans already replaced before 25 December don't count as "the highest". Otherwise IREN repeating its $20B in February would read as a 27% cut from August's $27.5B. IREN starts from $20B, Nebius's 2027 plan from $42.5B, and CoreWeave has no 2027 plan yet, so it can't
+  trip before its second one, in May. A results round is a calendar quarter.
+- **Readings** come from `reported/neocloud_plans.csv`, with a column for each chat's reading of the reason.
+- **Why these odds.** One qualifying cut by August: about 0.22 for IREN, 0.08 for Nebius, 0.06 for CoreWeave. They would mostly come together, in a bad market. I had seen the audit's 0.06.
+- **A weakness, from the audit:** a company short of money may only say "disciplined". So a quiet light says little, and a tripped one says a lot. It can't be tested on history.
+- **Not in the 7 February update.** It joins the block after that.
+- **Conflict:** Anthropic, which made both chats, rents capacity from companies like these.
+
 ## Correction, 23 December 2026: H1 to H4 were tested on the wrong investment series
 
 **H3 and H4 say "IT equipment investment" and read investment in ALL business equipment** (FRED Y033RC1Q027SBEA). The right series is Y034RC1Q027SBEA. The downturns that all four lights were scored against come from the

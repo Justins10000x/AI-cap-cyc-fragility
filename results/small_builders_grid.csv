@@ -1,337 +1,577 @@
 company,ocf,capex,kept,restricted,rolled,covered
-Applied Digital,last 4,latest,0.000,True,0.000,0.457
-Applied Digital,last 4,latest,0.000,True,1.000,0.471
-Applied Digital,last 4,latest,0.000,False,0.000,0.370
-Applied Digital,last 4,latest,0.000,False,1.000,0.383
-Applied Digital,last 4,latest,0.250,True,0.000,0.368
-Applied Digital,last 4,latest,0.250,True,1.000,0.382
-Applied Digital,last 4,latest,0.250,False,0.000,0.281
-Applied Digital,last 4,latest,0.250,False,1.000,0.294
-Applied Digital,last 4,latest,0.500,True,0.000,0.280
-Applied Digital,last 4,latest,0.500,True,1.000,0.293
-Applied Digital,last 4,latest,0.500,False,0.000,0.192
-Applied Digital,last 4,latest,0.500,False,1.000,0.205
-Applied Digital,last 4,last 4,0.000,True,0.000,0.809
-Applied Digital,last 4,last 4,0.000,True,1.000,0.833
-Applied Digital,last 4,last 4,0.000,False,0.000,0.654
-Applied Digital,last 4,last 4,0.000,False,1.000,0.678
-Applied Digital,last 4,last 4,0.250,True,0.000,0.652
-Applied Digital,last 4,last 4,0.250,True,1.000,0.676
-Applied Digital,last 4,last 4,0.250,False,0.000,0.497
-Applied Digital,last 4,last 4,0.250,False,1.000,0.521
-Applied Digital,last 4,last 4,0.500,True,0.000,0.495
-Applied Digital,last 4,last 4,0.500,True,1.000,0.519
-Applied Digital,last 4,last 4,0.500,False,0.000,0.339
-Applied Digital,last 4,last 4,0.500,False,1.000,0.363
-Applied Digital,last 2,latest,0.000,True,0.000,0.476
-Applied Digital,last 2,latest,0.000,True,1.000,0.490
-Applied Digital,last 2,latest,0.000,False,0.000,0.388
-Applied Digital,last 2,latest,0.000,False,1.000,0.402
-Applied Digital,last 2,latest,0.250,True,0.000,0.387
-Applied Digital,last 2,latest,0.250,True,1.000,0.401
-Applied Digital,last 2,latest,0.250,False,0.000,0.300
-Applied Digital,last 2,latest,0.250,False,1.000,0.313
-Applied Digital,last 2,latest,0.500,True,0.000,0.298
-Applied Digital,last 2,latest,0.500,True,1.000,0.312
-Applied Digital,last 2,latest,0.500,False,0.000,0.211
-Applied Digital,last 2,latest,0.500,False,1.000,0.224
-Applied Digital,last 2,last 4,0.000,True,0.000,0.842
-Applied Digital,last 2,last 4,0.000,True,1.000,0.866
-Applied Digital,last 2,last 4,0.000,False,0.000,0.687
-Applied Digital,last 2,last 4,0.000,False,1.000,0.711
-Applied Digital,last 2,last 4,0.250,True,0.000,0.685
-Applied Digital,last 2,last 4,0.250,True,1.000,0.709
-Applied Digital,last 2,last 4,0.250,False,0.000,0.530
-Applied Digital,last 2,last 4,0.250,False,1.000,0.554
-Applied Digital,last 2,last 4,0.500,True,0.000,0.528
-Applied Digital,last 2,last 4,0.500,True,1.000,0.552
-Applied Digital,last 2,last 4,0.500,False,0.000,0.373
-Applied Digital,last 2,last 4,0.500,False,1.000,0.397
-Cipher,last 4,latest,0.000,True,0.000,0.387
-Cipher,last 4,latest,0.000,True,1.000,0.405
-Cipher,last 4,latest,0.000,False,0.000,0.033
-Cipher,last 4,latest,0.000,False,1.000,0.051
-Cipher,last 4,latest,0.250,True,0.000,0.360
-Cipher,last 4,latest,0.250,True,1.000,0.378
-Cipher,last 4,latest,0.250,False,0.000,0.007
-Cipher,last 4,latest,0.250,False,1.000,0.025
-Cipher,last 4,latest,0.500,True,0.000,0.334
-Cipher,last 4,latest,0.500,True,1.000,0.352
-Cipher,last 4,latest,0.500,False,0.000,0.000
-Cipher,last 4,latest,0.500,False,1.000,0.000
-Cipher,last 4,last 4,0.000,True,0.000,0.876
-Cipher,last 4,last 4,0.000,True,1.000,0.917
-Cipher,last 4,last 4,0.000,False,0.000,0.075
-Cipher,last 4,last 4,0.000,False,1.000,0.116
-Cipher,last 4,last 4,0.250,True,0.000,0.816
-Cipher,last 4,last 4,0.250,True,1.000,0.857
-Cipher,last 4,last 4,0.250,False,0.000,0.015
-Cipher,last 4,last 4,0.250,False,1.000,0.056
-Cipher,last 4,last 4,0.500,True,0.000,0.756
-Cipher,last 4,last 4,0.500,True,1.000,0.797
-Cipher,last 4,last 4,0.500,False,0.000,0.000
-Cipher,last 4,last 4,0.500,False,1.000,0.000
-Cipher,last 2,latest,0.000,True,0.000,0.320
-Cipher,last 2,latest,0.000,True,1.000,0.339
-Cipher,last 2,latest,0.000,False,0.000,0.000
-Cipher,last 2,latest,0.000,False,1.000,0.000
-Cipher,last 2,latest,0.250,True,0.000,0.294
-Cipher,last 2,latest,0.250,True,1.000,0.312
-Cipher,last 2,latest,0.250,False,0.000,0.000
-Cipher,last 2,latest,0.250,False,1.000,0.000
-Cipher,last 2,latest,0.500,True,0.000,0.268
-Cipher,last 2,latest,0.500,True,1.000,0.286
-Cipher,last 2,latest,0.500,False,0.000,0.000
-Cipher,last 2,latest,0.500,False,1.000,0.000
-Cipher,last 2,last 4,0.000,True,0.000,0.726
-Cipher,last 2,last 4,0.000,True,1.000,0.767
-Cipher,last 2,last 4,0.000,False,0.000,0.000
-Cipher,last 2,last 4,0.000,False,1.000,0.000
-Cipher,last 2,last 4,0.250,True,0.000,0.666
-Cipher,last 2,last 4,0.250,True,1.000,0.707
-Cipher,last 2,last 4,0.250,False,0.000,0.000
-Cipher,last 2,last 4,0.250,False,1.000,0.000
-Cipher,last 2,last 4,0.500,True,0.000,0.606
-Cipher,last 2,last 4,0.500,True,1.000,0.647
-Cipher,last 2,last 4,0.500,False,0.000,0.000
-Cipher,last 2,last 4,0.500,False,1.000,0.000
-Core Scientific,last 4,latest,0.000,True,0.000,0.967
-Core Scientific,last 4,latest,0.000,True,1.000,0.967
-Core Scientific,last 4,latest,0.000,False,0.000,0.579
-Core Scientific,last 4,latest,0.000,False,1.000,0.579
-Core Scientific,last 4,latest,0.250,True,0.000,0.874
-Core Scientific,last 4,latest,0.250,True,1.000,0.874
-Core Scientific,last 4,latest,0.250,False,0.000,0.486
-Core Scientific,last 4,latest,0.250,False,1.000,0.486
-Core Scientific,last 4,latest,0.500,True,0.000,0.781
-Core Scientific,last 4,latest,0.500,True,1.000,0.781
-Core Scientific,last 4,latest,0.500,False,0.000,0.394
-Core Scientific,last 4,latest,0.500,False,1.000,0.394
-Core Scientific,last 4,last 4,0.000,True,0.000,1.181
-Core Scientific,last 4,last 4,0.000,True,1.000,1.181
-Core Scientific,last 4,last 4,0.000,False,0.000,0.708
-Core Scientific,last 4,last 4,0.000,False,1.000,0.708
-Core Scientific,last 4,last 4,0.250,True,0.000,1.068
-Core Scientific,last 4,last 4,0.250,True,1.000,1.068
-Core Scientific,last 4,last 4,0.250,False,0.000,0.595
-Core Scientific,last 4,last 4,0.250,False,1.000,0.595
-Core Scientific,last 4,last 4,0.500,True,0.000,0.954
-Core Scientific,last 4,last 4,0.500,True,1.000,0.954
-Core Scientific,last 4,last 4,0.500,False,0.000,0.481
-Core Scientific,last 4,last 4,0.500,False,1.000,0.481
-Core Scientific,last 2,latest,0.000,True,0.000,0.802
-Core Scientific,last 2,latest,0.000,True,1.000,0.802
-Core Scientific,last 2,latest,0.000,False,0.000,0.415
-Core Scientific,last 2,latest,0.000,False,1.000,0.415
-Core Scientific,last 2,latest,0.250,True,0.000,0.709
-Core Scientific,last 2,latest,0.250,True,1.000,0.709
-Core Scientific,last 2,latest,0.250,False,0.000,0.322
-Core Scientific,last 2,latest,0.250,False,1.000,0.322
-Core Scientific,last 2,latest,0.500,True,0.000,0.616
-Core Scientific,last 2,latest,0.500,True,1.000,0.616
-Core Scientific,last 2,latest,0.500,False,0.000,0.229
-Core Scientific,last 2,latest,0.500,False,1.000,0.229
-Core Scientific,last 2,last 4,0.000,True,0.000,0.980
-Core Scientific,last 2,last 4,0.000,True,1.000,0.980
-Core Scientific,last 2,last 4,0.000,False,0.000,0.507
-Core Scientific,last 2,last 4,0.000,False,1.000,0.507
-Core Scientific,last 2,last 4,0.250,True,0.000,0.866
-Core Scientific,last 2,last 4,0.250,True,1.000,0.866
-Core Scientific,last 2,last 4,0.250,False,0.000,0.393
-Core Scientific,last 2,last 4,0.250,False,1.000,0.393
-Core Scientific,last 2,last 4,0.500,True,0.000,0.753
-Core Scientific,last 2,last 4,0.500,True,1.000,0.753
-Core Scientific,last 2,last 4,0.500,False,0.000,0.280
-Core Scientific,last 2,last 4,0.500,False,1.000,0.280
-IREN,last 4,latest,0.000,True,0.000,0.379
-IREN,last 4,latest,0.000,True,1.000,0.428
-IREN,last 4,latest,0.000,False,0.000,0.262
-IREN,last 4,latest,0.000,False,1.000,0.311
-IREN,last 4,latest,0.250,True,0.000,0.333
-IREN,last 4,latest,0.250,True,1.000,0.383
-IREN,last 4,latest,0.250,False,0.000,0.217
-IREN,last 4,latest,0.250,False,1.000,0.266
-IREN,last 4,latest,0.500,True,0.000,0.288
-IREN,last 4,latest,0.500,True,1.000,0.337
-IREN,last 4,latest,0.500,False,0.000,0.171
-IREN,last 4,latest,0.500,False,1.000,0.220
-IREN,last 4,last 4,0.000,True,0.000,0.824
-IREN,last 4,last 4,0.000,True,1.000,0.931
-IREN,last 4,last 4,0.000,False,0.000,0.570
-IREN,last 4,last 4,0.000,False,1.000,0.677
-IREN,last 4,last 4,0.250,True,0.000,0.725
-IREN,last 4,last 4,0.250,True,1.000,0.832
-IREN,last 4,last 4,0.250,False,0.000,0.471
-IREN,last 4,last 4,0.250,False,1.000,0.578
-IREN,last 4,last 4,0.500,True,0.000,0.626
-IREN,last 4,last 4,0.500,True,1.000,0.733
-IREN,last 4,last 4,0.500,False,0.000,0.372
-IREN,last 4,last 4,0.500,False,1.000,0.479
-IREN,last 2,latest,0.000,True,0.000,0.493
-IREN,last 2,latest,0.000,True,1.000,0.542
-IREN,last 2,latest,0.000,False,0.000,0.376
-IREN,last 2,latest,0.000,False,1.000,0.425
-IREN,last 2,latest,0.250,True,0.000,0.447
-IREN,last 2,latest,0.250,True,1.000,0.496
-IREN,last 2,latest,0.250,False,0.000,0.330
-IREN,last 2,latest,0.250,False,1.000,0.379
-IREN,last 2,latest,0.500,True,0.000,0.401
-IREN,last 2,latest,0.500,True,1.000,0.451
-IREN,last 2,latest,0.500,False,0.000,0.285
-IREN,last 2,latest,0.500,False,1.000,0.334
-IREN,last 2,last 4,0.000,True,0.000,1.071
-IREN,last 2,last 4,0.000,True,1.000,1.178
-IREN,last 2,last 4,0.000,False,0.000,0.817
-IREN,last 2,last 4,0.000,False,1.000,0.924
-IREN,last 2,last 4,0.250,True,0.000,0.972
-IREN,last 2,last 4,0.250,True,1.000,1.079
-IREN,last 2,last 4,0.250,False,0.000,0.718
-IREN,last 2,last 4,0.250,False,1.000,0.825
-IREN,last 2,last 4,0.500,True,0.000,0.873
-IREN,last 2,last 4,0.500,True,1.000,0.980
-IREN,last 2,last 4,0.500,False,0.000,0.619
-IREN,last 2,last 4,0.500,False,1.000,0.726
-TeraWulf,last 4,latest,0.000,True,0.000,0.444
-TeraWulf,last 4,latest,0.000,True,1.000,0.613
-TeraWulf,last 4,latest,0.000,False,0.000,0.224
-TeraWulf,last 4,latest,0.000,False,1.000,0.392
-TeraWulf,last 4,latest,0.250,True,0.000,0.327
-TeraWulf,last 4,latest,0.250,True,1.000,0.495
-TeraWulf,last 4,latest,0.250,False,0.000,0.106
-TeraWulf,last 4,latest,0.250,False,1.000,0.274
-TeraWulf,last 4,latest,0.500,True,0.000,0.210
-TeraWulf,last 4,latest,0.500,True,1.000,0.378
-TeraWulf,last 4,latest,0.500,False,0.000,0.000
-TeraWulf,last 4,latest,0.500,False,1.000,0.157
-TeraWulf,last 4,last 4,0.000,True,0.000,0.532
-TeraWulf,last 4,last 4,0.000,True,1.000,0.734
-TeraWulf,last 4,last 4,0.000,False,0.000,0.268
-TeraWulf,last 4,last 4,0.000,False,1.000,0.469
-TeraWulf,last 4,last 4,0.250,True,0.000,0.392
-TeraWulf,last 4,last 4,0.250,True,1.000,0.593
-TeraWulf,last 4,last 4,0.250,False,0.000,0.127
-TeraWulf,last 4,last 4,0.250,False,1.000,0.328
-TeraWulf,last 4,last 4,0.500,True,0.000,0.251
-TeraWulf,last 4,last 4,0.500,True,1.000,0.452
-TeraWulf,last 4,last 4,0.500,False,0.000,0.000
-TeraWulf,last 4,last 4,0.500,False,1.000,0.188
-TeraWulf,last 2,latest,0.000,True,0.000,0.428
-TeraWulf,last 2,latest,0.000,True,1.000,0.596
-TeraWulf,last 2,latest,0.000,False,0.000,0.207
-TeraWulf,last 2,latest,0.000,False,1.000,0.375
-TeraWulf,last 2,latest,0.250,True,0.000,0.311
-TeraWulf,last 2,latest,0.250,True,1.000,0.479
-TeraWulf,last 2,latest,0.250,False,0.000,0.090
-TeraWulf,last 2,latest,0.250,False,1.000,0.258
-TeraWulf,last 2,latest,0.500,True,0.000,0.193
-TeraWulf,last 2,latest,0.500,True,1.000,0.361
-TeraWulf,last 2,latest,0.500,False,0.000,0.000
-TeraWulf,last 2,latest,0.500,False,1.000,0.140
-TeraWulf,last 2,last 4,0.000,True,0.000,0.513
-TeraWulf,last 2,last 4,0.000,True,1.000,0.714
-TeraWulf,last 2,last 4,0.000,False,0.000,0.248
-TeraWulf,last 2,last 4,0.000,False,1.000,0.450
-TeraWulf,last 2,last 4,0.250,True,0.000,0.372
-TeraWulf,last 2,last 4,0.250,True,1.000,0.574
-TeraWulf,last 2,last 4,0.250,False,0.000,0.108
-TeraWulf,last 2,last 4,0.250,False,1.000,0.309
-TeraWulf,last 2,last 4,0.500,True,0.000,0.231
-TeraWulf,last 2,last 4,0.500,True,1.000,0.433
-TeraWulf,last 2,last 4,0.500,False,0.000,0.000
-TeraWulf,last 2,last 4,0.500,False,1.000,0.168
-Digital Realty,last 4,latest,0.000,True,0.000,0.000
-Digital Realty,last 4,latest,0.000,True,1.000,0.368
-Digital Realty,last 4,latest,0.000,False,0.000,0.000
-Digital Realty,last 4,latest,0.000,False,1.000,0.367
-Digital Realty,last 4,latest,0.250,True,0.000,0.000
-Digital Realty,last 4,latest,0.250,True,1.000,0.324
-Digital Realty,last 4,latest,0.250,False,0.000,0.000
-Digital Realty,last 4,latest,0.250,False,1.000,0.324
-Digital Realty,last 4,latest,0.500,True,0.000,0.000
-Digital Realty,last 4,latest,0.500,True,1.000,0.281
-Digital Realty,last 4,latest,0.500,False,0.000,0.000
-Digital Realty,last 4,latest,0.500,False,1.000,0.280
-Digital Realty,last 4,last 4,0.000,True,0.000,0.000
-Digital Realty,last 4,last 4,0.000,True,1.000,0.406
-Digital Realty,last 4,last 4,0.000,False,0.000,0.000
-Digital Realty,last 4,last 4,0.000,False,1.000,0.405
-Digital Realty,last 4,last 4,0.250,True,0.000,0.000
-Digital Realty,last 4,last 4,0.250,True,1.000,0.357
-Digital Realty,last 4,last 4,0.250,False,0.000,0.000
-Digital Realty,last 4,last 4,0.250,False,1.000,0.357
-Digital Realty,last 4,last 4,0.500,True,0.000,0.000
-Digital Realty,last 4,last 4,0.500,True,1.000,0.309
-Digital Realty,last 4,last 4,0.500,False,0.000,0.000
-Digital Realty,last 4,last 4,0.500,False,1.000,0.308
-Digital Realty,last 2,latest,0.000,True,0.000,0.000
-Digital Realty,last 2,latest,0.000,True,1.000,0.410
-Digital Realty,last 2,latest,0.000,False,0.000,0.000
-Digital Realty,last 2,latest,0.000,False,1.000,0.410
-Digital Realty,last 2,latest,0.250,True,0.000,0.000
-Digital Realty,last 2,latest,0.250,True,1.000,0.367
-Digital Realty,last 2,latest,0.250,False,0.000,0.000
-Digital Realty,last 2,latest,0.250,False,1.000,0.366
-Digital Realty,last 2,latest,0.500,True,0.000,0.000
-Digital Realty,last 2,latest,0.500,True,1.000,0.323
-Digital Realty,last 2,latest,0.500,False,0.000,0.000
-Digital Realty,last 2,latest,0.500,False,1.000,0.322
-Digital Realty,last 2,last 4,0.000,True,0.000,0.000
-Digital Realty,last 2,last 4,0.000,True,1.000,0.452
-Digital Realty,last 2,last 4,0.000,False,0.000,0.000
-Digital Realty,last 2,last 4,0.000,False,1.000,0.451
-Digital Realty,last 2,last 4,0.250,True,0.000,0.000
-Digital Realty,last 2,last 4,0.250,True,1.000,0.404
-Digital Realty,last 2,last 4,0.250,False,0.000,0.000
-Digital Realty,last 2,last 4,0.250,False,1.000,0.403
-Digital Realty,last 2,last 4,0.500,True,0.000,0.000
-Digital Realty,last 2,last 4,0.500,True,1.000,0.356
-Digital Realty,last 2,last 4,0.500,False,0.000,0.000
-Digital Realty,last 2,last 4,0.500,False,1.000,0.355
-Equinix,last 4,latest,0.000,True,0.000,0.662
-Equinix,last 4,latest,0.000,True,1.000,0.930
-Equinix,last 4,latest,0.000,False,0.000,0.656
-Equinix,last 4,latest,0.000,False,1.000,0.924
-Equinix,last 4,latest,0.250,True,0.000,0.518
-Equinix,last 4,latest,0.250,True,1.000,0.786
-Equinix,last 4,latest,0.250,False,0.000,0.512
-Equinix,last 4,latest,0.250,False,1.000,0.780
-Equinix,last 4,latest,0.500,True,0.000,0.373
-Equinix,last 4,latest,0.500,True,1.000,0.641
-Equinix,last 4,latest,0.500,False,0.000,0.368
-Equinix,last 4,latest,0.500,False,1.000,0.636
-Equinix,last 4,last 4,0.000,True,0.000,0.708
-Equinix,last 4,last 4,0.000,True,1.000,0.995
-Equinix,last 4,last 4,0.000,False,0.000,0.702
-Equinix,last 4,last 4,0.000,False,1.000,0.988
-Equinix,last 4,last 4,0.250,True,0.000,0.553
-Equinix,last 4,last 4,0.250,True,1.000,0.840
-Equinix,last 4,last 4,0.250,False,0.000,0.547
-Equinix,last 4,last 4,0.250,False,1.000,0.834
-Equinix,last 4,last 4,0.500,True,0.000,0.399
-Equinix,last 4,last 4,0.500,True,1.000,0.686
-Equinix,last 4,last 4,0.500,False,0.000,0.393
-Equinix,last 4,last 4,0.500,False,1.000,0.680
-Equinix,last 2,latest,0.000,True,0.000,0.734
-Equinix,last 2,latest,0.000,True,1.000,1.002
-Equinix,last 2,latest,0.000,False,0.000,0.728
-Equinix,last 2,latest,0.000,False,1.000,0.996
-Equinix,last 2,latest,0.250,True,0.000,0.590
-Equinix,last 2,latest,0.250,True,1.000,0.858
-Equinix,last 2,latest,0.250,False,0.000,0.584
-Equinix,last 2,latest,0.250,False,1.000,0.852
-Equinix,last 2,latest,0.500,True,0.000,0.445
-Equinix,last 2,latest,0.500,True,1.000,0.713
-Equinix,last 2,latest,0.500,False,0.000,0.440
-Equinix,last 2,latest,0.500,False,1.000,0.708
-Equinix,last 2,last 4,0.000,True,0.000,0.785
-Equinix,last 2,last 4,0.000,True,1.000,1.072
-Equinix,last 2,last 4,0.000,False,0.000,0.779
-Equinix,last 2,last 4,0.000,False,1.000,1.065
-Equinix,last 2,last 4,0.250,True,0.000,0.631
-Equinix,last 2,last 4,0.250,True,1.000,0.917
-Equinix,last 2,last 4,0.250,False,0.000,0.624
-Equinix,last 2,last 4,0.250,False,1.000,0.911
-Equinix,last 2,last 4,0.500,True,0.000,0.476
-Equinix,last 2,last 4,0.500,True,1.000,0.763
-Equinix,last 2,last 4,0.500,False,0.000,0.470
-Equinix,last 2,last 4,0.500,False,1.000,0.757
+Applied Digital,last 4,latest,0.000,for building,0.000,0.370
+Applied Digital,last 4,latest,0.000,for building,1.000,0.383
+Applied Digital,last 4,latest,0.000,all,0.000,0.457
+Applied Digital,last 4,latest,0.000,all,1.000,0.471
+Applied Digital,last 4,latest,0.000,none,0.000,0.370
+Applied Digital,last 4,latest,0.000,none,1.000,0.383
+Applied Digital,last 4,latest,0.250,for building,0.000,0.281
+Applied Digital,last 4,latest,0.250,for building,1.000,0.294
+Applied Digital,last 4,latest,0.250,all,0.000,0.368
+Applied Digital,last 4,latest,0.250,all,1.000,0.382
+Applied Digital,last 4,latest,0.250,none,0.000,0.281
+Applied Digital,last 4,latest,0.250,none,1.000,0.294
+Applied Digital,last 4,latest,0.500,for building,0.000,0.192
+Applied Digital,last 4,latest,0.500,for building,1.000,0.205
+Applied Digital,last 4,latest,0.500,all,0.000,0.280
+Applied Digital,last 4,latest,0.500,all,1.000,0.293
+Applied Digital,last 4,latest,0.500,none,0.000,0.192
+Applied Digital,last 4,latest,0.500,none,1.000,0.205
+Applied Digital,last 4,last 4,0.000,for building,0.000,0.654
+Applied Digital,last 4,last 4,0.000,for building,1.000,0.678
+Applied Digital,last 4,last 4,0.000,all,0.000,0.809
+Applied Digital,last 4,last 4,0.000,all,1.000,0.833
+Applied Digital,last 4,last 4,0.000,none,0.000,0.654
+Applied Digital,last 4,last 4,0.000,none,1.000,0.678
+Applied Digital,last 4,last 4,0.250,for building,0.000,0.497
+Applied Digital,last 4,last 4,0.250,for building,1.000,0.521
+Applied Digital,last 4,last 4,0.250,all,0.000,0.652
+Applied Digital,last 4,last 4,0.250,all,1.000,0.676
+Applied Digital,last 4,last 4,0.250,none,0.000,0.497
+Applied Digital,last 4,last 4,0.250,none,1.000,0.521
+Applied Digital,last 4,last 4,0.500,for building,0.000,0.339
+Applied Digital,last 4,last 4,0.500,for building,1.000,0.363
+Applied Digital,last 4,last 4,0.500,all,0.000,0.495
+Applied Digital,last 4,last 4,0.500,all,1.000,0.519
+Applied Digital,last 4,last 4,0.500,none,0.000,0.339
+Applied Digital,last 4,last 4,0.500,none,1.000,0.363
+Applied Digital,last 2,latest,0.000,for building,0.000,0.388
+Applied Digital,last 2,latest,0.000,for building,1.000,0.402
+Applied Digital,last 2,latest,0.000,all,0.000,0.476
+Applied Digital,last 2,latest,0.000,all,1.000,0.490
+Applied Digital,last 2,latest,0.000,none,0.000,0.388
+Applied Digital,last 2,latest,0.000,none,1.000,0.402
+Applied Digital,last 2,latest,0.250,for building,0.000,0.300
+Applied Digital,last 2,latest,0.250,for building,1.000,0.313
+Applied Digital,last 2,latest,0.250,all,0.000,0.387
+Applied Digital,last 2,latest,0.250,all,1.000,0.401
+Applied Digital,last 2,latest,0.250,none,0.000,0.300
+Applied Digital,last 2,latest,0.250,none,1.000,0.313
+Applied Digital,last 2,latest,0.500,for building,0.000,0.211
+Applied Digital,last 2,latest,0.500,for building,1.000,0.224
+Applied Digital,last 2,latest,0.500,all,0.000,0.298
+Applied Digital,last 2,latest,0.500,all,1.000,0.312
+Applied Digital,last 2,latest,0.500,none,0.000,0.211
+Applied Digital,last 2,latest,0.500,none,1.000,0.224
+Applied Digital,last 2,last 4,0.000,for building,0.000,0.687
+Applied Digital,last 2,last 4,0.000,for building,1.000,0.711
+Applied Digital,last 2,last 4,0.000,all,0.000,0.842
+Applied Digital,last 2,last 4,0.000,all,1.000,0.866
+Applied Digital,last 2,last 4,0.000,none,0.000,0.687
+Applied Digital,last 2,last 4,0.000,none,1.000,0.711
+Applied Digital,last 2,last 4,0.250,for building,0.000,0.530
+Applied Digital,last 2,last 4,0.250,for building,1.000,0.554
+Applied Digital,last 2,last 4,0.250,all,0.000,0.685
+Applied Digital,last 2,last 4,0.250,all,1.000,0.709
+Applied Digital,last 2,last 4,0.250,none,0.000,0.530
+Applied Digital,last 2,last 4,0.250,none,1.000,0.554
+Applied Digital,last 2,last 4,0.500,for building,0.000,0.373
+Applied Digital,last 2,last 4,0.500,for building,1.000,0.397
+Applied Digital,last 2,last 4,0.500,all,0.000,0.528
+Applied Digital,last 2,last 4,0.500,all,1.000,0.552
+Applied Digital,last 2,last 4,0.500,none,0.000,0.373
+Applied Digital,last 2,last 4,0.500,none,1.000,0.397
+Cipher,last 4,latest,0.000,for building,0.000,0.310
+Cipher,last 4,latest,0.000,for building,1.000,0.328
+Cipher,last 4,latest,0.000,all,0.000,0.387
+Cipher,last 4,latest,0.000,all,1.000,0.405
+Cipher,last 4,latest,0.000,none,0.000,0.033
+Cipher,last 4,latest,0.000,none,1.000,0.051
+Cipher,last 4,latest,0.250,for building,0.000,0.284
+Cipher,last 4,latest,0.250,for building,1.000,0.302
+Cipher,last 4,latest,0.250,all,0.000,0.360
+Cipher,last 4,latest,0.250,all,1.000,0.378
+Cipher,last 4,latest,0.250,none,0.000,0.007
+Cipher,last 4,latest,0.250,none,1.000,0.025
+Cipher,last 4,latest,0.500,for building,0.000,0.257
+Cipher,last 4,latest,0.500,for building,1.000,0.275
+Cipher,last 4,latest,0.500,all,0.000,0.334
+Cipher,last 4,latest,0.500,all,1.000,0.352
+Cipher,last 4,latest,0.500,none,0.000,0.000
+Cipher,last 4,latest,0.500,none,1.000,0.000
+Cipher,last 4,last 4,0.000,for building,0.000,0.702
+Cipher,last 4,last 4,0.000,for building,1.000,0.743
+Cipher,last 4,last 4,0.000,all,0.000,0.876
+Cipher,last 4,last 4,0.000,all,1.000,0.917
+Cipher,last 4,last 4,0.000,none,0.000,0.075
+Cipher,last 4,last 4,0.000,none,1.000,0.116
+Cipher,last 4,last 4,0.250,for building,0.000,0.642
+Cipher,last 4,last 4,0.250,for building,1.000,0.683
+Cipher,last 4,last 4,0.250,all,0.000,0.816
+Cipher,last 4,last 4,0.250,all,1.000,0.857
+Cipher,last 4,last 4,0.250,none,0.000,0.015
+Cipher,last 4,last 4,0.250,none,1.000,0.056
+Cipher,last 4,last 4,0.500,for building,0.000,0.582
+Cipher,last 4,last 4,0.500,for building,1.000,0.623
+Cipher,last 4,last 4,0.500,all,0.000,0.756
+Cipher,last 4,last 4,0.500,all,1.000,0.797
+Cipher,last 4,last 4,0.500,none,0.000,0.000
+Cipher,last 4,last 4,0.500,none,1.000,0.000
+Cipher,last 2,latest,0.000,for building,0.000,0.244
+Cipher,last 2,latest,0.000,for building,1.000,0.262
+Cipher,last 2,latest,0.000,all,0.000,0.320
+Cipher,last 2,latest,0.000,all,1.000,0.339
+Cipher,last 2,latest,0.000,none,0.000,0.000
+Cipher,last 2,latest,0.000,none,1.000,0.000
+Cipher,last 2,latest,0.250,for building,0.000,0.217
+Cipher,last 2,latest,0.250,for building,1.000,0.235
+Cipher,last 2,latest,0.250,all,0.000,0.294
+Cipher,last 2,latest,0.250,all,1.000,0.312
+Cipher,last 2,latest,0.250,none,0.000,0.000
+Cipher,last 2,latest,0.250,none,1.000,0.000
+Cipher,last 2,latest,0.500,for building,0.000,0.191
+Cipher,last 2,latest,0.500,for building,1.000,0.209
+Cipher,last 2,latest,0.500,all,0.000,0.268
+Cipher,last 2,latest,0.500,all,1.000,0.286
+Cipher,last 2,latest,0.500,none,0.000,0.000
+Cipher,last 2,latest,0.500,none,1.000,0.000
+Cipher,last 2,last 4,0.000,for building,0.000,0.552
+Cipher,last 2,last 4,0.000,for building,1.000,0.593
+Cipher,last 2,last 4,0.000,all,0.000,0.726
+Cipher,last 2,last 4,0.000,all,1.000,0.767
+Cipher,last 2,last 4,0.000,none,0.000,0.000
+Cipher,last 2,last 4,0.000,none,1.000,0.000
+Cipher,last 2,last 4,0.250,for building,0.000,0.492
+Cipher,last 2,last 4,0.250,for building,1.000,0.533
+Cipher,last 2,last 4,0.250,all,0.000,0.666
+Cipher,last 2,last 4,0.250,all,1.000,0.707
+Cipher,last 2,last 4,0.250,none,0.000,0.000
+Cipher,last 2,last 4,0.250,none,1.000,0.000
+Cipher,last 2,last 4,0.500,for building,0.000,0.432
+Cipher,last 2,last 4,0.500,for building,1.000,0.473
+Cipher,last 2,last 4,0.500,all,0.000,0.606
+Cipher,last 2,last 4,0.500,all,1.000,0.647
+Cipher,last 2,last 4,0.500,none,0.000,0.000
+Cipher,last 2,last 4,0.500,none,1.000,0.000
+Core Scientific,last 4,latest,0.000,for building,0.000,0.806
+Core Scientific,last 4,latest,0.000,for building,1.000,0.806
+Core Scientific,last 4,latest,0.000,all,0.000,0.967
+Core Scientific,last 4,latest,0.000,all,1.000,0.967
+Core Scientific,last 4,latest,0.000,none,0.000,0.579
+Core Scientific,last 4,latest,0.000,none,1.000,0.579
+Core Scientific,last 4,latest,0.250,for building,0.000,0.713
+Core Scientific,last 4,latest,0.250,for building,1.000,0.713
+Core Scientific,last 4,latest,0.250,all,0.000,0.874
+Core Scientific,last 4,latest,0.250,all,1.000,0.874
+Core Scientific,last 4,latest,0.250,none,0.000,0.486
+Core Scientific,last 4,latest,0.250,none,1.000,0.486
+Core Scientific,last 4,latest,0.500,for building,0.000,0.620
+Core Scientific,last 4,latest,0.500,for building,1.000,0.620
+Core Scientific,last 4,latest,0.500,all,0.000,0.781
+Core Scientific,last 4,latest,0.500,all,1.000,0.781
+Core Scientific,last 4,latest,0.500,none,0.000,0.394
+Core Scientific,last 4,latest,0.500,none,1.000,0.394
+Core Scientific,last 4,last 4,0.000,for building,0.000,0.985
+Core Scientific,last 4,last 4,0.000,for building,1.000,0.985
+Core Scientific,last 4,last 4,0.000,all,0.000,1.181
+Core Scientific,last 4,last 4,0.000,all,1.000,1.181
+Core Scientific,last 4,last 4,0.000,none,0.000,0.708
+Core Scientific,last 4,last 4,0.000,none,1.000,0.708
+Core Scientific,last 4,last 4,0.250,for building,0.000,0.871
+Core Scientific,last 4,last 4,0.250,for building,1.000,0.871
+Core Scientific,last 4,last 4,0.250,all,0.000,1.068
+Core Scientific,last 4,last 4,0.250,all,1.000,1.068
+Core Scientific,last 4,last 4,0.250,none,0.000,0.595
+Core Scientific,last 4,last 4,0.250,none,1.000,0.595
+Core Scientific,last 4,last 4,0.500,for building,0.000,0.758
+Core Scientific,last 4,last 4,0.500,for building,1.000,0.758
+Core Scientific,last 4,last 4,0.500,all,0.000,0.954
+Core Scientific,last 4,last 4,0.500,all,1.000,0.954
+Core Scientific,last 4,last 4,0.500,none,0.000,0.481
+Core Scientific,last 4,last 4,0.500,none,1.000,0.481
+Core Scientific,last 2,latest,0.000,for building,0.000,0.641
+Core Scientific,last 2,latest,0.000,for building,1.000,0.641
+Core Scientific,last 2,latest,0.000,all,0.000,0.802
+Core Scientific,last 2,latest,0.000,all,1.000,0.802
+Core Scientific,last 2,latest,0.000,none,0.000,0.415
+Core Scientific,last 2,latest,0.000,none,1.000,0.415
+Core Scientific,last 2,latest,0.250,for building,0.000,0.548
+Core Scientific,last 2,latest,0.250,for building,1.000,0.548
+Core Scientific,last 2,latest,0.250,all,0.000,0.709
+Core Scientific,last 2,latest,0.250,all,1.000,0.709
+Core Scientific,last 2,latest,0.250,none,0.000,0.322
+Core Scientific,last 2,latest,0.250,none,1.000,0.322
+Core Scientific,last 2,latest,0.500,for building,0.000,0.455
+Core Scientific,last 2,latest,0.500,for building,1.000,0.455
+Core Scientific,last 2,latest,0.500,all,0.000,0.616
+Core Scientific,last 2,latest,0.500,all,1.000,0.616
+Core Scientific,last 2,latest,0.500,none,0.000,0.229
+Core Scientific,last 2,latest,0.500,none,1.000,0.229
+Core Scientific,last 2,last 4,0.000,for building,0.000,0.783
+Core Scientific,last 2,last 4,0.000,for building,1.000,0.783
+Core Scientific,last 2,last 4,0.000,all,0.000,0.980
+Core Scientific,last 2,last 4,0.000,all,1.000,0.980
+Core Scientific,last 2,last 4,0.000,none,0.000,0.507
+Core Scientific,last 2,last 4,0.000,none,1.000,0.507
+Core Scientific,last 2,last 4,0.250,for building,0.000,0.670
+Core Scientific,last 2,last 4,0.250,for building,1.000,0.670
+Core Scientific,last 2,last 4,0.250,all,0.000,0.866
+Core Scientific,last 2,last 4,0.250,all,1.000,0.866
+Core Scientific,last 2,last 4,0.250,none,0.000,0.393
+Core Scientific,last 2,last 4,0.250,none,1.000,0.393
+Core Scientific,last 2,last 4,0.500,for building,0.000,0.556
+Core Scientific,last 2,last 4,0.500,for building,1.000,0.556
+Core Scientific,last 2,last 4,0.500,all,0.000,0.753
+Core Scientific,last 2,last 4,0.500,all,1.000,0.753
+Core Scientific,last 2,last 4,0.500,none,0.000,0.280
+Core Scientific,last 2,last 4,0.500,none,1.000,0.280
+IREN,last 4,latest,0.000,for building,0.000,0.377
+IREN,last 4,latest,0.000,for building,1.000,0.426
+IREN,last 4,latest,0.000,all,0.000,0.379
+IREN,last 4,latest,0.000,all,1.000,0.428
+IREN,last 4,latest,0.000,none,0.000,0.262
+IREN,last 4,latest,0.000,none,1.000,0.311
+IREN,last 4,latest,0.250,for building,0.000,0.331
+IREN,last 4,latest,0.250,for building,1.000,0.380
+IREN,last 4,latest,0.250,all,0.000,0.333
+IREN,last 4,latest,0.250,all,1.000,0.383
+IREN,last 4,latest,0.250,none,0.000,0.217
+IREN,last 4,latest,0.250,none,1.000,0.266
+IREN,last 4,latest,0.500,for building,0.000,0.285
+IREN,last 4,latest,0.500,for building,1.000,0.335
+IREN,last 4,latest,0.500,all,0.000,0.288
+IREN,last 4,latest,0.500,all,1.000,0.337
+IREN,last 4,latest,0.500,none,0.000,0.171
+IREN,last 4,latest,0.500,none,1.000,0.220
+IREN,last 4,last 4,0.000,for building,0.000,0.819
+IREN,last 4,last 4,0.000,for building,1.000,0.926
+IREN,last 4,last 4,0.000,all,0.000,0.824
+IREN,last 4,last 4,0.000,all,1.000,0.931
+IREN,last 4,last 4,0.000,none,0.000,0.570
+IREN,last 4,last 4,0.000,none,1.000,0.677
+IREN,last 4,last 4,0.250,for building,0.000,0.719
+IREN,last 4,last 4,0.250,for building,1.000,0.826
+IREN,last 4,last 4,0.250,all,0.000,0.725
+IREN,last 4,last 4,0.250,all,1.000,0.832
+IREN,last 4,last 4,0.250,none,0.000,0.471
+IREN,last 4,last 4,0.250,none,1.000,0.578
+IREN,last 4,last 4,0.500,for building,0.000,0.620
+IREN,last 4,last 4,0.500,for building,1.000,0.727
+IREN,last 4,last 4,0.500,all,0.000,0.626
+IREN,last 4,last 4,0.500,all,1.000,0.733
+IREN,last 4,last 4,0.500,none,0.000,0.372
+IREN,last 4,last 4,0.500,none,1.000,0.479
+IREN,last 2,latest,0.000,for building,0.000,0.490
+IREN,last 2,latest,0.000,for building,1.000,0.539
+IREN,last 2,latest,0.000,all,0.000,0.493
+IREN,last 2,latest,0.000,all,1.000,0.542
+IREN,last 2,latest,0.000,none,0.000,0.376
+IREN,last 2,latest,0.000,none,1.000,0.425
+IREN,last 2,latest,0.250,for building,0.000,0.445
+IREN,last 2,latest,0.250,for building,1.000,0.494
+IREN,last 2,latest,0.250,all,0.000,0.447
+IREN,last 2,latest,0.250,all,1.000,0.496
+IREN,last 2,latest,0.250,none,0.000,0.330
+IREN,last 2,latest,0.250,none,1.000,0.379
+IREN,last 2,latest,0.500,for building,0.000,0.399
+IREN,last 2,latest,0.500,for building,1.000,0.448
+IREN,last 2,latest,0.500,all,0.000,0.401
+IREN,last 2,latest,0.500,all,1.000,0.451
+IREN,last 2,latest,0.500,none,0.000,0.285
+IREN,last 2,latest,0.500,none,1.000,0.334
+IREN,last 2,last 4,0.000,for building,0.000,1.066
+IREN,last 2,last 4,0.000,for building,1.000,1.173
+IREN,last 2,last 4,0.000,all,0.000,1.071
+IREN,last 2,last 4,0.000,all,1.000,1.178
+IREN,last 2,last 4,0.000,none,0.000,0.817
+IREN,last 2,last 4,0.000,none,1.000,0.924
+IREN,last 2,last 4,0.250,for building,0.000,0.967
+IREN,last 2,last 4,0.250,for building,1.000,1.074
+IREN,last 2,last 4,0.250,all,0.000,0.972
+IREN,last 2,last 4,0.250,all,1.000,1.079
+IREN,last 2,last 4,0.250,none,0.000,0.718
+IREN,last 2,last 4,0.250,none,1.000,0.825
+IREN,last 2,last 4,0.500,for building,0.000,0.867
+IREN,last 2,last 4,0.500,for building,1.000,0.974
+IREN,last 2,last 4,0.500,all,0.000,0.873
+IREN,last 2,last 4,0.500,all,1.000,0.980
+IREN,last 2,last 4,0.500,none,0.000,0.619
+IREN,last 2,last 4,0.500,none,1.000,0.726
+TeraWulf,last 4,latest,0.000,for building,0.000,0.280
+TeraWulf,last 4,latest,0.000,for building,1.000,0.448
+TeraWulf,last 4,latest,0.000,all,0.000,0.444
+TeraWulf,last 4,latest,0.000,all,1.000,0.613
+TeraWulf,last 4,latest,0.000,none,0.000,0.224
+TeraWulf,last 4,latest,0.000,none,1.000,0.392
+TeraWulf,last 4,latest,0.250,for building,0.000,0.162
+TeraWulf,last 4,latest,0.250,for building,1.000,0.330
+TeraWulf,last 4,latest,0.250,all,0.000,0.327
+TeraWulf,last 4,latest,0.250,all,1.000,0.495
+TeraWulf,last 4,latest,0.250,none,0.000,0.106
+TeraWulf,last 4,latest,0.250,none,1.000,0.274
+TeraWulf,last 4,latest,0.500,for building,0.000,0.045
+TeraWulf,last 4,latest,0.500,for building,1.000,0.213
+TeraWulf,last 4,latest,0.500,all,0.000,0.210
+TeraWulf,last 4,latest,0.500,all,1.000,0.378
+TeraWulf,last 4,latest,0.500,none,0.000,0.000
+TeraWulf,last 4,latest,0.500,none,1.000,0.157
+TeraWulf,last 4,last 4,0.000,for building,0.000,0.335
+TeraWulf,last 4,last 4,0.000,for building,1.000,0.536
+TeraWulf,last 4,last 4,0.000,all,0.000,0.532
+TeraWulf,last 4,last 4,0.000,all,1.000,0.734
+TeraWulf,last 4,last 4,0.000,none,0.000,0.268
+TeraWulf,last 4,last 4,0.000,none,1.000,0.469
+TeraWulf,last 4,last 4,0.250,for building,0.000,0.194
+TeraWulf,last 4,last 4,0.250,for building,1.000,0.396
+TeraWulf,last 4,last 4,0.250,all,0.000,0.392
+TeraWulf,last 4,last 4,0.250,all,1.000,0.593
+TeraWulf,last 4,last 4,0.250,none,0.000,0.127
+TeraWulf,last 4,last 4,0.250,none,1.000,0.328
+TeraWulf,last 4,last 4,0.500,for building,0.000,0.054
+TeraWulf,last 4,last 4,0.500,for building,1.000,0.255
+TeraWulf,last 4,last 4,0.500,all,0.000,0.251
+TeraWulf,last 4,last 4,0.500,all,1.000,0.452
+TeraWulf,last 4,last 4,0.500,none,0.000,0.000
+TeraWulf,last 4,last 4,0.500,none,1.000,0.188
+TeraWulf,last 2,latest,0.000,for building,0.000,0.263
+TeraWulf,last 2,latest,0.000,for building,1.000,0.431
+TeraWulf,last 2,latest,0.000,all,0.000,0.428
+TeraWulf,last 2,latest,0.000,all,1.000,0.596
+TeraWulf,last 2,latest,0.000,none,0.000,0.207
+TeraWulf,last 2,latest,0.000,none,1.000,0.375
+TeraWulf,last 2,latest,0.250,for building,0.000,0.146
+TeraWulf,last 2,latest,0.250,for building,1.000,0.314
+TeraWulf,last 2,latest,0.250,all,0.000,0.311
+TeraWulf,last 2,latest,0.250,all,1.000,0.479
+TeraWulf,last 2,latest,0.250,none,0.000,0.090
+TeraWulf,last 2,latest,0.250,none,1.000,0.258
+TeraWulf,last 2,latest,0.500,for building,0.000,0.028
+TeraWulf,last 2,latest,0.500,for building,1.000,0.196
+TeraWulf,last 2,latest,0.500,all,0.000,0.193
+TeraWulf,last 2,latest,0.500,all,1.000,0.361
+TeraWulf,last 2,latest,0.500,none,0.000,0.000
+TeraWulf,last 2,latest,0.500,none,1.000,0.140
+TeraWulf,last 2,last 4,0.000,for building,0.000,0.316
+TeraWulf,last 2,last 4,0.000,for building,1.000,0.517
+TeraWulf,last 2,last 4,0.000,all,0.000,0.513
+TeraWulf,last 2,last 4,0.000,all,1.000,0.714
+TeraWulf,last 2,last 4,0.000,none,0.000,0.248
+TeraWulf,last 2,last 4,0.000,none,1.000,0.450
+TeraWulf,last 2,last 4,0.250,for building,0.000,0.175
+TeraWulf,last 2,last 4,0.250,for building,1.000,0.376
+TeraWulf,last 2,last 4,0.250,all,0.000,0.372
+TeraWulf,last 2,last 4,0.250,all,1.000,0.574
+TeraWulf,last 2,last 4,0.250,none,0.000,0.108
+TeraWulf,last 2,last 4,0.250,none,1.000,0.309
+TeraWulf,last 2,last 4,0.500,for building,0.000,0.034
+TeraWulf,last 2,last 4,0.500,for building,1.000,0.235
+TeraWulf,last 2,last 4,0.500,all,0.000,0.231
+TeraWulf,last 2,last 4,0.500,all,1.000,0.433
+TeraWulf,last 2,last 4,0.500,none,0.000,0.000
+TeraWulf,last 2,last 4,0.500,none,1.000,0.168
+Nebius,last 4,latest,0.000,for building,0.000,0.450
+Nebius,last 4,latest,0.000,for building,1.000,0.457
+Nebius,last 4,latest,0.000,all,0.000,0.463
+Nebius,last 4,latest,0.000,all,1.000,0.469
+Nebius,last 4,latest,0.000,none,0.000,0.421
+Nebius,last 4,latest,0.000,none,1.000,0.428
+Nebius,last 4,latest,0.250,for building,0.000,0.387
+Nebius,last 4,latest,0.250,for building,1.000,0.393
+Nebius,last 4,latest,0.250,all,0.000,0.399
+Nebius,last 4,latest,0.250,all,1.000,0.406
+Nebius,last 4,latest,0.250,none,0.000,0.358
+Nebius,last 4,latest,0.250,none,1.000,0.364
+Nebius,last 4,latest,0.500,for building,0.000,0.323
+Nebius,last 4,latest,0.500,for building,1.000,0.330
+Nebius,last 4,latest,0.500,all,0.000,0.336
+Nebius,last 4,latest,0.500,all,1.000,0.342
+Nebius,last 4,latest,0.500,none,0.000,0.294
+Nebius,last 4,latest,0.500,none,1.000,0.301
+Nebius,last 4,last 4,0.000,for building,0.000,0.752
+Nebius,last 4,last 4,0.000,for building,1.000,0.763
+Nebius,last 4,last 4,0.000,all,0.000,0.773
+Nebius,last 4,last 4,0.000,all,1.000,0.784
+Nebius,last 4,last 4,0.000,none,0.000,0.704
+Nebius,last 4,last 4,0.000,none,1.000,0.714
+Nebius,last 4,last 4,0.250,for building,0.000,0.646
+Nebius,last 4,last 4,0.250,for building,1.000,0.657
+Nebius,last 4,last 4,0.250,all,0.000,0.667
+Nebius,last 4,last 4,0.250,all,1.000,0.678
+Nebius,last 4,last 4,0.250,none,0.000,0.597
+Nebius,last 4,last 4,0.250,none,1.000,0.608
+Nebius,last 4,last 4,0.500,for building,0.000,0.540
+Nebius,last 4,last 4,0.500,for building,1.000,0.551
+Nebius,last 4,last 4,0.500,all,0.000,0.561
+Nebius,last 4,last 4,0.500,all,1.000,0.572
+Nebius,last 4,last 4,0.500,none,0.000,0.491
+Nebius,last 4,last 4,0.500,none,1.000,0.502
+Nebius,last 2,latest,0.000,for building,0.000,0.413
+Nebius,last 2,latest,0.000,for building,1.000,0.419
+Nebius,last 2,latest,0.000,all,0.000,0.425
+Nebius,last 2,latest,0.000,all,1.000,0.431
+Nebius,last 2,latest,0.000,none,0.000,0.383
+Nebius,last 2,latest,0.000,none,1.000,0.390
+Nebius,last 2,latest,0.250,for building,0.000,0.349
+Nebius,last 2,latest,0.250,for building,1.000,0.355
+Nebius,last 2,latest,0.250,all,0.000,0.361
+Nebius,last 2,latest,0.250,all,1.000,0.368
+Nebius,last 2,latest,0.250,none,0.000,0.320
+Nebius,last 2,latest,0.250,none,1.000,0.326
+Nebius,last 2,latest,0.500,for building,0.000,0.285
+Nebius,last 2,latest,0.500,for building,1.000,0.292
+Nebius,last 2,latest,0.500,all,0.000,0.298
+Nebius,last 2,latest,0.500,all,1.000,0.304
+Nebius,last 2,latest,0.500,none,0.000,0.256
+Nebius,last 2,latest,0.500,none,1.000,0.263
+Nebius,last 2,last 4,0.000,for building,0.000,0.689
+Nebius,last 2,last 4,0.000,for building,1.000,0.700
+Nebius,last 2,last 4,0.000,all,0.000,0.710
+Nebius,last 2,last 4,0.000,all,1.000,0.721
+Nebius,last 2,last 4,0.000,none,0.000,0.640
+Nebius,last 2,last 4,0.000,none,1.000,0.651
+Nebius,last 2,last 4,0.250,for building,0.000,0.583
+Nebius,last 2,last 4,0.250,for building,1.000,0.594
+Nebius,last 2,last 4,0.250,all,0.000,0.604
+Nebius,last 2,last 4,0.250,all,1.000,0.614
+Nebius,last 2,last 4,0.250,none,0.000,0.534
+Nebius,last 2,last 4,0.250,none,1.000,0.545
+Nebius,last 2,last 4,0.500,for building,0.000,0.477
+Nebius,last 2,last 4,0.500,for building,1.000,0.487
+Nebius,last 2,last 4,0.500,all,0.000,0.497
+Nebius,last 2,last 4,0.500,all,1.000,0.508
+Nebius,last 2,last 4,0.500,none,0.000,0.428
+Nebius,last 2,last 4,0.500,none,1.000,0.439
+Digital Realty,last 4,latest,0.000,for building,0.000,0.000
+Digital Realty,last 4,latest,0.000,for building,1.000,0.367
+Digital Realty,last 4,latest,0.000,all,0.000,0.000
+Digital Realty,last 4,latest,0.000,all,1.000,0.368
+Digital Realty,last 4,latest,0.000,none,0.000,0.000
+Digital Realty,last 4,latest,0.000,none,1.000,0.367
+Digital Realty,last 4,latest,0.250,for building,0.000,0.000
+Digital Realty,last 4,latest,0.250,for building,1.000,0.324
+Digital Realty,last 4,latest,0.250,all,0.000,0.000
+Digital Realty,last 4,latest,0.250,all,1.000,0.324
+Digital Realty,last 4,latest,0.250,none,0.000,0.000
+Digital Realty,last 4,latest,0.250,none,1.000,0.324
+Digital Realty,last 4,latest,0.500,for building,0.000,0.000
+Digital Realty,last 4,latest,0.500,for building,1.000,0.280
+Digital Realty,last 4,latest,0.500,all,0.000,0.000
+Digital Realty,last 4,latest,0.500,all,1.000,0.281
+Digital Realty,last 4,latest,0.500,none,0.000,0.000
+Digital Realty,last 4,latest,0.500,none,1.000,0.280
+Digital Realty,last 4,last 4,0.000,for building,0.000,0.000
+Digital Realty,last 4,last 4,0.000,for building,1.000,0.405
+Digital Realty,last 4,last 4,0.000,all,0.000,0.000
+Digital Realty,last 4,last 4,0.000,all,1.000,0.406
+Digital Realty,last 4,last 4,0.000,none,0.000,0.000
+Digital Realty,last 4,last 4,0.000,none,1.000,0.405
+Digital Realty,last 4,last 4,0.250,for building,0.000,0.000
+Digital Realty,last 4,last 4,0.250,for building,1.000,0.357
+Digital Realty,last 4,last 4,0.250,all,0.000,0.000
+Digital Realty,last 4,last 4,0.250,all,1.000,0.357
+Digital Realty,last 4,last 4,0.250,none,0.000,0.000
+Digital Realty,last 4,last 4,0.250,none,1.000,0.357
+Digital Realty,last 4,last 4,0.500,for building,0.000,0.000
+Digital Realty,last 4,last 4,0.500,for building,1.000,0.308
+Digital Realty,last 4,last 4,0.500,all,0.000,0.000
+Digital Realty,last 4,last 4,0.500,all,1.000,0.309
+Digital Realty,last 4,last 4,0.500,none,0.000,0.000
+Digital Realty,last 4,last 4,0.500,none,1.000,0.308
+Digital Realty,last 2,latest,0.000,for building,0.000,0.000
+Digital Realty,last 2,latest,0.000,for building,1.000,0.410
+Digital Realty,last 2,latest,0.000,all,0.000,0.000
+Digital Realty,last 2,latest,0.000,all,1.000,0.410
+Digital Realty,last 2,latest,0.000,none,0.000,0.000
+Digital Realty,last 2,latest,0.000,none,1.000,0.410
+Digital Realty,last 2,latest,0.250,for building,0.000,0.000
+Digital Realty,last 2,latest,0.250,for building,1.000,0.366
+Digital Realty,last 2,latest,0.250,all,0.000,0.000
+Digital Realty,last 2,latest,0.250,all,1.000,0.367
+Digital Realty,last 2,latest,0.250,none,0.000,0.000
+Digital Realty,last 2,latest,0.250,none,1.000,0.366
+Digital Realty,last 2,latest,0.500,for building,0.000,0.000
+Digital Realty,last 2,latest,0.500,for building,1.000,0.322
+Digital Realty,last 2,latest,0.500,all,0.000,0.000
+Digital Realty,last 2,latest,0.500,all,1.000,0.323
+Digital Realty,last 2,latest,0.500,none,0.000,0.000
+Digital Realty,last 2,latest,0.500,none,1.000,0.322
+Digital Realty,last 2,last 4,0.000,for building,0.000,0.000
+Digital Realty,last 2,last 4,0.000,for building,1.000,0.451
+Digital Realty,last 2,last 4,0.000,all,0.000,0.000
+Digital Realty,last 2,last 4,0.000,all,1.000,0.452
+Digital Realty,last 2,last 4,0.000,none,0.000,0.000
+Digital Realty,last 2,last 4,0.000,none,1.000,0.451
+Digital Realty,last 2,last 4,0.250,for building,0.000,0.000
+Digital Realty,last 2,last 4,0.250,for building,1.000,0.403
+Digital Realty,last 2,last 4,0.250,all,0.000,0.000
+Digital Realty,last 2,last 4,0.250,all,1.000,0.404
+Digital Realty,last 2,last 4,0.250,none,0.000,0.000
+Digital Realty,last 2,last 4,0.250,none,1.000,0.403
+Digital Realty,last 2,last 4,0.500,for building,0.000,0.000
+Digital Realty,last 2,last 4,0.500,for building,1.000,0.355
+Digital Realty,last 2,last 4,0.500,all,0.000,0.000
+Digital Realty,last 2,last 4,0.500,all,1.000,0.356
+Digital Realty,last 2,last 4,0.500,none,0.000,0.000
+Digital Realty,last 2,last 4,0.500,none,1.000,0.355
+Equinix,last 4,latest,0.000,for building,0.000,0.656
+Equinix,last 4,latest,0.000,for building,1.000,0.924
+Equinix,last 4,latest,0.000,all,0.000,0.662
+Equinix,last 4,latest,0.000,all,1.000,0.930
+Equinix,last 4,latest,0.000,none,0.000,0.656
+Equinix,last 4,latest,0.000,none,1.000,0.924
+Equinix,last 4,latest,0.250,for building,0.000,0.512
+Equinix,last 4,latest,0.250,for building,1.000,0.780
+Equinix,last 4,latest,0.250,all,0.000,0.518
+Equinix,last 4,latest,0.250,all,1.000,0.786
+Equinix,last 4,latest,0.250,none,0.000,0.512
+Equinix,last 4,latest,0.250,none,1.000,0.780
+Equinix,last 4,latest,0.500,for building,0.000,0.368
+Equinix,last 4,latest,0.500,for building,1.000,0.636
+Equinix,last 4,latest,0.500,all,0.000,0.373
+Equinix,last 4,latest,0.500,all,1.000,0.641
+Equinix,last 4,latest,0.500,none,0.000,0.368
+Equinix,last 4,latest,0.500,none,1.000,0.636
+Equinix,last 4,last 4,0.000,for building,0.000,0.702
+Equinix,last 4,last 4,0.000,for building,1.000,0.989
+Equinix,last 4,last 4,0.000,all,0.000,0.708
+Equinix,last 4,last 4,0.000,all,1.000,0.995
+Equinix,last 4,last 4,0.000,none,0.000,0.702
+Equinix,last 4,last 4,0.000,none,1.000,0.988
+Equinix,last 4,last 4,0.250,for building,0.000,0.547
+Equinix,last 4,last 4,0.250,for building,1.000,0.834
+Equinix,last 4,last 4,0.250,all,0.000,0.553
+Equinix,last 4,last 4,0.250,all,1.000,0.840
+Equinix,last 4,last 4,0.250,none,0.000,0.547
+Equinix,last 4,last 4,0.250,none,1.000,0.834
+Equinix,last 4,last 4,0.500,for building,0.000,0.393
+Equinix,last 4,last 4,0.500,for building,1.000,0.680
+Equinix,last 4,last 4,0.500,all,0.000,0.399
+Equinix,last 4,last 4,0.500,all,1.000,0.686
+Equinix,last 4,last 4,0.500,none,0.000,0.393
+Equinix,last 4,last 4,0.500,none,1.000,0.680
+Equinix,last 2,latest,0.000,for building,0.000,0.728
+Equinix,last 2,latest,0.000,for building,1.000,0.996
+Equinix,last 2,latest,0.000,all,0.000,0.734
+Equinix,last 2,latest,0.000,all,1.000,1.002
+Equinix,last 2,latest,0.000,none,0.000,0.728
+Equinix,last 2,latest,0.000,none,1.000,0.996
+Equinix,last 2,latest,0.250,for building,0.000,0.584
+Equinix,last 2,latest,0.250,for building,1.000,0.852
+Equinix,last 2,latest,0.250,all,0.000,0.590
+Equinix,last 2,latest,0.250,all,1.000,0.858
+Equinix,last 2,latest,0.250,none,0.000,0.584
+Equinix,last 2,latest,0.250,none,1.000,0.852
+Equinix,last 2,latest,0.500,for building,0.000,0.440
+Equinix,last 2,latest,0.500,for building,1.000,0.708
+Equinix,last 2,latest,0.500,all,0.000,0.445
+Equinix,last 2,latest,0.500,all,1.000,0.713
+Equinix,last 2,latest,0.500,none,0.000,0.440
+Equinix,last 2,latest,0.500,none,1.000,0.708
+Equinix,last 2,last 4,0.000,for building,0.000,0.779
+Equinix,last 2,last 4,0.000,for building,1.000,1.066
+Equinix,last 2,last 4,0.000,all,0.000,0.785
+Equinix,last 2,last 4,0.000,all,1.000,1.072
+Equinix,last 2,last 4,0.000,none,0.000,0.779
+Equinix,last 2,last 4,0.000,none,1.000,1.065
+Equinix,last 2,last 4,0.250,for building,0.000,0.625
+Equinix,last 2,last 4,0.250,for building,1.000,0.911
+Equinix,last 2,last 4,0.250,all,0.000,0.631
+Equinix,last 2,last 4,0.250,all,1.000,0.917
+Equinix,last 2,last 4,0.250,none,0.000,0.624
+Equinix,last 2,last 4,0.250,none,1.000,0.911
+Equinix,last 2,last 4,0.500,for building,0.000,0.470
+Equinix,last 2,last 4,0.500,for building,1.000,0.757
+Equinix,last 2,last 4,0.500,all,0.000,0.476
+Equinix,last 2,last 4,0.500,all,1.000,0.763
+Equinix,last 2,last 4,0.500,none,0.000,0.470
+Equinix,last 2,last 4,0.500,none,1.000,0.757
