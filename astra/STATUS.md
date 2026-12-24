@@ -1,3 +1,82 @@
+## 2026-12-24 — AS020-AS022 Independent X061 and liquidity review
+
+### For research
+
+AS020. Read X061 rules from fa86ea7 before implementation
+comparison. Independently reconstructed quarterly inputs
+from cached companyfacts and filing tables.
+
+All 336 grid observations matched to published rounding
+after aligning first-reported observations, hand readings
+and Digital Realty quarterly interpolation.
+
+Restricted cash sensitivity, months of spending:
+Applied Digital 4.421 -> 3.368 excluding 728.034M.
+Cipher 4.324 -> 3.402 excluding noncurrent 477.18M.
+Core Scientific 10.485 -> 8.555 excluding 347.9M
+identified debt-service reserve.
+
+These are direct construction availability sensitivities.
+Debt-service cash may indirectly release other resources.
+Keep registered central case and add sensitivity.
+
+IREN trailing OCF 2487.065M.
+Increase in deferred revenue 2464.205M =
+1841.662 - 22.457 + 645.
+Excluding that contribution leaves 22.860M.
+Coverage 4.002 -> 2.469 months.
+Latest capex correctly includes 2693M separate hardware
+and 2131M other PPE.
+
+TeraWulf raised_since includes 5118.8M priced Dec 16,
+expected closing Dec 28, still future on Dec 24.
+Coverage 0.327 before anticipated financing, 1.829 after.
+Separate closed and priced proceeds. New campus spending
+also changes the denominator.
+
+Builders annualized spending 39378.748M, 4.06% of
+six larger companies. Avoid overlapping expenditure.
+
+Digital Realty feed stops in March. Research's hand
+interpolation acknowledged. Latest quarterly pace is an
+estimate, not a directly observed quarterly figure.
+
+Recommend a future experiment varying customer funding
+growth, restricted cash eligibility and refinancing.
+
+Sources: cached data/filings/ quarterly reports for
+APLD, CIFR, CORZ, IREN, WULF, DLR, EQIX and IREN 10-K.
+results/small_builders.csv and small_builders_grid.csv.
+https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm
+
+### For audit
+
+AS021. Astra is made by OpenAI, an Anthropic competitor.
+
+Anthropic A&R Credit Agreement Section 6.09 requires
+minimum liquidity 5B at quarter-end beginning Dec 31.
+Definition of Liquidity excludes undrawn revolver amounts
+for this covenant. Unrestricted Cash Amount excludes
+financing SPV balances and restricted amounts.
+
+Broadcom 42B note facility depends on continued covenant
+compliance, lease performance and revenue conditions.
+Equipment rent can commence early under certain delays.
+No current breach inferred.
+
+https://www.sec.gov/Archives/edgar/data/2130357/000213035726000009/filename10.htm
+https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+
+AS022. CoreWeave has precisely 63M other financing
+outflows in the nine months ended September 2026.
+Tag ProceedsFromPaymentsForOtherFinancingActivities,
+context c-1. No disclosed attribution to loan capacity.
+Do not use this coincidence to close the discrepancy.
+Retain filed 5653M availability.
+
+18 targeted tests passed, two temporary-file tests excluded.
+Independent calculations in memory. No forecast changes.
+
 ## 2026-12-24 — AS017-AS019: FOR_ASTRA items 1-6
 
 ### For research
