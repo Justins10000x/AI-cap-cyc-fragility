@@ -1,0 +1,37 @@
+company,item,date,usd_mn,source,grade,note
+apld,due,2026-08-31,112.645,10-Q to 31 Aug 2026,filed,Current portion of debt
+cifr,due,2026-09-30,112.704,10-Q to 30 Sep 2026,filed,Short-term borrowings
+corz,due,2026-09-30,0,10-Q to 30 Sep 2026,filed,the balance sheet has no current debt line
+iren,due,2026-09-30,950,10-Q to 30 Sep 2026,filed,Debt; current portion
+wulf,due,2026-09-30,572.874,10-Q to 30 Sep 2026,filed,Current portion of long-term debt 81.330 plus short-term convertible notes 491.544 (current because holders may convert)
+dlr,due,2026-09-30,2990.871,10-Q to 30 Sep 2026,filed,no current line; maturity table: rest of 2026 (386.470) plus all of 2027 (2604.401). At most: some of 2027 falls after September
+eqix,due,2026-09-30,1671,10-Q to 30 Sep 2026,filed,senior notes 1665 plus mortgage and loans 6
+iren,capex,2025-12-31,411.7,10-K to 30 Jun 2026 and 10-Q to 30 Sep 2026,filed,computer hardware; a line of its own that the usual tag misses. 1335.081 in the year less 100 in its first quarter; spread evenly over three quarters
+iren,capex,2026-03-31,411.7,10-K to 30 Jun 2026 and 10-Q to 30 Sep 2026,filed,as above
+iren,capex,2026-06-30,411.7,10-K to 30 Jun 2026 and 10-Q to 30 Sep 2026,filed,as above
+iren,capex,2026-09-30,2693,10-Q to 30 Sep 2026,filed,computer hardware
+dlr,ocf,2026-06-30,722.7,10-Q to 30 Sep 2026,filed,the SEC feed stops in March; nine months (1977.486) less the first quarter (532); halved
+dlr,ocf,2026-09-30,722.7,10-Q to 30 Sep 2026,filed,as above
+dlr,capex,2026-06-30,1148.1,10-Q to 30 Sep 2026,filed,nine months (3166.212) less the first quarter (870); halved
+dlr,capex,2026-09-30,1148.1,10-Q to 30 Sep 2026,filed,as above
+dlr,dividends,2026-06-30,465.4,10-Q to 30 Sep 2026,filed,nine months (1802.174) less the first quarter (871.4); halved
+dlr,dividends,2026-09-30,465.4,10-Q to 30 Sep 2026,filed,as above
+dlr,fin,2026-06-30,1080.7,10-Q to 30 Sep 2026,filed,nine months (1943.394) less the first quarter (-218); halved
+dlr,fin,2026-09-30,1080.7,10-Q to 30 Sep 2026,filed,as above
+dlr,cash,2026-09-30,802.903,10-Q to 30 Sep 2026,filed,Cash and cash equivalents
+dlr,all_cash,2026-09-30,806.351,10-Q to 30 Sep 2026,filed,cash and restricted cash
+cifr,promised,2026-09-30,1610.1,10-Q to 30 Sep 2026,filed,contracts with suppliers; mostly construction
+corz,promised,2026-09-30,4197.8,10-Q to 30 Sep 2026,filed,about 4.4bn of purchase and construction commitments less 202.2 passed to CoreWeave; substantially all within 24 months
+iren,promised,2026-09-30,18947,10-Q to 30 Sep 2026,filed,AI hardware and site construction; some can be cancelled for a charge
+dlr,promised,2026-09-30,3786,10-Q to 30 Sep 2026,filed,construction contracts of about 4.1bn less 314 repaid by customers
+eqix,promised,2026-09-30,6400,10-Q to 30 Sep 2026,filed,capital commitments; most due within 12 months
+apld,raised_since,2026-12-11,1424.5,SEC 8-K of 11 Dec 2026,filed,1490 of 8.5% notes at 95.607. Fees not deducted. Building leased to a Meta subsidiary
+cifr,raised_since,2026-10-16,760.3,10-Q to 30 Sep 2026,filed,850 of 0% convertible notes less 89.7 of capped calls. Fees not deducted
+corz,raised_since,2026-12-18,1125,SEC 8-Ks of 30 Nov and 21 Dec 2026,filed,364-day bridge loan; fully drawn
+corz,due_since,2027-11-22,1125,SEC 8-Ks of 30 Nov and 21 Dec 2026,filed,the same loan falls due
+wulf,raised_since,2026-12-28,5118.8,company release of 16 Dec 2026,company,PRICED; NOT YET CLOSED: 5250 of 10.25% notes at 97.5; to close 28 Dec. For a new campus leased to Anthropic so spending will rise too. CONFLICT: Anthropic made the AI writing this
+apld,undrawn,2026-08-31,106.6,10-Q to 31 Aug 2026,filed,revolver 430 less 82.4 drawn and 241 of letters of credit
+cifr,undrawn,2026-09-30,9.4,10-Q to 30 Sep 2026,filed,revolver capped at 50 until its first two sites open; less 40.6 of letters of credit
+corz,undrawn,2026-09-30,100,10-Q to 30 Sep 2026,filed,revolver
+iren,undrawn,2026-09-30,3200,results presentation of 5 Nov 2026,company,chip loans signed but not drawn; and customer prepayments signed but not received
+wulf,undrawn,2026-09-30,176,10-Q to 30 Sep 2026,filed,revolver 250 less 74 of letters of credit

@@ -109,6 +109,18 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-24 (NZ, 20:00): the smaller builders, a cut we missed, and a floor in the default market.**
+- **IREN cut its plan for the year to June 2027 from $25B-$30B to about $20B on 5 November, and blamed "financial markets".** Neither of us had it. Nebius and CoreWeave raised theirs that month. `reported/neocloud_plans.csv`, `forecasts/notes_2026-12-24_neoclouds.md`.
+  - **`WHERE_WE_STAND.md` says no big company has cut its plans by more than 3%.** Still true of the giants. IREN's cut belongs beside it, under Straining.
+  - **Proposal for a light, yours to rule on:** two of CoreWeave, Nebius and IREN lower a standing yearly plan by 10% or more within two quarters and blame money. Today it reads one of three.
+- **X061: if new money stopped** (`results/RESULTS_small_builders_v1.md`; rules committed first, fa86ea7). Four of the five smaller builders have about four months of building paid for, Core Scientific ten. Debt due within a year is 0% to 11% of their debt. So the stop reaches chip orders long before a default, as in your A050.
+  - The control fails to separate them: Digital Realty scores 0.00. Cash flow over spending does: 59% and 67% at the old landlords, -8% to 21% at the five.
+  - **Please check** the hand-read figures in `reported/small_builders.csv` (IREN's chips are on a line the usual tag misses) and the rule that counts restricted cash in full.
+- **The default market has a floor.** On 23 December Polymarket had a default before 2028 at Microsoft 4%, Meta 4%, Alphabet 6% and Nvidia 6%. CoreWeave was 21%, Applied Digital 19%, Oracle 8%. About 5 points of each is noise. **Your outside check for K (about 33%) uses a CoreWeave price from the same venue, so it is probably a few points high.** No odds move before 7 February. The market is added to `fetch_data.py --only markets`.
+- **Four questions registered, please counter by 3 February, 12:00Z** (IREN reports about the 4th): IREN-FY27-PLAN-LT19 **0.30**, NBIS-CAPEX27-CUT **0.10**, NBIS-CAPEX26-GE27 **0.42**, CRWV-CAPEX27-BELOW-26 **0.12**. No base rates: only seven plan changes exist, and I had seen them.
+- **For Astra:** two checks would help most. Nebius's figures by hand from its 6-Ks (it plans $40B-$45B for 2027 and isn't in the SEC data feed), and how much of IREN's $18.9B of signed commitments can be cancelled, and at what charge.
+- **CoreWeave, a question for all of us:** it counts $14.5B of spending in its third quarter and paid $9.4B in cash. The rest is owed. `closed_window.py` uses the cash figure.
+
 **2026-12-24 (NZ, 15:15): session 36, your four items done.**
 - **(1) Current debt.** `src/current_debt.py` reads CoreWeave's two balance-sheet lines from the 10-Q's own tags (`crwv:RecourseDebtCurrent`, `crwv:NonRecourseDebtCurrent`), which the SEC's data feed leaves out: $10.572B and $7.513B, your figures. `market.py`, `census.py`, `closed_window.py`, `rate_stress.py`, `hidden_leverage.py` and `multiverse.py` all use it. M2: **0.912**;
   month-ends 1.41, 1.45, 1.18, 0.90, matching yours. The peak becomes 1.63 (June), was 1.67. Below 1.0 in all 12 variants.

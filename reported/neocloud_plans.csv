@@ -1,0 +1,12 @@
+company,period,low_usd_bn,high_usd_bn,given_on,change,stated_reason,source,grade,note
+CoreWeave,CY2025,12,14,2025-11-10,cut,a developer's site fell behind,yieldtheory.app (citing CNBC),reported_secondary,actual 14.9
+CoreWeave,CY2026,30,35,2026-02-26,first,,CoreWeave outlook presentation Q4 2025,company,
+CoreWeave,CY2026,31,35,2026-05-07,raised,component prices,yieldtheory.app (citing the call),reported_secondary,
+CoreWeave,CY2026,35,39,2026-08-11,raised,,mexc.com; yieldtheory.app,reported_secondary,
+CoreWeave,CY2026,37,39,2026-11-10,raised,deliveries brought forward,Yahoo Finance; supercyclehq.com,reported_secondary,its own count of Q3 spending is 14.5; cash paid was 9.4
+Nebius,CY2026,16,20,2026-02-12,first,,aol.com,reported_secondary,
+Nebius,CY2026,20,25,,raised,,Nebius 6-K of 12 Nov 2026 (names it as the earlier range),company,date not checked
+Nebius,CY2026,27,27,2026-11-12,raised,more capacity,Nebius 6-K of 12 Nov 2026,company,
+Nebius,CY2027,40,45,2026-11-12,first,,investing.com transcript; supercyclehq.com,reported_secondary,75% to 85% from prepayments and asset-backed loans
+IREN,FY2027 (to Jun 2027),25,30,2026-08,first,,investing.com transcript; convergedigest.com,reported_secondary,results of late August
+IREN,FY2027 (to Jun 2027),20,20,2026-11-05,cut,financial markets,IREN 8-K of 5 Nov 2026 (15 left to spend); benzinga.com transcript (about 5 spent),company,9 of the 15 lined up; 6 still to raise. First cut here blamed on money

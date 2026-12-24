@@ -224,7 +224,8 @@ ALFRED = {"alfred_neworder.json": "NEWORDER", "alfred_a34sno.json": "A34SNO", "a
 
 # Prediction markets that price our questions (audit A041). No key needed. Read before each deadline, so forecasts can be scored against them.
 POLYMARKET = ("meta-2027-capex-guidance-above", "amazon-2027-capex-guidance-above", "alphabet-2027-capex-guidance-above",
-              "oracle-downgraded-to-junk-by-moodys-or-sp-by", "coreweave-announces-bankruptcy-by")
+              "oracle-downgraded-to-junk-by-moodys-or-sp-by", "coreweave-announces-bankruptcy-by",
+              "which-ai-companies-default-before-2028")
 
 
 def fetch_markets(outdir: str, now=None) -> bool:

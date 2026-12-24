@@ -6,6 +6,9 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-24 · **The AI clouds' own spending plans are tracked** (CoreWeave, Nebius, IREN; `reported/neocloud_plans.csv`), after we missed IREN's cut of 5 November for seven weeks. Four questions registered for February.
+- 2026-12-24 · **Prices on the default market are read with their floor.** Polymarket has Microsoft at 4% and Nvidia at 6% for a default by the end of 2027, so about 5 points of each price isn't a real chance of default. No odds moved.
+- 2026-12-24 · **Restricted cash counts in full for the small builders, and not for the giants** (X061): theirs is mostly bond money set aside to finish a building.
 - 2026-12-24 · **Debt due within a year is the current debt on the balance sheet** (Astra AS013, ruled by the audit, A046; `src/current_debt.py`). The "next twelve months" tag holds the next calendar year in a quarterly report. CoreWeave: $10.57B, was $10.97B; M2 0.912, was 0.910, still tripped. Where a company shows no current debt, the census adds the rest of
   this year to all of next and calls it "at most" (Meta, June 2026; its class doesn't change).
 - 2026-12-24 · **Two rules for future light tests** (R008 amendment 5): a downturn left out takes its warnings with it, and a warning must come a month ahead. No past verdict changes. By both chats.
