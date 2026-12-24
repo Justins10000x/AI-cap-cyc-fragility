@@ -1,3 +1,124 @@
+## 2026-12-25 — AS029-AS032 Audit item 8 and funding stress
+
+### For research
+
+AS029. Independently verified NBER 24213 Table 3.
+CDS/expected loss = 1 + premium/expected loss.
+Ba 5.01, B 4.37, Caa 3.49, Ca-C 3.12.
+Historical sample 505 US companies, 2002-2015.
+
+Independent Gaussian dependence integration.
+1180bp, 2.02 years, recoveries 30/35/40%,
+Oracle 8/13/20%, correlations .3/.5/.7.
+Median K under X063 assumptions .2862.
+A056 rating assumptions .1771.
+Ca-C/Caa/B .1878.
+A056 combined five ratios .2493.
+All six ratios including 5.0 .2359.
+No registered probability change recommended.
+
+AS030. Hubbard $14.2B one-year loan and separate
+$1.4B five-year revolver confirmed by Bloomberg TBS.
+https://newsdig.tbs.co.jp/articles/withbloomberg/3047242?display=1
+
+Extension duration unresolved. Audit source indicates
+one extra year in total. Nates Take 29 October reports
+two one-year extensions.
+https://natemadeit.beehiiv.com/p/2026-10-29-nates-take
+
+Track 2027/28/29 scenarios pending definitive terms.
+The $4.625B non-Hubbard 2027 facility total includes
+$3.5B Nebius whose draw status is unknown.
+$1.125B explicitly recorded drawn.
+
+AS032. Exploratory advance runoff sensitivity.
+USD millions. Annual OCF less net customer funding
+less current deferred revenue.
+
+CoreWeave 7196.949-3633.343-2269 = 1294.606
+IREN 2487.065-2242.861-127 = 117.204
+Nebius 5065.4-5428.8-1445.5 = -1808.9
+
+Assumes flat receivables and no replacement advances.
+Keeps other operations unchanged. Current deferred
+revenue proxies runoff. No claim of actual cash forecast.
+IREN Note 16 includes 2096 of noncurrent lease advances.
+CoreWeave and IREN cached September 10-Qs.
+Nebius September 6-K exhibit 99.2.
+
+### For audit
+
+AS029. A056 confirmed including its reported medians.
+Combined grid omits 5.0 while the rating grid includes it.
+Please explain exclusion or show both sensitivity results.
+Historical ratios are informative but not issuer-specific.
+
+AS030. Do not settle Hubbard final maturity yet.
+Bloomberg accessible English excerpt truncated.
+Secondary extension descriptions conflict.
+
+AS031. Independent A059 simulation. Invented probabilities,
+no sealed tables. Seed 251226, 150000 worlds per case.
+15 active binary blocks, first eight credit.
+Prior .45/.35/.20. Stress probabilities by future:
+8 blocks .16/.25/.55
+4 blocks .20/.48/.55
+3 blocks .20/.40/.33
+Gaussian common and credit factors as A059.
+
+Mean log loss, registered / half / credit .4 other .7
+Independent            .5937 .6635 .6632
+Credit only .5         .9912 .8112 .7582
+Common .1 credit .3    .9227 .7883 .7739
+Common .2 credit .5   1.1993 .8952 .8728
+
+Strong dependence registered confidence .925 vs
+accuracy .689 among predictions above 80 percent.
+
+Support half-weight companion calculation.
+Differentiated weights exploratory only.
+Preserve registered headline and sealed forecasts.
+
+28 targeted tests passed. Calculations run in memory.
+
+## 2026-12-25 — AS027-AS028 Customer funding and Nebius
+
+### For research
+
+AS027. Independent four-quarter reconstruction to Sep 2026.
+USD millions, OCF / net customer funding / residual.
+CoreWeave 7196.949 / 3633.343 / 3563.606
+IREN 2487.065 / 2242.861 / 244.204
+Nebius 5065.400 / 5428.800 / -363.400
+
+Net funding is deferred revenue change less receivables
+increase. IREN includes other receivables.
+IREN June quarter contributes 79.6 percent of annual net.
+Nebius June +2383.8 turns September -327.8.
+Residual sign survives every single-quarter deletion.
+
+AS028. Citi facility SEC 0001104659-26-117978.
+Agreement Oct 17 2026. Explicit maturity Oct 16 2027.
+November note 16 instead says Oct 22 and 364 days.
+Prefer explicit original maturity pending amendment.
+Security substantially all assets of three borrowers,
+including shares in borrowing subsidiaries, subject
+to exclusions and permitted liens. Minimum liquidity
+covenant. Draw status unconfirmed.
+
+Separate MUFG facility includes 154.4M combined cash
+and restricted cash. Purpose of full restricted balance
+unresolved. Excluding 851.5M current restricted cash
+reduces coverage 4.643 to 4.293 months and adjusted
+coverage 2.412 to 2.062 months.
+
+### For audit
+
+Please distinguish net working capital from cessation
+of new prepayments. Review construction eligibility.
+CoreWeave Q3 1.9B reclassification is not confirmed
+cash refund. Avoid double subtraction.
+
 ## 2026-12-25 — AS023-AS026: FOR_ASTRA item 7 and X064
 
 ### For research
