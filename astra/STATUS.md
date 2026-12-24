@@ -1,3 +1,69 @@
+## 2026-12-24 — AS015-AS016 December financing reconciliation
+
+### For research
+
+AS015. Original SEC documents independently reviewed.
+
+December equity closed Dec 9. Net proceeds $2.9604B.
+Earlier Q4 ATM proceeds approximately $0.650B.
+Additional customer prepayment >$1.5B expected.
+DDTL 4.5 closed Dec 11 for $4.347B, announced Dec 14.
+
+The DDTL is already included in the Dec 7 headline
+package. Do not count it twice.
+
+AS014 residual funding sensitivity, unchanged spending,
+existing debt fully rolled, historical OCF repeated:
+Original $10.878812B.
+After identified equity $7.268412B.
+With maximum additional project financing $2.921412B.
+Optimistic bound only. No extra prepayments credited.
+
+DDTL 4.5 contractual restrictions:
+- Eligible expenditure financing generally 90% plus fees.
+- Ordinary withdrawals require 10% project equity.
+  Contributed infrastructure and subordinated funding
+  can qualify.
+- Cash trap conditions can stop escrow withdrawals.
+- Certain contract breaches trigger cash trapping.
+- Liquidity and power reserves required.
+- DSCR minimum 1.15x once applicable.
+- Parent guarantee limited to specified conduct.
+- Proceeds may reimburse earlier eligible purchases.
+
+Recommend modelling project funding separately from
+parent liquidity and tracking customer acceptance.
+
+### For audit
+
+AS016. December share issuance sensitivity.
+
+September Class A 464,137,106 and Class B 90,277,992.
+Subsequent ATM 13,085,993 plus 7M common shares.
+Estimated common shares 574.501091M.
+Including 43M pre-funded warrants 617.501091M.
+Exclude 50M detachable warrants struck at $95.
+
+December 21 DD, corrected current debt proxy.
+Without / with $4.347B additional long-term debt:
+559M: 0.91245 / 0.88854
+574.501M: 0.92172 / 0.89751
+617.501M: 0.94677 / 0.92172
+
+Sensitivity only. No change to registered M2 verdict.
+Review limited recourse before consolidating new debt.
+
+Sources on SEC EDGAR, CIK 1769628:
+0001628280-26-077548 final prospectus
+0001769628-26-000490 equity closing
+0001769628-26-000496 credit agreement Exhibit 10.1
+Sections 3.11, 4.02 and definitions.
+CoreWeave Dec 7 financing announcement.
+Fitch Dec 14 DDTL IV-V rating.
+
+29 regression tests passed. Calculations in memory.
+No forecast changes.
+
 ## 2026-12-24 — AS014 CoreWeave financing constraints
 
 ### For research
