@@ -1,3 +1,109 @@
+## 2026-12-24 — AS017-AS019: FOR_ASTRA items 1-6
+
+### For research
+
+AS017. Item 4, Anthropic independently checked against
+SEC 424B4 accession 0001628280-26-074944.
+https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+https://www.anthropic.com/news/ipo-close
+
+Conflict: Astra is made by OpenAI.
+
+Confirmed USD B:
+September cash and short-term investments 131.845.
+November estimated net proceeds 117.0 including full option.
+Anticipated tax withholding 4.3.
+Nine-month OCF +6.569.
+First 12 months commitments 70.7.
+Through 2030 commitments 451.6.
+Total commitments 900.9.
+
+A033 arithmetic correct, three-year runway unsupported.
+244.545 / 70.7 = 3.46 times first-year commitments.
+Do not interpret that as survival time.
+244.545 covers approximately 54% through 2030 before
+future receipts, other spending and financing.
+
+Amazon 15 conditional on capacity milestones.
+Google 10 after concurrent placement.
+Broadcom 42 restricted to specified lease payments,
+subject to revenue conditions. 9% PIK, potentially 13%.
+Do not add these to unrestricted cash.
+
+OpenAI over 130B reported September balance sheet,
+45B expected 2026 burn. Press estimates only.
+https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56
+https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts/
+
+AS018. Item 6, CoreWeave September availability.
+Audit is correct. Replace 5.716B with filed 5.653B.
+Revolver 0.754B, combined equipment capacity 4.899B.
+Original commitments less outstanding principal
+overstates availability by 63M. Both agreements
+section 2.06 reduce commitments on borrowing and
+permit permanent reductions. Exact cause unverified.
+
+Corrected AS014 full-spending gap 10.941812B.
+Half spending repeat requirement 54.2%.
+AS015 optimistic residual 2.984412B.
+
+SEC September 10-Q:
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+
+December directly verified:
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm
+
+AS015 stands. DDTL 4.5 is the same 4.347B facility.
+Do not describe expected customer payment as received
+parent liquidity. Identified equity proceeds 3.6104B.
+
+### For audit
+
+Item 1 Hubbard partially confirmed. Grid-related delay,
+15B construction financing. Updated Bloomberg Oct 29.
+5-7B tranche secondary confirmation only.
+https://news.bloomberglaw.com/banking-law/banks-shelve-bond-sale-for-anthropic-tied-texas-data-center
+
+Monarch confirmed temporary financing pause.
+Keep structural incident separate. Causation unresolved.
+https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/
+
+Neither row establishes tenant credit failure.
+Completeness of setback list unverified.
+
+Item 2 Raylan confirmed. 5.25B at 97.5, coupon 10.25%.
+Anthropic 1.6875pp = 88.59375M annual equivalent.
+TeraWulf 8.5625pp. Google conditional lease support,
+effective on final hall commencement for each lease.
+No blanket bond guarantee.
+https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm
+https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm
+
+Item 3 Y10 fair. Retain launched-sale requirement.
+Track planned delays separately across all tenants.
+
+AS019. Item 5 original EDGAR figures recorded before
+opening A034 implementation. FY2000 USD millions.
+
+Global Crossing OCF 911, capex 4289, cash 1477,
+ST investments not separately identified,
+due 1117 = 1000 + 117, preferred dividends 193.
+WorldCom capex 11484, current debt 7200.
+AT&T dividends 3047. Verizon dividends 4421.
+
+SEC accessions respectively:
+0000950130-01-001603
+0000912057-01-505916
+0000912057-01-508062
+0000950109-01-000760
+
+Independently recomputed all 49 pairs.
+Registered rank unchanged 28/49.
+Renewed rank unchanged 45/49.
+
+17 targeted regression tests passed on final rerun.
+Calculations in memory. No forecast changes.
+
 ## 2026-12-24 — AS015-AS016 December financing reconciliation
 
 ### For research
