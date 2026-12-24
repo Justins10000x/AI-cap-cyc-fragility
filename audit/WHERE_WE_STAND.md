@@ -18,20 +18,23 @@ giants (25% each); the audit rates it likelier (30% against 20%).
 
 These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February.
 
-**An outside check:** a small prediction market prices CoreWeave's bankruptcy by the end of 2028 at about 28%. With our own range for Oracle added, a credit bust comes to about 33%,
-a little above both our figures. The same markets expect bigger 2027 budgets from Meta and Amazon than we do.
+**An outside check:** a small prediction market prices CoreWeave's bankruptcy by the end of 2028 at about 28%. After taking out a known distortion in those prices and adding our own range for Oracle, a credit bust comes to
+between 31% and 39%, depending on how much wider "default" is than "bankruptcy". Both our figures are below that. The same markets expect bigger 2027 budgets from Meta and Amazon than we do.
 
 ## What we see
 
 **Holding up**
 - **Demand:** cloud revenue at the big three grew about 56% in a year. Only 1.4% of data-centre space was empty in mid-2026.
 - **Prices:** renting an H100 chip costs $3.74 an hour, up from $3.52 in November.
-- **Spending:** no big company has cut its plans by more than 3%.
+- **Spending:** none of the giants has cut its plans by more than 3%.
 - **Revenue is catching up:** OpenAI's and Anthropic's revenue, the only AI revenue we can count, covers about half of what the AI capital costs, up
   from an estimated 29% in the first quarter.
-- **The AI labs have money for now:** Anthropic holds about $249B and OpenAI over $100B, enough to pay their bills for one to three years (press figures).
+- **The AI labs have money for now:** Anthropic holds about $245B, over three times its signed bills for the next year but only about half of those to 2030. OpenAI holds over $100B by press reports. Neither should
+  need new money to get through 2027. We used to say "one to three years"; the filings don't support a number (audit A053).
 
 **Straining**
+- **The first cut blamed on money:** on 5 November IREN, a smaller AI builder, cut its plan for the year to June from $25B-$30B to about $20B and blamed financial markets. Nebius and CoreWeave raised theirs. Four of
+  the five smaller builders have two to four months of building paid for; after that they need new money (research X061, audit A051).
 - **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of
   our three futures.
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.

@@ -1,0 +1,39 @@
+1. Hand-read figures found in the saved filings
+   ok      apld due 112,645
+   ok      apld revolver 82.4 drawn, 241.0 letters of credit
+   ok      apld revolver 430
+   ok      cifr due 112,704
+   ok      cifr commitments 1,610.1
+   ok      cifr letters of credit 40.6; cap 50
+   ok      cifr 850 convertible, 16 Oct
+   ok      corz commitments 4.4bn, 202.2 passed on
+   ok      corz revolver 100, undrawn
+   ok      iren due 950
+   ok      iren commitments 18,947
+   ok      iren chips 2,693 and buildings 2,131
+   ok      wulf due 81,330 + 491,544
+   ok      wulf revolver 250, 74 letters of credit
+   ok      dlr  due 386,470 + 2,604,401
+   ok      dlr  nine-month cash flow 1,977,486
+   ok      dlr  nine-month building 3,166,212
+   ok      dlr  nine-month dividends 1,802,174
+   ok      dlr  cash 802,903 and 806,351
+   ok      dlr  commitments 4.1bn less 314.0
+   ok      eqix due 1,665 + 6
+   ok      eqix commitments 6.4bn
+   ok      iren chips 1,335.1 in the year to June 2026 (10-K); less 100 in its first quarter, over three: 411.7
+   not found: 0 of 22. Sums: Digital Realty 386.470 + 2604.401 = 2990.871; Applied Digital's notes 1490 x .95607 = 1424.5; TeraWulf's 5250 x .975 = 5118.8; revolvers 106.6, 9.4, 176
+   LEFT OUT: IREN sold shares for $630M after 30 September (its 10-Q, note 25). The file says nothing was found
+   TeraWulf's convertible: 'Upon conversion of the 2030 Convertible Notes, the Company will pay or deliver, as the case may be, cash or a combination of cash and shares of Common...' So counting it as due is right
+2 and 3. Restricted cash by purpose ($M), and what it does to the share of a year's building that is covered
+   Applied Digital     728, of which counts      0   covered 0.37 -> 0.28 (3 months; none counted 0.28); with money raised since 0.45
+                    the filing: 'debt service reserves and letters of credit secured by cash'. The 313 shown as current pays interest during construction
+   Cipher             2197, of which counts   1719   covered 0.36 -> 0.28 (3 months; none counted 0.01); with money raised since 0.41
+                    current part: note money that may only be spent on named sites. The other 477 is debt-service accounts and security for a power contract
+   Core Scientific     838, of which counts    490   covered 0.87 -> 0.71 (9 months; none counted 0.49); with money raised since 0.71
+                    348 is the debt-service reserve on the 7.75% notes; the rest is held in escrow for construction
+   IREN               2256, of which counts   2208   covered 0.33 -> 0.33 (4 months; none counted 0.22); with money raised since 0.36
+                    'reserve accounts' for loans and letters of credit, but the filing expects 2,208 to be released within a year
+   TeraWulf            753, of which counts    191   covered 0.33 -> 0.16 (2 months; none counted 0.11); with money raised since 1.66
+                    295 is cash security for letters of credit to a power company; 266 is long-term. What the other 191 is for isn't said
+   the five: restricted 6.8bn, for building 4.6bn (68%); middle builder 0.36 -> 0.28

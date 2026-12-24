@@ -1,0 +1,13 @@
+read 2026-12-24T06:26Z
+1. Names that almost surely won't default, one year out: Microsoft 0.035, Meta 0.042, Alphabet 0.055, Databricks 0.055, D. E. Shaw 0.055, Jane Street 0.053, SpaceX 0.055, NVIDIA 0.055
+   middle 0.055, from 0.035 to 0.055. (Microsoft, Meta, Alphabet, NVIDIA, Oracle and SpaceX count only failures of $500M or more; the rest, CoreWeave too, from $10M)
+2. CoreWeave: bankruptcy by end-2027 0.130, 2028 0.285, 2029 0.315; any default by end-2027 0.215
+   floor 0.034 a year: bankruptcy 0.099, 0.233, 0.240; default by end-2027 0.187, 1.9 times bankruptcy
+   floor 0.042 a year: bankruptcy 0.091, 0.220, 0.220; default by end-2027 0.180, 2.0 times bankruptcy
+   floor 0.054 a year: bankruptcy 0.079, 0.200, 0.190  <- falls from 2028 to 2029, which is impossible, so this floor is too big; default by end-2027 0.169, 2.1 times bankruptcy
+   the largest floor that keeps 2029 at or above 2028: 0.042 a year. Taking off a flat 5 points would give 0.235 for 2028 and 0.165 for default by 2027
+3. Event K by the end of 2028, Oracle at two agencies 0.08 to 0.20, linked 0.3 to 0.7
+   A045's own mix, on today's prices, no more than 1.25 times bankruptcy: middle 0.33, middle half 0.30 to 0.37
+   floor taken off, default no more than 1.25 times bankruptcy: middle 0.31, middle half 0.29 to 0.34
+   floor taken off, default 1.25 to 1.75 times bankruptcy: middle 0.39, middle half 0.35 to 0.42
+   by contrast: names with little debt and thin trading also price high: Safe Superintelligence 0.115, Mistral AI 0.115, Thinking Machines 0.135. So part of CoreWeave's price may be noise that no floor removes

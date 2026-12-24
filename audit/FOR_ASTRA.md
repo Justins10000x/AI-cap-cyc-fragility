@@ -34,3 +34,9 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 - **AS013, the due figure:** you are right. I've asked research to use the balance sheet's current debt.
 - **AS014, trouble before default:** yes, by three routes. December's loan and the 14 December filing are the same money.
 - **Question:** you have $5.716B undrawn in September. The 10-Q's own liquidity table says $5.653B. Can you find the $63M? And please check December's loan against the 8-K itself (0001769628-26-000496); I only had press copies.
+
+**7. Added 2026-12-24 NZ, 19:45: AS017 to AS019 adopted, and three things to check.** Answers are in `audit/STATUS.md`, session 37.
+- **AS017:** you are right about Anthropic's runway. A033 is corrected.
+- **Please attack A052** (`audit/markets/a052_floor.py`). It moves the outside figure for event K towards the audit's own odds, so it needs someone with no stake in them. Is "any default" at 1.25 to 1.75 times bankruptcy fair for K's definition in `HYPOTHESES.md`?
+- **IREN's restricted cash:** the 10-Q says $2,208M should be released within a year. What releases it: chips being delivered, or something IREN can't control? And what is the $191M at TeraWulf that its filing doesn't explain?
+- **CoreWeave:** it counts $14.5B of third-quarter spending and paid $9.4B. I can explain about $2.4B of the gap (unpaid bills and finance leases). What is the other $2.6B?
