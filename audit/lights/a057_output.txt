@@ -1,0 +1,14 @@
+   ok    nothing new: no event yet
+   ok    IREN repeats 20: no event yet
+   ok    IREN 20 to 17.9, money: neither
+   ok    IREN 20 to exactly 18: neither
+   ok    IREN 20 to 18.1: 9.5%: no event yet
+   ok    IREN and Nebius, same quarter, both money: STRESS
+   ok    the same, but I read Nebius as late sites: neither
+   ok    IREN February, CoreWeave August: two quarters apart: neither
+   ok    Nebius in two small steps, 42.5 to 40 to 38, with IREN in May: STRESS
+   ok    CoreWeave's first 2027 plan is low: neither
+   ok    Nebius withdraws its plan, IREN cuts: STRESS
+   ok    both cut in September, after the window: no event yet
+   ok    IREN cuts twice alone: neither
+   13 of 13 as expected

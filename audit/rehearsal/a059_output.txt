@@ -1,0 +1,20 @@
+1. 17 blocks, 2,000 random sets of states: largest difference between my rebuild and lr_update.py 0.0e+00
+2. Worlds drawn from my own table and prior, with the blocks moving together. 60,000 worlds a line. 'Sure' = the update gives some future 80% or more
+   independent, as the update assumes
+      as registered            average penalty 0.702; sure in  34% of worlds, says 87%, right 87%
+      evidence at 70%          average penalty 0.713; sure in  21% of worlds, says 85%, right 90%
+      evidence at 50%          average penalty 0.735; sure in   9% of worlds, says 83%, right 93%
+      three strongest blocks   average penalty 0.815; sure in   0% of worlds
+      no update                average penalty 0.856; sure in   0% of worlds
+   a little together (0.1; credit 0.3)
+      as registered            average penalty 0.813; sure in  43% of worlds, says 89%, right 79%
+      evidence at 70%          average penalty 0.778; sure in  30% of worlds, says 86%, right 82%
+      evidence at 50%          average penalty 0.772; sure in  16% of worlds, says 84%, right 86%
+      three strongest blocks   average penalty 0.819; sure in   0% of worlds
+      no update                average penalty 0.860; sure in   0% of worlds
+   together (0.2; credit 0.5)
+      as registered            average penalty 0.892; sure in  49% of worlds, says 90%, right 75%
+      evidence at 70%          average penalty 0.824; sure in  36% of worlds, says 87%, right 78%
+      evidence at 50%          average penalty 0.798; sure in  22% of worlds, says 85%, right 81%
+      three strongest blocks   average penalty 0.816; sure in   0% of worlds
+      no update                average penalty 0.857; sure in   0% of worlds

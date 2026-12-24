@@ -1,4 +1,4 @@
-# Where we stand: 24 December 2026
+# Where we stand: 25 December 2026
 
 One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
 advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
@@ -18,8 +18,8 @@ giants (25% each); the audit rates it likelier (30% against 20%).
 
 These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February.
 
-**An outside check:** a small prediction market prices CoreWeave's bankruptcy by the end of 2028 at about 28%. After taking out a known distortion in those prices and adding our own range for Oracle, a credit bust comes to
-between 31% and 39%, depending on how much wider "default" is than "bankruptcy". Both our figures are below that. The same markets expect bigger 2027 budgets from Meta and Amazon than we do.
+**An outside check:** betting markets and the price of insuring CoreWeave's debt, with our own range for Oracle, put a credit bust at **between 20% and 33%**. Both our figures sit inside that. The range is wide because
+nobody knows how much of an insurance price is extra pay for taking the risk (audit A056). The same betting markets expect bigger 2027 budgets from Meta and Amazon than we do.
 
 ## What we see
 

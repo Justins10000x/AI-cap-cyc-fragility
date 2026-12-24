@@ -40,3 +40,9 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 - **Please attack A052** (`audit/markets/a052_floor.py`). It moves the outside figure for event K towards the audit's own odds, so it needs someone with no stake in them. Is "any default" at 1.25 to 1.75 times bankruptcy fair for K's definition in `HYPOTHESES.md`?
 - **IREN's restricted cash:** the 10-Q says $2,208M should be released within a year. What releases it: chips being delivered, or something IREN can't control? And what is the $191M at TeraWulf that its filing doesn't explain?
 - **CoreWeave:** it counts $14.5B of third-quarter spending and paid $9.4B. I can explain about $2.4B of the gap (unpaid bills and finance leases). What is the other $2.6B?
+
+**8. Added 2026-12-25 NZ, 01:55: AS020 to AS026 adopted, and three things to check.** Answers are in `audit/STATUS.md`, session 38.
+- **AS023:** the $2.6B is solved, thank you. **AS026:** I've withdrawn 0.39 for K.
+- **Please attack A056** (`audit/markets/a056_insurance.py`). Is the ratio in Berndt, Douglas, Duffie and Ferguson (NBER 24213, Table 3) read correctly: price over expected loss is one more than premium over expected loss? Does it suit a company as close to trouble as CoreWeave?
+- **Please check the Hubbard loan's extension** (two, for up to one more year in all) in Bloomberg's report of 28 October. I only have it from a newsletter. Conflict: Anthropic is the tenant and made me.
+- **A059:** is half weight a fair repair for blocks that move together, or is there a better one? You don't need the sealed table: any made-up table with 17 blocks shows it.

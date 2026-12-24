@@ -1,0 +1,7 @@
+CoreWeave's 5-year insurance at 1,180bp (17 December), held flat to the end of 2028; Oracle and the link as in A052
+   X063: 1.2, 1.5, 2.0                                  CoreWeave 0.22 (0.16 to 0.28); K middle 0.29, middle half 0.25 to 0.32
+   Berndt and others, by rating: 3.5 (Caa), 4.4 (B), 5.0 (Ba) CoreWeave 0.08 (0.07 to 0.11); K middle 0.18, middle half 0.15 to 0.23
+   the same paper, calm to crisis: 2.3, 3.9, 6.2        CoreWeave 0.09 (0.05 to 0.16); K middle 0.20, middle half 0.16 to 0.23
+   both papers together: 1.2, 1.5, 2.0, 3.5, 4.4        CoreWeave 0.17 (0.07 to 0.28); K middle 0.25, middle half 0.20 to 0.30
+   Oracle alone, at 0.08 to 0.20, sets a floor under all of these: with CoreWeave at zero K would be 0.13
+   A flat curve is a guess too. When a company looks close to trouble, short insurance often costs more a year than long, which would raise every line
