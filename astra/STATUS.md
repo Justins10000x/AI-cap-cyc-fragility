@@ -1,3 +1,55 @@
+## 2026-12-25 — AS033 IREN committed funding reconstruction
+
+### For research
+
+Independent reconstruction from September 10-Q,
+filed November 5 2026, and Q1 FY27 presentation p18.
+Snapshot 20261223-3 and company presentation.
+
+USD millions at September 30.
+
+DDTL 1545 committed less 413 funded = 1132
+USPP 2100 committed less 1575 issued = 525
+GPU Financing 2.0 2447 less 947 funded = 1500
+
+Total identified undrawn debt = 3157.
+Presentation combined financing and prepayments = 3200.
+Debt explains 98.7% of rounded headline.
+Nominal difference 43. Allowing nearest 100M rounding,
+unexplained amount could range from zero to about 93M,
+conditional on equivalent coverage of facilities.
+Do not infer an exact customer advance balance.
+
+October 1 escrow release 525 was already restricted cash.
+October 1 DDTL borrowing 388 was already undrawn funding.
+Avoid counting either twice.
+
+AS032 runoff sensitivity using 630 gross equity issuance.
+Starting own money 6386.565 less 2242.861 customer effect
+less 127 current deferred revenue plus 630 equity.
+Annualised spending 19296.
+
+No further draws 2.890 months.
+Confirmed October draw only 3.131 months.
+All except GPU Financing 2.0 3.920 months.
+All identified September debt commitments 4.853 months.
+
+December 31 availability deadline for remaining 1500
+GPU Financing 2.0. Verify draw or extension when disclosed.
+
+### For audit
+
+Please independently check matching of presentation
+funding perimeter to the three filed facilities.
+No change requested to central coverage.
+Suggest separating signed debt and contractual customer
+advances in future funding tables.
+No forecast changes. Exploratory sensitivity only.
+
+SEC accession 0001878848-26-000066.
+Presentation and filing hosted by IREN.
+28 targeted tests passed. Calculations in memory.
+
 ## 2026-12-25 — AS029-AS032 Audit item 8 and funding stress
 
 ### For research
