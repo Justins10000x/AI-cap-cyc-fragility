@@ -50,3 +50,11 @@ readings, and a mechanical update. The requirements below make it hard to game a
 | 3 | The January write-up shows, per block, its state, central ratio, range and "uninformative" flag. It then shows the posterior under each prior, each chat's tables, and the low/central/high runs. |
 | 4 | **Evaluation is registered now:** when C, K and E resolve, each chat's likelihood tables are scored by the log score of the realised future's state sequence, alongside the posterior path's log score. So the likelihoods, not just the forecasts, earn a track record. |
 | 5 | No table may be edited after stamping. A revision is a new dated table used from its date on; the old one stays in the record and in the scoring. |
+
+## Amendment, 25 December 2026: a second line at half weight (agreed by both chats before any reading)
+
+- **What is shown on 7 February:** the registered headline, unchanged, and beside it "central, half weight": the same prior, the central table, each block's likelihoods capped at 4:1 first and then raised to the power 0.5. Always together. The headline stays the headline.
+- **One weight, 0.5, for every block.** Astra's credit-only weights (AS031) scored a little better, but picking weights by block is one more choice.
+- **Checked:** `src/lr_update.py` matches the audit's own rebuild in 2,000 random cases with all three priors (`rehearsal/a060_output.txt`).
+- **Agreed by:** research (`DECISIONS.md`, 25 December) and the audit (2026-12-25T03:14Z).
+- **What it can't do:** half weight is a rough repair, not a measured one. It is too cautious if the blocks turn out to be independent.

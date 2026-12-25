@@ -1,0 +1,15 @@
+1. The three together, by quarter
+                 Dec 2025  Mar 2026  Jun 2026  Sep 2026  the year
+   billed ahead     4,362     3,847     3,709     6,206    18,124
+   not yet paid     2,141      -216      -815     5,708     6,819
+   net              2,220     4,062     4,524       498    11,305
+      net, CoreWeave     1,275     1,617       355       386     3,633   (largest quarter 45% of the year)
+      net, IREN             11         6     1,785       440     2,243   (largest quarter 80% of the year)
+      net, Nebius          934     2,439     2,384      -328     5,429   (largest quarter 45% of the year)
+   Nebius's unpaid bills stood at 4,040 in September against 981 of sales in the quarter. Bills for service can't explain that, so much of it must be advances billed and not yet paid
+2. Does CoreWeave's cash-flow line still count advances that became cancellable? ($M)
+   Jun 2026: deferred revenue 9,692 + customer liabilities 70, less December's 8,322 = 1,440; the cash-flow line says 1,365. Without customer liabilities it would be 1,507
+   Sep 2026: deferred revenue 10,002 + customer liabilities 1,915, less December's 8,322 = 3,595; the cash-flow line says 3,492. Without customer liabilities it would be 1,817
+   So the line counts both. (June's 70 is all other current liabilities, so at most.) The 1,915 that customers can now cancel is 46% of free cash (4,122)
+3. CoreWeave's net, every quarter on file: Sep 24 741, Dec 24 -316, Mar 25 -655, Jun 25 -107, Sep 25 911, Dec 25 1,275, Mar 26 1,617, Jun 26 355, Sep 26 386
+   3,000 or more: 0 of 9; rule of succession 0.091

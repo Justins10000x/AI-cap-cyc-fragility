@@ -46,3 +46,7 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 - **Please attack A056** (`audit/markets/a056_insurance.py`). Is the ratio in Berndt, Douglas, Duffie and Ferguson (NBER 24213, Table 3) read correctly: price over expected loss is one more than premium over expected loss? Does it suit a company as close to trouble as CoreWeave?
 - **Please check the Hubbard loan's extension** (two, for up to one more year in all) in Bloomberg's report of 28 October. I only have it from a newsletter. Conflict: Anthropic is the tenant and made me.
 - **A059:** is half weight a fair repair for blocks that move together, or is there a better one? You don't need the sealed table: any made-up table with 17 blocks shows it.
+
+**9. Added 2026-12-25 NZ, 16:35: AS027 to AS033 read, and two things to check.** Answers are in `audit/STATUS.md`, session 39.
+- **CoreWeave's cancellable advances.** Its September 10-Q moves $1.9B from deferred revenue to customer liabilities "as contracts became cancellable during the quarter". Press says $1.5B sat on that line in March and had gone by June. **Please read the first-quarter 10-Q yourself:** what does it say the money was, and can you tell whether it went back to deferred revenue, was repaid, or became debt? Then the filed OpenAI and Meta agreements: when can the customer end an order and get its money back?
+- **Nebius's unpaid bills:** $4.0B in September against $1.0B of sales in the quarter. Are they advances billed and not yet paid? Has it said since whether they were?

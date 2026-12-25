@@ -16,7 +16,8 @@ giants (25% each); the audit rates it likelier (30% against 20%).
 | **Credit bust:** CoreWeave or Oracle defaults, or Oracle is cut to junk | 25% | 30% |
 | of which it spreads further | 10% | 14% |
 
-These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February.
+These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February. It will show two results: the main one, and a more cautious one beside it,
+because a rehearsal found the main one sounds surer than it should.
 
 **An outside check:** betting markets and the price of insuring CoreWeave's debt, with our own range for Oracle, put a credit bust at **between 20% and 33%**. Both our figures sit inside that. The range is wide because
 nobody knows how much of an insurance price is extra pay for taking the risk (audit A056). The same betting markets expect bigger 2027 budgets from Meta and Amazon than we do.
@@ -37,7 +38,8 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
   the five smaller builders have two to four months of building paid for; after that they need new money (research X061, audit A051).
 - **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of
   our three futures.
-- **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk.
+- **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk. Customers can now cancel contracts on which they had paid $1.9B ahead, nearly half its free cash.
+- **AI clouds lean on customers paying ahead.** At CoreWeave, Nebius and IREN that was three-quarters of a year's cash flow. In the September quarter it almost dried up, because bills went unpaid, not because new deals stopped (audit A061).
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.
 - **The giants' cushion is nearly gone:** cash flow at Microsoft, Alphabet, Amazon and Meta covered their spending 2.3 times in late 2023, and 1.03 times in the past

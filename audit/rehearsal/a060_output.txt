@@ -1,0 +1,17 @@
+1. 2,000 random sets of states, three priors: largest difference, half-weight line 0e+00, headline 0e+00. No readings gives back the prior: True
+   the 4:1 cap comes before the square root: a 90:1 light moves the odds 2.00 to 1 (2 if capped first, 9.5 if not)
+2. Research's simulator on my table and prior (A059's figures in brackets)
+   independent, as the update assumes   penalty: headline 0.706 (0.702), half 0.738 (0.735), none 0.859 (0.856); headline says 87% (87%), right 87% (87%)
+   a little together                    penalty: headline 0.811 (0.813), half 0.771 (0.772), none 0.859 (0.86); headline says 89% (89%), right 79% (79%)
+   together                             penalty: headline 0.892 (0.892), half 0.799 (0.798), none 0.859 (0.857); headline says 90% (90%), right 75% (75%)
+3. 300 invented tables
+   independent, as the update assumes   half weight has the lower penalty in   0%; when 80% sure, the headline claims -0% too much and half weight -9% (middle table)
+   a little together                    half weight has the lower penalty in 100%; when 80% sure, the headline claims +11% too much and half weight +0% (middle table)
+   together                             half weight has the lower penalty in 100%; when 80% sure, the headline claims +16% too much and half weight +6% (middle table)
+4. The credit link: average pair, up means worse
+    5-day changes: 0.37 over 86 separate periods
+   10-day changes: 0.37 over 42 separate periods
+   20-day changes: 0.41 over 20 separate periods
+   40-day changes: 0.46 over 9 separate periods   <- X065's
+   60-day changes: 0.44 over 6 separate periods
+   range from redrawing 40-day blocks: 0.18 to 0.58 (nine in ten). Without CoreWeave, back to Feb 2024: 0.47
