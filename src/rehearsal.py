@@ -59,10 +59,18 @@ def credit_moves() -> pd.DataFrame:
     return d.diff(STEP)
 
 
+def link_range(series: pd.DataFrame, draws: int = 2000, seed: int = 251227) -> tuple:
+    """Nine in ten of the links found when whole 40-day stretches are redrawn. Added 27 December after the audit's A060: nine separate periods can't pin the link down."""
+    x, r = series.dropna(), np.random.default_rng(seed)
+    n = len(x); found = [measured_link(pd.concat([x.iloc[i:i + STEP] for i in r.integers(0, n - STEP + 1, n // STEP)]).reset_index(drop=True)) for _ in range(draws)]
+    return float(np.quantile(found, 0.05)), float(np.quantile(found, 0.95))
+
+
 def link() -> pd.DataFrame:
     m = credit_moves()
     full, three = m.dropna(), m.drop(columns="neocloud credit").dropna()
-    rows = [dict(window=f"{x.index[0].date()} to {x.index[-1].date()}", blocks=len(x.columns), separate_periods=len(x) // STEP, link=measured_link(x)) for x in (full, three, full.drop(columns="neocloud credit"))]
+    rows = [dict(window=f"{x.index[0].date()} to {x.index[-1].date()}", blocks=len(x.columns), separate_periods=len(x) // STEP, link=measured_link(x), **dict(zip(("low", "high"), link_range(x))))
+            for x in (full, three, full.drop(columns="neocloud credit"))]
     print(full.apply(normal_scores).corr().round(2).to_string())
     return pd.DataFrame(rows)
 

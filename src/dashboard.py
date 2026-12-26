@@ -192,6 +192,10 @@ def page(root: str = ROOT, snap: str | None = None) -> str:
     cushion = "".join(f'<tr><th scope="row">{T.cell(C, i, "quarter")}</th><td>{T.cell(C, i, "over_year")}</td><td>{T.cell(C, i, "over_pace")}</td>'
                       f'<td>{T.cell(C, i, "liquid_bn")}</td></tr>' for i in range(0, len(cu), 4))
 
+    A, ad = "results/customer_advances.csv", T.df("results/customer_advances.csv")       # a description (audit A061), newest quarter first, then the four together
+    advances = "".join(f'<tr><th scope="row">{T.cell(A, i, "quarter")}</th>' + "".join(f'<td>{T.cell(A, i, c)}</td>' for c in ("billed_ahead", "not_yet_paid", "net", "can_be_cancelled")) + "</tr>"
+                       for i in ad.index)
+
     nr, N = T.df("results/next_releases.csv"), "results/next_releases.csv"
     rel = "".join(f'<tr><th scope="row">{T.cell(N, i, "release")}</th><td>{T.cell(N, i, "expected_utc", when)}'
                   f'{" <small>estimated</small>" if nr.date_basis[i] == "estimated" else ""}</td>'
@@ -205,7 +209,7 @@ def page(root: str = ROOT, snap: str | None = None) -> str:
     snap = snap or snapshot_date(root)
     link = T.link
     body = TEMPLATE
-    for k, v in dict(TITLE=title, SNAP=snap, TILES="".join(tiles), BARS=bars, KEY=key, ROWS=rows, H2H=h2h, REL=rel, ALL=alll, CUSHION=cushion, L_CUSHION=link(C),
+    for k, v in dict(TITLE=title, SNAP=snap, TILES="".join(tiles), BARS=bars, KEY=key, ROWS=rows, H2H=h2h, REL=rel, ALL=alll, CUSHION=cushion, L_CUSHION=link(C), ADVANCES=advances, L_ADVANCES=link(A),
                      L_BLOCKS=link("results/block_states_now.csv"), L_FUT=link("results/futures.csv"), L_REC=link(R),
                      L_REL=link(N), L_LIGHTS=", ".join(link(t, w) for t, w in zip(LIGHTS, ("stress", "easing", "credit structure")))).items():
         body = body.replace("{{" + k + "}}", v)

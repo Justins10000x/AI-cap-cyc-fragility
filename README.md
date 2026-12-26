@@ -94,6 +94,8 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
   are 77% of their cash flow. (Corrected and extended 25 Dec, audit A051 and A058.)
 - **IREN cut its spending plan on 5 November by $5B to $10B and blamed financial markets.** We missed it for seven weeks. Nebius and
   CoreWeave raised theirs, so it is one of three. Light Y11 now watches for the next cuts, with four questions for February.
+- **Customers paid the three AI clouds $11.3B early in a year, but only $0.5B in the September quarter,** because bills went unpaid. $1.9B at CoreWeave can
+  be cancelled. `results/RESULTS_customer_advances_v1.md`.
 - Two old landlords look no better on the same measure. What differs is cash flow: 60% of spending, against 21% at best.
 - `results/RESULTS_small_builders_v1.md`, `reported/neocloud_plans.csv`, `forecasts/notes_2026-12-24_neoclouds.md`.
 
@@ -319,7 +321,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 348 tests, ~2 min: every simulation claim above
+pytest -q                                  # 352 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -417,6 +419,7 @@ src/
   current_debt.py          debt due within a year, as the balance sheet shows it
   small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
   rehearsal.py             the February update tried on made-up readings: is it too sure of itself?
+  customer_advances.py     customers paying ahead at the three AI clouds, on four lines (a description)
   outside_k.py             what betting markets and default insurance say about a CoreWeave or Oracle failure
   investment_draws.py      check on two forecasts: computer investment falling or slowing by autumn 2027
   big4_january.py          the same for the big four's results and 2027 spending plans

@@ -1,0 +1,13 @@
+company,quarter,item,usd_mn,source,grade,note
+Nebius,2025-12-31,billed_ahead,1566.5,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,the year 1565.8 less nine months -0.7
+Nebius,2026-03-31,billed_ahead,3198.0,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,as printed
+Nebius,2026-06-30,billed_ahead,1197.0,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,six months 4395.0 less 3198.0
+Nebius,2026-09-30,billed_ahead,3434.0,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,as printed
+Nebius,2025-12-31,not_yet_paid,632.8,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,the year 714.6 less nine months 81.8
+Nebius,2026-03-31,not_yet_paid,758.9,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,as printed
+Nebius,2026-06-30,not_yet_paid,-1186.8,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,six months -427.9 less 758.9
+Nebius,2026-09-30,not_yet_paid,3761.8,"Nebius 6-Ks for March, June and September 2026 and 2025 annual report; running totals as read by the audit (A061)",filed,nine months 3333.9 less -427.9
+CoreWeave,2025-12-31,can_be_cancelled,137,10-Q to 30 Sep 2026,filed,customer liabilities
+CoreWeave,2026-03-31,can_be_cancelled,1469,10-Q to 31 Mar 2026 (0001769628-26-000222); read by Astra (AS037),filed,customer liabilities; not on disk here
+CoreWeave,2026-06-30,can_be_cancelled,70,10-Q to 30 Jun 2026,filed,at most: all other current liabilities together; no line of its own
+CoreWeave,2026-09-30,can_be_cancelled,1915,10-Q to 30 Sep 2026,filed,customer liabilities; 'contracts became cancellable during the quarter'

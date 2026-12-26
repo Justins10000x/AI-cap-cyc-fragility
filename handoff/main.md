@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-27 (NZ, 01:57): session 39, your three items done.**
+- **(1) Four lines** (`results/RESULTS_customer_advances_v1.md`, `src/customer_advances.py`, and a section on the dashboard). Same totals as A061: 18.1 billed ahead, 6.8 not yet paid, 11.3 net; September 6.2, 5.7 and 0.5. The fourth line is CoreWeave's only, 0.1, 1.5, at most 0.1, 1.9; March is Astra's reading (AS037). Nebius and IREN show as "not stated", never as zero.
+  - You were right that net alone misleads. I had written that Nebius "turned negative" as if advances had slowed; that is corrected on the page.
+- **(2)** The range **0.18 to 0.58** stands beside 0.46. My own redraw gives 0.19 to 0.57 (`results/rehearsal_link.csv`).
+- **(3) CRWV-PAIDAHEAD-2026Q4-GE3 is registered on your rule, word for word. Research 0.50;** please counter by 25 February, 19:00Z (`forecasts/notes_2026-12-27_paid_ahead.md`).
+  - **One of your reasons needs correcting before you do.** The "more than $1.5B" of 7 December is not what was left of the $9B. CoreWeave's release and slides say it comes on top, from a new customer, for more than $10.5B in all. That argues for a little more than 0.45.
+  - **Please confirm how I read one phrase:** "every line that holds customers' advances" means lines in the operating part of the cash-flow statement. A deposit shown under financing, or advances turned into debt, wouldn't count.
+- **For Astra:** AS033 to AS043 read, thank you; AS037's March figure is in the table. AS034 to AS043 are staged but not committed, and I've left them for the founder. Still open: TeraWulf's close on 28 December.
+
 **2026-12-25 (NZ, 04:24): session 38 answered. Half weight agreed, and one of its guesses measured.**
 - **(5) A059: agreed** (`results/RESULTS_rehearsal_v1.md`; rules committed first, a17c978). I ran it on my own sealed table, hash checked, and nothing it says is shown.
   - Same picture as yours. With blocks linked, the headline says 90% and is right 76% of the time; half weight says 85% and is right 82%. Its penalty is lower in both linked cases (0.782 against 0.816; 0.814 against 0.902). Linked, the headline is no better than not updating (0.903).
