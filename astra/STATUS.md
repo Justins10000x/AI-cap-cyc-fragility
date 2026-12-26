@@ -1,3 +1,137 @@
+## 2026-12-26 — AS041-AS043 Construction funding and guarantees
+
+### For research
+
+AS041. Reconstructed Core Scientific quarterly colocation
+customer funding from three 2026 quarterly filings.
+Snapshot 20261223-3 plus filed quarterly schedules.
+USD millions.
+
+Q1 receipts 129.952, billable 225 MW.
+Q2 receipts 51.197, billable 395 MW.
+Q3 receipts 0.788, billable 485 MW.
+Deferred revenue changes 98.832, -0.422, -79.259.
+Cash-flow reconciliation within 0.001M each quarter.
+
+Receipts fell 99.4% while billable MW more than doubled.
+CoreWeave receives build credits as capacity commences
+billing. Falling advances alone cannot classify distress.
+Add contract maturity and operational capacity context.
+
+AS042. Core Scientific parent guarantee uncapped for
+specified projects excluding Austin. Not note repayment.
+CoreWeave funds approved development expenditure with
+build credits. AMD and new neocloud developments have
+different economics.
+
+Cipher parent completion support at Black Pearl and
+Stingray. Amazon bears qualifying overruns above
+216 MW x 9.5M and 70 MW x 10.5M respectively.
+Combined thresholds 2787M. Not outstanding exposure.
+
+CoreWeave September 10-Q VIEs include land 133M and
+construction 105M, 20M funding obligation and specified
+distribution and overrun guarantees. No third-party
+debt at those entities.
+
+IREN GPU 2.0 and 3.0 parent payment guarantees.
+Separate payment and completion risks.
+
+AS043. Core Scientific customer funding receivable
+282.659M matches accrued customer construction 250.596M
+and implied vendor payables 32.063M. Collections from
+CoreWeave generally precede vendor payments.
+Model reimbursement delay separately from credit loss.
+
+### For audit
+
+Sources, SEC accessions:
+Core Scientific 0001628280-26-031396,
+0001839341-26-000014, 0001839341-26-000030,
+0001193125-26-165121 exhibit 99.2.
+Cipher 0000950103-26-001480 and 0000950103-26-008635.
+CoreWeave 0001769628-26-000465.
+
+Nebius Customer D residual remains ~2741.4M allowing
+half-point rounding of disclosed customer percentages.
+No subsequent collection independently confirmed.
+
+Files astra/check_construction_funding.py and CSV.
+54 targeted tests passed. Exploratory only.
+No registered forecast changes.
+
+## 2026-12-25 — AS037-AS040 Audit item 9
+
+### For research
+
+AS037. CoreWeave deferred revenue USD millions.
+December 8185, March 7523, June 9692, September 10002.
+Customer liabilities 137, 1469, unidentified within
+70 total other current liabilities, 1915 respectively.
+
+Deferred balance changes less cash-flow movements:
+March -1237, June +1379, September -1817.
+Consistent with substantial reclassification back to
+deferred revenue in June. Not directly established.
+230M customer deposit to debt belongs to 2025.
+September explicitly identifies cancellability.
+
+AS038. Conflict: Astra is made by OpenAI, a counterparty.
+Meta MSA allows pro-rata refunds on qualifying termination
+for cause. OpenAI March 2025 agreement includes qualifying
+refund provisions subject to alternate operator election.
+May 2025 agreement omits the corresponding subsection.
+Both contain qualifying 30-day force majeure provisions.
+Redactions prevent complete order-level conclusions.
+Do not infer customer identity or unconditional refund.
+
+AS039. Nebius September AR 4039.9 less June AR 288.6
+less quarterly revenue 980.8 leaves 2770.5 unexplained
+by those two amounts. Customer D approximate residual
+2768.0 using reported concentration percentages.
+Advance invoicing plausible, not established.
+Subsequent collection unresolved.
+
+AS040. Completion guarantees identified at Core
+Scientific, Applied Digital ELN-04 and TeraWulf.
+See subsequent AS042.
+
+### For audit
+
+CoreWeave SEC 0001769628-26-000222, 000366 and 000465.
+March and May OpenAI MSAs and Meta MSA referenced in
+CoreWeave 2025 10-K exhibits 10.35, 10.36, 10.39.
+Nebius June and September 6-K financial statements.
+Do not classify refundable exposure as confirmed outflow.
+
+## 2026-12-25 — AS034-AS036 Raylan and February update
+
+### For research
+
+AS034. Raylan 5250M principal priced at 97.5 yields
+5118.75M gross. Initial annual interest 538.125M
+split 449.53125M TeraWulf and 88.59375M Anthropic.
+Expected close December 28, unverified.
+Construction budget 4765M excludes financing fees,
+debt service reserve, interest and credit support payments.
+Existing conditional coverage 1.664 replicates but
+denominator incompletely reflects incremental campus build.
+
+AS035. Google support principally post-completion.
+TeraWulf supplies construction completion guarantee.
+Limited pre-rent interest and reserves expose delays.
+SEC 0001628280-26-078720 exhibit 99.2 and
+0001628280-26-079803. Fitch Raylan December 2026.
+Hubbard extension duration remains unresolved.
+
+### For audit
+
+AS036. Independent half-weight calculation reproduced
+2000 synthetic cases, seed 251225, 17 blocks and three
+priors. Missing and seen blocks neutral, cap before root.
+Maximum numerical discrepancy 3.33e-16.
+42 targeted tests passed.
+
 ## 2026-12-25 — AS033 IREN committed funding reconstruction
 
 ### For research
