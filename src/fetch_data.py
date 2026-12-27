@@ -564,6 +564,65 @@ def fetch_fred(outdir: str, key: str | None = None) -> bool:
     return ok
 
 
+def fetch_booms(outdir: str, contact: str | None, key: str | None = None) -> bool:
+    """data/booms/: every US filer's yearly capital spending (SEC frames) and every type of private nonresidential investment in FRED's GDP release, for src/booms.py part 2 (X068).
+    Nothing is picked by hand: the SEC files are whole years, and the FRED series are chosen by title with booms.is_type. A list with checksums goes to data_manifests/."""
+    import csv
+    import hashlib
+    from datetime import date
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import booms
+    key = key or os.environ.get("FRED_API_KEY")
+    if not contact or not key:
+        print("  needs --sec-contact \"Your Name you@example.com\" and FRED_API_KEY in this shell")
+        return False
+    folder, ok, saved = os.path.join(outdir, "booms"), True, []
+    os.makedirs(os.path.join(folder, "types"), exist_ok=True)
+
+    def keep(name: str, raw: bytes) -> None:
+        with open(os.path.join(folder, name), "wb") as f:
+            f.write(raw)
+        saved.append((name, len(raw), hashlib.sha256(raw).hexdigest()))
+    for tag in booms.TAGS:
+        for y in booms.YEARS:
+            try:
+                raw = _get(f"https://data.sec.gov/api/xbrl/frames/us-gaap/{tag}/USD/CY{y}.json", {"User-Agent": contact, "Accept-Encoding": "identity"})
+                n = len(json.loads(raw)["data"]); keep(f"{tag}_CY{y}.json", raw)
+                print(f"  {tag[:34]:34} {y} {n:>6} companies")
+            except Exception as e:
+                ok = False
+                print(f"  {tag[:34]:34} {y} FAILED: {str(e).replace(key, '***')}")
+    try:
+        found, offset = [], 0
+        while True:
+            page = json.loads(_get(f"https://api.stlouisfed.org/fred/release/series?release_id=53&limit=1000&offset={offset}&api_key={key}&file_type=json", {"User-Agent": "ai-cap-cyc-fragility/1.0"}))
+            found += page["seriess"]; offset += 1000
+            if offset >= page["count"] or not page["seriess"]:
+                break
+        fits = [x for x in found if x["frequency_short"] == "Q" and x["units"] == "Billions of Dollars" and x["seasonal_adjustment_short"] == "SAAR" and booms.is_type(x["title"])]
+        lowest = set(booms.lowest_level([x["title"] for x in fits])); rows, used = [], set()
+        for x in fits:
+            kept = x["title"] in lowest and x["title"] not in used; used.add(x["title"])
+            if kept:
+                keep(os.path.join("types", f"{x['id']}.csv"), fred_csv(x["id"], key))
+            rows.append((x["id"], x["title"], kept))
+        with open(os.path.join(folder, "types.csv"), "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows([("id", "title", "kept"), *rows])
+        print(f"  FRED: {len(found)} series in the GDP release, {len(fits)} are types of nonresidential investment, {sum(r[2] for r in rows)} kept (lowest level)")
+        for _, t, k in rows:
+            print(f"    {'kept   ' if k else 'dropped'} {t}")
+        ok = ok and any(r[2] for r in rows)
+    except Exception as e:                           # never print the key
+        ok = False
+        print(f"  FRED FAILED: {str(e).replace(key, '***')}")
+    os.makedirs("data_manifests", exist_ok=True)
+    path = os.path.join("data_manifests", f"booms_{date.today():%Y%m%d}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump([dict(file=n, bytes=b, sha256=h) for n, b, h in saved], f, indent=1)
+    print(f"  {len(saved)} files; list and checksums in {path}")
+    return ok
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--sec-contact", default=os.environ.get("SEC_USER_AGENT"),
@@ -571,8 +630,8 @@ def main() -> int:
     ap.add_argument("--outdir", default="data")
     ap.add_argument("--no-snapshot", action="store_true",
                     help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
-    ap.add_argument("--only", choices=["options", "macro", "markets"],
-                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot; markets: just prediction-market prices")
+    ap.add_argument("--only", choices=["options", "macro", "markets", "booms"],
+                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot; markets: just prediction-market prices; booms: every filer's yearly capital spending and every type of US investment, once, for src/booms.py")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     if a.only == "options":
@@ -582,6 +641,9 @@ def main() -> int:
     if a.only == "markets":
         print("Prediction markets:")
         return 0 if fetch_markets(a.outdir) else 1
+    if a.only == "booms":
+        print("Spending booms (SEC frames, FRED GDP release):")
+        return 0 if fetch_booms(a.outdir, a.sec_contact) else 1
     if a.only == "macro":
         print("Macro (FRED) only:")
         good = fetch_fred(a.outdir)

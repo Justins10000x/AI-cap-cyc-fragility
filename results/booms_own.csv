@@ -1,0 +1,21 @@
+test,case,chance,chance_10,mean_2027,mean_2028
+a. five together,growth as in history,0.000,0.032,1224.897,1661.797
+a. five together,"analysts, +6% in 2028",0.252,0.488,1100.000,1166.000
+a. five together,"analysts, +12% in 2028",0.158,0.472,1100.000,1232.000
+a. five together,no growth after 2026 Q3,0.440,0.658,948.898,968.183
+a. five together,"added: newest consensus, +10% in 2028",0.158,0.480,1080.000,1190.000
+a. five together,"added: +6% in 2028, swings 3/4 as wide",0.158,0.376,1100.000,1166.000
+a. five together,"added: +12% in 2028, swings 3/4 as wide",0.000,0.252,1100.000,1232.000
+added: average link between the five's growth,2018Q3 to 2022Q4,-0.020,,,
+added: average link between the five's growth,2023Q1 to 2026Q3,0.408,,,
+b. one at a time,Microsoft 2013Q2,1.000,,,
+b. one at a time,Alphabet 2018Q1,1.000,,,
+b. one at a time,Alphabet 2024Q3,0.000,,,
+b. one at a time,Amazon 2020Q2,0.000,,,
+b. one at a time,Amazon 2025Q2,,,,
+b. one at a time,Meta 2015Q1,0.000,,,
+b. one at a time,Meta 2022Q2,1.000,,,
+b. one at a time,Oracle 2015Q2,1.000,,,
+b. one at a time,Oracle 2021Q3,1.000,,,
+"c. shortfall needed, 2028 Q2","analysts, +6% in 2028",0.267,,,
+"c. shortfall needed, 2028 Q2","analysts, +12% in 2028",0.299,,,

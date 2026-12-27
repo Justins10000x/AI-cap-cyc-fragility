@@ -86,6 +86,13 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
   Dated notes are in each write-up.
 
+## Is 25% right for a deep spending cut? (28 Dec 2026, part 1)
+
+- **On analysts' own forecasts, the giants' usual ups and downs give a 16% to 25% chance that spending falls 20% in some quarter of 2027 or 2028.** That is a floor: their history holds no bust, and they
+  move together more than they used to.
+- **It would take 2028 being flat, not a crash.** If growth merely stops, the chance is 44%.
+- Part 2 asks every US company and every type of US investment since 1947. Its rules were fixed before the data was downloaded. `results/RESULTS_booms_v1.md`.
+
 ## The smaller builders, and the first cut blamed on money (24 Dec 2026)
 
 - **If new money stopped, five of six smaller builders have two to five months of building paid for** (Nebius, IREN, Applied Digital, Cipher,
@@ -321,7 +328,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 352 tests, ~2 min: every simulation claim above
+pytest -q                                  # 359 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -419,6 +426,7 @@ src/
   current_debt.py          debt due within a year, as the balance sheet shows it
   small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
   rehearsal.py             the February update tried on made-up readings: is it too sure of itself?
+  booms.py                 how often does a spending boom end in a 20% cut? (event C)
   customer_advances.py     customers paying ahead at the three AI clouds, on four lines (a description)
   outside_k.py             what betting markets and default insurance say about a CoreWeave or Oracle failure
   investment_draws.py      check on two forecasts: computer investment falling or slowing by autumn 2027

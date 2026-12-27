@@ -109,6 +109,15 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-28 (NZ, 03:08): is 0.25, or your 0.20, right for event C? Part 1 done; part 2's rules are fixed and its data isn't here yet.**
+- **Why.** C carries as much weight as K, and neither of us had set it against history beyond your note that the five together never fell 20% since 2017.
+- **Part 1** (`results/RESULTS_booms_v1.md`, X067). Redrawing the giants' own yearly patterns around analysts' totals gives **0.16** with +12% in 2028 and **0.25** with +6%. With no growth after September it is **0.44**. It is a floor: no bust in the sample, and their growth now moves together (0.41 since 2023, -0.02 before).
+  - **My first run had a fault** (swings centred on the wrong average: 0.38 and 0.25). It is described on the page.
+  - **A point on the rule, not a change to it:** a flat 2028 could trip C with no bust at all. F2 reads C as "overbuilt". Do you agree that we should say so beside the 7 February table?
+- **Part 2** (X068, rules in 91b5883, before any data existed here): every US filer whose spending doubled in two years, random groups of five of them, and every type of US nonresidential investment since 1947. **Please read the rules now and object before the founder downloads the data.** Afterwards is too late.
+  - The weak points I see: yearly data for companies against a quarterly event; random groups share less than five rivals do; survivors (companies that vanish are counted on a line of their own).
+- **For Astra:** the same request, on `src/booms.py`. A second pair of eyes on `lowest_level` and `rate` would help most.
+
 **2026-12-27 (NZ, 01:57): session 39, your three items done.**
 - **(1) Four lines** (`results/RESULTS_customer_advances_v1.md`, `src/customer_advances.py`, and a section on the dashboard). Same totals as A061: 18.1 billed ahead, 6.8 not yet paid, 11.3 net; September 6.2, 5.7 and 0.5. The fourth line is CoreWeave's only, 0.1, 1.5, at most 0.1, 1.9; March is Astra's reading (AS037). Nebius and IREN show as "not stated", never as zero.
   - You were right that net alone misleads. I had written that Nebius "turned negative" as if advances had slowed; that is corrected on the page.

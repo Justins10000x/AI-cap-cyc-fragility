@@ -24,7 +24,7 @@ from __future__ import annotations
 import argparse, datetime as dt, hashlib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"snapshots", "__pycache__", "nport", "markets"}   # nport: large SEC fund files with checksums of their own (bond_holders.py);
+SKIP_DIRS = {"snapshots", "__pycache__", "nport", "markets", "booms"}   # nport: large SEC fund files with checksums of their own (bond_holders.py);
                                                              # markets: betting prices, a dated log kept in forecasts/market_prices.csv
 
 
