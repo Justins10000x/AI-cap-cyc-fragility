@@ -19,7 +19,7 @@ Code: `src/booms.py`. Rules committed before part 1 ran, **and before part 2's d
 - **For C to happen in mid-2028, spending must come in 27% to 30% below analysts' path.**
 - **One at a time, the giants' booms usually do end in a cut:** in 5 of 8 finished cases, at least one of the next eight quarters was 20% or more down on the year (Microsoft 2013, Alphabet 2018, Meta 2022, Oracle 2015 and 2021; not Meta 2015, Amazon 2020 or Alphabet 2024). Together they have never fallen more than 10%, because they took turns.
 - **They no longer take turns as much.** Their yearly growth was unrelated until 2022 (average link -0.02) and moves together since (0.41). (Added later.) That is why the figures above are a floor.
-- **What analysts say about 2028:** Goldman Sachs and Morgan Stanley +12%, JPMorgan +10%, Bloomberg Intelligence high single digits. In a Barclays survey of 288 investors (7 to 18 December), 70% expect 2028 spending to fall short of the $1.6T consensus and nearly three in four expect spending to peak by 2028. It didn't ask about an outright fall.
+- **What analysts say about 2028:** Goldman Sachs and Morgan Stanley +12%, JPMorgan +10%, Bloomberg Intelligence high single digits. In a Barclays survey of 288 investors (7 to 18 December), 70% expect 2028 spending to fall short of the $1.6T consensus and nearly three in four expect spending to peak by 2028. The report gives no share for an outright fall. (The $1.6T appears to include SpaceX, as the survey's 2027 figure of $1.4T does, so it can't be set beside the five's totals above.)
 - **Betting markets:** none prices C. A play-money one gives 65% that the five spend less in some quarter than in the one before, by the end of 2027, which is a much easier bar.
 
 ## A fault in my first run
