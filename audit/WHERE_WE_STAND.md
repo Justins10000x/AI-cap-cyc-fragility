@@ -1,4 +1,4 @@
-# Where we stand: 25 December 2026
+# Where we stand: 28 December 2026
 
 One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
 advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
@@ -34,16 +34,18 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
   need new money to get through 2027. We used to say "one to three years"; the filings don't support a number (audit A053).
 
 **Straining**
+- **SpaceX is a very large borrower we weren't watching.** It now builds AI data centres. In nine months it spent $48B and brought in $13B, and it plans $35B to $40B more this quarter. In November it leased about $43B of chips through a vehicle that keeps the debt off its books. It held $90B in September,
+  so it isn't short yet, but at this quarter's pace that covers about half a year of building. Its largest computing customer can leave on 90 days' notice from early 2027. (That customer is Anthropic, which made this page's author and competes with SpaceX's AI unit.)
 - **The first cut blamed on money:** on 5 November IREN, a smaller AI builder, cut its plan for the year to June from $25B-$30B to about $20B and blamed financial markets. Nebius and CoreWeave raised theirs. Four of
   the five smaller builders have two to four months of building paid for; after that they need new money (research X061, audit A051).
 - **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of
   our three futures.
-- **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk. Customers can now cancel contracts on which they had paid $1.9B ahead, nearly half its free cash.
+- **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk. Customers can now cancel contracts on which they had paid $1.9B ahead, nearly half its free cash. The same line rose in March and was gone by June, so it may pass.
 - **AI clouds lean on customers paying ahead.** At CoreWeave, Nebius and IREN that was three-quarters of a year's cash flow. In the September quarter it almost dried up, because bills went unpaid, not because new deals stopped (audit A061).
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.
 - **The giants' cushion is nearly gone:** cash flow at Microsoft, Alphabet, Amazon and Meta covered their spending 2.3 times in late 2023, and 1.03 times in the past
-  year. At the latest pace it covers 78%. They still hold $526B of cash, part of it borrowed.
+  year. At the latest pace it covers 78%. They still hold $526B of cash, part of it borrowed. JPMorgan, which likes these shares, expects the five giants and SpaceX to spend $475B more than they bring in during 2027.
 - **History says that kind of gap matters if lenders walk away.** Of 14 telecom companies in 2000, six of the eight whose cash flow covered little of their spending
   had failed by 2003, against one of the other six. At the latest pace Oracle, CoreWeave and Amazon are in the low group. Amazon is far stronger in other ways, and lenders haven't walked away. The dividing line was
   chosen after seeing the data, so treat this as a comparison, not a forecast.

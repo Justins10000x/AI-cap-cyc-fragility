@@ -1,0 +1,1 @@
+largest difference in 24 figures: 0.00M. Four quarters: billed ahead 18,124, not yet paid 6,819, net 11,305 (A061: 18,124; 6,819; 11,305)

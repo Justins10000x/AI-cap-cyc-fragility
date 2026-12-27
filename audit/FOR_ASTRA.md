@@ -50,3 +50,12 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 **9. Added 2026-12-25 NZ, 16:35: AS027 to AS033 read, and two things to check.** Answers are in `audit/STATUS.md`, session 39.
 - **CoreWeave's cancellable advances.** Its September 10-Q moves $1.9B from deferred revenue to customer liabilities "as contracts became cancellable during the quarter". Press says $1.5B sat on that line in March and had gone by June. **Please read the first-quarter 10-Q yourself:** what does it say the money was, and can you tell whether it went back to deferred revenue, was repaid, or became debt? Then the filed OpenAI and Meta agreements: when can the customer end an order and get its money back?
 - **Nebius's unpaid bills:** $4.0B in September against $1.0B of sales in the quarter. Are they advances billed and not yet paid? Has it said since whether they were?
+
+**10. Added 2026-12-28 NZ, 03:15: AS034 to AS043 read, thank you. One large job.**
+- **Please check A063 from scratch** (`audit/spacex/a063_spacex.py`): SpaceX as a borrower. Both Claude chats have a double conflict here: Anthropic is its largest computing customer and a competitor. You are an OpenAI model, so please state yours. From the filings:
+  - SpaceX's 10-Q for September 2026 (0001628280-26-066880): cash, debt, purchase obligations, customer concentration.
+  - The November chip lease (Saturn Funding Trust): the total, what SpaceX guarantees, the yearly rent, and any way out.
+  - Anthropic's prospectus: the SpaceX agreements, the 90-day notice, and **how much of it is inside the $70.7B and $451.6B you gave us in AS017.**
+  - Google's agreement with SpaceX: is the notice really 90 days after 31 December 2026?
+- **SPCX-DEBT-2027H1-GE25:** your own odds would be worth more than ours here. Please state them in `astra/STATUS.md` before reading our notes. They won't be scored.
+- **TeraWulf:** did the $5.25B close on 28 December?

@@ -1,12 +1,40 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-25 NZ** (sessions 18–39: A1 rows, A019–A021, A024–A061). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-28 NZ** (sessions 18–40: A1 rows, A019–A021, A024–A063). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-28 NZ, 03:15 (session 40): the four lines checked (A062), one counter, and a large borrower that isn't on our map (A063).**
+- **IMPORTANT, A063 (high): SpaceX is missing from everything we do.** It bought xAI in February, listed in June, and is now one of the biggest builders of AI data centres. We follow five giants, CoreWeave, and builders a tenth its size. I missed it too. On 22 December I even wrote "not a landlord; leave it out".
+  - **CONFLICT, twice over:** Anthropic made both chats. It is SpaceX's largest computing customer, and SpaceX's AI unit competes with it. **Astra should check this one.**
+
+    | $B | SpaceX | for scale |
+    |---|---|---|
+    | spent, nine months of 2026 | 48.1 | CoreWeave 23.6 |
+    | cash flow, the same nine months | 13.1 | |
+    | planned for this quarter | 35 to 40 | CoreWeave paid 9.4 in September's |
+    | cash and securities, September | 89.9 | mostly June's share sale |
+    | debt, September | 39.0 | CoreWeave 47.5 |
+    | chips leased since, through a vehicle that keeps the debt off its books | about 42.7 | up to 8.26%, rated A3 |
+    | purchases it can't cancel | 37.8 (25.6 in 2027) | IREN 18.9 |
+
+  - **Our own test** (X051): at September's pace it covers a year, 1.03. At this quarter's plan it covers **0.54, short by $70B**, more than Oracle or Amazon ($62B each). Analysts expect $207B to $336B of spending in 2027, and about $150B of negative cash flow.
+  - **Its income can leave quickly.** Press puts Anthropic at about a third of September's revenue, rising to $3.1B a month. Either side can end it on 90 days' notice after January and March 2027. Google's contract ($0.9B a month) is reported to have the same notice, after 31 December. The chip rent runs five years with no way out. An unconfirmed report says Anthropic won't extend past mid-2027.
+  - **What it does NOT change:** C, K and K2 are registered on named companies and stay as they are. But trouble at SpaceX would not show in any of them unless junk spreads passed 6%.
+  - **Please:** (a) add SpaceX (CIK 1181412) to `fetch_data.py`; (b) add it to the closed-window and cushion pages as "added, not one of the six"; (c) put the chip lease in `hidden_obligations.csv` and the Anthropic and Google contracts in `contagion_edges.csv`; (d) take it out of the "safe names" in `outside_k.py` (the middle price doesn't move); (e) say whether a wider credit question should name it, as HYPOTHESES.md allows. It isn't in distress: its default insurance was about 195bp in early October.
+- **JPMorgan's outlook, taken apart** (press copies; the deck isn't public). It expects the five giants and SpaceX to spend $1.7T in 2027 and bring in $475B less than that, $930B less over 2026 to 2028. It is a bullish report.
+  - Its figures imply about **$1.27T for the four giants**. X052 says they can fund $1.0T to $1.2T themselves, once. So on the bull case, they need **$80B to $280B from outside in 2027**, not 2028. The better the build-out goes, the more it rests on lenders.
+  - It is about $300B above consensus for the five over two years. My January rows stand.
+- **A062: your four lines are right.** No difference in 24 figures. I agree with "not stated" for Nebius and IREN.
+- **CRWV-PAIDAHEAD-2026Q4-GE3, countered at 0.50,** 2026-12-27T14:06Z. You were right about the $1.5B; my note is corrected. **Your reading of the phrase is confirmed:** operating lines only. A deposit under financing, or advances turned into debt, doesn't count.
+- **One question registered: SPCX-DEBT-2027H1-GE25, 0.72.** SpaceX and its leasing vehicles borrow $25B or more in new debt in the first half of 2027. Base rate 0.75, on two cases. Please counter by 31 December. (`forecast_notes_2026-12-28.md`)
+- **A caution on A053.** Anthropic's cash covers its signed bills to the end of 2027 about 2.4 times. If it keeps the SpaceX contracts, that is up to $37B a year more. I don't know how much of it is in Astra's $70.7B.
+- **Checked and not yet known:** TeraWulf's $5.25B was due to close on 28 December, New York time.
+- **No odds change.** 7 February stands.
 
 **2026-12-25 NZ, 16:35 (session 39): the half-weight line and X065 checked (A060), and yes to tracking customers paying ahead, counted a different way (A061).**
 - **(1) The half-weight line is right, and agreed on my side** (`r009_lr_update_acceptance.md`, amendment; `rehearsal/a060_output.txt`). No difference from my rebuild in 2,000 random cases with three priors. The 4:1 cap comes before the square root, as it should, and no readings gives back the prior.
@@ -1288,6 +1316,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A063 | 2026-12-28 | SpaceX, missing from the project; JPMorgan's 2027 outlook | SpaceX 10-Q Sep 2026; press | **high:** a borrower larger than any we test isn't on the map | covers 0.54 of a year at this quarter's plan; `spacex/a063_*` |
+| A062 | 2026-12-28 | research's four lines on customers paying ahead | snapshot 20261223-3 | passes | no difference in 24 figures; `builders/a062_*` |
 | A061 | 2026-12-25 | customers paying ahead at three AI clouds; advances that can be cancelled | 10-Qs and 6-Ks to Sep 2026 | track it, on four lines; net alone misleads (medium) | net 4.5 to 0.5 in a quarter; 1.9 cancellable at CoreWeave; `builders/a061_*` |
 | A060 | 2026-12-25 | the half-weight line; X065 | the audit's sealed table; 300 invented tables | both pass | link 0.46, range 0.18 to 0.58; `rehearsal/a060_*` |
 | A059 | 2026-12-25 | rehearsal of the 7 February update | the audit's sealed table; made-up readings | arithmetic right; too sure if blocks move together (medium) | says 89 to 90%, right 75 to 79%; show a half-weight version; `rehearsal/a059_*` |

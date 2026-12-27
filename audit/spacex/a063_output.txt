@@ -1,0 +1,17 @@
+1. The same test as X051: a year's cash flow and three quarters of cash, less debt due (no dividends)
+   own money 80. Cash and securities 89.9, debt 39.0, nine months' cash flow 13.097 against 48.069 spent
+   the September quarter's pace: 78 a year, covered 1.03, short by 0
+   the plan for the December quarter, middle 37.5: 150 a year, covered 0.54, short by 70
+   JPMorgan's 2027: 295 a year, covered 0.27, short by 215
+   Evercore's 2027: 336 a year, covered 0.24, short by 256
+   Deutsche Bank's 2027: 207 a year, covered 0.39, short by 127
+   For scale, X051 at the latest pace: Oracle short by 62, Amazon 62, CoreWeave 38, all six 162. The first line flatters: this pile of cash is the share sale of June, and can be spent once
+2. Owed but not on the balance sheet
+   chips leased for about five years through Saturn Funding Trust: 42.7 of debt sold or planned (32.1 of bonds at up to 8.26%, the rest loans and private notes), after 7.1 paid up front. SpaceX's own debt is 39, so this more than doubles it
+   evenly over five years at 8%: about 11 a year of rent, against 38 of cash flow at the September quarter's pace
+   signed purchases that can't be cancelled: 37.8, of which 25.6 in 2027 and 2.3 in the rest of 2026
+3. JPMorgan's outlook, taken apart (six companies: the project's five and SpaceX)
+   2026: 914, less SpaceX's 86 leaves the five at 828. 2027: the five at 1412 and SpaceX at 288, which fits JPMorgan's separate 295
+   2027 cash flow must be 1225, so spending is covered 0.72 times; 2026 about 0.87; 2028 0.83
+   the four giants, if Oracle spends 130: 1282. X052 says they can fund 1,006 to 1,185 themselves, once. So 97 to 276 would have to be borrowed or raised
+   the four giants, if Oracle spends 150: 1262. X052 says they can fund 1,006 to 1,185 themselves, once. So 77 to 256 would have to be borrowed or raised
