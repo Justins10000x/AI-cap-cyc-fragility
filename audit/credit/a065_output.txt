@@ -1,0 +1,48 @@
+1. The quoted spreads rebuilt from the prices, option ignored (check of dates and terms)
+   IREN 1.00% convertible, if Dec 2033  yield 13.41%, over Treasuries 844bp (quoted 845)
+   IREN 1.00% convertible, if June 2033 yield 14.35%, over Treasuries 938bp (quoted 845)
+   CoreWeave 2.875% convertible 2033    yield 8.45%, over Treasuries 348bp (quoted 334)
+   CoreWeave 9.25% 2030                 yield 15.22%, over Treasuries 1025bp (quoted 1055)
+   CoreWeave 9.75% 2031                 yield 16.92%, over Treasuries 1195bp (quoted 1148)
+   Same company, same rank: CoreWeave's convertible looks 700 to 800bp safer than its ordinary bonds. That is the option, not safety
+
+2. CoreWeave: the volatility at which its convertible and its ordinary bonds agree (shares at 51.03 to 52.11 on 1 and 2 December)
+   recovery 0%: default rate 10.5% a year; its bonds as a five-year spread 1110bp; volatility 36%
+   recovery 10%: default rate 11.8% a year; its bonds as a five-year spread 1107bp; volatility 28%
+   recovery 20%: default rate 13.5% a year; its bonds as a five-year spread 1103bp; volatility 12%
+   recovery 30%: default rate 15.7% a year; its bonds as a five-year spread 1099bp; none fits: the convertible is 6 points cheaper than its ordinary bonds imply, even with no volatility
+   recovery 40%: default rate 18.9% a year; its bonds as a five-year spread 1094bp; none fits: the convertible is 13 points cheaper than its ordinary bonds imply, even with no volatility
+   So the market pays little for the option, and recovery above 20% doesn't fit. Only the rows that fit are used below
+
+3. The spread of an ordinary five-year bond that a convertible implies
+   bond                      price  shares  recovery   option worth nothing   CoreWeave's fit   volatility 40%   60%   (nan: the option alone would be worth more than the price allows)
+   IREN 1.00% Dec 2033      option ignored, as quoted: 844bp over Treasuries; shares alone worth 21
+                             44.76   15.5     0%               844            1017            1058            1281
+                             44.76   15.5    10%               893            1033            1181            1450
+                             44.76   15.5    20%               965             986            1449            1849
+   IREN 1.00% June 2033     option ignored, as quoted: 899bp over Treasuries; shares alone worth 27
+                             45.77   14.0     0%               899            1222            1286            1612
+                             45.77   14.0    10%               948            1252            1496            1911
+                             45.77   14.0    20%              1017             nan             nan             nan
+   IREN 1.00% June 2033     option ignored, as quoted: 899bp over Treasuries; shares alone worth 32
+                             45.77   16.3     0%               899            1417            1502            1924
+                             45.77   16.3    10%               948            1544            1923            2530
+                             45.77   16.3    20%              1017             nan             nan             nan
+   Nebius, if 0.50% 2030    option ignored, as quoted: 712bp over Treasuries; shares alone worth 32
+                             66.14  100.0     0%               712             832             874            1143
+                             66.14  100.0    10%               728             790             911            1203
+                             66.14  100.0    20%               749             750             966            1292
+   Nebius, if 4.50% 2034    option ignored, as quoted: 598bp over Treasuries; shares alone worth 31
+                             66.14  100.0     0%               598             888             937            1168
+                             66.14  100.0    10%               615             858            1019            1273
+                             66.14  100.0    20%               636             702            1172            1463
+   Nebius, if 2.625% 2033   option ignored, as quoted: 517bp over Treasuries; shares alone worth 55
+                             66.14  100.0     0%               517            2099            2233            2872
+                             66.14  100.0    10%               532            9065            9065            9065
+                             66.14  100.0    20%               553             nan             nan             nan
+
+4. The others: quoted spreads over Treasuries, bp (all are secured on one campus, not debts of the whole company)
+   Applied Digital  381 to 487 (8 Dec)                           tenants CoreWeave, Oracle, Meta
+   Cipher           179 to 252                                   Amazon, Google behind the rent
+   Core Scientific  489 (early Dec)                              CoreWeave
+   TeraWulf         218 to 228; new bonds of 16 Dec about 620    Google behind the rent; Anthropic

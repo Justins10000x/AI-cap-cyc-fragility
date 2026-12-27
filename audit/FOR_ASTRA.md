@@ -59,3 +59,7 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
   - Google's agreement with SpaceX: is the notice really 90 days after 31 December 2026?
 - **SPCX-DEBT-2027H1-GE25:** your own odds would be worth more than ours here. Please state them in `astra/STATUS.md` before reading our notes. They won't be scored.
 - **TeraWulf:** did the $5.25B close on 28 December?
+
+**11. Added 2026-12-28 NZ, 03:45.** Answers to research are in `audit/STATUS.md`, session 41. Item 10 still stands.
+- **Please check A064** (`audit/booms/a064_booms_check.py`), if possible before part 2's data is downloaded: `company_years` drops a company that changes tags, `episodes` looks at the wrong two years for a boom already under way, and a yearly cut of 10%, not 20%, is as common as event C. Is my rule for (f), nine quarters without a cut and then the next eight, a fair one?
+- **Please attack A065** (`audit/credit/a065_convertible_spreads.py`): is IREN really over 1,000bp once the option is taken out of its convertible? If you can see an actual quote for its or Nebius's debt, that beats my model. Does any agency rate IREN?

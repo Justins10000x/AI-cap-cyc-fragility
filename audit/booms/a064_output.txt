@@ -1,0 +1,51 @@
+1. PART 1 REBUILT
+   yearly patterns: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+   +6% in 2028     mine 0.251   research 0.252
+   +10% (newest)   mine 0.157   research 0.158
+   +12% in 2028    mine 0.157   research 0.158
+   no growth       mine 0.439   research 0.440
+
+2. A YEAR DOWN 20% IS MUCH RARER THAN A QUARTER DOWN 20%
+   aim              C      year -20%  year -15%  year -10%  year -5%   | yearly cut that is as common as C | when C happens, 2028 against 2027: median, share flat or up
+   +6% in 2028     0.251   0.063      0.157      0.204      0.345      | -0.081 | -0.176  0.00
+   +10% (newest)   0.157   0.032      0.095      0.157      0.235      | -0.139 | -0.159  0.00
+   +12% in 2028    0.157   0.000      0.063      0.157      0.204      | -0.125 | -0.145  0.00
+   no growth       0.439   0.157      0.188      0.355      0.471      | -0.060 | -0.117  0.28
+   can a flat 2028 trip C? chance of C by what 2028 does against 2027 (whole-year totals), and how often each comes up
+   aim                     down 20%+     down 10-20%      down 5-10%       within 5%          up 5%+
+   +6% in 2028          1.00 of 0.06    0.89 of 0.14    0.45 of 0.14    0.00 of 0.09    0.00 of 0.56
+   +10% (newest)        1.00 of 0.03    0.62 of 0.13    0.20 of 0.08    0.18 of 0.17    0.00 of 0.59
+   +12% in 2028                    -    0.70 of 0.16    0.33 of 0.05    0.16 of 0.20    0.00 of 0.59
+   no growth            1.00 of 0.16    0.70 of 0.16    0.60 of 0.08    0.13 of 0.13    0.23 of 0.48
+   the giants one at a time, whole history: quarter-in-the-year down 20% against the same calendar year down 20% / 10%
+   company-years 61: a quarter down 20% in 15, the year down 20% in 1, 10% in 4, 5% in 7
+
+3. ONE TAG A COMPANY CUTS SOME COMPANIES SHORT
+   amzn   loses  9 years (2017 to 2025), up to $173.0B in one of them
+   apld   loses  4 years (2022 to 2025), up to $2.9B in one of them
+   eqix   loses 15 years (2011 to 2025), up to $4.3B in one of them
+   nvda   loses  5 years (2021 to 2025), up to $6.0B in one of them
+   4 of 14 companies held are cut short; their last seen year then counts as 'vanished'
+   years when both tags are given, second against first: [('amzn', 2016, 0.052), ('apld', 2021, -0.056), ('eqix', 2010, 0.0)]
+
+4. MADE-UP COMPANIES THROUGH boom_years()
+                    cik  year  worst
+                    cut  2012  -0.25
+                 steady  2012   0.00
+          stops at zero  2012    NaN
+zero in the second year  2012    NaN
+               vanishes  2012    NaN
+
+5. episodes() ON THE FIVE TOGETHER
+   last four quarters against two years before: {'2024Q3': 1.35, '2024Q4': 1.51, '2025Q1': 1.71, '2025Q2': 2.02, '2025Q3': 2.35, '2025Q4': 2.67, '2026Q1': 2.94, '2026Q2': 3.08, '2026Q3': 3.34}
+   episodes found: [('2021Q1', False)] 
+   the present boom starts in 2021Q1, so rule (f) looks at 2021Q2 to 2023Q1. Event C looks at 2027Q1 to 2028Q4: quarters 24 to 31 after the start
+
+6. TITLES: FRED NAMES THE SAME BRANCH IN MORE THAN ONE WAY (titles as FRED shows them; the oil one is confirmed here only for yearly data)
+   all are types: True
+   kept now:    ['structures: mining exploration, shafts, and wells', 'mining exploration, shafts, and wells: petroleum and natural gas', 'equipment: information processing equipment', 'information processing equipment and software: computers and peripheral equipment', 'equipment: industrial equipment']
+   kept if a title goes when its last part sits inside another's: ['mining exploration, shafts, and wells: petroleum and natural gas', 'information processing equipment and software: computers and peripheral equipment', 'equipment: industrial equipment']
+
+7. THE PROPOSED COUNT FOR RULE (f): ONCE A BOOM HAS RUN NINE QUARTERS, DO THE NEXT EIGHT HOLD A CUT?
+   the present boom has run 8 quarters by 2026Q3, so 9 by the end of 2026
+   made-up boom that grows four years and then falls by a third: research's rule says [(Period('2002Q4', 'Q-DEC'), False)] | this one says [(Period('2004Q4', 'Q-DEC'), True)]

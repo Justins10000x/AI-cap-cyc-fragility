@@ -12,12 +12,15 @@ giants (25% each); the audit rates it likelier (30% against 20%).
 | by the end of 2028 | research | audit |
 |---|---|---|
 | **It holds:** no big spending cut, no default or junk rating at CoreWeave or Oracle | 62.5% | 62% |
-| **Overbuilt:** spending falls 20% or more, without that credit event | 12.5% | 8% |
+| **Overbuilt:** the giants' spending in some quarter is 20% or more below a year earlier, without that credit event | 12.5% | 8% |
 | **Credit bust:** CoreWeave or Oracle defaults, or Oracle is cut to junk | 25% | 30% |
 | of which it spreads further | 10% | 14% |
 
 These were set on 7 December and are judgement, not model output. The first scheduled update is 7 February. It will show two results: the main one, and a more cautious one beside it,
 because a rehearsal found the main one sounds surer than it should.
+
+**What "overbuilt" can mean:** it takes one weak quarter, not a crash. Redrawing the giants' own ups and downs around analysts' forecasts gives it a chance of 16% to 25%, and that is a low guess because their history holds no bust. A flat 2028 would seldom trip it.
+A 2028 that is more than 10% lower usually would (research X067, audit A064).
 
 **An outside check:** betting markets and the price of insuring CoreWeave's debt, with our own range for Oracle, put a credit bust at **between 20% and 33%**. Both our figures sit inside that. The range is wide because
 nobody knows how much of an insurance price is extra pay for taking the risk (audit A056). The same betting markets expect bigger 2027 budgets from Meta and Amazon than we do.
@@ -35,7 +38,7 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
 
 **Straining**
 - **SpaceX is a very large borrower we weren't watching.** It now builds AI data centres. In nine months it spent $48B and brought in $13B, and it plans $35B to $40B more this quarter. In November it leased about $43B of chips through a vehicle that keeps the debt off its books. It held $90B in September,
-  so it isn't short yet, but at this quarter's pace that covers about half a year of building. Its largest computing customer can leave on 90 days' notice from early 2027. (That customer is Anthropic, which made this page's author and competes with SpaceX's AI unit.)
+  so it isn't short yet, but at this quarter's pace that lasts about seven months. Over a year it would need $10B to $70B from outside, and more if it spends what analysts expect in 2027. Its largest computing customer can leave on 90 days' notice from early 2027. (That customer is Anthropic, which made this page's author and competes with SpaceX's AI unit.)
 - **The first cut blamed on money:** on 5 November IREN, a smaller AI builder, cut its plan for the year to June from $25B-$30B to about $20B and blamed financial markets. Nebius and CoreWeave raised theirs. Four of
   the five smaller builders have two to four months of building paid for; after that they need new money (research X061, audit A051).
 - **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of

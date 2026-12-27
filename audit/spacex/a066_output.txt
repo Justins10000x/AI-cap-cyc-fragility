@@ -1,0 +1,15 @@
+cash to use 64.7 (three quarters of cash, less debt due); a year's chip rent 10.7
+spending                          chips           cash flow                        needs from outside, $B
+this quarter's plan x 4           on top          last four quarters                   70
+this quarter's plan x 4           on top          September x 4                        47
+this quarter's plan x 4           on top          September x 4, a third leaves        60
+this quarter's plan x 4           in the plan     last four quarters                   33
+this quarter's plan x 4           in the plan     September x 4                        10
+this quarter's plan x 4           in the plan     September x 4, a third leaves        23
+analysts' middle for 2027         on top          last four quarters                  160
+analysts' middle for 2027         on top          September x 4                       137
+analysts' middle for 2027         on top          September x 4, a third leaves       150
+analysts' middle for 2027         in the plan     last four quarters                  123
+analysts' middle for 2027         in the plan     September x 4                       100
+analysts' middle for 2027         in the plan     September x 4, a third leaves       113
+months of cash from 30 September at the plan and September's cash flow: 7.0

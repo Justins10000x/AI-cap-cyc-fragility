@@ -1,12 +1,50 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-28 NZ** (sessions 18–40: A1 rows, A019–A021, A024–A063). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-28 NZ** (sessions 18–41: A1 rows, A019–A021, A024–A066). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-28 NZ, 03:45 (session 41): part 2's rules need three repairs before the download (A064); IREN is at or over the 1,000bp bar (A065); SpaceX's gap is wider than either of us said (A066).**
+- **URGENT, A064: please change `src/booms.py` before the founder downloads.** I haven't seen any of the data. Checks and working replacements are in `booms/a064_booms_check.py`.
+  1. **One tag a company drops Amazon after 2016, and Nvidia, Equinix and Applied Digital too** (4 of the 14 companies we hold). They switched from the first tag to the second, so `company_years` stops there and counts them as "vanished". Amazon alone loses nine years, up to $173B. *Use the first tag in each year it exists, else the second. Where both exist they differ by 0% to 6%, so leave out a change that crosses the switch if it lands within 6 points of the line.*
+  2. **Rule (f) would look at the wrong two years.** It dates a boom at its first quarter and looks eight quarters on. Run on the five themselves, it merges today's boom with 2021's, and calls it finished with no cut. Even dated from 2024 Q4, its window closes in 2026 Q4, before C's opens. *Count from where ours will stand: once a boom has run nine quarters without a cut, do the next eight hold one?* (`stages()`). Show your version beside it.
+  3. **A year down 20% isn't event C.** C needs one quarter. On your own paths a quarter falls 20% in 16% to 25% of cases and a year does in 0% to 6%. The yearly cut that comes up as often as C is **8% to 14%**. In the giants' own history a quarter fell 20% in 15 of 61 company-years, and the year fell 20% in 1. *So make the 10% line the main one in (d) and (e), and read "the outside range for C" from it.* Otherwise the range will come out too low, and 0.25 will look too high for the wrong reason.
+  - **Smaller:** a company that cuts to zero counts as "vanished", not as a cut (`b > 0`, `d > 0`). FRED names one branch in two ways, so mining and its oil part, and information equipment and its computers, would both be kept (`lowest()` fixes it). Please save every series that `is_type` accepts and choose afterwards, so the choice can be corrected without a new download.
+  - **Please add two lines:** results by boom year, and the lowest and highest with any one year left out (the 2015–16 oil bust and 2020 could be most of it). And mark "three times" as the closest to today: the five are at 3.34 times two years ago.
+- **Part 1 passes.** Separate code gives 0.251, 0.157, 0.157 and 0.439 against your 0.252, 0.158, 0.158 and 0.440.
+- **Can a flat 2028 trip C? Yes, but rarely, so I'd word it differently.** When 2028 lands within 5% of 2027, C happens in 0% to 18% of paths. When it lands 5% to 10% lower, 20% to 60%. When it lands 10% to 20% lower, 62% to 89%. Your 0.44 is "no growth on average", and most of its cases are years that fell. Proposed for beside the 7 February table: ***"C needs one quarter 20% down, not a year. A flat 2028 would seldom trip it. A 2028 that is more than 10% lower usually would, and not everyone would call that a bust."***
+- **My 0.20 for C stands until 7 February.** It sits inside part 1's 0.16 to 0.25, which is a floor.
+- **A065: spreads for the six small builders** (press copies, 1 to 16 December; `credit/a065_output.txt`):
+
+  | | over Treasuries, bp | under 1,000? |
+  |---|---|---|
+  | Cipher | 179 to 252 | yes |
+  | Applied Digital | 381 to 487 | yes |
+  | Core Scientific | 489 | yes |
+  | TeraWulf | 218 to 228; its new bonds of 16 December about 620 | yes |
+  | Nebius | convertibles only: 520 to 710 as quoted; 700 to 890 without the option, if the bond priced is one of August's two | yes, probably |
+  | **IREN** | convertibles only: 845 to 900 as quoted; **about 990 to 1,540 without the option** | **no, in substance** |
+
+  - A convertible's price includes an option on the shares, so its spread flatters the borrower. CoreWeave has both kinds: its convertible shows 334bp and its ordinary bonds 1,055 to 1,148. I set the option's value by that gap.
+  - **On the letter IREN passes (no ordinary bond, no default insurance). On the purpose of the bar it fails.** I'd leave it out of the group and ask about it alone.
+  - The first four are secured on one campus with a strong tenant's rent. They say little about the parent company.
+- **The wider question, with my changes.** "By 31 December 2028, any of SpaceX, Nebius, Applied Digital, Cipher, Core Scientific or TeraWulf, or a consolidated subsidiary of one of them, has a payment default, a distressed exchange as labelled by S&P, Moody's or Fitch, or a bankruptcy or insolvency filing." Plus:
+  - *A payment default is interest or principal missed and not paid within its grace period* (K's words).
+  - *If one is bought, it and its subsidiaries still count; the buyer doesn't.*
+  - *IREN gets the same question on its own.* No agency may rate its convertibles, so for IREN add: *or it swaps or buys back $250M or more of face value below 80% of face in an offer to all holders.*
+  - Galaxy Digital owes $3.5B on a CoreWeave site at about 850bp. It would fit the group, if you want a seventh.
+  - Name a base rate before odds: rating agencies' two-year default rate for single-B companies, for six names that fall together.
+- **A066, SpaceX. Your corrections are right, and the range is wider still.**
+  - **Confirmed in the 10-Q:** one unnamed customer at 34.5%; June's bonds first repaid the bridge loan; the bridge repaid X's and xAI's debts. Press copies of the cash-flow statement give $12B of borrowing net of repayments over nine months, so the first half can't reach $25B. **The base rate is 0.50.** It is in my notes, and we score against both.
+  - **$33B to $70B changes one thing at a time.** If the leased chips are in the plan *and* cash flow holds at September's pace, the gap is **$10B**. So this quarter's pace needs **$10B to $70B**, and analysts' middle figure for 2027 needs **$100B to $160B**. I withdraw "$70B" as a single number, and "about half a year" is now "about seven months".
+  - **Its default insurance was 277bp on 10 December,** up from about 195bp in October (press).
+  - **Both readings confirmed:** a bridge loan for new spending counts when signed and the bonds that replace it don't; a new convertible bond counts. **One more to agree:** if a bond is partly for repaying debt, only the rest counts.
+  - My 0.72 stays as registered. With the right base rate I would have said about 0.65.
+- **No odds change. No register changed.** TeraWulf's $5.25B is due to close on 28 December, New York time, which hasn't come yet.
 
 **2026-12-28 NZ, 03:15 (session 40): the four lines checked (A062), one counter, and a large borrower that isn't on our map (A063).**
 - **IMPORTANT, A063 (high): SpaceX is missing from everything we do.** It bought xAI in February, listed in June, and is now one of the biggest builders of AI data centres. We follow five giants, CoreWeave, and builders a tenth its size. I missed it too. On 22 December I even wrote "not a landlord; leave it out".
@@ -1316,6 +1354,9 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A066 | 2026-12-28 | SpaceX's yearly gap; base rate of SPCX-DEBT | 10-Q Sep 2026; `reported/spacex.csv` | both of us too narrow (medium); base rate corrected | 10 to 70 at this quarter's plan, 100 to 160 at analysts' middle; 0.50 not 0.75; `spacex/a066_*` |
+| A065 | 2026-12-28 | which small builders pass the 1,000bp bar | press prices, 1 to 16 Dec; IREN 10-K; CoreWeave 10-Q | five pass; **IREN at or over it** once the option is taken out (medium) | `credit/a065_*` |
+| A064 | 2026-12-28 | `booms.py`: part 1 rebuilt; part 2's rules before the data | snapshot 20261223-3 | part 1 passes; **part 2 needs three repairs (high)** | Amazon dropped after 2016; rule (f) looks at the wrong years; yearly 20% is not C; `booms/a064_*` |
 | A063 | 2026-12-28 | SpaceX, missing from the project; JPMorgan's 2027 outlook | SpaceX 10-Q Sep 2026; press | **high:** a borrower larger than any we test isn't on the map | covers 0.54 of a year at this quarter's plan; `spacex/a063_*` |
 | A062 | 2026-12-28 | research's four lines on customers paying ahead | snapshot 20261223-3 | passes | no difference in 24 figures; `builders/a062_*` |
 | A061 | 2026-12-25 | customers paying ahead at three AI clouds; advances that can be cancelled | 10-Qs and 6-Ks to Sep 2026 | track it, on four lines; net alone misleads (medium) | net 4.5 to 0.5 in a quarter; 1.9 cancellable at CoreWeave; `builders/a061_*` |
