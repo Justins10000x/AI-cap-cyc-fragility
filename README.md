@@ -86,6 +86,12 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
   Dated notes are in each write-up.
 
+## SpaceX was missing (28 Dec 2026)
+
+- **SpaceX now builds AI data centres on the giants' scale, and we weren't following it** (found by the audit). At its plan for this quarter it could pay for 54% to 71% of a year's spending itself. It isn't in
+  trouble today: $90B of cash against $39B of debt.
+- **Events C and K don't name it, so they would miss it.** It is now on the dashboard. `results/RESULTS_spacex_v1.md`. (Conflict: Anthropic, which made this AI, is its largest computing customer.)
+
 ## Is 25% right for a deep spending cut? (28 Dec 2026, part 1)
 
 - **On analysts' own forecasts, the giants' usual ups and downs give a 16% to 25% chance that spending falls 20% in some quarter of 2027 or 2028.** That is a floor: their history holds no bust, and they
@@ -328,7 +334,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 359 tests, ~2 min: every simulation claim above
+pytest -q                                  # 364 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -427,6 +433,7 @@ src/
   small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
   rehearsal.py             the February update tried on made-up readings: is it too sure of itself?
   booms.py                 how often does a spending boom end in a 20% cut? (event C)
+  spacex.py                SpaceX on the same tests as the six big spenders (an added case)
   customer_advances.py     customers paying ahead at the three AI clouds, on four lines (a description)
   outside_k.py             what betting markets and default insurance say about a CoreWeave or Oracle failure
   investment_draws.py      check on two forecasts: computer investment falling or slowing by autumn 2027

@@ -14,3 +14,5 @@ meta,purchase_commitments,2026-09-30,454.52,,,,"10-Q 0001628280-26-066773",filed
 amzn,purchase_commitments,2026-09-30,254.399,,,,"10-Q 0001018724-26-000040",filed_10q_text,"not debt; read by the audit"
 orcl,purchase_commitments,2026-11-30,62.196,,,,"10-Q 0001193125-26-497485",filed,"not debt"
 crwv,purchase_commitments,2026-09-30,2.1,,,,"10-Q 0001769628-26-000465",filed,"not debt"
+spcx,equipment_leases_through_vehicle,2026-11-20,42.7,5,0.5,0.08,"audit A063; Yahoo Finance, 17 Nov 2026 (Saturn Funding Trust)",reported_secondary,"debt sold or planned to buy chips that SpaceX rents for five years; press gives 40 to 44. SpaceX isn't a node of the models, so nothing here uses it yet"
+spcx,purchase_commitments,2026-09-30,37.84,,,,"10-Q 0001628280-26-066880",filed,"not debt; 25.569 of it in 2027"

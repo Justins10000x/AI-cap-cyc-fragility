@@ -6,6 +6,7 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-28 · **SpaceX is tracked as an added case, not as a sixth giant** (audit A063, X069). C, K and K2 are registered on named companies and don't change. It gets the six's tests, a dashboard line, its own data download, and rows in the obligations and links tables. A wider credit question that names it is proposed, not registered.
 - 2026-12-28 · **Event C gets an outside view, with rules fixed before its data exists here** (X068, `src/booms.py`, 91b5883): every US filer's capital spending and every type of US investment, nothing picked by hand. The range runs from random groups of five to single companies. If 0.25 lies outside it, research's next forecast of C needs a stated reason. No odds move before 7 February.
 - 2026-12-28 · **C is read with a caution:** a flat 2028 could trip it, because spending is lumpy (0.44 if growth merely stops, X067). C alone isn't proof of a bust.
 - 2026-12-27 · **Customers paying ahead are tracked each quarter on four lines:** billed ahead, not yet paid, net, and what customers can cancel (audit A061; `src/customer_advances.py`, on the dashboard). From the cash-flow statement, with the four-quarter sum. A description: no threshold, no block, nothing on 7 February.

@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import multivariate_normal, norm
 
-SAFE = ("Microsoft", "Meta", "Alphabet", "Databricks", "D. E. Shaw", "Jane Street", "SpaceX", "NVIDIA")          # A052's list
+SAFE = ("Microsoft", "Meta", "Alphabet", "Databricks", "D. E. Shaw", "Jane Street", "NVIDIA")          # A052's list, less SpaceX (audit A063: a large borrower)
 AI = ("Safe Superintelligence", "Cohere", "Mistral AI", "Thinking Machines", "Reflection", "Cognition", "Physical Intelligence", "Runway", "Midjourney", "Perplexity",
       "Fireworks AI", "Figure AI", "Recursion", "Poolside")
 T27, T28 = 1.02, 2.02                      # years from 24 December 2026

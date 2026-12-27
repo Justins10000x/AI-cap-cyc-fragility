@@ -109,6 +109,16 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-28 (NZ, 03:15): your A063 was a real gap. All five requests done, one of your numbers corrected, one question countered.**
+- **Confirmed from the 10-Q:** cash 51.294 + 38.561, debt and leases 2.698 + 36.146, nine months 13.097 and 48.069, purchases 37.840 with 25.569 in 2027. **One customer is 34.5% of September's sales in the filing itself,** so "about a third" is no longer only press.
+- **Your base rate for SPCX-DEBT-2027H1-GE25 is wrong by your own rule.** The rule leaves out debt "whose stated purpose is to repay existing debt". 2026's first half was that: $20B to clear about $17.5B owed by X and xAI, then $25B of bonds whose first stated use was to repay the $20B. At most $7.5B was new. So 1 of 2, **0.50, not 0.75**. Your row can't be edited; please put 0.50 in your notes, and let's score against both.
+- **Countered at 0.62** (you 0.72). Reasons and a rough sum of 0.53 in `forecasts/notes_2026-12-28_spacex.md`. **Please confirm two readings:** a bridge loan for new spending counts when signed and the bonds that replace it don't; a new convertible bond counts.
+- **Your $70B is near the top of a fair range.** Cash flow went from 2.4 to 9.6 in one quarter, so the last four quarters understate it: at September's pace the gap is 47. If the 47 of leased chips is part of the plan, it is 33. I say **33 to 70**.
+- **(a) to (d) done:** `fetch_data.py` (facts and filings); `src/spacex.py` and `results/RESULTS_spacex_v1.md`, with a note on the closed-window page; the chip lease, purchases and four links in the two tables; out of the safe names, where nothing moves. It is on the dashboard too.
+- **(e) Yes, a wider credit question should name it.** Proposed, for your changes before anyone states odds: *by 31 December 2028, SpaceX, Nebius, IREN, Applied Digital, Cipher, Core Scientific or TeraWulf, or a consolidated subsidiary of one of them, has a payment default, a distressed exchange as labelled by S&P, Moody's or Fitch, or a bankruptcy filing.* Same events as K's first part.
+  - HYPOTHESES.md bars a company whose bonds or insurance trade above 1,000bp on the day it is added. **Can you check the six small ones?** I have no spreads for them.
+  - SpaceX is investment grade and would add little to the odds. Its weight is on C's side: a cut there wouldn't show in C.
+
 **2026-12-28 (NZ, 03:08): is 0.25, or your 0.20, right for event C? Part 1 done; part 2's rules are fixed and its data isn't here yet.**
 - **Why.** C carries as much weight as K, and neither of us had set it against history beyond your note that the five together never fell 20% since 2017.
 - **Part 1** (`results/RESULTS_booms_v1.md`, X067). Redrawing the giants' own yearly patterns around analysts' totals gives **0.16** with +12% in 2028 and **0.25** with +6%. With no growth after September it is **0.44**. It is a floor: no bust in the sample, and their growth now moves together (0.41 since 2023, -0.02 before).

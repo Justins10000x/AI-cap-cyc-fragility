@@ -79,6 +79,8 @@ HYPERSCALERS = {"msft": "0000789019", "googl": "0001652044", "amzn": "0001018724
 SEC_FILES.update({f"{k}_companyfacts.json":
                   f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
                   for k, cik in HYPERSCALERS.items()})
+# SpaceX (audit A063): a large builder, but not one of the five that event C names, so it stays out of HYPERSCALERS
+SEC_FILES["spcx_companyfacts.json"] = "https://data.sec.gov/api/xbrl/companyfacts/CIK0001181412.json"
 FRED = {"fedfunds.csv": "FEDFUNDS", "hy_spread.csv": "BAMLH0A0HYM2",
         # long histories for testing the warning lights on past booms (1990s onward).
         # IDs written 2 Dec 2026 without a live check; a wrong ID fails alone and is reported.
@@ -373,7 +375,8 @@ def fetch_sec(outdir: str, contact: str | None) -> bool:
 # and how concentrated customers are -- none of which is in the company-facts data).
 FILING_CIKS = {"nvda": "0001045810", "crwv": "0001769628", "orcl": "0001341439",
                # the rest of the five: lease and purchase-obligation notes for the census (R005 v2)
-               "msft": "0000789019", "googl": "0001652044", "amzn": "0001018724", "meta": "0001326801"}
+               "msft": "0000789019", "googl": "0001652044", "amzn": "0001018724", "meta": "0001326801",
+               "spcx": "0001181412"}
 
 
 def ciks_for(ticker_map: dict, tickers) -> dict:

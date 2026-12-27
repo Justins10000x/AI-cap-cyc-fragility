@@ -1,0 +1,22 @@
+item,period,usd_bn,source,grade,note
+operating_cash_flow,2025Q4,2.665,"FY2025 6.785 (stockanalysis.com) less nine months of 2025 (10-Q 0001628280-26-066880)",filed less press copy of a filed figure,"includes xAI and X, restated for all periods"
+operating_cash_flow,2026Q1,1.047,"six months less the second quarter",press copy of a filed figure,"2.419 was reported as a rise of 131% on the quarter before"
+operating_cash_flow,2026Q2,2.419,"ng.investing.com",press copy of a filed figure,
+operating_cash_flow,2026Q3,9.631,"nine months 13.097 (10-Q) less the first two quarters",filed less press copy of a filed figure,"press rounds it to 9.6"
+capital_spending,2025Q4,6.9,"FY2025 20.7 (S-1, by press) less nine months 13.846 (10-Q)",filed less press copy of a filed figure,"good to about 0.1"
+capital_spending,2026Q1,10.107,"S-1 segment table: 1.052 + 1.332 + 7.723",filed,
+capital_spending,2026Q2,18.369,"nine months 48.069 (10-Q) less the other two quarters",filed,"a press copy has 18.382"
+capital_spending,2026Q3,19.593,"10-Q segment note",filed,"16.444 of it in AI"
+capital_spending,2025Q3,6.9,"aiquant.io, from the 10-Q",press copy of a filed figure,for growth on the year
+cash_and_securities,2026Q3,89.855,"10-Q balance sheet: 51.294 + 38.561",filed,"mostly June's share sale. Restricted cash of 2.1 is left out"
+debt_and_finance_leases,2026Q3,38.844,"10-Q balance sheet: 2.698 + 36.146",filed,"principal owed 38.006"
+due_within_a_year,2026Q3,2.698,10-Q balance sheet,filed,debt and finance leases
+rise_in_customers_advances,2026 nine months,4.922,10-Q cash-flow statement,filed,"the rise in unpaid bills was 2.882, so 2.040 net"
+noncancelable_purchases,2026-09-30,37.84,10-Q commitments note,filed,"2.309 in the rest of 2026 and 25.569 in 2027"
+plan_low,2026Q4,35,"finance chief, October 2026 results call",company statement by press,capital spending
+plan_high,2026Q4,40,"finance chief, October 2026 results call",company statement by press,capital spending
+chips_leased_cost,2026-11-17,47,"Yahoo Finance, 17 Nov 2026",reported_secondary,"7 paid up front; five-year leases from the first half of 2027. SpaceX owes the rent even if a customer leaves"
+chips_leased_debt,2026-11-20,42.7,"audit A063 (Saturn Funding Trust: 32.1 of bonds at up to 8.26%, the rest loans and private notes)",reported_secondary,"press gives 40 to 44. Not on SpaceX's balance sheet at 30 September"
+analysts_2027_low,2027,207,"Deutsche Bank, as read by the audit",reported_secondary,capital spending
+analysts_2027_middle,2027,240,"consensus by Bloomberg, in BigGo Finance, December 2026",reported_secondary,capital spending
+analysts_2027_high,2027,473,"KeyBanc, in FourWeekMBA, 22 Dec 2026",reported_secondary,"capital spending. Evercore 336, JPMorgan 295"
