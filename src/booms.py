@@ -37,6 +37,13 @@ PART 2, SECOND VERSION, 29 December, after the audit's A064. When this was writt
   f     The MAIN count starts where ours will stand: a boom that has run nine quarters without a 20% cut; is there one in the next eight? My first version, from the first boom quarter, is beside it.
         Lowest level is now judged by a title's parts, because FRED names one branch in several ways. A series marked DISCONTINUED is left out: it is "equipment and software", the sum of others here.
         Every series that fits is saved from now on, and the choice is made here.
+  AFTER SEEING (f), 29 December: a boom whose eight quarters aren't over, but which has already had its cut, now counts as a yes (it can't become a no). It was left out before. One case: factory building,
+        2024 Q4. The registered count, finished windows only, is shown beside it. Lines marked "added" were chosen after seeing results.
+  THIRD ROUND, 29 December, after the audit's A069 and still before any SEC file had arrived:
+        - Double filers: where two filers report the same figure in the same year at least twice, one is kept (parents and subsidiaries file the same accounts).
+        - (e) gets a range: the companies are redrawn, not just the groups, 300 times; the middle nine in ten are shown.
+        - A certain cut counts even if the other year sits too near the line to say.
+        - (f) is read with Kaplan-Meier, which takes finished and unfinished booms fairly. Counting an unfinished one only when its cut has come, as I did, can only push the share up.
   Expected, before any value was read: single companies 0.55 to 0.60, groups of five 0.35 to 0.40, types 0.3, all on the main lines. That would put our 0.25 below the range.
 
 WHAT IT CAN AND CAN'T DO. It gives the outside view: what happened to spending like this, not to this spending. No odds move before 7 February. If 0.25 lies outside the range, the next registered
@@ -160,9 +167,24 @@ def company_years(folder: str) -> pd.DataFrame:
             for r in json.load(open(os.path.join(folder, f"{t}_CY{y}.json")))["data"]:
                 got[t].setdefault(r["cik"], {})[y] = r["val"] / 1e9
     a, b = (pd.DataFrame(got[t]).T.reindex(columns=list(YEARS)) for t in TAGS)
-    p = a.combine_first(b).reindex(columns=list(YEARS)); first = a.reindex(p.index).notna()
+    p = a.combine_first(b).reindex(columns=list(YEARS)); p = p.drop(index=doubles(p)); first = a.reindex(p.index).notna()
     p.attrs["switched"] = (first != first.shift(1, axis=1)) & p.notna() & p.shift(1, axis=1).notna()
     return p
+
+
+def doubles(p: pd.DataFrame, least: float = 0.1) -> list:
+    """Filers to leave out because another reports the same figure (100m or more) in the same year at least twice. The one with more years stays; then the lower number"""
+    x = p.stack(); x = x[x >= least]; same = {}
+    for (_, _), g in x.groupby([x.index.get_level_values(1), x]):
+        ids = sorted(g.index.get_level_values(0))
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                same[a, b] = same.get((a, b), 0) + 1
+    years, out = p.notna().sum(axis=1), set()
+    for a, b in sorted(k for k, n in same.items() if n >= 2):
+        if a not in out and b not in out:
+            out.add(b if years[a] >= years[b] else a)
+    return sorted(out)
 
 
 def boom_years(p: pd.DataFrame, times: float = 2.0, least: float = 1.0, running: bool = False, boom: bool = True) -> pd.DataFrame:
@@ -184,11 +206,12 @@ def judged(b: pd.DataFrame, cut: float) -> pd.Series:
     """1 a cut within two years, 0 none, nan can't say. A cut in the first year counts even if the company is gone in the second"""
     near = lambda x, s: s & ((x + cut).abs() < 0.06)
     c1, c2 = b.one <= -cut + 1e-12, b.two <= -cut + 1e-12
-    unclear = near(b.one, b.switch1) | near(b.two, b.switch2)
+    n1, n2 = near(b.one, b.switch1), near(b.two, b.switch2)
     out = pd.Series(np.nan, index=b.index)
     out[b.one.notna() & b.two.notna()] = 0.0
-    out[c1 | c2] = 1.0
-    return out.mask(unclear)
+    out[n1 | n2] = np.nan                            # too near the line to say ...
+    out[(c1 & ~n1) | (c2 & ~n2)] = 1.0               # ... unless the other year's cut is certain (audit A069)
+    return out
 
 
 def rate(b: pd.DataFrame, cut: float = CUT) -> tuple:
@@ -206,6 +229,23 @@ def groups(b: pd.DataFrame, size: int = 5, n: int = 20_000, seed: int = 28) -> n
     for y in r.choice(len(ys), n, p=w / w.sum()):
         a, c, d = by[ys[y]][r.choice(len(by[ys[y]]), size, replace=False)].sum(axis=0); out.append(min(c / a, d / c) - 1)
     return np.array(out)
+
+
+def groups_range(b: pd.DataFrame, cut: float, draws: int = 300, seed: int = 29) -> tuple:
+    """The middle nine in ten of the groups' share when the companies themselves are redrawn, each with all its boom years"""
+    r = np.random.default_rng(seed); ids = b.cik.unique(); by = {c: g for c, g in b.groupby("cik")}; out = []
+    for k in range(draws):
+        out.append((groups(pd.concat([by[c] for c in r.choice(ids, len(ids))]), n=2_000, seed=k) <= -cut).mean())
+    return float(np.quantile(out, .05)), float(np.quantile(out, .95))
+
+
+def kaplan_meier(cases: list) -> float:
+    """cases: (quarters watched, quarter of the cut or None). Chance of a cut within the window, taking unfinished cases fairly"""
+    stay = 1.0
+    for q in sorted({c for _, c in cases if c is not None}):
+        at_risk = sum((c if c is not None else seen) >= q for seen, c in cases)
+        stay *= 1 - sum(c == q for _, c in cases) / at_risk
+    return 1 - stay
 
 
 def is_type(title: str) -> bool:
@@ -239,8 +279,14 @@ def stages(q: pd.Series, boom: float, cut: float = CUT, running: int = 9, horizo
     for i, t in enumerate(q.index):
         k = k + 1 if on[i] and not fell[i] else 0
         if k == running:
-            out.append((t, bool(fell[i + 1:i + 1 + horizon].any()) if i + horizon < len(q) else None))
+            hit = bool(fell[i + 1:i + 1 + horizon].any()); out.append((t, hit if hit or i + horizon < len(q) else None))
     return out
+
+
+def wait(q: pd.Series, t, cut: float = CUT) -> float:
+    """Quarters from t to the first quarter `cut` or more below the year before; nan if it never came"""
+    y = q / q.shift(4) - 1; y = y[(y.index > t) & (y <= -cut + 1e-12)]
+    return float((y.index[0] - t).n) if len(y) else np.nan
 
 
 def companies(folder: str) -> list:
@@ -260,7 +306,8 @@ def companies(folder: str) -> list:
         add("d. by boom year", str(y), *rate(g, .1))
     g = groups(main)
     for cut in (.1, .2):
-        add("e. groups of five", ("MAIN: " if cut == .1 else "") + f"year down {cut:.0%}", float((g <= -cut).mean()), "", len(g))
+        lo, hi = groups_range(main, cut)
+        add("e. groups of five", ("MAIN: " if cut == .1 else "") + f"year down {cut:.0%}", float((g <= -cut).mean()), f"{lo:.2f} to {hi:.2f}", len(g))
     return rows
 
 
@@ -276,9 +323,26 @@ def types(folder: str) -> list:
     for how, f in (("after nine boom quarters", stages), ("from the first boom quarter (my first version)", episodes)):
         for case, times, since in (("1.5 times in two years", 1.5, "1947Q1"), ("2 times", 2.0, "1947Q1"), ("1.5 times, from 1985", 1.5, "1985Q1")):
             ep = [(k, t, x) for k, s in T.items() for t, x in f(s, times) if x is not None and t >= pd.Period(since)]
-            rows.append(dict(test="f. types of investment", case=("MAIN: " if f is stages and case == "1.5 times in two years" else "") + f"{how}, {case}", share=float(np.mean([x for *_, x in ep])) if ep else np.nan, error="", n=len(ep), vanished=""))
+            share = float(np.mean([x for *_, x in ep])) if ep else np.nan
+            if f is stages:                                                      # every boom that got this far, finished or not
+                all_ = [(k, t) for k, s in T.items() for t, _ in f(s, times) if t >= pd.Period(since)]
+                seen = [(min(HORIZON, (T[k].index[-1] - t).n), wait(T[k], t)) for k, t in all_]
+                share = kaplan_meier([(n, int(w) if w <= HORIZON else None) for n, w in seen]) if seen else np.nan
+            rows.append(dict(test="f. types of investment", case=("MAIN: " if f is stages and case == "1.5 times in two years" else "") + f"{how}, {case}", share=share, error="", n=len(all_) if f is stages else len(ep), vanished=""))
+            if f is stages and case == "1.5 times in two years":
+                done = [x for k, t, x in ep if t + HORIZON <= T[k].index[-1]]
+                rows.append(dict(test="f. types of investment", case="as registered: finished windows only", share=float(np.mean(done)), error="", n=len(done), vanished=""))
+                rows += [dict(test="f. added: quarters from then to the first 20% fall", case=f"{k} {t}", share=wait(T[k], t), error="", n="", vanished="") for k, t, x in sorted(ep, key=lambda e: e[1])]
             if case == "1.5 times in two years":
                 rows += [dict(test=f"f. each: {how}", case=f"{k} {t}", share=float(x), error="", n="", vanished="") for k, t, x in sorted(ep, key=lambda e: e[1])]
+    any_, now = [], {}
+    for k, s in T.items():
+        y = (s / s.shift(4) - 1 <= -CUT + 1e-12).to_numpy(); any_ += [y[i + 1:i + 1 + HORIZON].any() for i in range(12, len(s) - HORIZON)]
+        four = s.rolling(4).sum(); now[k] = four / four.shift(8)
+    rows.append(dict(test="f. added: any quarter at all, boom or not", case="a 20% fall in the next eight quarters", share=float(np.mean(any_)), error="", n=len(any_), vanished=""))
+    for k, r in now.items():
+        rows.append(dict(test="f. added: growth over two years, times", case=f"{k}: highest 1996Q1 to 2001Q2", share=float(r["1996Q1":"2001Q2"].max()), error="", n="", vanished=""))
+        rows.append(dict(test="f. added: growth over two years, times", case=f"{k}: {r.index[-1]}", share=float(r.iloc[-1]), error="", n="", vanished=""))
     return rows
 
 

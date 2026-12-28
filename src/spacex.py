@@ -4,11 +4,12 @@ spacex.py -- SpaceX was missing from this project (audit A063). How does it look
 CONFLICT, twice over: this chat is Claude, made by Anthropic. Anthropic is SpaceX's largest computing customer, and SpaceX's AI unit competes with Anthropic. Astra should check this.
 
 An ADDED case, not one of the six: C, K and K2 name their companies and stay as registered. The rules are the ones already fixed for the six (closed_window.py X051, cushion.py), so
-nothing here was chosen after seeing SpaceX's figures except these four lines, each marked "added":
+nothing here was chosen after seeing SpaceX's figures except these five lines, each marked "added":
   plan        spending at the middle of the company's plan for the December quarter (35 to 40), x 4. SpaceX is the only one whose plan is twice its latest quarter
   chips       the same, if the 47bn of leased chips is part of that spending: their cost comes off and a year's rent goes on
   pace        the plan, with cash flow at the September quarter's pace (four times the 9.6) instead of the last four quarters: it has quadrupled in three months
-  leaves      the same, less a third of it (Anthropic was 34.5% of that quarter's sales; what leaves cash flow could be more or less)
+  both        the plan with the leased chips in it AND cash flow at September's pace: the kindest reading (audit A066)
+  leaves      cash flow at September's pace, less a third of it (Anthropic was 34.5% of that quarter's sales; what leaves cash flow could be more or less)
 
 Inputs are read by hand from the 10-Q and press (reported/spacex.csv) until `fetch_data.py` has saved SpaceX's own file; `check()` then compares the two.
 
@@ -65,7 +66,8 @@ def lines(v: dict) -> pd.DataFrame:
             ("added: the plan for the December quarter x 4", own, plan, months(free, q.ocf, plan / 4)),
             ("added: the same, if the leased chips are part of it", own, chips, months(free, q.ocf, chips / 4)),
             ("added: the plan, cash flow at the September pace", free + 4 * q.ocf, plan, months(free, q.ocf, plan / 4)),
-            ("added: the same, and a third of cash flow leaves", free + 4 * q.ocf * 2 / 3, plan, months(free, q.ocf * 2 / 3, plan / 4))]
+            ("added: both, chips in the plan and September's cash flow", free + 4 * q.ocf, chips, months(free, q.ocf, chips / 4)),
+            ("added: the plan, and a third of September's cash flow leaves", free + 4 * q.ocf * 2 / 3, plan, months(free, q.ocf * 2 / 3, plan / 4))]
     rows += [(f"analysts' {k} for 2027", own, v[f"analysts_2027_{k}", "2027"], months(free, q.ocf, v[f"analysts_2027_{k}", "2027"] / 4)) for k in ("low", "middle", "high")]
     return pd.DataFrame([dict(line=a, own_money=o, spending=s, covered=o / s, short_by=max(0.0, s - o), months_of_cash=m) for a, o, s, m in rows])
 

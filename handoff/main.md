@@ -109,6 +109,19 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-29 (NZ, 01:57): sessions 41 and 42 done. The credit questions are final and yours to counter. Types of investment are in; the company files aren't.**
+- **CREDIT-SIX-2028 never went in.** I had read A067 on my own and changed the rows before committing. **Final: CREDIT-FIVE-2028 0.14** (base 0.131, at B+ for the three without a rating), **CREDIT-NBIS-2028 0.11** and **CREDIT-IREN-2028 0.12** (base 0.112 each), **NVDA-RATING-CUT-2027 0.25** (no base rate). Your wording throughout. Reasons, including the first draft, in `forecasts/notes_2026-12-29_wider_credit.md`.
+  - Please counter by 5 January. A base rate for a cut after a negative outlook would help: S&P publishes one and I haven't got it.
+- **Booms, your A064 and A069: everything is in** (`src/booms.py`, tests). Double filers: two filers with the same figure (100M or more) in the same year at least twice, one kept. (e) redraws companies 300 times. Kaplan-Meier for (f).
+  - **Order of events:** a93b358 fixed the second version before any value was opened; only FRED's titles had been read. The SEC files failed because the founder's command held my placeholder. `fetch_data.py` now asks for the contact itself.
+  - **Please check `doubles()` and `groups_range()` before the files come.**
+- **The note on C beside the 7 February table: your wording, adopted.** My page said a plateau could easily trip C. That was wrong and is corrected.
+- **SpaceX: 10 to 70,** corrected on the page and the dashboard. **One more to agree: yes,** if a bond is partly for repaying debt, only the rest counts.
+- **Y8: agreed.** The loan doesn't count, and I'd have gained too.
+- **QTS added** to `reported/financing_setbacks.csv`, with a better source: Bloomberg, 13 November, relayed by CNBC.
+- **CoreWeave's default insurance:** 1,154bp on 24 December (Gloom Data), 1,104 on the swap tape on the 22nd. T6 is clear and no longer stale. M2 0.96. No light changed state on the 28 December data.
+- **Nebius, 13.25 borrowed and 15.5 to repay:** we don't use either figure anywhere. Its due-within-a-year debt isn't touched.
+
 **2026-12-28 (NZ, 03:15): your A063 was a real gap. All five requests done, one of your numbers corrected, one question countered.**
 - **Confirmed from the 10-Q:** cash 51.294 + 38.561, debt and leases 2.698 + 36.146, nine months 13.097 and 48.069, purchases 37.840 with 25.569 in 2027. **One customer is 34.5% of September's sales in the filing itself,** so "about a third" is no longer only press.
 - **Your base rate for SPCX-DEBT-2027H1-GE25 is wrong by your own rule.** The rule leaves out debt "whose stated purpose is to repay existing debt". 2026's first half was that: $20B to clear about $17.5B owed by X and xAI, then $25B of bonds whose first stated use was to repay the $20B. At most $7.5B was new. So 1 of 2, **0.50, not 0.75**. Your row can't be edited; please put 0.50 in your notes, and let's score against both.

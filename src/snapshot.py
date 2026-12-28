@@ -128,6 +128,11 @@ def verify(label: str, data_dir: str | None = None, manifest_dir: str | None = N
     return problems
 
 
+def is_manifest(name: str) -> bool:
+    """A snapshot's own list is named by its date. Other downloads leave lists here too (booms_<date>.json)."""
+    return name.endswith(".json") and name[:8].isdigit()
+
+
 def current(data_dir: str | None = None, manifest_dir: str | None = None) -> str | None:
     """Label of the newest snapshot whose files match data/ now, or None. A filing downloaded again matches if only the SEC's script differs."""
     data, _, mans = paths(data_dir, manifest_dir)
@@ -136,7 +141,7 @@ def current(data_dir: str | None = None, manifest_dir: str | None = None) -> str
     now = {r: entry(os.path.join(data, r)) for r in data_files(data)}
     same = lambda a, b: a["sha256"] == b["sha256"] or ("content_sha256" in b and a.get("content_sha256") == b["content_sha256"])
     for f in sorted(os.listdir(mans), reverse=True):
-        if f.endswith(".json"):
+        if is_manifest(f):
             man = json.load(open(os.path.join(mans, f)))
             if man["files"].keys() == now.keys() and all(same(now[r], m) for r, m in man["files"].items()):
                 return man["label"]
@@ -166,7 +171,7 @@ def main() -> int:
     else:
         mans = paths()[2]
         for f in sorted(os.listdir(mans)) if os.path.isdir(mans) else []:
-            if f.endswith(".json"):
+            if is_manifest(f):
                 x = json.load(open(os.path.join(mans, f)))
                 print(f"{x['label']:20s} {x['n_files']:4d} files {x['total_bytes'] / 1e6:7.1f} MB  {x['note']}")
     return 0

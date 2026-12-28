@@ -198,7 +198,7 @@ def page(root: str = ROOT, snap: str | None = None) -> str:
 
     X = "results/spacex.csv"                                        # added 28 Dec 2026 (audit A063): not one of the companies events C and K name
     spacex = "".join(f'<tr><th scope="row">{lab}</th>' + "".join(f"<td>{T.cell(X, i, c)}</td>" for c in ("spending", "covered", "short_by")) + "</tr>"
-                     for i, lab in ((0, "At September's pace"), (1, "At its plan for this quarter"), (3, "The same, with cash flow at September's pace")))
+                     for i, lab in ((0, "At September's pace"), (1, "At its plan for this quarter"), (3, "The same, with cash flow at September's pace"), (4, "And if its leased chips are part of that plan")))
 
     nr, N = T.df("results/next_releases.csv"), "results/next_releases.csv"
     rel = "".join(f'<tr><th scope="row">{T.cell(N, i, "release")}</th><td>{T.cell(N, i, "expected_utc", when)}'

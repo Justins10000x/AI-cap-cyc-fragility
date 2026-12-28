@@ -46,6 +46,28 @@ def test_companies_booms_cuts_and_those_that_vanish():
     assert b.rate(b.boom_years(p), .1)[0] == 1.0
 
 
+def test_a_certain_cut_counts_even_if_the_other_year_is_unclear():
+    r = pd.DataFrame([dict(cik=1, one=-0.5, two=-0.12, switch1=False, switch2=True), dict(cik=2, one=0.1, two=-0.12, switch1=False, switch2=True)])
+    j = b.judged(r, .1); assert j[0] == 1.0 and np.isnan(j[1])
+
+
+def test_kaplan_meier_takes_unfinished_booms_fairly():
+    assert b.kaplan_meier([(8, None)] * 7 + [(7, 4)]) == pytest.approx(1 / 8) and b.kaplan_meier([(8, None)] * 3) == 0
+    assert b.kaplan_meier([(8, 2), (3, None), (8, 5), (8, None)]) == pytest.approx(1 - 3 / 4 * 1 / 2)       # the one last seen in quarter 3 isn't at risk in quarter 5
+
+
+def test_a_parent_and_its_subsidiary_count_once():
+    p = pd.DataFrame(np.nan, index=[1, 2, 3, 4], columns=list(b.YEARS))
+    p.loc[1, [2010, 2011, 2012]] = [1.0, 2.0, 3.0]; p.loc[2, [2011, 2012]] = [2.0, 3.0]            # 2 files 1's accounts
+    p.loc[3, [2010, 2011]] = [1.0, 5.0]; p.loc[4, [2010, 2011]] = [0.01, 0.02]                    # 3 matches once, by chance
+    assert b.doubles(p) == [2]
+
+
+def test_the_range_for_groups_redraws_companies():
+    r = pd.DataFrame([dict(cik=i, year=2012, level=1.0, next=0.5 if i < 10 else 1.2, after=1.2) for i in range(20)])
+    lo, hi = b.groups_range(r, .1, draws=40); assert 0 <= lo < (b.groups(r, n=4000) <= -.1).mean() < hi <= 1
+
+
 def frames(folder, first, second):
     for t, rows in zip(b.TAGS, (first, second)):
         for y in b.YEARS:
@@ -55,7 +77,7 @@ def frames(folder, first, second):
 
 def test_a_company_that_changes_tags_keeps_its_later_years(tmp_path):
     old = {2010: 1, 2011: 1.5, 2012: 2.0}
-    frames(tmp_path, {1: old, 2: old, 3: {2010: 1.0}}, {1: {2012: 2.05, 2013: 1.7, 2014: 1.7}, 2: {2013: 1.0, 2014: 1.0}, 3: {2010: 1.02, 2012: 3.0}})
+    frames(tmp_path, {1: old, 2: {y: 1.1 * v for y, v in old.items()}, 3: {2010: 1.0}}, {1: {2012: 2.05, 2013: 1.7, 2014: 1.7}, 2: {2013: 1.0, 2014: 1.0}, 3: {2010: 1.02, 2012: 3.0}})
     p = b.company_years(str(tmp_path)); assert p.loc[1, [2012, 2013, 2014]].tolist() == [2.0, 1.7, 1.7] and p.loc[3, 2010] == 1.0
     assert p.attrs["switched"].loc[1, 2013] and not p.attrs["switched"].loc[1, 2014] and not p.attrs["switched"].loc[1, 2012]
     r = b.boom_years(p); r = r[r.year == 2012].set_index("cik")
@@ -84,6 +106,8 @@ def test_the_count_starts_after_nine_boom_quarters():
     q = [10.0] * 8 + [20] * 4 + [30] * 4 + [45] * 4 + [60] * 4
     assert [x for _, x in b.stages(series(q + [40] * 8), 1.5)] == [True] and [x for _, x in b.episodes(series(q + [40] * 8), 1.5)] == [False]
     assert [x for _, x in b.stages(series(q + [60] * 8), 1.5)] == [False]
+    assert [x for _, x in b.stages(series(q + [60, 40]), 1.5)] == [True]          # the cut has come, though the window isn't over
+    assert b.wait(series(q + [60] * 8 + [40]), pd.Period("2014Q4")) == 13 and np.isnan(b.wait(series(q), pd.Period("2014Q4")))
     t, x = b.stages(series(q), 1.5)[0]; assert x is None and str(t) == "2014Q4"      # the boom starts in 2012 Q4
 
 

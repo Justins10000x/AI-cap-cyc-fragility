@@ -88,7 +88,7 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
 ## SpaceX was missing (28 Dec 2026)
 
-- **SpaceX now builds AI data centres on the giants' scale, and we weren't following it** (found by the audit). At its plan for this quarter it could pay for 54% to 71% of a year's spending itself. It isn't in
+- **SpaceX now builds AI data centres on the giants' scale, and we weren't following it** (found by the audit). At its plan for this quarter it could pay for 54% to 91% of a year's spending itself. It isn't in
   trouble today: $90B of cash against $39B of debt.
 - **Events C and K don't name it, so they would miss it.** It is now on the dashboard. `results/RESULTS_spacex_v1.md`. (Conflict: Anthropic, which made this AI, is its largest computing customer.)
 
@@ -96,8 +96,9 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
 - **On analysts' own forecasts, the giants' usual ups and downs give a 16% to 25% chance that spending falls 20% in some quarter of 2027 or 2028.** That is a floor: their history holds no bust, and they
   move together more than they used to.
-- **It would take 2028 being flat, not a crash.** If growth merely stops, the chance is 44%.
-- Part 2 asks every US company and every type of US investment since 1947. Its rules were fixed before the data was downloaded. `results/RESULTS_booms_v1.md`.
+- **C needs one quarter 20% down, not a year.** A flat 2028 would seldom trip it; one more than 10% lower usually would.
+- **Of eight big booms in types of US investment since 1947, one had such a cut within the next two years.** Spending on computers is now 2.43 times its level of two years ago, against 1.44 at the dot-com peak.
+- Every US company since 2009 is next, with rules fixed before the data arrived. `results/RESULTS_booms_v1.md`.
 
 ## The smaller builders, and the first cut blamed on money (24 Dec 2026)
 
@@ -334,7 +335,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 364 tests, ~2 min: every simulation claim above
+pytest -q                                  # 373 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -433,6 +434,7 @@ src/
   small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
   rehearsal.py             the February update tried on made-up readings: is it too sure of itself?
   booms.py                 how often does a spending boom end in a 20% cut? (event C)
+  wide_credit.py           base rates for five other builders, Nebius and IREN failing by the end of 2028
   spacex.py                SpaceX on the same tests as the six big spenders (an added case)
   customer_advances.py     customers paying ahead at the three AI clouds, on four lines (a description)
   outside_k.py             what betting markets and default insurance say about a CoreWeave or Oracle failure

@@ -10,13 +10,14 @@ Found by the audit (A063). Code: `src/spacex.py`, inputs `reported/spacex.csv`, 
 | the rule used for the six: September's quarter x 4 | 78 | 1.03 | 0 |
 | its plan for this quarter x 4 | 150 | **0.54** | **70** |
 | the same, with cash flow at September's pace | 150 | 0.69 | 47 |
-| the same, and a third of that cash flow leaves | 150 | 0.60 | 60 |
 | the plan, if the $47B of leased chips is part of it | 114 | 0.71 | 33 |
+| *both of those (added 29 December, audit A066)* | 114 | 0.91 | **10** |
+| cash flow at September's pace, and a third of it leaves | 150 | 0.60 | 60 |
 | analysts' average for 2027 | 240 | 0.34 | 160 |
 
 For scale: Oracle and Amazon are each short by $62B, CoreWeave by $38B.
 
-- **The audit's $70B is right on its own terms, and near the top of a fair range.** It uses the last four quarters' cash flow, $15.8B. In September's quarter alone SpaceX took in $9.6B, four times the quarter before. At that pace the gap is $47B. **$33B to $70B is a fairer statement.**
+- **The audit's $70B is right on its own terms, and near the top of a fair range.** It uses the last four quarters' cash flow, $15.8B. In September's quarter alone SpaceX took in $9.6B, four times the quarter before. At that pace the gap is $47B. **$10B to $70B is a fair statement.** (I first wrote $33B to $70B; the audit pointed out that I had changed one thing at a time.)
 - **This quarter it plans to spend $35B to $40B.** In the latest quarter Meta spent $34B, Oracle $31B and Microsoft $39B.
 - **With SpaceX at its plan, 21% of the seven's spending depends on new money.** For the six alone it is 17%.
 - **The cash lasts about seven months from September at that pace,** keeping a quarter of it back. So it has to raise money, sell more, or slow down by about the end of April.
