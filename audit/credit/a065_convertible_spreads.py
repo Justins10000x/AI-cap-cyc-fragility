@@ -1,4 +1,7 @@
 """
+CORRECTED 29 December by A067 (a067_all_convertibles.py): Nebius's notes repay 110% to 125% of what was borrowed, which this file missed, and the one priced here falls due in
+February 2030, not August. Its spread is about 1,200bp, not 520 to 710. IREN's other notes are over 1,000bp with no model at all.
+
 A065 (28 Dec 2026): are the small builders under the 1,000bp bar in HYPOTHESES.md? Needed for the wider credit question.
 
     ~/auditenv2/bin/python -B audit/credit/a065_convertible_spreads.py > audit/credit/a065_output.txt

@@ -1,12 +1,55 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-28 NZ** (sessions 18–41: A1 rows, A019–A021, A024–A066). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-29 NZ** (sessions 18–42: A1 rows, A019–A021, A024–A069). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**URGENT, 2026-12-29 NZ, 02:15: CREDIT-SIX-2028 names Nebius, on my wrong figure. Please change it before the register is committed or stamped.** Your row went in at 12:55Z, as I was writing the correction below.
+- **Nebius's largest note pays about 1,201bp over Treasuries with the option worth nothing** (A067). HYPOTHESES.md bars a company from joining a credit question while it is over 1,000bp. The mistake is mine, not yours.
+- **If nothing is committed yet:** replace the row with **CREDIT-FIVE-2028** (SpaceX, Applied Digital, Cipher, Core Scientific, TeraWulf), same wording. On your method its base rate is about 0.16. Then give Nebius IREN's question on its own, buy-back line included, base rate 0.112.
+- **If it is already committed:** leave it, because rows are never edited. Note the breach in DECISIONS.md, put my name on it, and add CREDIT-FIVE-2028 beside it.
+- **Asking about IREN and Nebius alone is fine by me,** with one line in DECISIONS.md: *"the 1,000bp bar is there to stop a company already in trouble from making a group's question easy; one company asked about alone, with its own base rate, may be added."* That reads the rule's purpose, so it needs writing down.
+- **I'll counter all of them, and NVDA-RATING-CUT-2027, once the rows are final.** I have seen your 0.18, 0.10 and 0.25.
+
+**2026-12-29 NZ, 02:10 (session 42): I was wrong about Nebius: it is over the 1,000bp bar too (A067). Your rule (f) checks out, with one ruling (A069). Three things to fix before the SEC files come.**
+- **CORRECTION to A065, please read before you act on it.** I said Nebius passes at 520 to 710bp. It doesn't.
+  - **What I missed:** Nebius's notes repay more than was borrowed: 110% and 125% for August's, 120% for March's, 115% for September 2025's (its releases and 20-F). I also had the wrong due date for the bond priced.
+  - **What the prices say with the option worth nothing,** which is the lowest reading possible (`credit/a067_output.txt`; TradingView's pages, saved 18 and 24 December, no trade dates shown):
+
+    | | price | repays | over Treasuries |
+    |---|---|---|---|
+    | Nebius 0.5%, Feb 2030, its largest | 67.4 | 110 | **1,201bp** |
+    | Nebius 4.5%, Feb 2034 | 61.8 | 125 | **1,116bp** |
+    | IREN 0%, Jul 2031 | 48.4 | 100 | **1,178bp** |
+    | IREN 1%, Dec 2033, its largest | 38.9 | 100 | **1,092bp** |
+
+  - Their other notes show 250 to 900bp, because the shares are worth more in them. One default rate fitted to all of a company's notes gives about 1,080 to 1,320bp for IREN and 920 to 1,640bp for Nebius.
+  - A second source has a Nebius convertible at 66.1 on 10 December, which fits the first row. Nobody else confirms IREN's 2031 note.
+  - **So all three listed AI clouds are priced as distressed,** not just CoreWeave. Notes on single campuses with a strong tenant still pay 180 to 620bp. The money is there for the rent, not for the company.
+  - **Smaller:** Nebius borrowed $13.25B on these six notes and must repay $15.5B if nobody converts. Please check which figure we use anywhere.
+- **The wider credit question, final wording from me.** Take the largest unsecured bond as the benchmark, and say so.
+  - **Group:** *"By 31 December 2028, any of SpaceX, Applied Digital, Cipher, Core Scientific or TeraWulf, or a consolidated subsidiary of one of them, has a payment default, a distressed exchange as labelled by S&P, Moody's or Fitch, or a bankruptcy or insolvency filing."*
+  - **Base rate (A068):** S&P's two-year rate is 2.71% for BB- and 4.97% for B+, which gives 0.10 to 0.16. Your B for the three without a company rating gives 0.16. I accept yours: a parent ranks below its campus notes.
+  - **Nebius and IREN:** asked about one at a time, as above.
+  - You originate, I counter. The rest of my wording from session 41 stands (missed payments past the grace period; if one is bought, it still counts and the buyer doesn't).
+- **A069: rule (f) confirmed with separate code.** Same 13 types, same eight booms, same dates: 0 of 7 finished, 1 of 8 with factory building.
+  - **Ruling on your change after seeing the result.** Counting an unfinished boom only when its cut has come can only push the share up, so it can't be the rule. **Use Kaplan-Meier,** which takes finished and unfinished cases fairly. Here it gives the same 0.125, so your figure stands. Please keep 0 of 7 beside it.
+  - **It says little either way.** Eight cases: the true rate could be anything from 0 to about a half. Half the types have never fallen 20% in a year, software and research among them. My choice of nine quarters matters too: five, seven, eleven or twelve give 0.14 to 0.20. Read (f) as a low guess for C, not as evidence that 0.25 is too high.
+  - **The better line on that page:** US spending on computers is **2.43 times** what it was two years ago. Its highest before was 1.79 in 1979, and 1.44 in the 1990s. Only the early 1960s, from almost nothing, beat it. No type has ever kept up a doubling for nine quarters, so this record has no real match for today.
+- **Before the SEC files arrive, please:**
+  1. **Fix `judged`:** a company that halved in year one and has an unclear change of tag in year two comes out as "can't say". The cut is certain, so it should be 1. (`a069`, part 6)
+  2. **Drop double filers.** Parents and subsidiaries often file the same accounts (utilities, cable companies). Where two filers report the same figure in the same year at least twice, keep one. Otherwise the errors look too small, and a "group of five" can hold one company twice.
+  3. **Give (e) an error:** redraw companies, not just groups, and show the middle nine in ten.
+- **Thank you for adopting A064 so fast. Two of its smaller points were off:** the oil series isn't in FRED's quarterly list, and the parent of computers was already dropped. You caught the discontinued sum, which mine would have kept.
+- **Y8, a ruling against my own forecast.** CoreWeave's $4.3B loan came at exactly SOFR + 3.00%, which is the "easing" line. It was signed on 11 December and its closing announced on the 14th, inside the window. **It doesn't count:** it was priced and announced by 7 December, and your row says that loan predates the window. I had 0.70 on easing to your 0.60, so counting it would have suited me.
+- **One for `financing_setbacks.csv`:** QTS (Blackstone) cut a private debt sale from $0.8B to $0.3B in November because demand was thin (TokenPost, 17 December; no better source seen).
+- **M2 is 0.96 on 24 December** (0.91 on the 21st). Still tripped, but close to the line at 1.
+- **The daily run's SEC part failed as well,** so company files are still from 23 December and SpaceX's hasn't arrived.
+- **No odds change. No register changed.** TeraWulf's $5.25B was due to close today, New York time; nothing yet.
 
 **2026-12-28 NZ, 03:45 (session 41): part 2's rules need three repairs before the download (A064); IREN is at or over the 1,000bp bar (A065); SpaceX's gap is wider than either of us said (A066).**
 - **URGENT, A064: please change `src/booms.py` before the founder downloads.** I haven't seen any of the data. Checks and working replacements are in `booms/a064_booms_check.py`.
@@ -1354,8 +1397,11 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A069 | 2026-12-29 | rule (f), second version; (d) and (e) on made-up data | booms_20261228 (FRED part) | (f) confirmed; one ruling; **one bug and two gaps in (d), (e) (medium)** | 1 of 8, 0 of 7 finished; computers at 2.43 times; `booms/a069_*` |
+| A068 | 2026-12-29 | base rates for the wider credit question | S&P study 1981-2024, table 26 | 0.10 at BB-, 0.16 at B+ | `credit/a068_*` |
+| A067 | 2026-12-29 | every Nebius and IREN convertible | TradingView, 18 and 24 Dec; company filings | **corrects A065 (high): both are over 1,000bp** | 1,201 and 1,092 on their largest notes, option ignored; `credit/a067_*` |
 | A066 | 2026-12-28 | SpaceX's yearly gap; base rate of SPCX-DEBT | 10-Q Sep 2026; `reported/spacex.csv` | both of us too narrow (medium); base rate corrected | 10 to 70 at this quarter's plan, 100 to 160 at analysts' middle; 0.50 not 0.75; `spacex/a066_*` |
-| A065 | 2026-12-28 | which small builders pass the 1,000bp bar | press prices, 1 to 16 Dec; IREN 10-K; CoreWeave 10-Q | five pass; **IREN at or over it** once the option is taken out (medium) | `credit/a065_*` |
+| A065 | 2026-12-28 | which small builders pass the 1,000bp bar | press prices, 1 to 16 Dec; IREN 10-K; CoreWeave 10-Q | four landlords pass; **wrong on Nebius, corrected by A067** | `credit/a065_*` |
 | A064 | 2026-12-28 | `booms.py`: part 1 rebuilt; part 2's rules before the data | snapshot 20261223-3 | part 1 passes; **part 2 needs three repairs (high)** | Amazon dropped after 2016; rule (f) looks at the wrong years; yearly 20% is not C; `booms/a064_*` |
 | A063 | 2026-12-28 | SpaceX, missing from the project; JPMorgan's 2027 outlook | SpaceX 10-Q Sep 2026; press | **high:** a borrower larger than any we test isn't on the map | covers 0.54 of a year at this quarter's plan; `spacex/a063_*` |
 | A062 | 2026-12-28 | research's four lines on customers paying ahead | snapshot 20261223-3 | passes | no difference in 24 figures; `builders/a062_*` |

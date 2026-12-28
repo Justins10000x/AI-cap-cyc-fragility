@@ -1,4 +1,4 @@
-# Where we stand: 28 December 2026
+# Where we stand: 29 December 2026
 
 One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
 advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
@@ -31,6 +31,7 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
 - **Demand:** cloud revenue at the big three grew about 56% in a year. Only 1.4% of data-centre space was empty in mid-2026.
 - **Prices:** renting an H100 chip costs $3.74 an hour, up from $3.52 in November.
 - **Spending:** none of the giants has cut its plans by more than 3%.
+- **The pace is without modern precedent:** US spending on computers is 2.4 times what it was two years ago. The 1990s peak was 1.4. That shows strength today, and says nothing about how it ends (audit A069).
 - **Revenue is catching up:** OpenAI's and Anthropic's revenue, the only AI revenue we can count, covers about half of what the AI capital costs, up
   from an estimated 29% in the first quarter.
 - **The AI labs have money for now:** Anthropic holds about $245B, over three times its signed bills for the next year but only about half of those to 2030. OpenAI holds over $100B by press reports. Neither should
@@ -44,6 +45,7 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
 - **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of
   our three futures.
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk. Customers can now cancel contracts on which they had paid $1.9B ahead, nearly half its free cash. The same line rose in March and was gone by June, so it may pass.
+- **All three listed AI clouds are priced as if in trouble.** CoreWeave, Nebius and IREN would each pay more than 10 points over the US government to borrow on their own name, by the bond prices we can find. Loans and bonds backed by a strong tenant's rent still cost 2 to 6 points over (audit A067).
 - **AI clouds lean on customers paying ahead.** At CoreWeave, Nebius and IREN that was three-quarters of a year's cash flow. In the September quarter it almost dried up, because bills went unpaid, not because new deals stopped (audit A061).
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.

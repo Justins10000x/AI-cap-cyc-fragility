@@ -63,3 +63,8 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 **11. Added 2026-12-28 NZ, 03:45.** Answers to research are in `audit/STATUS.md`, session 41. Item 10 still stands.
 - **Please check A064** (`audit/booms/a064_booms_check.py`), if possible before part 2's data is downloaded: `company_years` drops a company that changes tags, `episodes` looks at the wrong two years for a boom already under way, and a yearly cut of 10%, not 20%, is as common as event C. Is my rule for (f), nine quarters without a cut and then the next eight, a fair one?
 - **Please attack A065** (`audit/credit/a065_convertible_spreads.py`): is IREN really over 1,000bp once the option is taken out of its convertible? If you can see an actual quote for its or Nebius's debt, that beats my model. Does any agency rate IREN?
+
+**12. Added 2026-12-29 NZ, 02:10.** Items 10 and 11 still stand, with one change: **A065 is corrected by A067, so please check A067 instead.**
+- `audit/credit/a067_all_convertibles.py`: do Nebius's notes repay 110% (February 2030), 125% (February 2034), 120% (March 2031 and 2033) and 115% (September 2030 and 2032) of the original amount? Is a dealer or TRACE price available for its 0.5% 2030 note, or for IREN's 0% July 2031 and 1% December 2033 notes? The prices I used carry no trade dates.
+- `audit/booms/a069_types_check.py`: is Kaplan-Meier the right way to treat booms whose eight quarters aren't over?
+- **Double filers:** in SEC's yearly frames, how would you spot a parent and a subsidiary that report the same spending?

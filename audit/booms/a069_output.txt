@@ -1,0 +1,45 @@
+13 types: Equipment: Industrial equipment from 1947Q1 to 2026Q3; Equipment: Transportation equipment from 1947Q1 to 2026Q3; Equipment: Other equipment from 1947Q1 to 2026Q3; Equipment: Information processing equipment: Other from 1947Q1 to 2026Q3; Information processing equipment and software: Computers and peripheral equipment from 1959Q1 to 2026Q3; Intellectual property products: Software from 1959Q1 to 2026Q3; Structures: Manufacturing from 1958Q1 to 2026Q3; Structures: Mining exploration, shafts, and wells from 1958Q1 to 2026Q3; Structures: Commercial and health care from 1958Q1 to 2026Q3; Structures: Power and communication from 1958Q1 to 2026Q3; Other structures from 1958Q1 to 2026Q3; Intellectual Property Products: Research and Development from 1947Q1 to 2026Q3; Intellectual Property Products: Entertainment, Literary, and Artistic Originals from 1947Q1 to 2026Q3
+
+1. EACH BOOM THAT REACHED NINE QUARTERS (type, ninth quarter, quarters seen after it, first 20% fall)
+   ('Intellectual Property Products: Research and Development', '1954Q2', 8, None)
+   ('Information processing equipment and software: Computers and peripheral equipment', '1963Q4', 8, None)
+   ('Intellectual property products: Software', '1963Q4', 8, None)
+   ('Structures: Mining exploration, shafts, and wells', '1976Q3', 8, None)
+   ('Information processing equipment and software: Computers and peripheral equipment', '1979Q4', 8, None)
+   ('Structures: Commercial and health care', '1981Q2', 8, None)
+   ('Structures: Mining exploration, shafts, and wells', '2006Q4', 8, None)
+   ('Structures: Manufacturing', '2024Q4', 7, 4)
+
+2-3. rule                 finished only      research's count now      Kaplan-Meier (all cases)
+   1.3 times,  9 quarters    0.07 of 29           0.07 of 29                0.07 of 29
+   1.5 times,  5 quarters    0.14 of 21           0.14 of 21                0.14 of 22
+   1.5 times,  7 quarters    0.20 of 15           0.20 of 15                0.20 of 15
+   1.5 times,  9 quarters    0.00 of  7           0.12 of  8                0.12 of 8
+   1.5 times, 11 quarters    0.20 of  5           0.20 of  5                0.20 of 5
+   1.5 times, 12 quarters    0.20 of  5           0.20 of  5                0.20 of 5
+   2.0 times,  9 quarters     nan of  0            nan of  0                0.00 of 0
+
+4. ANY QUARTER: a 20% fall in one of the next eight
+   Structures: Mining exploration, shafts, and wells              0.31
+   Structures: Manufacturing                                      0.19
+   Equipment: Transportation equipment                            0.14
+   Information processing equipment and software: Computers and p 0.10
+   Structures: Commercial and health care                         0.09
+   Other structures                                               0.08
+   Equipment: Industrial equipment                                0.03
+   Structures: Power and communication                            0.03
+   Equipment: Other equipment                                     0.00
+   Equipment: Information processing equipment: Other             0.00
+   Intellectual property products: Software                       0.00
+   Intellectual Property Products: Research and Development       0.00
+   Intellectual Property Products: Entertainment, Literary, and A 0.00
+   all together 0.072
+
+5. HOW UNUSUAL IS TODAY'S BOOM IN COMPUTERS? last four quarters against two years before
+   last eight quarters: {'2024Q4': 1.12, '2025Q1': 1.24, '2025Q2': 1.41, '2025Q3': 1.63, '2025Q4': 1.89, '2026Q1': 2.13, '2026Q2': 2.28, '2026Q3': 2.43}
+   highest by decade: {'196': (13.05, '1961Q4'), '197': (1.79, '1979Q4'), '198': (1.78, '1980Q1'), '199': (1.44, '1996Q3'), '200': (1.17, '2000Q4'), '201': (1.22, '2019Q1'), '202': (2.43, '2026Q3')}
+
+6. RULES (d) AND (e), SECOND VERSION, ON MADE-UP COMPANIES (the SEC files haven't come, so nothing here was seen)
+   halved in year one, then an unclear change of tag: nan (should be 1: the cut is certain) | only the unclear change: nan
+   the five in the latest quarter: biggest share 34% (Amazon), worth 4.4 equal companies
+   random fives from a typical spread of company sizes (Pareto 1.1): the biggest is 43% of the group, worth 3.5 equal companies

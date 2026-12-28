@@ -1,0 +1,25 @@
+
+IREN, shares 14.18, 2026-12-18
+   bond               price  repays   shares worth   yield    over Treasuries, option worth nothing     the same if it repaid 100
+   0% Jul 2031        48.37    100       16.6       16.7%       1178bp                                  1178bp
+   0.25% Jun 2032     48.95    100       27.6       13.9%        902bp                                   902bp
+   1% Jun 2033        47.10    100       27.6       13.6%        868bp                                   868bp
+   1% Dec 2033        38.86    100       19.4       15.8%       1092bp                                  1092bp
+   recovery 10%: default rate 13.8% a year, volatility 34%; an ordinary five-year bond would pay 1297bp. Misses, points: [-0.6, -1.4, -0.0, 2.1]
+   recovery 20%: default rate 16.3% a year, volatility 21%; an ordinary five-year bond would pay 1317bp. Misses, points: [-0.4, -2.0, 0.0, 2.6]
+   recovery 30%: default rate 19.2% a year, volatility 3%; an ordinary five-year bond would pay 1309bp. Misses, points: [1.1, -2.7, 2.4, 3.5]
+   recovery 40%: default rate 18.7% a year, volatility 0%; an ordinary five-year bond would pay 1082bp. Misses, points: [6.8, 2.4, 8.4, 9.3]
+
+Nebius, shares 95.17, 2026-12-24
+   bond               price  repays   shares worth   yield    over Treasuries, option worth nothing     the same if it repaid 100
+   0.5% Feb 2030      67.37    110       30.4       16.9%       1201bp                                   878bp
+   1% Sep 2030        90.71    115       68.6        7.6%        265bp                                  -112bp
+   1.25% Mar 2031     77.14    120       51.9       12.2%        731bp                                   291bp
+   2.75% Sep 2032     89.13    115       68.6        7.4%        252bp                                    22bp
+   2.625% Mar 2033    74.67    120       52.8       10.8%        592bp                                   312bp
+   4.5% Feb 2034      61.75    125       29.3       16.1%       1116bp                                   841bp
+   recovery 10%: default rate 17.6% a year, volatility 49%; an ordinary five-year bond would pay 1644bp. Misses, points: [-2.9, -1.8, -0.6, 1.8, 2.1, 1.6]
+   recovery 20%: default rate 18.4% a year, volatility 34%; an ordinary five-year bond would pay 1479bp. Misses, points: [-2.8, -3.4, -1.8, 3.0, 3.2, 3.4]
+   recovery 30%: default rate 18.0% a year, volatility 16%; an ordinary five-year bond would pay 1237bp. Misses, points: [-0.4, -4.7, -3.3, 5.8, 5.4, 5.6]
+   recovery 40%: default rate 15.4% a year, volatility 0%; an ordinary five-year bond would pay 918bp. Misses, points: [6.3, -3.3, -4.0, 9.9, 9.4, 8.5]
+   borrowed on these six 13.25bn, to be repaid 15.51bn
