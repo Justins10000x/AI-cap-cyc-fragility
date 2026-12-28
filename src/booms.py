@@ -28,6 +28,17 @@ CORRECTION, 28 December, after the first run of part 1 and before part 2's data.
 only. So its paths fell short of analysts' totals (1,067 for 2028 against 1,166), and it gave 0.38 and 0.25. The swings are now centred on the years they are drawn from: rule (a) asks for paths that
 average analysts' totals. Lines marked "added" were chosen after seeing results: the path in the newest press consensus, swings three quarters as wide, and how far the five move together.
 
+PART 2, SECOND VERSION, 29 December, after the audit's A064. When this was written the SEC files had not arrived (the download failed), and the FRED files had, but only their TITLES had been read.
+  d, e  The MAIN line is now a yearly fall of 10%, not 20%: C needs one quarter 20% down, and on part 1's own paths the yearly fall that is as common as C is 8% to 14%. THE OUTSIDE RANGE FOR C IS READ
+        FROM IT. The 20% line stays, beside it.
+        Each year takes the first tag, else the second (Amazon, Nvidia and others changed tags). Where both exist they differ by up to 6%, so a boom is left out if a change across the switch lands
+        within 6 points of the line. A company that cuts to zero has made a cut; it hasn't vanished.
+        Added: results by boom year; the lowest and highest with any one year left out. "Three times" is marked as the closest to today (the five are at 3.34 times two years before).
+  f     The MAIN count starts where ours will stand: a boom that has run nine quarters without a 20% cut; is there one in the next eight? My first version, from the first boom quarter, is beside it.
+        Lowest level is now judged by a title's parts, because FRED names one branch in several ways. A series marked DISCONTINUED is left out: it is "equipment and software", the sum of others here.
+        Every series that fits is saved from now on, and the choice is made here.
+  Expected, before any value was read: single companies 0.55 to 0.60, groups of five 0.35 to 0.40, types 0.3, all on the main lines. That would put our 0.25 below the range.
+
 WHAT IT CAN AND CAN'T DO. It gives the outside view: what happened to spending like this, not to this spending. No odds move before 7 February. If 0.25 lies outside the range, the next registered
 forecast of C needs a stated reason.
 
@@ -142,19 +153,21 @@ def own() -> pd.DataFrame:
 
 # ------------------------------------------------------------------ part 2: everyone else
 def company_years(folder: str) -> pd.DataFrame:
-    """cik x year, $bn. One tag a company: the first unless it never uses it"""
+    """cik x year, $bn: the first tag in each year it exists, else the second. attrs["switched"]: True where a year's tag isn't the year before's"""
     got = {t: {} for t in TAGS}
     for t in TAGS:
         for y in YEARS:
             for r in json.load(open(os.path.join(folder, f"{t}_CY{y}.json")))["data"]:
                 got[t].setdefault(r["cik"], {})[y] = r["val"] / 1e9
-    first, second = got[TAGS[0]], got[TAGS[1]]
-    return pd.DataFrame({**{c: v for c, v in second.items() if c not in first}, **first}).T.reindex(columns=list(YEARS))
+    a, b = (pd.DataFrame(got[t]).T.reindex(columns=list(YEARS)) for t in TAGS)
+    p = a.combine_first(b).reindex(columns=list(YEARS)); first = a.reindex(p.index).notna()
+    p.attrs["switched"] = (first != first.shift(1, axis=1)) & p.notna() & p.shift(1, axis=1).notna()
+    return p
 
 
 def boom_years(p: pd.DataFrame, times: float = 2.0, least: float = 1.0, running: bool = False, boom: bool = True) -> pd.DataFrame:
-    """One row a boom company-year: worst yearly change in the next two years (nan if it vanished first)"""
-    rows = []
+    """One row a boom company-year, with the yearly changes of the next two years (nan: no figure). switch1, switch2: that change crosses a change of tag"""
+    rows, sw = [], p.attrs.get("switched")
     for y in range(2011, 2024):
         now, before = p[y], p[y - 2]
         on = (now >= least) & (before > 0) & ((now >= times * before) if boom else True)
@@ -162,22 +175,32 @@ def boom_years(p: pd.DataFrame, times: float = 2.0, least: float = 1.0, running:
             on &= (y - 3 in p) and (p[y - 1] >= times * p[y - 3]) & (p[y - 3] > 0)
         for c in p.index[on]:
             a, b, d = p.at[c, y], p.at[c, y + 1], p.at[c, y + 2]
-            changes = ([b / a - 1] if b > 0 else []) + ([d / b - 1] if b > 0 and d > 0 else [])
-            seen = len(changes) == 2 or (changes and changes[0] <= -CUT)          # vanished after a cut in the first year: the cut was seen
-            rows.append(dict(cik=c, year=y, level=a, next=b, after=d, worst=min(changes) if seen else np.nan))
+            rows.append(dict(cik=c, year=y, level=a, next=b, after=d, one=b / a - 1, two=d / b - 1 if b > 0 else np.nan,
+                             switch1=bool(sw.at[c, y + 1]) if sw is not None else False, switch2=bool(sw.at[c, y + 2]) if sw is not None else False))
     return pd.DataFrame(rows)
 
 
+def judged(b: pd.DataFrame, cut: float) -> pd.Series:
+    """1 a cut within two years, 0 none, nan can't say. A cut in the first year counts even if the company is gone in the second"""
+    near = lambda x, s: s & ((x + cut).abs() < 0.06)
+    c1, c2 = b.one <= -cut + 1e-12, b.two <= -cut + 1e-12
+    unclear = near(b.one, b.switch1) | near(b.two, b.switch2)
+    out = pd.Series(np.nan, index=b.index)
+    out[b.one.notna() & b.two.notna()] = 0.0
+    out[c1 | c2] = 1.0
+    return out.mask(unclear)
+
+
 def rate(b: pd.DataFrame, cut: float = CUT) -> tuple:
-    """(share cut among those seen for two years, standard error clustered by company, how many, vanished)"""
-    s = b.dropna(subset=["worst"]); hit = (s.worst <= -cut + 1e-12).astype(float); m = hit.mean()
-    e = (hit - m).groupby(s.cik).sum()
-    return float(m), float(np.sqrt((e ** 2).sum()) / len(s)), len(s), int(b.worst.isna().sum())
+    """(share cut among those seen for two years, standard error clustered by company, how many, vanished or unclear)"""
+    hit = judged(b, cut); gone = int(hit.isna().sum()); hit = hit.dropna(); m = hit.mean()
+    e = (hit - m).groupby(b.cik[hit.index]).sum()
+    return float(m), float(np.sqrt((e ** 2).sum()) / len(hit)), len(hit), gone
 
 
 def groups(b: pd.DataFrame, size: int = 5, n: int = 20_000, seed: int = 28) -> np.ndarray:
     """Worst yearly change of `size` boom companies of the same year added up"""
-    s = b[(b.next > 0) & (b.after > 0)]; r = np.random.default_rng(seed)
+    s = b[(b.next >= 0) & (b.after >= 0)]; r = np.random.default_rng(seed)
     by = {y: g[["level", "next", "after"]].to_numpy() for y, g in s.groupby("year") if len(g) >= 2 * size}
     ys = list(by); w = np.array([len(by[y]) for y in ys], float); out = []
     for y in r.choice(len(ys), n, p=w / w.sum()):
@@ -195,31 +218,77 @@ def after_nonresidential(title: str) -> str:
     return title.lower().split("nonresidential", 1)[-1].strip(" :")
 
 
+def parts(title: str) -> list:
+    return [x.strip().replace(" and software", "") for x in after_nonresidential(title).split(":")]
+
+
 def lowest_level(titles: list) -> list:
-    """Drop a title that another one goes on from (Equipment goes, Equipment: Computers stays), the total, and a second title for the same thing"""
-    short, out, seen = {t: after_nonresidential(t) for t in titles}, [], set()
-    for t in titles:
-        if short[t] and short[t] not in seen and not any(o.startswith(short[t] + ":") for o in short.values()):
-            out.append(t); seen.add(short[t])
+    """Drop a title whose last part is an earlier part of another's (Equipment goes, Equipment: Computers stays), the total, a second title for the same thing, and discontinued sums (audit A064)"""
+    live = [t for t in titles if after_nonresidential(t) and "discontinued" not in t.lower()]
+    above, out, seen = {x for t in live for x in parts(t)[:-1]}, [], set()
+    for t in live:
+        if parts(t)[-1] not in above and tuple(parts(t)) not in seen:
+            out.append(t); seen.add(tuple(parts(t)))
     return out
 
 
-def outside(folder: str | None = None) -> pd.DataFrame:
-    folder = folder or os.path.join(DATA, "booms"); p = company_years(folder); rows = []
+def stages(q: pd.Series, boom: float, cut: float = CUT, running: int = 9, horizon: int = HORIZON) -> list:
+    """(quarter, was there a cut in the next eight?) for each boom that has run `running` quarters in a row without one, as ours will have by the end of 2026 (audit A064)"""
+    q = q.dropna(); four = q.rolling(4).sum(); on = (four / four.shift(8) >= boom).to_numpy(); fell = ((q / q.shift(4) - 1) <= -cut + 1e-12).to_numpy()
+    out, k = [], 0
+    for i, t in enumerate(q.index):
+        k = k + 1 if on[i] and not fell[i] else 0
+        if k == running:
+            out.append((t, bool(fell[i + 1:i + 1 + horizon].any()) if i + horizon < len(q) else None))
+    return out
+
+
+def companies(folder: str) -> list:
+    """Rules (d) and (e)"""
+    p, rows = company_years(folder), []
     add = lambda test, case, m, se="", n="", gone="": rows.append(dict(test=test, case=case, share=m, error=se, n=n, vanished=gone))
     main = boom_years(p)
-    for case, b, cut in (("MAIN: doubled in two years, 1bn or more; cut of 20%", main, .2), ("cut of 10%", main, .1), ("three times", boom_years(p, times=3.0), .2), ("10bn or more", boom_years(p, least=10.0), .2),
-                         ("two boom years running", boom_years(p, running=True), .2), ("no boom needed", boom_years(p, boom=False), .2)):
-        add("d. companies", case, *rate(b, cut))
-    g = groups(main); add("e. groups of five", "MAIN: cut of 20%", float((g <= -.2).mean()), "", len(g)); add("e. groups of five", "cut of 10%", float((g <= -.1).mean()), "", len(g))
-    names = pd.read_csv(os.path.join(folder, "types.csv")); names = names[names.kept].set_index("id").title.map(after_nonresidential)
-    T = {names[i]: pd.to_numeric(pd.read_csv(os.path.join(folder, "types", f"{i}.csv"), index_col=0, parse_dates=True).iloc[:, 0], errors="coerce") for i in names.index}
-    for case, times, since in (("MAIN: 1.5 times in two years", 1.5, "1947"), ("2 times", 2.0, "1947"), ("1.5 times, from 1985", 1.5, "1985")):
-        ep = [(k, t, x) for k, s in T.items() for t, x in episodes(s.dropna(), times) if x is not None and t >= pd.Timestamp(since)]
-        add("f. types of investment", case, float(np.mean([x for *_, x in ep])) if ep else np.nan, "", len(ep), "")
-        for k, t, x in ep if times == 1.5 and since == "1947" else []:
-            add("f. each episode", f"{k} {t.year}Q{(t.month + 2) // 3}", float(x))
-    return pd.DataFrame(rows)
+    for case, b in (("doubled in two years, 1bn or more", main), ("three times (closest to today)", boom_years(p, times=3.0)), ("10bn or more", boom_years(p, least=10.0)),
+                    ("two boom years running", boom_years(p, running=True)), ("no boom needed", boom_years(p, boom=False))):
+        for cut in (.1, .2):
+            add("d. companies", ("MAIN: " if b is main and cut == .1 else "") + f"{case}; year down {cut:.0%}", *rate(b, cut))
+    for cut in (.1, .2):
+        left = {y: rate(main[main.year != y], cut)[0] for y in sorted(main.year.unique())}
+        for word, f in (("lowest", min), ("highest", max)):
+            y = f(left, key=left.get); add("d. one boom year left out", f"{word}, without {y}; year down {cut:.0%}", left[y])
+    for y, g in main.groupby("year"):
+        add("d. by boom year", str(y), *rate(g, .1))
+    g = groups(main)
+    for cut in (.1, .2):
+        add("e. groups of five", ("MAIN: " if cut == .1 else "") + f"year down {cut:.0%}", float((g <= -cut).mean()), "", len(g))
+    return rows
+
+
+def types(folder: str) -> list:
+    """Rule (f)"""
+    names, rows = pd.read_csv(os.path.join(folder, "types.csv")), []
+    names = names[names.title.isin(lowest_level(list(names.title)))].drop_duplicates("title").set_index("id").title
+    T = {}
+    for i, t in names.items():
+        x = pd.to_numeric(pd.read_csv(os.path.join(folder, "types", f"{i}.csv"), index_col=0, parse_dates=True).iloc[:, 0], errors="coerce").dropna()
+        x.index = pd.PeriodIndex(x.index, freq="Q"); T[after_nonresidential(t)] = x
+    print(f"{len(T)} types: " + "; ".join(f"{k} from {x.index[0]}" for k, x in T.items()))
+    for how, f in (("after nine boom quarters", stages), ("from the first boom quarter (my first version)", episodes)):
+        for case, times, since in (("1.5 times in two years", 1.5, "1947Q1"), ("2 times", 2.0, "1947Q1"), ("1.5 times, from 1985", 1.5, "1985Q1")):
+            ep = [(k, t, x) for k, s in T.items() for t, x in f(s, times) if x is not None and t >= pd.Period(since)]
+            rows.append(dict(test="f. types of investment", case=("MAIN: " if f is stages and case == "1.5 times in two years" else "") + f"{how}, {case}", share=float(np.mean([x for *_, x in ep])) if ep else np.nan, error="", n=len(ep), vanished=""))
+            if case == "1.5 times in two years":
+                rows += [dict(test=f"f. each: {how}", case=f"{k} {t}", share=float(x), error="", n="", vanished="") for k, t, x in sorted(ep, key=lambda e: e[1])]
+    return rows
+
+
+def outside(folder: str | None = None) -> pd.DataFrame:
+    folder = folder or os.path.join(DATA, "booms"); rows = []
+    if os.path.exists(os.path.join(folder, f"{TAGS[0]}_CY{YEARS[0]}.json")):
+        rows += companies(folder)
+    else:
+        print("no company figures yet: python3 src/fetch_data.py --only booms")
+    return pd.DataFrame(rows + types(folder))
 
 
 if __name__ == "__main__":

@@ -604,10 +604,9 @@ def fetch_booms(outdir: str, contact: str | None, key: str | None = None) -> boo
                 break
         fits = [x for x in found if x["frequency_short"] == "Q" and x["units"] == "Billions of Dollars" and x["seasonal_adjustment_short"] == "SAAR" and booms.is_type(x["title"])]
         lowest = set(booms.lowest_level([x["title"] for x in fits])); rows, used = [], set()
-        for x in fits:
+        for x in fits:                               # every one is saved, so the choice can be corrected without a new download (audit A064)
             kept = x["title"] in lowest and x["title"] not in used; used.add(x["title"])
-            if kept:
-                keep(os.path.join("types", f"{x['id']}.csv"), fred_csv(x["id"], key))
+            keep(os.path.join("types", f"{x['id']}.csv"), fred_csv(x["id"], key))
             rows.append((x["id"], x["title"], kept))
         with open(os.path.join(folder, "types.csv"), "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows([("id", "title", "kept"), *rows])
@@ -626,6 +625,22 @@ def fetch_booms(outdir: str, contact: str | None, key: str | None = None) -> boo
     return ok
 
 
+def sec_contact(given: str | None, ask=input, tty: bool | None = None) -> str | None:
+    """A name and email the SEC will accept. Asks for it when none is given, or when it holds no email address or a character that can't be sent (28 Dec 2026: a pasted placeholder
+    made every SEC download fail)."""
+    ok = lambda c: bool(c) and c.isascii() and re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+", c) is not None
+    if ok(given):
+        return given
+    if given:
+        print("  That SEC contact has no email address in it, so the SEC would refuse it.")
+    if sys.stdin.isatty() if tty is None else tty:
+        for _ in range(3):
+            c = ask("  Your name and email, for the SEC only (example: Jane Doe jane@example.com): ").strip()
+            if ok(c):
+                return c
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--sec-contact", default=os.environ.get("SEC_USER_AGENT"),
@@ -633,8 +648,8 @@ def main() -> int:
     ap.add_argument("--outdir", default="data")
     ap.add_argument("--no-snapshot", action="store_true",
                     help="skip freezing a dated copy of data/ afterwards (src/snapshot.py)")
-    ap.add_argument("--only", choices=["options", "macro", "markets", "booms"],
-                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot; markets: just prediction-market prices; booms: every filer's yearly capital spending and every type of US investment, once, for src/booms.py")
+    ap.add_argument("--only", choices=["options", "macro", "markets", "booms", "sec"],
+                    help="options: just the option chains, fast, for the snapshot before an event (R018); macro: just FRED and its first releases, then a snapshot; markets: just prediction-market prices; booms: every filer's yearly capital spending and every type of US investment, once, for src/booms.py; sec: just the company figures and filings, then a snapshot")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     if a.only == "options":
@@ -644,6 +659,8 @@ def main() -> int:
     if a.only == "markets":
         print("Prediction markets:")
         return 0 if fetch_markets(a.outdir) else 1
+    if a.only in (None, "booms", "sec"):
+        a.sec_contact = sec_contact(a.sec_contact)
     if a.only == "booms":
         print("Spending booms (SEC frames, FRED GDP release):")
         return 0 if fetch_booms(a.outdir, a.sec_contact) else 1
@@ -673,6 +690,11 @@ def main() -> int:
              ("option chains", "Option chains (Yahoo Finance; R018's market-implied baselines):",
               lambda: fetch_options(a.outdir)),
              ("prediction markets", "Prediction markets (Polymarket):", lambda: fetch_markets(a.outdir))]
+    if a.only == "sec":
+        if not a.sec_contact:
+            print("  needs a name and email for the SEC: run it in a terminal and it will ask")
+            return 1
+        steps = [x for x in steps if x[0] in ("SEC company facts", "SEC filing text", "BDC facts", "census candidates")]
     ok = {}
     for name, title, fn in steps:
         if title:
@@ -683,17 +705,16 @@ def main() -> int:
             ok[name] = False
             print(f"  {name} CRASHED: {e}")
     failed = [n for n, v in ok.items() if not v]
-    p, s, m = ok["prices"], ok["SEC company facts"], ok["FRED macro"]
     print("\nDone." if not failed else f"\nFinished. These steps had failures (see above): {', '.join(failed)}")
     if not a.no_snapshot:
         # freeze what was just downloaded, so results can name and reproduce their data
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import snapshot
-        note = "fetch_data.py run" + (f" (failed: {', '.join(failed)})" if failed else "")
+        note = "fetch_data.py " + ("--only sec" if a.only else "run") + (f" (failed: {', '.join(failed)})" if failed else "")
         label = snapshot.make(note=note, data_dir=a.outdir)
         print(f"Data snapshot {label} saved (data/snapshots/{label}/, manifest in data_manifests/). "
               f"Cite it in results; commit data_manifests/ with your next push.")
-    return 0 if p else 1
+    return 0 if ok.get("prices", not failed) else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,72 @@
+[
+ {
+  "file": "types/A680RC1Q027SBEA.csv",
+  "bytes": 5812,
+  "sha256": "6be6e1b74346d49d0d8fd5082a864897225256c6999fe970f42ff2a06e30aed4"
+ },
+ {
+  "file": "types/A681RC1Q027SBEA.csv",
+  "bytes": 5800,
+  "sha256": "d9b5919e0aace0b9ebb2462fee24d361ec7eda3bf0cec5c587debd1674ebed9a"
+ },
+ {
+  "file": "types/A862RC1Q027SBEA.csv",
+  "bytes": 5797,
+  "sha256": "52239ef9bd7720132068aad21c337f2ebaf3616f34fadbe2ebd72fdcfebb02ba"
+ },
+ {
+  "file": "types/A937RC1Q027SBEA.csv",
+  "bytes": 5794,
+  "sha256": "2dbc9b87b52fecbc8389a693ba603858b20913b36c79753e7446030c7d646b06"
+ },
+ {
+  "file": "types/B010RC1Q027SBEA.csv",
+  "bytes": 4408,
+  "sha256": "43fb6777362ba9976c917cc5f3c47085ed19433e717ed4f046cc587f7f2a2071"
+ },
+ {
+  "file": "types/B935RC1Q027SBEA.csv",
+  "bytes": 4858,
+  "sha256": "b08abc64199663df924f3f0fb5b4497b2df8da927b7e8abcbb8d68bd0603e92b"
+ },
+ {
+  "file": "types/B985RC1Q027SBEA.csv",
+  "bytes": 4911,
+  "sha256": "e9afaf5124da9e717e4ce2a11da169792d5b2b8dc416c90c51961fb27f8793a1"
+ },
+ {
+  "file": "types/C307RC1Q027SBEA.csv",
+  "bytes": 4889,
+  "sha256": "649e6b128775da9d19753847b975066968567c6d78500dc9da05ee8bdbd6251f"
+ },
+ {
+  "file": "types/E318RC1Q027SBEA.csv",
+  "bytes": 4932,
+  "sha256": "5086dea2b22cb68d6983f42dd57ebbfd27e5ba7dcfa24f10ae82817e2fe2adef"
+ },
+ {
+  "file": "types/W001RC1Q027SBEA.csv",
+  "bytes": 5012,
+  "sha256": "39e94d0c7325648914ff419bcfbb5a15479120769e876a3efb2e74a915373ec9"
+ },
+ {
+  "file": "types/W003RC1Q027SBEA.csv",
+  "bytes": 4956,
+  "sha256": "4de29302b460ec737b9e34a21673e335043be533f01a90c57be7635bf4c008bf"
+ },
+ {
+  "file": "types/W004RC1Q027SBEA.csv",
+  "bytes": 4945,
+  "sha256": "69dcace279340b428b2b9007df5dbc4ba7bf936e79d9d6c51fd6939a15efecb4"
+ },
+ {
+  "file": "types/Y006RC1Q027SBEA.csv",
+  "bytes": 5790,
+  "sha256": "f541cec808cf7a5794a40563fa570b751750517c975ee631776dd41eb1450c83"
+ },
+ {
+  "file": "types/Y020RC1Q027SBEA.csv",
+  "bytes": 5625,
+  "sha256": "d05698c345fcc23b756a84af13b41ea9d394bea94603e6286b09b94a5de156bb"
+ }
+]
