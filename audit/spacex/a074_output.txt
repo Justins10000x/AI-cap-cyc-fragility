@@ -1,0 +1,12 @@
+1. REBUILT, short by $bn
+                               Microsoft   Alphabet     Amazon       Meta     Oracle  CoreWeave     SpaceX    the six
+   latest x 4                          0          0         62          0         62         38          0        162
+   plan's next quarter x 4             0          0          0         23          5         38         70         66
+   year ahead                          0          0         72          0         31         38        160        141
+
+2. THE YEAR AHEAD, IF CASH FLOW GROWS TOO (last four quarters, $bn: Microsoft 196, Alphabet 180, Amazon 168, Meta 133, Oracle 51, CoreWeave 7, SpaceX 16)
+   +10%                                0          0         55          0         26         37        158        118
+   +20%                                0          0         38          0         21         37        156         96
+   +30%                                0          0         21          0         16         36        155         73
+   +20%, SpaceX at its September pace: SpaceX 137, the six 96
+   +20%, with newer figures for Meta (214) and Microsoft (233): Meta 1, Microsoft 0, the six 96

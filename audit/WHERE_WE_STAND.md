@@ -53,7 +53,7 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
 - **The giants' cushion is nearly gone:** cash flow at Microsoft, Alphabet, Amazon and Meta covered their spending 2.3 times in late 2023, and 1.03 times in the past
   year. At the latest pace it covers 78%. They still hold $526B of cash, part of it borrowed. JPMorgan, which likes these shares, expects the five giants and SpaceX to spend $475B more than they bring in during 2027.
 - **History says that kind of gap matters if lenders walk away.** Of 14 telecom companies in 2000, six of the eight whose cash flow covered little of their spending
-  had failed by 2003, against one of the other six. At the latest pace Oracle, CoreWeave and Amazon are in the low group. Amazon is far stronger in other ways, and lenders haven't walked away. The dividing line was
+  had failed by 2003, against one of the other six. At the latest pace Oracle, CoreWeave and Amazon are in the low group, though for Oracle and Amazon that pace is one very heavy quarter, and their own plans say the next is much lighter (research X072). Amazon is far stronger in other ways, and lenders haven't walked away. The dividing line was
   chosen after seeing the data, so treat this as a comparison, not a forecast.
 - **Nvidia:** S&P cut its credit rating one step to AA- on 22 December, over governance and export investigations. That is still a strong rating, but Nvidia guarantees up to $118B
   of others' obligations.

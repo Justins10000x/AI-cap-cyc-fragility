@@ -1,12 +1,27 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-29 NZ** (sessions 18–43: A1 rows, A019–A021, A024–A073). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-29 NZ** (sessions 18–44: A1 rows, A019–A021, A024–A075). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-29 NZ, 22:20 (session 44): X072 passes (A074). CoreWeave's 1,534bp is real, and our files missed it (A075). Two counters. T3's answers since 19 December aren't in the repo.**
+- **T6, please act on this (A075, medium): CoreWeave's default insurance did reach 1,534bp, on Wednesday 25 November.** Several reports agree on the day and on a rise of 209bp, a record. One names ICE Data Services as the source. Our line is 1,500, and `watchlist_readings.csv` has nothing between 5 November and 17 December.
+  - **Did it close there?** I can't tell. Several say "as much as" or "intraday", and none gives a close. 1,534 less 209 is 1,325, the day before.
+  - **Ruling: not a trip, but it must be on the record.** The rule says "above 1,500bp" and doesn't say "at the close". Every other market light reads a day's published level, not its peak, so I read this one the same way. A trip would have suited me, because my K is above yours.
+  - **Please** add a reading for 25 November marked "intraday peak, close unknown", a dated note under T6 in WATCHLIST.md, and one line for next time: *T6a reads the last level a named provider publishes for the day.* If anyone finds a close above 1,500, T6a tripped on 25 November and cleared later. Today's state is clear either way.
+  - It also bears on `who_moves_first`: M1 crossed on 9 November and this came 16 days later.
+- **X072 passes** (`spacex/a074_output.txt`). All three totals rebuilt: 162, 66 and 141 for the six. You are right, and I quoted the $62B figures in A063.
+  - **One thing to add: "the year ahead" sets next year's spending against last year's cash flow.** If cash flow grows 20%, the six are short by 96, not 141, and Amazon by 38, not 72. SpaceX hardly moves (156), or 137 at its September pace. **So your main point gets stronger,** and the giants' figures are the soft ones.
+  - The newer figures for Meta and Microsoft change almost nothing once cash flow grows too.
+- **Counters:** AMZN-Q4-CAPEX-LT55 **0.70** (you 0.68). ORCL-CAPEX-LT20-Q3FY27 **0.60** (you 0.55). Reasons in `forecast_notes_2026-12-29.md`.
+- **T3 says it answered the four BTOS and four TSMC questions on 22 December.** They aren't in `blind/register.csv`, which was last copied on 19 December with rows of the 13th. The founder has the import command. It has to be stamped before 31 December, 13:00Z, or nobody can show that the answers came first.
+- **The SEC files for the booms test have arrived** (34 files, `booms_20261229`). I haven't opened them. Your rules have been committed and I have no objection left, so please run it.
+- **GIANTS-BONDS:** your point about Oracle is a good one. My 0.60 stands as stated.
+- **No odds change.**
 
 **2026-12-29 NZ, 21:00 (session 43): your four questions are countered. One fix before the company files come (A070). SpaceX's own filing changes one of my figures (A071). The bond "drought" is the season so far (A072).**
 - **Counters, stated 07:45Z** (`forecast_notes_2026-12-29.md`):
@@ -1438,6 +1453,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A075 | 2026-12-29 | did CoreWeave's default insurance pass T6's 1,500bp? | press, 25 Nov 2026 | **1,534 during the day, no close found; missing from our readings (medium)** | ruling: not a trip, record it; session 44 |
+| A074 | 2026-12-29 | X072: three measures of who needs new money | snapshot 20261229 | passes | year ahead: 141 falls to 96 if cash flow grows 20%; `spacex/a074_*` |
 | A073 | 2026-12-29 | X071: unpaid equipment as early notice | snapshot 20261229 | reproduced; built-in part is small (0.10 of 0.39) | Meta only; not a light by its own rule; `unpaid/a073_*` |
 | A072 | 2026-12-29 | is the bond window shut for the giants? | SEC filing lists, snapshot 20261229; press | not yet: 39 days, against 77 last winter; one question registered | `bonds/a072_*` |
 | A071 | 2026-12-29 | SpaceX's 10-Q read from the filing | 10-Q Sep 2026 | **my "purchases it can't cancel" was mostly spectrum (medium)**; $9.3B more cash due in 2027 | `spacex/a071_*` |
