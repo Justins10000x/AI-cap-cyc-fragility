@@ -1,0 +1,21 @@
+1. PRESS CLAIMS NOW IN THE FILING
+   found      "Customer B 34.5 %"
+   found      "terminable by either party upon 90 days"
+   found      "used to repay the SpaceX Bridge Loan"
+   found      "Total $ 37,840"
+
+2. THE 37.8 OF PURCHASES IT CAN'T CANCEL IS MOSTLY RADIO SPECTRUM, NOT CHIPS
+   found      "It also includes the Company’s commitments under the Spectrum Transaction, which are payable in cash and in the Company’s Class A common stock"
+   EchoStar's licences: 11.1 in new shares, up to 8.5 in cash at closing (expected 30 November 2027), interest of 0.39 this quarter and 0.83 in 2027: 20.8 of the 37.8
+   of the 25.6 shown for 2027, about 20.4 is that deal, so about 5.1 is AI equipment and services. In all, about 17.0 is not spectrum
+   cash still to pay for spectrum: 0.39 in 2026 and 9.3 in 2027
+
+3. LIMIT ON SECURED BORROWING
+   found      "restrictions on additional liens in excess of 7.5 % of the Company’s consolidated total assets"
+   7.5% of assets of 254.0 is 19.1. The Valor equipment leases, booked as debt, are 12.9. Whether they use up the limit depends on carve-outs that the 10-Q doesn't give
+
+4. OTHER
+   found      "$5,000 million available to borrow under the SpaceX Credit Facility"
+   found      "product rebates of $1,372 million"
+   upfront payments came from space and connectivity customers, not computing: deferred revenue rose in those
+   found      "from upfront payments from our Space and Connectivity customers"

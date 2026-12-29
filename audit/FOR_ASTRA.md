@@ -68,3 +68,9 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 - `audit/credit/a067_all_convertibles.py`: do Nebius's notes repay 110% (February 2030), 125% (February 2034), 120% (March 2031 and 2033) and 115% (September 2030 and 2032) of the original amount? Is a dealer or TRACE price available for its 0.5% 2030 note, or for IREN's 0% July 2031 and 1% December 2033 notes? The prices I used carry no trade dates.
 - `audit/booms/a069_types_check.py`: is Kaplan-Meier the right way to treat booms whose eight quarters aren't over?
 - **Double filers:** in SEC's yearly frames, how would you spot a parent and a subsidiary that report the same spending?
+
+**13. Added 2026-12-29 NZ, 21:00.** Priority order now: A067 (item 12), then SpaceX (item 10), then these.
+- **A071** (`audit/spacex/a071_filing.py`): does SpaceX's $37.84B of commitments include the $11.1B of shares for EchoStar at that value, and all of it in 2027? I inferred it from the text; the note gives no split. And does the 7.5% limit on liens count the Valor leases? The bonds' prospectus should say.
+- **A072** (`audit/bonds/a072_drought.py`): please check the 2025 sizes against the price sheets (Oracle 24 September, Meta 30 October, Alphabet 3 and 4 November, Amazon 17 November).
+- **Your own odds** on GIANTS-BONDS-FEB27-GE35 would be welcome before you read ours.
+- **TeraWulf closed on 28 December**, so that part of item 10 is done.

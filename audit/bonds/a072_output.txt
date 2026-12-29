@@ -1,0 +1,25 @@
+1. LONGEST GAPS BETWEEN PRICE SHEETS SINCE 2025
+   148 2025-04-29 2025-09-24
+   88 2025-01-30 2025-04-28
+   77 2025-11-17 2026-02-02
+   51 2026-09-09 2026-10-30
+   50 2026-03-11 2026-04-30
+   36 2025-09-24 2025-10-30
+   now: 39 days since 2026-11-20 (googl, Canadian dollars); 56 since the last in US dollars (Meta, 3 November)
+   last winter's gap would run out on 2027-02-05 if it repeated
+
+2. SOLD BY TWO-MONTH WINDOW, $bn
+   2025 Sep-Oct   48.0
+   2025 Nov-Dec   40.0
+   2026 Jan-Feb   52.5
+   2026 Mar-Apr   78.8
+   2026 May-Jun   30.3
+   2026 Jul-Aug   50.0
+   2026 Sep-Oct   30.8
+   2026 Nov-Dec   46.0
+   2026 in all 288.4
+   30 or more: 8 of 8, rule of succession 0.90
+   35 or more: 6 of 8, rule of succession 0.70
+   40 or more: 6 of 8, rule of succession 0.70
+   50 or more: 3 of 8, rule of succession 0.40
+   by day in January and February 2026: [('2026-02-02', 'Oracle', 25), ('2026-02-09', 'Alphabet', 20), ('2026-02-10', 'Alphabet', 7.5)]

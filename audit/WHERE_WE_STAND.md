@@ -39,13 +39,14 @@ nobody knows how much of an insurance price is extra pay for taking the risk (au
 
 **Straining**
 - **SpaceX is a very large borrower we weren't watching.** It now builds AI data centres. In nine months it spent $48B and brought in $13B, and it plans $35B to $40B more this quarter. In November it leased about $43B of chips through a vehicle that keeps the debt off its books. It held $90B in September,
-  so it isn't short yet, but at this quarter's pace that lasts about seven months. Over a year it would need $10B to $70B from outside, and more if it spends what analysts expect in 2027. Its largest computing customer can leave on 90 days' notice from early 2027. (That customer is Anthropic, which made this page's author and competes with SpaceX's AI unit.)
+  so it isn't short yet, but at this quarter's pace that lasts about seven months. Over a year it would need $10B to $70B from outside, and more if it spends what analysts expect in 2027. It also owes about $9B in cash for radio spectrum in 2027. Its largest computing customer can leave on 90 days' notice from early 2027. (That customer is Anthropic, which made this page's author and competes with SpaceX's AI unit.)
 - **The first cut blamed on money:** on 5 November IREN, a smaller AI builder, cut its plan for the year to June from $25B-$30B to about $20B and blamed financial markets. Nebius and CoreWeave raised theirs. Four of
   the five smaller builders have two to four months of building paid for; after that they need new money (research X061, audit A051).
 - **Shares have already crashed once:** Nvidia halved between 6 October and 15 December, and chip shares fell about 39% from June. They have recovered a little. A share crash alone isn't one of
   our three futures.
 - **CoreWeave:** $47.5B of debt with $11B due within a year. Its share price signals high default risk. Customers can now cancel contracts on which they had paid $1.9B ahead, nearly half its free cash. The same line rose in March and was gone by June, so it may pass.
 - **All three listed AI clouds are priced as if in trouble.** CoreWeave, Nebius and IREN would each pay more than 10 points over the US government to borrow on their own name, by the bond prices we can find. Loans and bonds backed by a strong tenant's rent still cost 2 to 6 points over (audit A067).
+- **The giants haven't sold a dollar bond since 3 November.** The press calls it a drought. The same pause came last winter and ended on 2 February, so it isn't a warning yet. February is the test. AI bonds do cost more: about twice the usual premium over government bonds (audit A072).
 - **AI clouds lean on customers paying ahead.** At CoreWeave, Nebius and IREN that was three-quarters of a year's cash flow. In the September quarter it almost dried up, because bills went unpaid, not because new deals stopped (audit A061).
 - **Oracle:** it spent $24B more cash than it made last quarter, and S&P rates it one step above junk. It expects to burn only about $5B over the
   next six months, so missing that would be news. Insuring its debt against default costs about as much as for a typical junk-rated company.

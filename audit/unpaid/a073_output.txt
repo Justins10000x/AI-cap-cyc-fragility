@@ -1,0 +1,18 @@
+
+META, 31 pairs, 2018Q4 to 2026Q2
+  1. research's test: 0.39, chance 0.040
+  2. a pile that is always the average of the four quarters' spending before: -0.29
+  2. a pile that never changes: 0.13
+     invented piles with no knowledge: middle 0.10, nine in ten between -0.18 and 0.36; as high as the real one in 3%
+  3. pile over the four quarters before: 0.67, chance 0.040 (31 pairs)
+     research's x, this quarter's growth held fixed: 0.27
+  4. the pile's yearly growth against next quarter's growth, this quarter's held fixed: 0.50 (31 pairs)
+
+ORCL, 10 pairs, 2024Q2 to 2026Q3
+  1. research's test: 0.48, chance 0.250
+  2. a pile that is always the average of the four quarters' spending before: -0.24
+  2. a pile that never changes: -0.26
+     invented piles with no knowledge: middle 0.14, nine in ten between -0.39 and 0.55; as high as the real one in 11%
+  3. pile over the four quarters before: 0.43, chance 0.250 (10 pairs)
+     research's x, this quarter's growth held fixed: -0.02
+  4. the pile's yearly growth against next quarter's growth, this quarter's held fixed: 0.09 (10 pairs)

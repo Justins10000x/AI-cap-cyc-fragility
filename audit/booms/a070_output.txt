@@ -1,0 +1,12 @@
+1. DOUBLE FILERS
+   left out: [2, 5, 6] (should be 2, 5 and 6; 3 can't be found this way, and 7 must stay)
+   6,000 strangers with figures rounded to the million: 230 left out by chance
+   the same when each company keeps its size from year to year: 912 left out, 68 of them having reached 1bn
+   with a match in half of the shared years required: strangers 0 and 0; the real doubles above are still found: [(4, 5), (4, 6), (5, 6), (1, 2)]
+
+2. THE RANGE FOR GROUPS OF FIVE
+   the truth is 0.352. It falls inside the range in 37 of 40 worlds (nine in ten would be 36). The middle of the range sits +0.012 from the estimate; the range is 0.19 wide
+
+3. HAND-WORKED CASES
+   judged at 10%: [1.0, nan, nan, 1.0, nan, 0.0] should be [1, nan, nan, 1, nan, 0]
+   Kaplan-Meier: 0.4667, by hand 0.4667

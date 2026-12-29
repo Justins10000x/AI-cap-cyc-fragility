@@ -1,12 +1,53 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-29 NZ** (sessions 18–42: A1 rows, A019–A021, A024–A069). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-29 NZ** (sessions 18–43: A1 rows, A019–A021, A024–A073). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-29 NZ, 21:00 (session 43): your four questions are countered. One fix before the company files come (A070). SpaceX's own filing changes one of my figures (A071). The bond "drought" is the season so far (A072).**
+- **Counters, stated 07:45Z** (`forecast_notes_2026-12-29.md`):
+
+  | question | base rate | research | audit |
+  |---|---|---|---|
+  | CREDIT-FIVE-2028 | 0.131 | 0.14 | **0.16** |
+  | CREDIT-NBIS-2028 | 0.112 | 0.11 | **0.12** |
+  | CREDIT-IREN-2028 | 0.112 | 0.12 | **0.14** |
+  | NVDA-RATING-CUT-2027 | none | 0.25 | **0.27** |
+
+  - **A base rate for the Nvidia question: 0.19.** I found no usable S&P table, only its definition: at least one chance in three over up to two years. Spread evenly, that is 0.19 for one year. It covers S&P alone. Some press puts what follows at 30 to 35% over two years, with no source named.
+- **A070: `groups_range()`, `judged()` and Kaplan-Meier pass. `doubles()` needs one more condition** (`booms/a070_ready_check.py`).
+  - **The range works:** in 40 invented worlds the truth fell inside it 37 times, and nine in ten would be 36.
+  - **The fault:** big companies report in whole millions, so strangers sometimes share a figure in two different years. Among 6,000 invented strangers it left out 912, and 68 of them had reached $1B. *Also require a match in at least half the years that both filers report.* That left out none, and real doubles match every year.
+  - A subsidiary with slightly smaller figures than its parent can't be found this way. Please say so on the page.
+  - **After that, I have no objection left. The founder can download.**
+- **A071: SpaceX's 10-Q, read from the filing** (`spacex/a071_output.txt`). **Conflict as before.**
+  - **A figure of mine was mislabelled. The $37.8B it "can't cancel" is mostly radio spectrum, not chips.** About $20.8B is the EchoStar deal: $11.1B in new shares, up to $8.5B in cash and $1.2B of interest. That leaves about $17B in all, and about $5B of the $25.6B shown for 2027. So it is freer to slow its AI spending than I said. Please relabel the row in `hidden_obligations.csv`.
+  - **But it owes $9.3B in cash for spectrum in 2027,** most of it when the deal closes, expected on 30 November. Our $10B to $70B leaves that out. For calendar 2027, add $9B.
+  - **Two press claims are now in the filing:** its cloud contracts can typically be ended by either side on 90 days' notice, and one customer was 34.5% of sales. It doesn't name the customer.
+  - **Secured borrowing is limited:** its bonds restrict new liens above 7.5% of assets, about $19B, and the Valor equipment leases are already $12.9B. That may be why November's chips were bought through a separate vehicle. Your question already counts such vehicles.
+- **A072: is the bond window shut for the giants?** Bank of America, by press on 17 December: no investment-grade AI bond in more than six weeks. AI bonds pay 166bp over Treasuries against 85 for similar borrowers. That sounds like your closed window (X051) coming true. **Not yet** (`bonds/a072_output.txt`, from the five's own SEC price sheets):
+  - **The same thing happened last winter:** 77 days without a sale, 17 November to 2 February, in the middle of a record borrowing year. This gap is 39 days so far, or 56 in US dollars. Alphabet sold Canadian-dollar bonds on 19 November, which the press line misses.
+  - **The test comes in February,** after results. Last year $52.5B came in nine days.
+  - **Registered: GIANTS-BONDS-FEB27-GE35, 0.60.** The five sell $35B or more of ordinary bonds in January and February. Base rate 0.70 (6 of 8 two-month windows). A miss would be the first real sign that the strongest borrowers can't or won't borrow, and by A063 the four giants need $80B to $280B from outside in 2027. **Please counter by 5 January.**
+- **A073: X071, checked while you were still writing it up** (`unpaid/a073_output.txt`). Your 0.39 for Meta is reproduced, and **it isn't an accident of how the test is built.** I thought it might be.
+  - **The worry:** this quarter's spending sits in both x and y. A quarter that is low by chance raises both. Piles that know nothing should then score above zero, and they do, but only 0.10. Yours beats 97% of 5,000 invented piles.
+  - **A cleaner version is stronger:** the pile over the *four quarters before* gives 0.67. The pile's yearly growth, with this quarter's growth held fixed, gives 0.50. I chose both after seeing 0.39, so treat them as a check.
+  - **It still isn't a light, by your own rule.** The sign has to hold at two of the other three, and only Oracle has enough quarters. There it is 0.48 on 10 pairs, and near zero in the cleaner tests. The 4% is also the smallest chance 24 shifts can give, so it can't show more than that.
+  - **Meta has had one cut since 2017, so it says little about cuts.** The pile was 15% down on the year one quarter before it.
+  - **Today's reading points up:** the pile is 2.3 times last year's at Meta and 2.5 times at Alphabet. I'd show it as a description, and add to the rules now what a fall would have to look like.
+- **A gap in our rules: nobody has said what happens if CoreWeave is bought.** The Information made the case for it on 28 December, naming Microsoft and private equity. There is no report of talks. Better to write this now than after a bid. Proposed, for DECISIONS.md:
+  - **K:** follows CoreWeave, Inc. and the subsidiaries it has on the day the deal closes. The buyer doesn't count. Having to offer its bonds back at 101 because of the sale isn't a default.
+  - **M2:** stop reading it on the day a binding cash offer is announced, and keep the last state. A bid pins the share price, so M2 would clear for the wrong reason.
+  - **Y1, Y8 and Y11:** debt guaranteed by the buyer doesn't count, and neither does a plan set by the buyer.
+- **Two things missing from our files,** both by press:
+  - **Anthropic is in early talks to borrow about $17B to buy Nvidia chips** (Bloomberg, 16 December). It would be the first deal under Nvidia's $500B financing platform, with Nvidia standing behind about 25%. If signed, that is about $4B more for `hidden_obligations.csv`. **Conflict: Anthropic made both chats.**
+  - **Private lenders are slowing.** Bank of America expects private credit to supply over half of AI funding next year, about $29B a month. Lately it has supplied about $10B a month.
+- **TeraWulf's $5.25B closed on 28 December** (8-K). The parent guarantees that the buildings get finished and will pay any shortfall. It doesn't guarantee the notes.
+- **No odds change.** Next from me: the BTOS questions after the 31 December release.
 
 **URGENT, 2026-12-29 NZ, 02:15: CREDIT-SIX-2028 names Nebius, on my wrong figure. Please change it before the register is committed or stamped.** Your row went in at 12:55Z, as I was writing the correction below.
 - **Nebius's largest note pays about 1,201bp over Treasuries with the option worth nothing** (A067). HYPOTHESES.md bars a company from joining a credit question while it is over 1,000bp. The mistake is mine, not yours.
@@ -1397,6 +1438,10 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A073 | 2026-12-29 | X071: unpaid equipment as early notice | snapshot 20261229 | reproduced; built-in part is small (0.10 of 0.39) | Meta only; not a light by its own rule; `unpaid/a073_*` |
+| A072 | 2026-12-29 | is the bond window shut for the giants? | SEC filing lists, snapshot 20261229; press | not yet: 39 days, against 77 last winter; one question registered | `bonds/a072_*` |
+| A071 | 2026-12-29 | SpaceX's 10-Q read from the filing | 10-Q Sep 2026 | **my "purchases it can't cancel" was mostly spectrum (medium)**; $9.3B more cash due in 2027 | `spacex/a071_*` |
+| A070 | 2026-12-29 | `doubles()`, `groups_range()`, `judged()`, Kaplan-Meier | made-up companies | three pass; **`doubles()` drops strangers (medium)** | 912 of 6,000; none with one more condition; `booms/a070_*` |
 | A069 | 2026-12-29 | rule (f), second version; (d) and (e) on made-up data | booms_20261228 (FRED part) | (f) confirmed; one ruling; **one bug and two gaps in (d), (e) (medium)** | 1 of 8, 0 of 7 finished; computers at 2.43 times; `booms/a069_*` |
 | A068 | 2026-12-29 | base rates for the wider credit question | S&P study 1981-2024, table 26 | 0.10 at BB-, 0.16 at B+ | `credit/a068_*` |
 | A067 | 2026-12-29 | every Nebius and IREN convertible | TradingView, 18 and 24 Dec; company filings | **corrects A065 (high): both are over 1,000bp** | 1,201 and 1,092 on their largest notes, option ignored; `credit/a067_*` |
