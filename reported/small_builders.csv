@@ -29,7 +29,7 @@ apld,raised_since,2026-12-11,1424.5,SEC 8-K of 11 Dec 2026,filed,1490 of 8.5% no
 cifr,raised_since,2026-10-16,760.3,10-Q to 30 Sep 2026,filed,850 of 0% convertible notes less 89.7 of capped calls. Fees not deducted
 corz,raised_since,2026-12-18,1125,SEC 8-Ks of 30 Nov and 21 Dec 2026,filed,364-day bridge loan; fully drawn
 corz,due_since,2027-11-22,1125,SEC 8-Ks of 30 Nov and 21 Dec 2026,filed,the same loan falls due
-wulf,priced_not_closed,2026-12-28,5118.8,company release of 16 Dec 2026,company,5250 of 10.25% notes at 97.5; to close 28 Dec. For a new campus leased to Anthropic so spending will rise too. CONFLICT: Anthropic made the AI writing this
+wulf,raised_since,2026-12-28,5118.8,8-K of 28 Dec 2026,filed,5250 of 10.25% notes at 97.5; closed 28 Dec (before fees). For a new campus leased to Anthropic so spending will rise too. CONFLICT: Anthropic made the AI writing this
 apld,undrawn,2026-08-31,106.6,10-Q to 31 Aug 2026,filed,revolver 430 less 82.4 drawn and 241 of letters of credit
 cifr,undrawn,2026-09-30,9.4,10-Q to 30 Sep 2026,filed,revolver capped at 50 until its first two sites open; less 40.6 of letters of credit
 corz,undrawn,2026-09-30,100,10-Q to 30 Sep 2026,filed,revolver

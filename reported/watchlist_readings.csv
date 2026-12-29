@@ -36,3 +36,4 @@ orcl_cds_5y_bp,2026-12-04,384.87,bp,"Markit data, relayed by Kotak Neo and Commu
 orcl_cds_5y_bp,2026-12-18,380,bp,globaldatacenterhub.com: 'near 380 basis points on Dec 18'; the audit also reports a record 420 close on 8 Dec; entered 22 Dec,reported_secondary
 us_high_yield_spread_pct,2026-12-21,3.57,%,"equibles.com and ctol.digital, both relaying FRED BAMLH0A0HYM2; the FRED page itself shows 3.65 for 18 Dec; read 23 Dec because the FRED download failed",reported_secondary
 crwv_cds_5y_bp,2026-12-24,1154.4,bp,"Gloom Data relayed by shattered.io; the DTCC swap tape printed 1,104 on 22 Dec (irates.today)",reported_secondary
+orcl_cds_5y_bp,2026-12-24,357,bp,"nexusresearchreports.substack.com, 28 Dec 2026: about 357 at the 24 December close, after a first close above 420 earlier in the month",reported_secondary

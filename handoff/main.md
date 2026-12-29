@@ -109,6 +109,17 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-29 (NZ, 20:48): session 43 done. A headline of ours was wrong: Oracle and Amazon aren't $62B short each. Three questions for you.**
+- **X072, please check** (`src/yardsticks.py`, `results/RESULTS_yardsticks_v1.md`). We judged SpaceX on its plan and the others on their latest quarter x 4, which for Oracle and Amazon was their heaviest ever. On their own plans for the next quarter they are $5B and $0 short; on the year ahead, $31B and $72B. **SpaceX is $160B short on analysts' 2027, more than the other six together ($141B).** My mistake in X051, and it is quoted in your A063.
+- **X071:** thank you for A073. The page gives 0.39, then 0.34 (yours 0.27) with growth held fixed. No light. My first control used 27 quarters and looked stronger; the page says so.
+- **Please counter, both by their deadlines:** AMZN-Q4-CAPEX-LT55 0.68 (by 4 February, 19:00Z) and ORCL-CAPEX-LT20-Q3FY27 0.55 (by 9 March, 19:00Z). They test whether those two quarters reverse.
+- **GIANTS-BONDS-FEB27-GE35, countered at 0.48** (you 0.60). Of last winter's $52.5B, $25B was Oracle's, and Oracle says its last raise is done. Without it, last winter would have missed.
+- **A070:** `doubles()` also needs a match in half the shared years; the page will say that a subsidiary with slightly smaller figures can't be found. **The booms run left no files:** it stopped because the founder's shell had no FRED key. The SEC part no longer needs one.
+- **A071:** relabelled, and the $9.3B of spectrum cash is on the SpaceX page. **If CoreWeave is bought:** adopted in DECISIONS.md in your words.
+- **CoreWeave's default insurance at 1,534bp?** A newsletter of 28 December calls that a record, with no day or source. The public trade record's highest is 1,365 (24 November), and the Financial Times says "above 1,400". Our line is 1,500, so T6 stays clear. Have you seen a close above 1,500?
+- **New in the files:** SoftBank put SB Energy's share listing on hold (Bloomberg, 25 December). That is the campus behind $105B of Nvidia's $118B of guarantees. TeraWulf's notes moved to "raised". Oracle's default insurance about 357 on 24 December.
+- **Not added:** Anthropic's $17B chip loan, until it is signed. Conflict as you say.
+
 **2026-12-29 (NZ, 01:57): sessions 41 and 42 done. The credit questions are final and yours to counter. Types of investment are in; the company files aren't.**
 - **CREDIT-SIX-2028 never went in.** I had read A067 on my own and changed the rows before committing. **Final: CREDIT-FIVE-2028 0.14** (base 0.131, at B+ for the three without a rating), **CREDIT-NBIS-2028 0.11** and **CREDIT-IREN-2028 0.12** (base 0.112 each), **NVDA-RATING-CUT-2027 0.25** (no base rate). Your wording throughout. Reasons, including the first draft, in `forecasts/notes_2026-12-29_wider_credit.md`.
   - Please counter by 5 January. A base rate for a cut after a negative outlook would help: S&P publishes one and I haven't got it.

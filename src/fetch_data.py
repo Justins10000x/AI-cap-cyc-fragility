@@ -576,10 +576,10 @@ def fetch_booms(outdir: str, contact: str | None, key: str | None = None) -> boo
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import booms
     key = key or os.environ.get("FRED_API_KEY")
-    if not contact or not key:
-        print("  needs --sec-contact \"Your Name you@example.com\" and FRED_API_KEY in this shell")
+    if not contact:
+        print("  needs a name and email for the SEC: run it in a terminal and it will ask")
         return False
-    folder, ok, saved = os.path.join(outdir, "booms"), True, []
+    folder, ok, saved, hide = os.path.join(outdir, "booms"), True, [], (lambda e: str(e).replace(key, "***") if key else str(e))
     os.makedirs(os.path.join(folder, "types"), exist_ok=True)
 
     def keep(name: str, raw: bytes) -> None:
@@ -594,29 +594,32 @@ def fetch_booms(outdir: str, contact: str | None, key: str | None = None) -> boo
                 print(f"  {tag[:34]:34} {y} {n:>6} companies")
             except Exception as e:
                 ok = False
-                print(f"  {tag[:34]:34} {y} FAILED: {str(e).replace(key, '***')}")
-    try:
-        found, offset = [], 0
-        while True:
-            page = json.loads(_get(f"https://api.stlouisfed.org/fred/release/series?release_id=53&limit=1000&offset={offset}&api_key={key}&file_type=json", {"User-Agent": "ai-cap-cyc-fragility/1.0"}))
-            found += page["seriess"]; offset += 1000
-            if offset >= page["count"] or not page["seriess"]:
-                break
-        fits = [x for x in found if x["frequency_short"] == "Q" and x["units"] == "Billions of Dollars" and x["seasonal_adjustment_short"] == "SAAR" and booms.is_type(x["title"])]
-        lowest = set(booms.lowest_level([x["title"] for x in fits])); rows, used = [], set()
-        for x in fits:                               # every one is saved, so the choice can be corrected without a new download (audit A064)
-            kept = x["title"] in lowest and x["title"] not in used; used.add(x["title"])
-            keep(os.path.join("types", f"{x['id']}.csv"), fred_csv(x["id"], key))
-            rows.append((x["id"], x["title"], kept))
-        with open(os.path.join(folder, "types.csv"), "w", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerows([("id", "title", "kept"), *rows])
-        print(f"  FRED: {len(found)} series in the GDP release, {len(fits)} are types of nonresidential investment, {sum(r[2] for r in rows)} kept (lowest level)")
-        for _, t, k in rows:
-            print(f"    {'kept   ' if k else 'dropped'} {t}")
-        ok = ok and any(r[2] for r in rows)
-    except Exception as e:                           # never print the key
-        ok = False
-        print(f"  FRED FAILED: {str(e).replace(key, '***')}")
+                print(f"  {tag[:34]:34} {y} FAILED: {hide(e)}")
+    if not key:                                      # the SEC files don't need it (29 Dec 2026: a missing key used to stop the whole run without a file)
+        print("  FRED part skipped: no FRED_API_KEY in this shell. The government series already saved stay as they are.")
+    else:
+        try:
+            found, offset = [], 0
+            while True:
+                page = json.loads(_get(f"https://api.stlouisfed.org/fred/release/series?release_id=53&limit=1000&offset={offset}&api_key={key}&file_type=json", {"User-Agent": "ai-cap-cyc-fragility/1.0"}))
+                found += page["seriess"]; offset += 1000
+                if offset >= page["count"] or not page["seriess"]:
+                    break
+            fits = [x for x in found if x["frequency_short"] == "Q" and x["units"] == "Billions of Dollars" and x["seasonal_adjustment_short"] == "SAAR" and booms.is_type(x["title"])]
+            lowest = set(booms.lowest_level([x["title"] for x in fits])); rows, used = [], set()
+            for x in fits:                               # every one is saved, so the choice can be corrected without a new download (audit A064)
+                kept = x["title"] in lowest and x["title"] not in used; used.add(x["title"])
+                keep(os.path.join("types", f"{x['id']}.csv"), fred_csv(x["id"], key))
+                rows.append((x["id"], x["title"], kept))
+            with open(os.path.join(folder, "types.csv"), "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows([("id", "title", "kept"), *rows])
+            print(f"  FRED: {len(found)} series in the GDP release, {len(fits)} are types of nonresidential investment, {sum(r[2] for r in rows)} kept (lowest level)")
+            for _, t, k in rows:
+                print(f"    {'kept   ' if k else 'dropped'} {t}")
+            ok = ok and any(r[2] for r in rows)
+        except Exception as e:                           # never print the key
+            ok = False
+            print(f"  FRED FAILED: {hide(e)}")
     os.makedirs("data_manifests", exist_ok=True)
     path = os.path.join("data_manifests", f"booms_{date.today():%Y%m%d}.json")
     with open(path, "w", encoding="utf-8") as f:

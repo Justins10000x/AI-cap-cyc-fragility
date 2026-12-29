@@ -1,5 +1,7 @@
 # If new money stopped, how far could the smaller builders get? (24 December 2026, second version 25 December)
 
+> **29 December:** TeraWulf's $5.25B of notes closed on 28 December (8-K), so they now count as raised. They pay for a new campus whose cost isn't in the spending below. TeraWulf guarantees that it gets finished, without a stated limit, but not the notes themselves.
+
 Snapshot 20261223-3 and Nebius's 6-Ks of 12 November. Code: `src/small_builders.py`. The first version's rules were committed before its run (fa86ea7, X061).
 **Conflict:** this chat is Claude, made by Anthropic, which rents from TeraWulf among others. Not advice.
 

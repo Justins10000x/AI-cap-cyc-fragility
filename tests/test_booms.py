@@ -61,6 +61,9 @@ def test_a_parent_and_its_subsidiary_count_once():
     p.loc[1, [2010, 2011, 2012]] = [1.0, 2.0, 3.0]; p.loc[2, [2011, 2012]] = [2.0, 3.0]            # 2 files 1's accounts
     p.loc[3, [2010, 2011]] = [1.0, 5.0]; p.loc[4, [2010, 2011]] = [0.01, 0.02]                    # 3 matches once, by chance
     assert b.doubles(p) == [2]
+    for i, v in ((5, [1.1, 1.2, 1.3, 1.4, 1.5, 1.6]), (6, [1.1, 1.2, 2.3, 2.4, 2.5, 2.6])):          # strangers that share two figures in six years
+        p.loc[i, range(2015, 2021)] = v
+    assert b.doubles(p) == [2]
 
 
 def test_the_range_for_groups_redraws_companies():
@@ -124,6 +127,12 @@ def test_the_download_saves_whole_years_and_hides_the_key(monkeypatch, tmp_path,
     assert b.company_years("data/booms").loc[1, 2020] == 2.0 and "SECRET" not in capsys.readouterr().out
     monkeypatch.setattr(fd, "_get", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no: SECRET")))
     assert not fd.fetch_booms("data", "A B a@b.c", "SECRET") and "SECRET" not in capsys.readouterr().out
+
+
+def test_the_company_files_come_without_a_fred_key(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path); monkeypatch.delenv("FRED_API_KEY", raising=False)
+    monkeypatch.setattr(fd, "_get", lambda url, headers, tries=3: json.dumps({"data": [{"cik": 1, "val": 2e9}]}).encode() if "sec.gov" in url else 1 / 0)
+    assert fd.fetch_booms("data", "A B a@b.c") and sum("CY" in f for f in os.listdir("data/booms")) == 34
 
 
 def test_the_sec_contact_must_hold_an_email_address():

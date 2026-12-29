@@ -173,7 +173,8 @@ def company_years(folder: str) -> pd.DataFrame:
 
 
 def doubles(p: pd.DataFrame, least: float = 0.1) -> list:
-    """Filers to leave out because another reports the same figure (100m or more) in the same year at least twice. The one with more years stays; then the lower number"""
+    """Filers to leave out because another reports the same figure (100m or more) in the same year at least twice, and in at least half of the years that both report (audit A070: big companies report whole
+    millions, so strangers can share a figure in two years). The one with more years stays; then the lower number. A subsidiary with slightly smaller figures than its parent isn't found"""
     x = p.stack(); x = x[x >= least]; same = {}
     for (_, _), g in x.groupby([x.index.get_level_values(1), x]):
         ids = sorted(g.index.get_level_values(0))
@@ -181,7 +182,8 @@ def doubles(p: pd.DataFrame, least: float = 0.1) -> list:
             for b in ids[i + 1:]:
                 same[a, b] = same.get((a, b), 0) + 1
     years, out = p.notna().sum(axis=1), set()
-    for a, b in sorted(k for k, n in same.items() if n >= 2):
+    big = p.where(p >= least).notna()
+    for a, b in sorted((a, b) for (a, b), n in same.items() if n >= 2 and 2 * n >= (big.loc[a] & big.loc[b]).sum()):
         if a not in out and b not in out:
             out.add(b if years[a] >= years[b] else a)
     return sorted(out)

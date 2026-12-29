@@ -1,5 +1,7 @@
 # If new money stopped for a year, who could keep building? (23 Dec 2026)
 
+> **Correction, 29 December: Oracle's and Amazon's shortfalls below ($62B each) rest on the heaviest quarter each has ever had, times four.** On their own plans for the next quarter they are $5B and $0 short; on the year ahead, $31B and $72B. The six's share that depends on new money is 7% to 17%, depending on the measure. `results/RESULTS_yardsticks_v1.md`.
+
 > **Added 28 December: SpaceX, not one of the six (audit A063).** At September's pace it covers a year (1.03). At its plan for this quarter it covers 0.54 to 0.91 and is short by $10B to $70B. Its cushion is 0.29 over the year and 0.20 at the latest pace, against 1.03 and 0.78 for the four giants. `results/RESULTS_spacex_v1.md`.
 
 Snapshot 20261218, latest quarterly filings. Code: `src/closed_window.py`. The rules, the tests and my expectation were committed before the first run (cfc7681, X051).

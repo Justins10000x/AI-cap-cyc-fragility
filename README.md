@@ -86,6 +86,12 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
   Dated notes are in each write-up.
 
+## Who depends on new money, measured fairly (29 Dec 2026)
+
+- **On next year's figures, SpaceX needs more new money than the six big spenders together:** about $160B against $141B. CoreWeave can pay for none of its building. Oracle is about $31B short and Amazon $72B.
+- **A correction:** we had said Oracle and Amazon were $62B short each. That multiplied the heaviest quarter either has ever had by four. `results/RESULTS_yardsticks_v1.md`.
+- **Suppliers are owed $87B for equipment already delivered** to five builders, 2.2 times a year ago. A shrinking pile gives a little notice of a cut, and it isn't shrinking. `results/RESULTS_unpaid_bills_v1.md`.
+
 ## SpaceX was missing (28 Dec 2026)
 
 - **SpaceX now builds AI data centres on the giants' scale, and we weren't following it** (found by the audit). At its plan for this quarter it could pay for 54% to 91% of a year's spending itself. It isn't in
@@ -335,7 +341,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 373 tests, ~2 min: every simulation claim above
+pytest -q                                  # 379 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -434,6 +440,8 @@ src/
   small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
   rehearsal.py             the February update tried on made-up readings: is it too sure of itself?
   booms.py                 how often does a spending boom end in a 20% cut? (event C)
+  yardsticks.py            who depends on new money, on three measures of spending
+  unpaid_bills.py          equipment received but not paid for: early notice of a cut?
   wide_credit.py           base rates for five other builders, Nebius and IREN failing by the end of 2028
   spacex.py                SpaceX on the same tests as the six big spenders (an added case)
   customer_advances.py     customers paying ahead at the three AI clouds, on four lines (a description)

@@ -45,4 +45,4 @@ def test_nebius_is_read_by_hand_and_adds_up():
 
 def test_a_deal_not_yet_closed_is_not_counted_as_raised():
     h = sb.read_by_hand()
-    assert set(h[(h.company == "wulf") & h.item.str.startswith(("raised", "priced"))].item) == {"priced_not_closed"}
+    assert set(h[(h.company == "wulf") & h.item.str.startswith(("raised", "priced"))].item) == {"raised_since"}

@@ -9,7 +9,7 @@ B7,earnings and returns,easing,0,E1a neither; E1b neither; E2 neither; X8 easing
 B8,macro history,no_reading,0,H1 neither; H2 neither; H3 neither; H4 neither,
 B9,market co-movement,stress,1,M1 stress,
 B10,neocloud credit,stress,1,T6a neither; T9 neither; M2 stress; Y1 neither; Y8 neither,
-B11,broad credit,neither,0,T6b neither,
+B11,broad credit,no_reading,0,T6b no_reading,T6b
 B12,Oracle credit,neither,0,Y4 neither,
 B13,backers,no_reading,0,Y3 no_reading,Y3
 B14,private credit,neither,0,Y5 neither,
