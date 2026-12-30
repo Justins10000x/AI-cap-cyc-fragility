@@ -27,6 +27,9 @@ Code: `src/yardsticks.py`, plans in `reported/next_quarter_plans.csv` (X072). A 
 **Two questions now test this:** Amazon under $55B this quarter (0.68), and Oracle under $20B in its next (0.55). `forecasts/notes_2026-12-29_lumpy_spending.md`.
 
 ## Weak points
+- **"The year ahead" sets next year's spending against last year's cash flow** (audit A074). If cash flow grows 20%, the six are short by $96B, not $141B, and Amazon by $38B, not $72B. SpaceX hardly moves ($156B). So the giants' figures are the soft ones, and SpaceX stands out more.
+- **Oracle's $31B is on the kind side.** $11.9B of its year's cash flow was customers paying ahead, and it must hand back $13.3B of such money after November's rules, $6.5B of it within a year. Without the first and with the second it is about $50B short. Its suppliers' loan ($15.7B, undrawn) and hardware that customers bring would cover part of that.
+- **Amazon's $72B is close to the $80B it can borrow from a supplier's facility from 2027** (audit A077).
 - Plans are what companies say. Oracle went over its plan last year.
 - Analysts' 2027 figures for the giants date from September, and newer ones for Meta (203 to 225) and Microsoft (233) are higher. With those, Meta would be 16 to 38 short and Microsoft 20.
 - Meta's and Microsoft's plans include finance leases. The cash part is taken from what it was so far.

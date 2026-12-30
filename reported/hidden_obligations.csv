@@ -16,3 +16,5 @@ orcl,purchase_commitments,2026-11-30,62.196,,,,"10-Q 0001193125-26-497485",filed
 crwv,purchase_commitments,2026-09-30,2.1,,,,"10-Q 0001769628-26-000465",filed,"not debt"
 spcx,equipment_leases_through_vehicle,2026-11-20,42.7,5,0.5,0.08,"audit A063; Yahoo Finance, 17 Nov 2026 (Saturn Funding Trust)",reported_secondary,"debt sold or planned to buy chips that SpaceX rents for five years; press gives 40 to 44. SpaceX isn't a node of the models, so nothing here uses it yet"
 spcx,purchase_commitments,2026-09-30,37.84,,,,"10-Q 0001628280-26-066880",filed,"not debt. About 20.8 is radio spectrum from EchoStar (11.1 in new shares; up to 8.5 in cash; 1.2 of interest) and about 17 everything else (audit A071). 25.569 falls in 2027: 9.3 of cash for spectrum and about 5 of the rest"
+amzn,supplier_loan_undrawn,2026-09-30,80.0,5,,,"10-Q to 30 Sep 2026",filed_10q_text,"at Amazon's discretion, so not owed; shown because event C won't see what it buys (audit A077)"
+orcl,supplier_loan_undrawn,2026-11-30,15.7,,,0.055,"10-Q to 30 Nov 2026; terms by CNBC, 30 Dec 2026",filed_10q_text,"none drawn; can be drawn to March 2029"

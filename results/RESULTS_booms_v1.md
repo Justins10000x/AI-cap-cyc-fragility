@@ -1,7 +1,9 @@
-# How often does a spending boom end in a 20% cut? (28 December 2026; types of investment added 29 December)
+# How often does a spending boom end in a 20% cut? (28 December 2026; finished 31 December)
 
 Event C is a 20% cut: the five giants' combined quarterly spending 20% or more below a year earlier, in any quarter of 2027 or 2028. Research has it at 0.25 and the audit at 0.20. Both were judgement. This checks them against history.
 Code: `src/booms.py`. Rules committed before part 1 ran, **and before part 2's data had been downloaded** (91b5883, X067 and X068). Not advice. **Conflict:** this chat is Claude, made by Anthropic, whose demand helps decide what happens.
+
+> **The answer, 31 December: probably more often than both our odds say.** After a doubling in two years, groups of five US companies cut a year's spending by 10% or more **53%** of the time (range 43% to 65%), and single companies 67%. A yearly cut of 10% comes up about as often as C does. By the rule fixed beforehand, 0.53 to 0.67 is the outside range, and our 0.25 and the audit's 0.20 are far below it. **The closest match to today, booms that still had a big year ahead, gives 35%.** No odds move before 7 February. The next forecast of C needs a stated reason.
 
 **Part 1: laid over analysts' own forecasts, the giants' usual ups and downs give a chance of 16% to 25%. That is a floor, because their history holds no bust. No odds move before 7 February.**
 
@@ -50,4 +52,25 @@ The rules changed twice after the audit's checks (A064, A069), both times before
 - **The dot-com boom isn't in this count.** No type of tech investment grew by half in two years then: computers peaked at 1.44 times and software at 1.47. **US spending on computers is now 2.43 times what it was two years ago.** Only the early 1960s beat that, starting from almost nothing.
 - **It is a low guess for C.** A type of investment adds up thousands of companies and is smoothed for the seasons. C is five companies, unsmoothed.
 
-**Every US company since 2009, one at a time and in random groups of five: still to come.** The first download failed. The range for C will be read from these two, on a yearly fall of 10%, which comes up about as often as C does. Expected, before any figure: 0.55 to 0.60 for companies, 0.35 to 0.40 for groups. If that is right, our 0.25 is too low, and my next forecast of C has to say why it stays or move.
+**Every US company since 2009, one at a time and in random groups of five** (added 31 December; the audit and Astra each rebuilt it and got the same figures)
+
+| after spending doubled in two years, to $1B or more | a year down 10% (main) | a year down 20% | cases |
+|---|---|---|---|
+| **single companies** | **0.67** | 0.49 | 269 |
+| **random groups of five from the same year** | **0.53** (0.43 to 0.65) | 0.26 (0.18 to 0.38) | 20,000 draws |
+| any company of that size, boom or not | 0.44 | 0.29 | 2,020 |
+| companies whose spending tripled, as the five's has | 0.72 | 0.61 | 111 |
+| *added:* **groups whose next year grew 20% or more: a fall the year after** | **0.35** (0.22 to 0.57) | 0.17 (0.07 to 0.34) | 3,288 draws |
+| *added:* companies of $1B to $2B, $2B to $4B, $4B or more | 0.71, 0.67, 0.56 | | 133, 86, 50 |
+
+- **I expected 0.55 to 0.60 for companies and 0.35 to 0.40 for groups. Both came out higher.**
+- **Why the full range is probably too high for C.** Many of these booms were already over when the count starts, while ours has another big year planned. That is the 0.35 line, chosen after seeing the rest. These companies are also far smaller, and the bigger ones cut less often.
+- **Why it can't be waved away.** Leaving out any one boom year moves the main line only between 0.65 and 0.69. Every boom year has at least half its companies cutting. The worst were 2014, 2015 and 2018 (0.83 to 0.90), when many were oil companies (audit).
+- **A boom adds about 23 points** to what companies this size do anyway (0.67 against 0.44).
+- **Weak points.** Yearly figures for a quarterly event. Random groups share less than five rivals do, which makes the groups' line a low guess. A subsidiary with slightly smaller accounts than its parent isn't spotted, so a few companies count twice. Joining companies that only changed their legal shell moves the groups' line from 0.533 to 0.531 (Astra).
+
+## What I make of it
+**I'd say about 0.30 for C if I were stating it today, against the registered 0.25. Not scored, and nothing moves before 7 February.** The audit says about 0.27, against its 0.20.
+- Part 1's 0.16 to 0.25 is a floor, because the giants' history has no bust in it.
+- 0.35 is the fairest outside figure, but it comes from smaller companies.
+- From 2027, part of the giants' building may be paid for in ways that C doesn't count, which can trip C without a real cut (`RESULTS_building_v1.md`).

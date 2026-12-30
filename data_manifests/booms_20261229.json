@@ -1,0 +1,267 @@
+[
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2009.json",
+  "bytes": 464092,
+  "sha256": "1eca5f9a13f0a0f812bca3ff125352be7ea285f2bfcbc6df4ecfa06f957aa48b"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2010.json",
+  "bytes": 694043,
+  "sha256": "a773713e6f4f3a98affa1b9d82ae712a86db0b79e8a0e28b22a56a521d245ba3"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2011.json",
+  "bytes": 783265,
+  "sha256": "8cd808f0cb807a02e2d2273b6c55e72f68e0dbeb2539c1fcd4385f3c47b604df"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2012.json",
+  "bytes": 766372,
+  "sha256": "9fb6d815ae32318700e8873f42f92c92870f7337f65dc1142d0c2ad4f2ca585b"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2013.json",
+  "bytes": 744682,
+  "sha256": "e04b816dcbb7485e08d32e87972809b776fc62aa7d999034f5a836b9e8ad5fa2"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2014.json",
+  "bytes": 723531,
+  "sha256": "4da03fcad788dec304e7ca500ef20ca14696739a217f2e01f489081b856e4d46"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2015.json",
+  "bytes": 683610,
+  "sha256": "5cb33012fa9fe40d7c9621908f2cdc29b521ed427a2f3175c1063c4955a61385"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2016.json",
+  "bytes": 654235,
+  "sha256": "660a800583096e6efd021362e125594e98d73ae56af99510fe98c225b9ce7d3e"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2017.json",
+  "bytes": 645050,
+  "sha256": "ce5132b369560dec201f35e03213ba1175a377961c085fed114f3758dd053049"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2018.json",
+  "bytes": 647514,
+  "sha256": "4591713f9fc37ce1994b8e29f8346cd80293cbb3d18d20275d398bd1f5a901e9"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2019.json",
+  "bytes": 658693,
+  "sha256": "6372c370e8a48501e4d0c3ca9a2ac1a6df5a3dd704e4ef21efe53d3a352ca973"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2020.json",
+  "bytes": 670641,
+  "sha256": "da23db3916bc57e95c0f67cb4901ed9a6b988d7d5d3ad5942290b8baba6fc50e"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2021.json",
+  "bytes": 677520,
+  "sha256": "6906bde42c9856488a7fff935a6526cba457f49dabcf1a02f703e71de1ff6d51"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2022.json",
+  "bytes": 668362,
+  "sha256": "e5ce01059ec15c4208a897372f2faa827fdb489fc9070549219c0b1ad007c3ca"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2023.json",
+  "bytes": 635219,
+  "sha256": "646731a5d2bad09223d836ce8e31a110688f778f589a51b495ab66e6d80ceadc"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2024.json",
+  "bytes": 599721,
+  "sha256": "373b0b083b36e79434e0212815fe549726e36f4fbdc78a4179e4aceb5f20c719"
+ },
+ {
+  "file": "PaymentsToAcquirePropertyPlantAndEquipment_CY2025.json",
+  "bytes": 544035,
+  "sha256": "eaef5bd028939c604243f499c429c998b16da1ca5fcd8c69e153b7fc51be8475"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2009.json",
+  "bytes": 94364,
+  "sha256": "b6c1caffd06e6b75e1a97f7c67a0e1fa411270ca670c04a261a6fc018e2393ba"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2010.json",
+  "bytes": 123370,
+  "sha256": "825b4da4b53759f0b6dfc21f8530be6969fa3a62ed7dd478ee20824c97551db3"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2011.json",
+  "bytes": 149096,
+  "sha256": "46a143e1dfa0f9946ce3c5fcfe084d425faa512ab3ba33dd27edc6939e850790"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2012.json",
+  "bytes": 152589,
+  "sha256": "01cdb72b2d0501b5c6177cb4b1362aabccedb3ce5e47bc9b091818006e7cc673"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2013.json",
+  "bytes": 155568,
+  "sha256": "431d2c9238ce23617595ba1d4d3025d965124be1b399369a308d4d3b59928777"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2014.json",
+  "bytes": 153160,
+  "sha256": "125c4b634493c17b2ae1f5617dfd6cc01773830a0398754c29f1e0309e62abc1"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2015.json",
+  "bytes": 142597,
+  "sha256": "ec725f5cd4f8a1512eb50b8c6028f0254f2b6664a10863f8835a816563efb2c0"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2016.json",
+  "bytes": 139370,
+  "sha256": "218ee9ce4f2266195569949e7c1daf0d6d33810341404eb016f029dda6865bd5"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2017.json",
+  "bytes": 134521,
+  "sha256": "6274e24615a44a3cbb00cd358fd936898f5c2798a42e367e65865a6a01d97873"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2018.json",
+  "bytes": 126813,
+  "sha256": "10c3f8ed461e55dab3019c52f1843155ac23cf7a92070e2ea2fbc49b360c8dbe"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2019.json",
+  "bytes": 117008,
+  "sha256": "ab4b327a6d63990742833567d76f21974a4b5222990663c512a1c3d20ee01f6c"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2020.json",
+  "bytes": 109550,
+  "sha256": "486b04757dc3f21d4b46c52be05ec4544bf8a5e479f70e60433bffdb1ec115aa"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2021.json",
+  "bytes": 110476,
+  "sha256": "19c8c64d8e2ff06897316620c611d2d426248d7677239255fafeacb125fa061b"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2022.json",
+  "bytes": 110295,
+  "sha256": "449e62b7af5e3ed32f49fd2f94c0668b523fd97166ac03dd2597fd12c84c7ea6"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2023.json",
+  "bytes": 104425,
+  "sha256": "841c80d44b1a346dae6a5e2482a3060b0d89cb95943c5d5bdcf23ac962b85a6f"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2024.json",
+  "bytes": 91663,
+  "sha256": "523bae3498d92b07753139005fd28034caadcb4b7bbdf59fcd90b2a3dc736744"
+ },
+ {
+  "file": "PaymentsToAcquireProductiveAssets_CY2025.json",
+  "bytes": 81924,
+  "sha256": "59da638cc1d887a6dac529c95bf6ac8b393015ee9e84dcd666e70e78d6592521"
+ },
+ {
+  "file": "types/A680RC1Q027SBEA.csv",
+  "bytes": 5812,
+  "sha256": "6be6e1b74346d49d0d8fd5082a864897225256c6999fe970f42ff2a06e30aed4"
+ },
+ {
+  "file": "types/A681RC1Q027SBEA.csv",
+  "bytes": 5800,
+  "sha256": "d9b5919e0aace0b9ebb2462fee24d361ec7eda3bf0cec5c587debd1674ebed9a"
+ },
+ {
+  "file": "types/A771RC1Q027SBEA.csv",
+  "bytes": 5137,
+  "sha256": "10536a3991d2ddffe50b9ac85db07f2b8f0b76a2535877ef1c0380aac0772215"
+ },
+ {
+  "file": "types/A862RC1Q027SBEA.csv",
+  "bytes": 5797,
+  "sha256": "52239ef9bd7720132068aad21c337f2ebaf3616f34fadbe2ebd72fdcfebb02ba"
+ },
+ {
+  "file": "types/A937RC1Q027SBEA.csv",
+  "bytes": 5794,
+  "sha256": "2dbc9b87b52fecbc8389a693ba603858b20913b36c79753e7446030c7d646b06"
+ },
+ {
+  "file": "types/B009RC1Q027SBEA.csv",
+  "bytes": 5919,
+  "sha256": "e6c25a39df2fa1d0b5338259bdf88d3a46655768025a3d5c0e727c3196de3b61"
+ },
+ {
+  "file": "types/B010RC1Q027SBEA.csv",
+  "bytes": 4408,
+  "sha256": "43fb6777362ba9976c917cc5f3c47085ed19433e717ed4f046cc587f7f2a2071"
+ },
+ {
+  "file": "types/B935RC1Q027SBEA.csv",
+  "bytes": 4858,
+  "sha256": "b08abc64199663df924f3f0fb5b4497b2df8da927b7e8abcbb8d68bd0603e92b"
+ },
+ {
+  "file": "types/B985RC1Q027SBEA.csv",
+  "bytes": 4911,
+  "sha256": "e9afaf5124da9e717e4ce2a11da169792d5b2b8dc416c90c51961fb27f8793a1"
+ },
+ {
+  "file": "types/C307RC1Q027SBEA.csv",
+  "bytes": 4889,
+  "sha256": "649e6b128775da9d19753847b975066968567c6d78500dc9da05ee8bdbd6251f"
+ },
+ {
+  "file": "types/E318RC1Q027SBEA.csv",
+  "bytes": 4932,
+  "sha256": "5086dea2b22cb68d6983f42dd57ebbfd27e5ba7dcfa24f10ae82817e2fe2adef"
+ },
+ {
+  "file": "types/W001RC1Q027SBEA.csv",
+  "bytes": 5012,
+  "sha256": "39e94d0c7325648914ff419bcfbb5a15479120769e876a3efb2e74a915373ec9"
+ },
+ {
+  "file": "types/W003RC1Q027SBEA.csv",
+  "bytes": 4956,
+  "sha256": "4de29302b460ec737b9e34a21673e335043be533f01a90c57be7635bf4c008bf"
+ },
+ {
+  "file": "types/W004RC1Q027SBEA.csv",
+  "bytes": 4945,
+  "sha256": "69dcace279340b428b2b9007df5dbc4ba7bf936e79d9d6c51fd6939a15efecb4"
+ },
+ {
+  "file": "types/Y001RC1Q027SBEA.csv",
+  "bytes": 5858,
+  "sha256": "70e81596c0fb01e875169a49b8ccd70a5242122d4d764af495d4c56b5e626c98"
+ },
+ {
+  "file": "types/Y006RC1Q027SBEA.csv",
+  "bytes": 5790,
+  "sha256": "f541cec808cf7a5794a40563fa570b751750517c975ee631776dd41eb1450c83"
+ },
+ {
+  "file": "types/Y020RC1Q027SBEA.csv",
+  "bytes": 5625,
+  "sha256": "d05698c345fcc23b756a84af13b41ea9d394bea94603e6286b09b94a5de156bb"
+ },
+ {
+  "file": "types/Y033RC1Q027SBEA.csv",
+  "bytes": 5996,
+  "sha256": "2ce7e48005c1c9e2fb53f3cc0594a6533775666c931a014e2b819acdbc13eebc"
+ },
+ {
+  "file": "types/Y034RC1Q027SBEA.csv",
+  "bytes": 5833,
+  "sha256": "5232d91c8a829c93c39add56ba57d89bba63a65b053673718fc0238079247c55"
+ }
+]

@@ -1,0 +1,9 @@
+company,item,period,usd_bn,source,grade,note
+Amazon,rise_in_unpaid,2025Q3,3.341,"10-Q to 30 Sep 2026, supplemental cash flow information",filed,"line: increase (decrease) in property and equipment acquired but not yet paid"
+Amazon,rise_in_unpaid,2025Q4,5.306,"the same: twelve months 26.779 less nine months 21.473",filed,
+Amazon,rise_in_unpaid,2026H1,20.620,"the same: nine months 21.473 less the third quarter",filed,the split between the two quarters isn't in this filing
+Amazon,rise_in_unpaid,2026Q3,0.853,"the same",filed,
+Amazon,unpaid_at_year_end,2024Q4,16.8,"10-K for 2025 (company facts)",filed,"a pile, where the quarterly line is the change in it"
+Amazon,unpaid_at_year_end,2025Q4,27.0,"10-K for 2025 (company facts)",filed,"27.0 less 16.8 is 10.2, and the quarterly changes add up to 10.155"
+Amazon,supplier_loans_for_equipment,2026Q3,0,"10-Q to 30 Sep 2026: loan facility of up to about 80, to be drawn from 2027 Q1 to 2028 Q3",filed,"booked as long-term debt; not read as a purchase of property and equipment"
+Oracle,supplier_loans_for_equipment,2026Q4,0,"10-Q to 30 Nov 2026: supplier credit agreement of up to 15.7, none drawn",filed,"lender is Broadcom, by The Information via CNBC, 30 Dec 2026"

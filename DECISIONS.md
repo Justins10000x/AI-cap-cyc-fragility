@@ -6,6 +6,9 @@ never edit old entries. Entries before 2026-12-04 were backfilled on that day fr
 history, the write-ups and the conversation, and are dated by the commit that put each rule into
 effect.
 
+- 2026-12-31 · **Event C gets a line beside it: building, however it is paid for** (audit A077, X073; HYPOTHESES.md, added section). C isn't edited. If the two part ways, every report of C says so.
+- 2026-12-31 · **The outside range for C is 0.53 to 0.67 by the rule fixed beforehand** (X068; same figures from the audit and Astra). Research's next forecast of C will state its reason for any other figure. Views written today, not scored: research about 0.30, audit about 0.27. No odds move before 7 February.
+- 2026-12-31 · **T6a reads the last level a named provider publishes for the day,** not the day's peak (audit A075). The touch of 1,534bp on 25 November isn't a trip.
 - 2026-12-29 · **If CoreWeave is bought** (audit's proposal, written before any bid; press speculation on 28 December, no talks reported). K follows CoreWeave, Inc. and the subsidiaries it has on the day the deal closes; the buyer doesn't count, and having to offer bonds back at 101 because of the sale isn't a default. M2 isn't read from the day a binding cash offer is announced, and keeps its last state. For Y1, Y8 and Y11, debt guaranteed by the buyer and plans set by the buyer don't count.
 - 2026-12-29 · **"Who depends on new money" is shown on three measures of spending, never one** (X072): the latest quarter x 4, the next quarter in the company's own plan x 4, and the year ahead. The 23 December figures for Oracle and Amazon ($62B each) came from their heaviest quarters.
 - 2026-12-29 · **Unpaid equipment bills don't become a light** (X071): one company, one quarter ahead. Read by hand each quarter beside the spending plans.

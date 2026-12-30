@@ -15,7 +15,7 @@ Rules fixed on 29 December 2026 (experiments/log.csv X071), before any relation 
   It becomes a light only if B's main line is positive with a chance under 5% AND the sign holds in at least two of the other three. A lead of one quarter would still be small.
   DEPARTURE, made when the script stopped and before any relation was computed: until its filings of 2019 Meta used this tag for the CHANGE in the pile (minus 26m in March 2017; 363m for 2017, later
   given as 882m). So Meta is read from filings of 2019 on, which start at the end of 2017: about 30 pairs, not 50. While finding this I saw Meta's piles up to 2021.
-  Amazon's figures aren't a pile either (they differ by period length), so Amazon is left out of A.
+  Amazon's quarterly figures are changes and its yearly ones the pile, so its pile is the last year-end plus the changes since (reported/building_by_hand.csv; added 31 December).
   ADDED after seeing B, because spending sits on both sides (a low quarter makes the pile look big and the next quarter look like a rebound): the main line with this quarter's growth held fixed, and the
         same test on a pile that never changes. The audit did this separately (A073), and also found a pile with no knowledge as high as the real one in 3% of 'invented' histories.
   Expected: about +0.3 one quarter ahead, nothing at four; the pile falls one quarter before spending does.
@@ -92,6 +92,10 @@ def main() -> None:
     for k, n in WHO.items():
         if len(U[k]) and U[k].index[-1] in C[k].index:
             t = U[k].index[-1]; rows.append(dict(part="A", company=n, what=str(t), unpaid=U[k][t], year_before=U[k].get(t - 4, np.nan), spending=C[k][t], weeks=13 * U[k][t] / C[k][t]))
+    h = pd.read_csv(os.path.join(os.environ.get("REPORTED_DIR", "reported"), "building_by_hand.csv")); h = h[h.company == "Amazon"].set_index(["item", "period"]).usd_bn
+    end, c = h["unpaid_at_year_end", "2025Q4"], spending(cf.load_facts(os.path.join(DATA, "amzn_companyfacts.json")), "amzn")[pd.Period("2026Q3")]
+    now = end + h["rise_in_unpaid", "2026H1"] + h["rise_in_unpaid", "2026Q3"]
+    rows.append(dict(part="A", company="Amazon", what="2026Q3", unpaid=now, year_before=end - h["rise_in_unpaid", "2025Q4"], spending=c, weeks=13 * now / c))
     for k in TESTED:
         for ahead in (1, 2, 4):
             p = pairs(U[k], C[k], ahead)

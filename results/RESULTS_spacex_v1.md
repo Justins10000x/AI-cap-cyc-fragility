@@ -10,14 +10,14 @@ Found by the audit (A063). Code: `src/spacex.py`, inputs `reported/spacex.csv`, 
 | the rule used for the six: September's quarter x 4 | 78 | 1.03 | 0 |
 | its plan for this quarter x 4 | 150 | **0.54** | **70** |
 | the same, with cash flow at September's pace | 150 | 0.69 | 47 |
-| the plan, if the $47B of leased chips is part of it | 114 | 0.71 | 33 |
-| *both of those (added 29 December, audit A066)* | 114 | 0.91 | **10** |
+| the plan, if the leased chips (up to $51B) are part of it | 117 | 0.69 | 37 |
+| *both of those (added 29 December, audit A066)* | 117 | 0.88 | **14** |
 | cash flow at September's pace, and a third of it leaves | 150 | 0.60 | 60 |
 | analysts' average for 2027 | 240 | 0.34 | 160 |
 
 For scale, on the first line's measure Oracle and Amazon are each short by $62B and CoreWeave by $38B. (Added 29 December: on their own plans Oracle and Amazon are $5B and $0 short, so SpaceX's gap is the largest of all. `RESULTS_yardsticks_v1.md`.)
 
-- **The audit's $70B is right on its own terms, and near the top of a fair range.** It uses the last four quarters' cash flow, $15.8B. In September's quarter alone SpaceX took in $9.6B, four times the quarter before. At that pace the gap is $47B. **$10B to $70B is a fair statement.** (I first wrote $33B to $70B; the audit pointed out that I had changed one thing at a time.)
+- **The audit's $70B is right on its own terms, and near the top of a fair range.** It uses the last four quarters' cash flow, $15.8B. In September's quarter alone SpaceX took in $9.6B, four times the quarter before. At that pace the gap is $47B. **$14B to $70B is a fair statement.** (Until 31 December this said $10B: I had left out the 15% it pays up front for the leased chips. Astra read the contract.) (I first wrote $33B to $70B; the audit pointed out that I had changed one thing at a time.)
 - **This quarter it plans to spend $35B to $40B.** In the latest quarter Meta spent $34B, Oracle $31B and Microsoft $39B.
 - **With SpaceX at its plan, 21% of the seven's spending depends on new money.** For the six alone it is 17%.
 - **The cash lasts about seven months from September at that pace,** keeping a quarter of it back. So it has to raise money, sell more, or slow down by about the end of April.

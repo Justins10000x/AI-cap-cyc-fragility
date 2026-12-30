@@ -90,11 +90,11 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
 
 - **On next year's figures, SpaceX needs more new money than the six big spenders together:** about $160B against $141B. CoreWeave can pay for none of its building. Oracle is about $31B short and Amazon $72B.
 - **A correction:** we had said Oracle and Amazon were $62B short each. That multiplied the heaviest quarter either has ever had by four. `results/RESULTS_yardsticks_v1.md`.
-- **Suppliers are owed $87B for equipment already delivered** to five builders, 2.2 times a year ago. A shrinking pile gives a little notice of a cut, and it isn't shrinking. `results/RESULTS_unpaid_bills_v1.md`.
+- **Suppliers are owed $136B for equipment already delivered** to six builders, 2.2 times a year ago. A shrinking pile gives a little notice of a cut, and it isn't shrinking. `results/RESULTS_unpaid_bills_v1.md`.
 
 ## SpaceX was missing (28 Dec 2026)
 
-- **SpaceX now builds AI data centres on the giants' scale, and we weren't following it** (found by the audit). At its plan for this quarter it could pay for 54% to 91% of a year's spending itself. It isn't in
+- **SpaceX now builds AI data centres on the giants' scale, and we weren't following it** (found by the audit). At its plan for this quarter it could pay for 54% to 88% of a year's spending itself. It isn't in
   trouble today: $90B of cash against $39B of debt.
 - **Events C and K don't name it, so they would miss it.** It is now on the dashboard. `results/RESULTS_spacex_v1.md`. (Conflict: Anthropic, which made this AI, is its largest computing customer.)
 
@@ -104,7 +104,8 @@ in [`WATCHLIST.md`](WATCHLIST.md), and the forecast record is in [`SCORECARD.md`
   move together more than they used to.
 - **C needs one quarter 20% down, not a year.** A flat 2028 would seldom trip it; one more than 10% lower usually would.
 - **Of eight big booms in types of US investment since 1947, one had such a cut within the next two years.** Spending on computers is now 2.43 times its level of two years ago, against 1.44 at the dot-com peak.
-- Every US company since 2009 is next, with rules fixed before the data arrived. `results/RESULTS_booms_v1.md`.
+- **Every US company since 2009:** after a doubling in two years, groups of five cut a year's spending by 10% or more 53% of the time, and 35% if another big year came first. **Our 25% looks low.** `results/RESULTS_booms_v1.md`.
+- **From 2027 the giants can build with suppliers' loans that this event doesn't count,** so a second line now stands beside it. `results/RESULTS_building_v1.md`.
 
 ## The smaller builders, and the first cut blamed on money (24 Dec 2026)
 
@@ -341,7 +342,7 @@ in [`docs/roadmap_addendum_2026-09.md`](docs/roadmap_addendum_2026-09.md).
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                  # 379 tests, ~2 min: every simulation claim above
+pytest -q                                  # 382 tests, ~2 min: every simulation claim above
 
 # real data (Yahoo prices, SEC revenue, FRED macro) into ./data, on your own machine:
 python src/fetch_data.py --sec-contact "Your Name you@example.com"
@@ -440,6 +441,7 @@ src/
   small_builders.py        if new money stopped: how far six smaller builders get, with two old landlords as the control
   rehearsal.py             the February update tried on made-up readings: is it too sure of itself?
   booms.py                 how often does a spending boom end in a 20% cut? (event C)
+  building.py              the giants' building however it is paid for, to stand beside event C
   yardsticks.py            who depends on new money, on three measures of spending
   unpaid_bills.py          equipment received but not paid for: early notice of a cut?
   wide_credit.py           base rates for five other builders, Nebius and IREN failing by the end of 2028

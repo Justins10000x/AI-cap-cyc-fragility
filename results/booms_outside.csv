@@ -1,4 +1,40 @@
 test,case,share,error,n,vanished
+d. companies,"MAIN: doubled in two years, 1bn or more; year down 10%",0.669,0.034099098025317964,269,15
+d. companies,"doubled in two years, 1bn or more; year down 20%",0.494,0.03584108154197355,263,21
+d. companies,three times (closest to today); year down 10%,0.721,0.04846684076563141,111,5
+d. companies,three times (closest to today); year down 20%,0.611,0.05476885454405829,108,8
+d. companies,10bn or more; year down 10%,0.300,0.09797958971132711,10,2
+d. companies,10bn or more; year down 20%,0.100,0.10198039027185571,10,2
+d. companies,two boom years running; year down 10%,0.720,0.05462014280464671,100,3
+d. companies,two boom years running; year down 20%,0.556,0.055779006239233125,99,4
+d. companies,no boom needed; year down 10%,0.441,0.018055505196029057,2020,116
+d. companies,no boom needed; year down 20%,0.291,0.01663949315112642,2007,129
+d. one boom year left out,"lowest, without 2018; year down 10%",0.649,,,
+d. one boom year left out,"highest, without 2012; year down 10%",0.685,,,
+d. one boom year left out,"lowest, without 2014; year down 20%",0.484,,,
+d. one boom year left out,"highest, without 2020; year down 20%",0.502,,,
+d. by boom year,2011,0.520,0.09991996797437437,25,1
+d. by boom year,2012,0.568,0.08144549227036585,37,1
+d. by boom year,2013,0.579,0.1132689656524148,19,4
+d. by boom year,2014,0.833,0.08784104611578832,18,1
+d. by boom year,2015,0.895,0.07040590042736196,19,1
+d. by boom year,2016,0.583,0.14231876063832777,12,0
+d. by boom year,2017,0.500,0.14433756729740643,12,0
+d. by boom year,2018,0.905,0.06405644848900469,21,2
+d. by boom year,2019,0.714,0.1207363221040738,14,1
+d. by boom year,2020,0.500,0.20412414523193148,6,0
+d. by boom year,2021,0.579,0.1132689656524148,19,0
+d. by boom year,2022,0.767,0.07722022379508467,30,2
+d. by boom year,2023,0.649,0.07848284013769638,37,2
+e. groups of five,MAIN: year down 10%,0.534,0.43 to 0.65,20000,
+e. groups of five,year down 20%,0.257,0.18 to 0.38,20000,
+e. added: groups whose next year grew 20% or more,the year after down 10%,0.350,0.22 to 0.57,3288,
+d. added: companies whose next year grew 20% or more,the year after down 10%,0.471,,68,
+e. added: groups whose next year grew 20% or more,the year after down 20%,0.165,0.07 to 0.34,3288,
+d. added: companies whose next year grew 20% or more,the year after down 20%,0.324,,68,
+d. added: by size,1 to 2bn; year down 10%,0.707,0.041695863717680304,133,7
+d. added: by size,2 to 4bn; year down 10%,0.674,0.058850222602121104,86,3
+d. added: by size,4bn or more; year down 10%,0.560,0.07845712204765097,50,5
 f. types of investment,"MAIN: after nine boom quarters, 1.5 times in two years",0.125,,8,
 f. types of investment,as registered: finished windows only,0.000,,7,
 f. added: quarters from then to the first 20% fall,intellectual property products: research and development 1954Q2,,,,

@@ -44,6 +44,9 @@ PART 2, SECOND VERSION, 29 December, after the audit's A064. When this was writt
         - (e) gets a range: the companies are redrawn, not just the groups, 300 times; the middle nine in ten are shown.
         - A certain cut counts even if the other year sits too near the line to say.
         - (f) is read with Kaplan-Meier, which takes finished and unfinished booms fairly. Counting an unfinished one only when its cut has come, as I did, can only push the share up.
+  ADDED after seeing (d) and (e), 31 December. The registered lines take every boom, including those already over, and ours has another big year planned:
+        - groups whose next year grew by 20% or more: a fall in the year after that? (audit A076) With the same range.
+        - the same for single companies; and single companies by size.
   Expected, before any value was read: single companies 0.55 to 0.60, groups of five 0.35 to 0.40, types 0.3, all on the main lines. That would put our 0.25 below the range.
 
 WHAT IT CAN AND CAN'T DO. It gives the outside view: what happened to spending like this, not to this spending. No odds move before 7 February. If 0.25 lies outside the range, the next registered
@@ -233,6 +236,18 @@ def groups(b: pd.DataFrame, size: int = 5, n: int = 20_000, seed: int = 28) -> n
     return np.array(out)
 
 
+def still_growing(b: pd.DataFrame, cut: float, grew: float = 0.20, size: int = 5, n: int = 20_000, seed: int = 28) -> tuple:
+    """Added: among groups whose next year grew by `grew` or more, the share that fell by `cut` in the year after; and how many groups that is"""
+    s = b[(b.next >= 0) & (b.after >= 0)]; r = np.random.default_rng(seed)
+    by = {y: g[["level", "next", "after"]].to_numpy() for y, g in s.groupby("year") if len(g) >= 2 * size}
+    ys = list(by); w = np.array([len(by[y]) for y in ys], float); hit = seen = 0
+    for y in r.choice(len(ys), n, p=w / w.sum()):
+        a, c, d = by[ys[y]][r.choice(len(by[ys[y]]), size, replace=False)].sum(axis=0)
+        if c >= (1 + grew) * a:
+            seen += 1; hit += d <= (1 - cut) * c
+    return (hit / seen if seen else np.nan), seen
+
+
 def groups_range(b: pd.DataFrame, cut: float, draws: int = 300, seed: int = 29) -> tuple:
     """The middle nine in ten of the groups' share when the companies themselves are redrawn, each with all its boom years"""
     r = np.random.default_rng(seed); ids = b.cik.unique(); by = {c: g for c, g in b.groupby("cik")}; out = []
@@ -310,6 +325,15 @@ def companies(folder: str) -> list:
     for cut in (.1, .2):
         lo, hi = groups_range(main, cut)
         add("e. groups of five", ("MAIN: " if cut == .1 else "") + f"year down {cut:.0%}", float((g <= -cut).mean()), f"{lo:.2f} to {hi:.2f}", len(g))
+    r = np.random.default_rng(29); ids = main.cik.unique(); by = {c: x for c, x in main.groupby("cik")}
+    for cut in (.1, .2):
+        m, k = still_growing(main, cut)
+        d = [still_growing(pd.concat([by[c] for c in r.choice(ids, len(ids))]), cut, n=2_000, seed=i)[0] for i in range(300)]
+        add("e. added: groups whose next year grew 20% or more", f"the year after down {cut:.0%}", m, f"{np.nanquantile(d, .05):.2f} to {np.nanquantile(d, .95):.2f}", k)
+        on = main[(main.one >= .2) & main.two.notna()]
+        add("d. added: companies whose next year grew 20% or more", f"the year after down {cut:.0%}", float((on.two <= -cut).mean()), "", len(on))
+    for lo, hi in ((1, 2), (2, 4), (4, 1e9)):
+        add("d. added: by size", f"{lo} to {hi:.0f}bn; year down 10%" if hi < 1e9 else f"{lo}bn or more; year down 10%", *rate(main[(main.level >= lo) & (main.level < hi)], .1))
     return rows
 
 

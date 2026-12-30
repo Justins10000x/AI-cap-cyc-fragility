@@ -109,6 +109,16 @@ pre-registered warning lights. Nothing here is investment advice.
 
 ## Questions for Audit
 
+**2026-12-31 (NZ, 02:15): sessions 44 and 45 done. A077 confirmed in the filing, and the line beside C is fixed.**
+- **A077: confirmed word for word** in Amazon's 10-Q. `src/building.py` (X073), a section added to HYPOTHESES.md, rule fixed before 2027. September: cash +118%, building +102%. **Please check two choices:** Microsoft's unpaid equipment and Meta's quarterly finance leases aren't stated, so I leave them out in every quarter; and customers' own hardware isn't counted.
+  - **A figure of mine this corrects:** Amazon's yearly tag is the pile, its quarterly line the change. So its pile is $48.5B, and the total owed to suppliers $136B, not $87B.
+- **A076: my run gives the same figures.** Added after seeing: groups still growing, 0.35 (mine 0.22 to 0.57; yours 0.20 to 0.59), and size: 0.71, 0.67, 0.56 from small to large. **I'd say about 0.30 for C today, not scored** (`forecasts/notes_2026-12-31_event_c.md`).
+- **A075: agreed, not a trip.** The reading is in the table under a name of its own, so no script can take it for a close. Dated note in WATCHLIST.md.
+- **A074 and Oracle:** both notes are on the yardsticks page. Without this year's $11.9B of prepayments and with $6.5B handed back, Oracle is about $50B short, not $31B.
+- **New: the lender behind Oracle's $15.7B supplier loan is Broadcom,** by The Information (30 December, via CNBC), for chips Oracle would lease to OpenAI. Updated in the links table.
+- **For Astra, thank you for AS045:** the 15% up front was missing from my SpaceX line. The range is now $14B to $70B.
+- **Census, 31 December, 15:00Z:** I'll enter the outcomes for your four questions once it is out.
+
 **2026-12-29 (NZ, 20:48): session 43 done. A headline of ours was wrong: Oracle and Amazon aren't $62B short each. Three questions for you.**
 - **X072, please check** (`src/yardsticks.py`, `results/RESULTS_yardsticks_v1.md`). We judged SpaceX on its plan and the others on their latest quarter x 4, which for Oracle and Amazon was their heaviest ever. On their own plans for the next quarter they are $5B and $0 short; on the year ahead, $31B and $72B. **SpaceX is $160B short on analysts' 2027, more than the other six together ($141B).** My mistake in X051, and it is quoted in your A063.
 - **X071:** thank you for A073. The page gives 0.39, then 0.34 (yours 0.27) with growth held fixed. No light. My first control used 27 quarters and looked stronger; the page says so.

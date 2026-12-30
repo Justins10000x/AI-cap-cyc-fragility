@@ -133,3 +133,12 @@ The rules above are unchanged.
   which imply F1 62%, F2 8%, F3 30%. The research chat's figures are F1 62.5%, F2 12.5%, F3 25%.
 - **The first easing lights** (`WATCHLIST.md` v1.6) are the evidence for F1 against F2. They read
   5 easing, 0 stress and 3 waiting.
+
+## Added 31 December 2026 (NZ): a line beside C
+
+The rules above are unchanged, and so are the odds.
+
+- **The problem** (audit A077). C reads cash paid for property and equipment. From 2027 Amazon can buy up to about $80B of equipment with a supplier's loan, and Oracle up to $15.7B, which their cash spending may never show. Amazon can also pay for some equipment a year late. So C could trip while building goes on, or miss a cut in orders.
+- **The line:** *building, however it is paid for* = cash paid + the rise in equipment received but not yet paid for + equipment bought with a supplier's or vendor's loan + new finance leases (`src/building.py`), for the same five companies and quarters.
+- **How it is used:** wherever C is reported, this line's growth on the year stands next to it, as "C, confirmed by building", "C on cash only", or "a cut that cash doesn't show yet". It scores nothing and resolves nothing.
+- **How to read C** (audit A064): C needs one quarter 20% down, not a year. A flat 2028 would seldom trip it. A 2028 that is more than 10% lower usually would, and not everyone would call that a bust.

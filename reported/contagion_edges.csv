@@ -1,7 +1,7 @@
 from_node,to_node,kind,usd_bn,if_defaults,used_in_model,source,grade,note
 unknown holders,crwv,lender,47.505,crwv,loss reported only,"CoreWeave 10-Q to 30 Sep 2026, debt note (principal)",filed_10q_text,"agents named (Morgan Stanley, JPMorgan, MUFG), holders not. No node is known to hold it"
 unknown holders,orcl,lender,134.851,orcl,loss reported only,"Oracle 10-Q to 30 Nov 2026, balance sheet",filed_10q_text,"fair value 105.5; holders not disclosed"
-unknown supplier,orcl,lender,0,orcl,no,"Oracle 10-Q to 30 Nov 2026",filed_10q_text,"Supplier Credit Agreement: up to 15.7 committed, none drawn"
+Broadcom (by press),orcl,lender,0,orcl,no,"Oracle 10-Q to 30 Nov 2026; lender named by The Information via CNBC, 30 Dec 2026",filed_10q_text,"Supplier Credit Agreement: up to 15.7 committed, none drawn; fixed 5.5%, to buy OpenAI's chips and lease them to OpenAI. The chips secure the loan"
 unknown vendors,crwv,lender,7.661,crwv,within the 47.505,"CoreWeave 10-Q to 30 Sep 2026",filed_10q_text,"OEM financing 6.891 recourse + 0.770 non-recourse; vendors not named"
 nvda,unnamed neoclouds,guarantor,3.5,crwv,variant,"Nvidia 10-Q to 25 Oct 2026, Note 10",filed_10q_text,"whether CoreWeave is one is unknown; the variant assumes all of it is"
 nvda,SB Energy (OpenAI affiliate tenant),guarantor,105,openai,no,"Nvidia 10-Q to 25 Oct 2026, Note 10",filed_10q_text,"triggered by the tenant's default; first phase effective in fiscal 2029"
@@ -26,3 +26,4 @@ googl,spcx,customer,11.0,googl,no,"SpaceX free writing prospectus, by press",rep
 unknown holders,spcx,lender,38.006,spcx,no,"SpaceX 10-Q to 30 Sep 2026, debt note (principal)",filed,"25.0 of it bonds sold in June 2026"
 bond investors and banks,vehicle leasing chips to SpaceX,lender,42.7,spcx as tenant,no,"audit A063; press, 17 to 20 Nov 2026",reported_secondary,"Saturn Funding Trust, managed by Apollo. Notes at up to 8.26%, rated A3; the vehicle owns the chips"
 unknown suppliers,crwv,lender,11.829,crwv,no,"CoreWeave 10-Q to 30 Sep 2026 (equipment received, not yet paid for)",filed,"on top of the 47.505 of debt; 16 weeks of its spending. Suppliers not named"
+unknown supplier,amzn,lender,0,amzn,no,"Amazon 10-Q to 30 Sep 2026",filed_10q_text,"secured loan facility of up to about 80 for technology equipment, to be drawn 2027 Q1 to 2028 Q3, five years each. Press links it to Nvidia; nobody has confirmed that"

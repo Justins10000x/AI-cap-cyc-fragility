@@ -6,7 +6,8 @@ CONFLICT, twice over: this chat is Claude, made by Anthropic. Anthropic is Space
 An ADDED case, not one of the six: C, K and K2 name their companies and stay as registered. The rules are the ones already fixed for the six (closed_window.py X051, cushion.py), so
 nothing here was chosen after seeing SpaceX's figures except these five lines, each marked "added":
   plan        spending at the middle of the company's plan for the December quarter (35 to 40), x 4. SpaceX is the only one whose plan is twice its latest quarter
-  chips       the same, if the 47bn of leased chips is part of that spending: their cost comes off and a year's rent goes on
+  chips       the same, if the leased chips are part of that spending: their cost comes off, and the 15% paid up front and a year's rent go on. (Until 31 December 2026 this left out the 15% and used
+              the press's 47bn; the contract, read by Astra, has up to 51.3bn of equipment and 43.6bn financed at 8.28%.)
   pace        the plan, with cash flow at the September quarter's pace (four times the 9.6) instead of the last four quarters: it has quadrupled in three months
   both        the plan with the leased chips in it AND cash flow at September's pace: the kindest reading (audit A066)
   leaves      cash flow at September's pace, less a third of it (Anthropic was 34.5% of that quarter's sales; what leaves cash flow could be more or less)
@@ -27,7 +28,7 @@ import circular_funding as cf
 import closed_window as cw
 
 READ = os.path.join(os.environ.get("REPORTED_DIR", "reported"), "spacex.csv")
-RATE, TERM = 0.08, 5
+RATE, TERM = 0.0828, 5
 QUARTERS = ("2025Q4", "2026Q1", "2026Q2", "2026Q3")
 
 
@@ -59,7 +60,7 @@ def lines(v: dict) -> pd.DataFrame:
     p, last = panel(v), QUARTERS[-1]
     base = cw.fund(p, **cw.CENTRAL)
     own, plan = base["own_money"], 4 * (v["plan_low", "2026Q4"] + v["plan_high", "2026Q4"]) / 2
-    chips = plan - v["chips_leased_cost", "2026-11-17"] + rent(v["chips_leased_debt", "2026-11-20"])
+    chips = plan - v["chips_leased_cost", "2026-11-17"] + v["chips_leased_up_front", "2026-11-17"] + rent(v["chips_leased_debt", "2026-11-20"])
     q = p.iloc[-1]
     free = q.liquid * (1 - cw.CENTRAL["kept"]) - q.due
     rows = [("the rule for the six: September quarter x 4", own, 4 * q.capex, months(free, q.ocf, q.capex)),
@@ -92,7 +93,7 @@ def odds(v: dict, n: int = 400_000, seed: int = 0, bar: float = 25.0) -> dict:
     q4 = r.uniform(v["plan_low", "2026Q4"], v["plan_high", "2026Q4"], n)
     cash = v["cash_and_securities", "2026Q3"] - q4 + r.uniform(8, 13, n)                                            # at the end of 2026
     year = r.triangular(v["analysts_2027_low", "2027"] * .75, v["analysts_2027_middle", "2027"], 336, n)            # it may also slow down
-    half = year * r.uniform(.40, .50, n) - v["chips_leased_cost", "2026-11-17"] * (r.random(n) < .5) + rent(v["chips_leased_debt", "2026-11-20"]) / 4
+    half = year * r.uniform(.40, .50, n) - 47.0 * (r.random(n) < .5) + 10.69 / 4      # the press's 47bn and 42.7bn at 8%, as read on the day it was stated
     end = cash - half + r.uniform(18, 32, n)                                                                       # cash at the end of June with nothing raised
     need = np.maximum(0, r.uniform(20, 45, n) - end)                                                               # what it wants to keep on hand
     raised = need * r.uniform(1.0, 1.5, n)                                                                        # companies raise ahead of need
