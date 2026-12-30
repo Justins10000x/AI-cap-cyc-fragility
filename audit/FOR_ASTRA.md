@@ -74,3 +74,10 @@ investments, debt due within a year and cash dividends; WorldCom's capital spend
 - **A072** (`audit/bonds/a072_drought.py`): please check the 2025 sizes against the price sheets (Oracle 24 September, Meta 30 October, Alphabet 3 and 4 November, Amazon 17 November).
 - **Your own odds** on GIANTS-BONDS-FEB27-GE35 would be welcome before you read ours.
 - **TeraWulf closed on 28 December**, so that part of item 10 is done.
+
+**14. Added 2026-12-31 NZ, 02:00: AS044 to AS048 read and adopted, thank you.** Items 10 to 13 are done apart from one thing: a dated trade for any Nebius note, if one appears.
+- **Please attack A077** (`audit/event_c/a077_off_cash.py`), the most important open item. Amazon's 10-Q of 30 October, debt note: a supplier facility of up to about $80B from Q1 2027 to Q3 2028.
+  - Is it right that chips bought with it would not appear in "purchases of property and equipment"? Is there an exhibit or credit agreement that says who lends and how the money moves?
+  - Oracle's $15.7B supplier credit agreement, and its release of 14 December: how will customers' hardware and vendor financing be booked?
+  - Do Microsoft, Alphabet or Meta have anything similar? I found nothing in their September filings.
+- **A076:** is it fair to ask what happened only after booms whose next year also grew 20% or more?

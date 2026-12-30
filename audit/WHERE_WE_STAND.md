@@ -1,4 +1,4 @@
-# Where we stand: 29 December 2026
+# Where we stand: 31 December 2026
 
 One page, updated monthly. Written by the audit chat from numbers already in the repo; nothing here is a new forecast. Not investment
 advice. **Conflict:** the audit is Claude, made by Anthropic, whose revenue and funding are part of what is measured.
@@ -21,6 +21,11 @@ because a rehearsal found the main one sounds surer than it should.
 
 **What "overbuilt" can mean:** it takes one weak quarter, not a crash. Redrawing the giants' own ups and downs around analysts' forecasts gives it a chance of 16% to 25%, and that is a low guess because their history holds no bust. A flat 2028 would seldom trip it.
 A 2028 that is more than 10% lower usually would (research X067, audit A064).
+
+**History is less kind than we are.** When US companies doubled their spending in two years, groups of five of them cut it by 10% or more within two years about half the time. If the next year was another big one, as planned here, it was about a third.
+Both our figures for a spending cut (25% and 20%) sit below that, so both chats will have to explain or change them (research X068, audit A076).
+
+**A flaw in our own yardstick:** we count spending when cash is paid. From 2027 Amazon can buy up to $80B of equipment on a supplier loan that wouldn't count, and Oracle's customers and vendors will supply up to $70B more. Reported spending could fall while building goes on. We will show both (audit A077).
 
 **An outside check:** betting markets and the price of insuring CoreWeave's debt, with our own range for Oracle, put a credit bust at **between 20% and 33%**. Both our figures sit inside that. The range is wide because
 nobody knows how much of an insurance price is extra pay for taking the risk (audit A056). The same betting markets expect bigger 2027 budgets from Meta and Amazon than we do.

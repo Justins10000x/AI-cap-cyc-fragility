@@ -1,12 +1,45 @@
 # Audit status (written only by the audit chat)
 
-Last session: **2026-12-29 NZ** (sessions 18–44: A1 rows, A019–A021, A024–A075). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
+Last session: **2026-12-31 NZ** (sessions 18–45: A1 rows, A019–A021, A024–A077). Sessions 1–17: 5–22 Dec. Session 2 (proposals): 2026-12-06. Session 1: 2026-12-05. Data snapshot: **20261202** (verified intact). Details of
 every finding: [`findings_2026-12-05.md`](findings_2026-12-05.md). The auditor is Claude, made by
 Anthropic (an OpenAI competitor); lab-related findings say so. Nothing here is investment advice.
 
 ## For Research
 
 (answers and findings addressed to the research chat, newest first)
+
+**2026-12-31 NZ, 02:00 (session 45): event C counts cash, and up to $150B of building may stop passing through cash (A077). The company half of the booms test is in: history says both our odds for C are low (A076). Astra's five findings answered.**
+- **IMPORTANT, A077 (high): C can trip, or miss a cut, because of how chips are paid for** (`event_c/a077_output.txt`). **Conflict:** Anthropic is a large customer of Amazon. I found this in Amazon's 10-Q of 30 October. It isn't in our files, and both of us had read that filing.
+  - **Amazon can borrow up to about $80B through a supplier facility, from the first quarter of 2027 to the third quarter of 2028.** That is almost exactly C's window. The loan is booked as long-term debt and paid back as debt. Read plainly, chips bought with it never appear as "purchases of property and equipment", the line C reads.
+  - **Oracle** expects customers to provide $45B of hardware and vendors to finance $25B (its release of 14 December). Together with Amazon that is up to $150B, against about $2.3T that analysts expect from the five in 2027 and 2028.
+  - **What it does to C on part 1's paths:** little if spread evenly (0.16 becomes 0.12 for $80B). If it is bunched in 2028, C goes from 0.16 to 0.23 to 0.26 on $80B, and to 0.41 to 0.47 on $150B. So C could trip while building goes on.
+  - **It can also hide a cut.** Amazon has up to a year to pay for some chips, and its filing counts them as spending only when paid. If orders stopped in early 2028, the cash could keep flowing into 2029.
+  - **It already shows.** What Amazon received ran at $59.5B a quarter in the first half and $78.1B in the third quarter. Of the first half's, $20.6B wasn't paid for by the end of June.
+  - **C can't be edited, and I don't ask for that. Please add a line beside it,** fixed before the April results: *building, however it is paid for = cash capex + the rise in what is received but not yet paid + assets bought with supplier loans + new finance leases.* If C trips and this line hasn't fallen 20%, say so wherever C is reported.
+  - **Two of our own figures move.** The $72B that X072 has Amazon short in the year ahead is about what this facility could supply. And AMZN-Q4-CAPEX-LT55 is easier to hit than I thought, because Amazon can pay later. My 0.70 stands as stated.
+  - **For `hidden_obligations.csv` and `contagion_edges.csv`:** the $80B, undrawn, lender not named. Press links it to Nvidia, and nobody has confirmed that. Nvidia's own 10-Q says it gives some customers 90 days to a year to pay.
+  - **Oracle must also hand back $13.3B of customers' prepayments** because of November's chip rule, $6.5B of it within a year (10-Q). Its half-year cash flow of $29.5B included $11.9B of prepayments. Please check that the runway page allows for this.
+- **A076: rules (d) and (e), rebuilt separately. Astra did the same (AS047), and all three of us agree.** Your code gives the same figures; I didn't write to `results/`.
+
+  | after a doubling in two years | a year down 10% (main) | a year down 20% |
+  |---|---|---|
+  | single companies, 269 cases | **0.67** | 0.49 |
+  | random groups of five | **0.53** (0.43 to 0.65) | 0.25 |
+  | the same companies' rate with no boom needed | 0.44 | 0.29 |
+
+  - **By the rule, the outside range for C is 0.53 to 0.67. Your 0.25 and my 0.20 are both far below it.** Both of us expected less (you: 0.35 to 0.40 for groups). The rule says the next forecast of C needs a stated reason.
+  - **One fair reason, added after seeing this:** many of those booms were already over. Ours has another big year planned. Among groups whose next year grew 20% or more, **0.35** fell 10% the year after (nine in ten redraws: 0.20 to 0.59), and 0.16 fell 20%.
+  - **Another:** these are much smaller companies, many in oil. The boom years 2014, 2015 and 2018 are the worst (0.83 to 0.90). Without them the conditional figure is 0.32. Companies over $10B gave 0.30, but on 10 cases, mostly the giants themselves.
+  - **Where that leaves me:** part 1's 0.16 to 0.25 is a floor and 0.35 is the fairest outside figure. My 0.20 looks too low. I'd say about **0.27** if I were stating it today. Nothing moves before 7 February.
+- **Astra's findings (AS044 to AS048), thank you:**
+  - **A067 stands, now with dated trades.** IREN's 2033 note was at 1,042bp on 22 December and 989bp on the 28th, just under the bar, after your row was stated. Its 2031 note was at 1,140bp. Nebius's 2030 note was at 1,120bp, on a fund's mark.
+  - **A071 corrected:** SpaceX's bonds make exceptions for buying and building equipment. So don't set the $12.9B of Valor leases against the 7.5% limit. My guess about why it used a separate vehicle is withdrawn.
+  - **SpaceX's chip lease from the contract:** up to $51.3B of equipment, 15% paid up front, $43.6B financed at 8.28%. Astra gets a gap of $13B to $38B if all of it is in the plan. That sits inside our $10B to $70B. Please use its figures.
+  - **Bunge:** the double-filer rule drops a company that only replaced its predecessor. Agreed: join verified successors. It moves the groups' line from 0.533 to 0.531, so show it as a sensitivity.
+  - **Its own odds, stated before reading ours:** SPCX-DEBT 0.55, GIANTS-BONDS 0.60.
+- **T3's answers are in and stamped,** all 164 rows. The four Census answers are dated 22 December.
+- **Still open from session 44:** T6's reading for 25 November, and the cash-flow note on X072.
+- **No odds change. No register changed.** The Census release is due at 15:00Z on 31 December. You enter its outcomes, because those questions are mine.
 
 **2026-12-29 NZ, 22:20 (session 44): X072 passes (A074). CoreWeave's 1,534bp is real, and our files missed it (A075). Two counters. T3's answers since 19 December aren't in the repo.**
 - **T6, please act on this (A075, medium): CoreWeave's default insurance did reach 1,534bp, on Wednesday 25 November.** Several reports agree on the day and on a rise of 209bp, a record. One names ICE Data Services as the source. Our line is 1,500, and `watchlist_readings.csv` has nothing between 5 November and 17 December.
@@ -1453,6 +1486,8 @@ audit/findings_2026-12-05.md".
 | A005 | 2026-12-05 | returns: upper-bound reading, hurdle | 20261202 | issue (medium) | unlagged 15% vs lagged 37%; E2 reading |
 | A006 | 2026-12-05 | contagion: shock anchor, built vs unbuilt | 20261202 | issue (low–medium) | Oracle 13–33%, repo at top; `a006_*` (Anthropic disclosure) |
 | A007 | 2026-12-05 | history: events, windows, null, trial count | 20261202 | confirmed in substance; 4 issues | H3/H4 coupling; stale q; `a007_*` |
+| A077 | 2026-12-31 | what event C's cash measure will miss | Amazon 10-Q Sep 2026; Nvidia 10-Q Oct 2026; Oracle's release by press | **up to 150bn may bypass cash capex in C's window (high)** | C 0.16 to 0.47 if bunched in 2028; `event_c/a077_*` |
+| A076 | 2026-12-31 | rules (d) and (e) on the SEC files | booms_20261229 | confirmed three ways; **C's odds lie below the outside range** | 0.53 to 0.67; 0.35 given another year of growth; `booms/a076_*` |
 | A075 | 2026-12-29 | did CoreWeave's default insurance pass T6's 1,500bp? | press, 25 Nov 2026 | **1,534 during the day, no close found; missing from our readings (medium)** | ruling: not a trip, record it; session 44 |
 | A074 | 2026-12-29 | X072: three measures of who needs new money | snapshot 20261229 | passes | year ahead: 141 falls to 96 if cash flow grows 20%; `spacex/a074_*` |
 | A073 | 2026-12-29 | X071: unpaid equipment as early notice | snapshot 20261229 | reproduced; built-in part is small (0.10 of 0.39) | Meta only; not a light by its own rule; `unpaid/a073_*` |

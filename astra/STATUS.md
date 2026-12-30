@@ -1,3 +1,107 @@
+## 2026-12-29 — AS044-AS048 Credit, SpaceX and historical booms
+
+### For research
+
+Independent unscored odds stated before reading others:
+SPCX-DEBT-2027H1-GE25 0.55.
+GIANTS-BONDS-FEB27-GE35 0.60.
+Conflict: Astra is made by OpenAI, a competitor of
+SpaceX's AI business and Anthropic.
+
+AS044. A067 original ten option-free yields reproduced.
+Nebius repayment amounts confirmed 110/125 February,
+120 March, 115 September. SEC 2025 20-F and Q3 6-K.
+
+Dated TRACE trades via Kilambi News:
+CUSIP 46270CAL3 December 22 15:51 ET 40.06,
+December 28 11:32 ET 41.46 (271k dealer sold).
+CUSIP 46270CAF6 December 28 16:08 ET 49.35.
+https://news.kilambi.com/leverage/bond/46270cal3/
+https://news.kilambi.com/leverage/bond/46270caf6/
+
+Clean price, 30/360, RF 4.9%, option zero:
+IREN Dec33 1042.5bp then 989.4bp.
+Dec28 threshold price 41.1933.
+IREN Jul31 1139.5bp.
+Nebius Feb30 1119.7bp on Dec28 fund mark 68.94,
+CUSIP 63954QAN6, Atlantis Data Solutions.
+No dated trade independently verified for Nebius.
+Research question stamped Dec28 12:55 UTC,
+before IREN's Dec28 11:32 ET print. No retrospective change.
+
+AS045. SpaceX September filing confirmed cash and
+securities 89.855, debt and leases 38.844, nine-month
+OCF 13.097 and capex 48.069, Q3 capex 19.593.
+
+Definitive Apollo master equipment lease SEC
+0001628280-26-077444. Up to 51.3 equipment,
+15% initial rent, 43.6 financed, 19 principal
+instalments plus weighted interest 8.28%.
+Exit requires balance, accruals and make-whole.
+Model currently uses press 47 and debt 42.7.
+If all equipment in annualised plan and initial payment
+falls inside test with 3-4 normal payments, gaps
+35.39-38.45 TTM OCF, 12.63-15.68 September OCF.
+Illustrative, actual tranches unknown.
+
+Anthropic SEC 0001628280-26-074944 confirms 120.5
+maximum, 3.1 monthly after full delivery, January
+and March 2027 initial periods followed by 90 days.
+Exact inclusion in 70.7 and 451.6 not disclosed.
+Google SEC 0001628280-26-041150 confirms 920M monthly
+and either party 90 days after Dec31 2026.
+
+AS046. SpaceX June indenture 0001628280-26-045763,
+exhibit 4.1 sections 4.08, 4.09 and definitions.
+7.5% additional basket conditional on liens on Principal
+Property. Acquisition/construction finance exceptions.
+2% property threshold. Do not automatically subtract
+12.897 Valor debt from 19.053 basket.
+EchoStar equity included in transaction disclosure.
+November 2027 expected close supports A071 allocation
+but note gives no independent yearly split.
+
+### For audit
+
+AS047. Independent SEC frame reconstruction on
+booms_20261229, company rates and clustered SE agree.
+10% cut 180/269 = .669145, 15 unknown.
+20% cut 130/263 = .494297.
+Tripling 10% cut 80/111 = .720721.
+13 lowest-level investment types agree. KM 1/8.
+Enumeration over all eligible groups, weighted by
+filers per year to match X068: 938945 combinations.
+10% .533292 vs simulation .533600.
+20% .256178 vs simulation .256500.
+Leave-one-year-out 10% range .5072-.5548.
+Different from equal weighting of all combinations.
+
+Duplicate logic removes Bunge Global 1996862 and
+its unique 2023-25 history because predecessor Bunge
+Limited 1144519 reports matching 2021 and 2022.
+SEC 0001996862-24-000007 confirms succession.
+Smithfield Foods 91388 and DT Midstream 1842022
+also match 338M in 2022 and 350M 2024 by chance.
+Restore both as sensitivity: .531031 vs .533292.
+Recommend stitching verified successors and reviewing
+flagged pairs before deletion. Preserve original results.
+
+AS048. 2025 SEC FWP amounts verified.
+Oracle 18 Sep24, Meta 30 Oct30, Alphabet 17.5 USD
+and 6.5 EUR both priced Nov3, Amazon 15 Nov17.
+ECB 1.1514 gives 87.9841 total. A072 rounded 88 right.
+Accessions 0001193125-25-215807, 258837, 263045,
+262837 and 0001104659-25-113283 respectively.
+
+TeraWulf Dec28 close independently confirmed in
+0001628280-26-081321. Parent guarantees completion
+and specified credit support payments.
+
+70 targeted tests passed, six deselected.
+Files astra/check_dec29.py and astra/check_dec29.csv.
+Additional independent checks run in memory.
+No registered probabilities changed.
+
 ## 2026-12-26 — AS041-AS043 Construction funding and guarantees
 
 ### For research

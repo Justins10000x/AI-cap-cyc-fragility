@@ -1,0 +1,30 @@
+10626 filers
+left out as double filers: 80
+
+1. THE REGISTERED LINES                       year down 10%                 year down 20%
+   doubled in two years, 1bn or more    0.669 (error 0.034, 269 cases)   0.494 (error 0.036, 263 cases); not seen or unclear 15; companies 165
+   three times (closest to today)       0.721 (error 0.048, 111 cases)   0.611 (error 0.055, 108 cases); not seen or unclear 5; companies 78
+   10bn or more                         0.300 (error 0.098, 10 cases)   0.100 (error 0.102, 10 cases); not seen or unclear 2; companies 7
+   random fives                         0.533                         0.254
+
+2. BY BOOM YEAR, 10% line: {2011: (np.float64(0.52), 25), 2012: (np.float64(0.57), 37), 2013: (np.float64(0.58), 19), 2014: (np.float64(0.83), 18), 2015: (np.float64(0.89), 19), 2016: (np.float64(0.58), 12), 2017: (np.float64(0.5), 12), 2018: (np.float64(0.9), 21), 2019: (np.float64(0.71), 14), 2020: (np.float64(0.5), 6), 2021: (np.float64(0.58), 19), 2022: (np.float64(0.77), 30), 2023: (np.float64(0.65), 37)}
+
+3. GIVEN THAT THE NEXT YEAR GREW 20% OR MORE, how often did the year after fall?
+   companies, doubled                down 10%: 0.47   down 20%: 0.32   of 68 cases, 55 companies
+   companies, three times            down 10%: 0.48   down 20%: 0.40   of 25 cases, 23 companies
+   companies, doubled, 5bn or more   down 10%: 0.17   down 20%: 0.00   of 6 cases, 6 companies
+   random fives whose total grew 20% or more: down 10% in 0.35 of 6391
+   random fives whose total grew 20% or more: down 20% in 0.16 of 6391
+
+4. NO MORE THAN FIVE TIMES, AND 1bn OR MORE TWO YEARS BEFORE
+   0.608 and 0.364, 79 cases; random fives 0.108 and 0.004
+
+5. THE LARGEST
+   5bn or more: 0.59 and 0.30, 41 cases: ['AES CORP 2023', 'AMAZON.COM, INC. 2017', 'AMAZON.COM, INC. 2020', 'AMAZON.COM, INC. 2021', 'Alphabet Inc. 2018', 'American Airlines Grou 2014', 'Apple Inc. 2012', 'CHENIERE ENERGY, INC. 2015', 'Charter Communications 2016', 'Charter Communications 2017', 'ConocoPhillips 2022', 'Consolidated Edison, I 2016', 'DELTA AIR LINES, INC. 2022', 'ENERGY TRANSFER LP 2015', 'ENTERGY CORPORATION 2022', 'EXPAND ENERGY CORPORAT 2012', 'Energy Transfer Operat 2017', 'Energy Transfer Operat 2018', 'Energy Transfer, LP 2015', 'Freeport-McMoRan Inc. 2013', 'Freeport-McMoRan Inc. 2014', 'Google Inc. 2013', 'Google Inc. 2014', 'HESS CORPORATION 2011', 'INTEL CORPORATION 2011', 'INTEL CORPORATION 2012', 'MICROSOFT CORPORATION 2014', 'Meta Platforms, Inc. 2017', 'Meta Platforms, Inc. 2018', 'Meta Platforms, Inc. 2019', 'Meta Platforms, Inc. 2022', 'Micron Technology, Inc 2019', 'Occidental Petroleum C 2011', 'Oracle Corporation 2022', 'Southwestern Energy Co 2014', 'TARGET CORPORATION 2022', 'TEXAS INSTRUMENTS INC 2023', 'Tesla, Inc. 2021', 'Tesla, Inc. 2022', 'The Goldman Sachs Grou 2018']
+   10bn or more: 0.30 and 0.10, 10 cases: ['AMAZON.COM, INC. 2017', 'AMAZON.COM, INC. 2020', 'AMAZON.COM, INC. 2021', 'Alphabet Inc. 2018', 'ConocoPhillips 2022', 'EXPAND ENERGY CORPORAT 2012', 'Google Inc. 2014', 'INTEL CORPORATION 2011', 'INTEL CORPORATION 2012', 'Meta Platforms, Inc. 2018', 'Meta Platforms, Inc. 2019', 'Meta Platforms, Inc. 2022']
+
+6. HOW SOFT ARE 3 AND 4?
+   part 4's fives can only come from years with ten or more such companies: {2012: 10, 2022: 10} of {2011: 9, 2012: 10, 2013: 4, 2014: 7, 2015: 3, 2016: 2, 2017: 7, 2018: 8, 2019: 8, 2020: 1, 2021: 3, 2022: 10, 2023: 5}
+   without the boom years 2014, 2015 (oil) and 2018 (Covid in its window): companies 0.61 and 0.46, fives 0.47 and 0.19, fives that grew 20% first 0.32 and 0.11
+   fives that grew 20% first, companies redrawn, middle nine in ten: {'10%': (0.2, 0.59), '20%': (0.07, 0.33)}
+   the giants themselves are in the sample: [('AMAZON.COM, INC.', 2011, 1.09, -0.09), ('AMAZON.COM, INC.', 2012, -0.09, 0.42), ('AMAZON.COM, INC.', 2017, 0.12, 0.26), ('AMAZON.COM, INC.', 2020, 0.52, 0.04), ('AMAZON.COM, INC.', 2021, 0.04, -0.17), ('Alphabet Inc.', 2018, -0.06, -0.05), ('Google Inc.', 2011, -0.05, 1.25), ('Google Inc.', 2013, 0.49, None), ('Google Inc.', 2014, None, None), ('MICROSOFT CORPORAT', 2014, 0.08, 0.4), ('Meta Platforms, In', 2012, 0.1, 0.34), ('Meta Platforms, In', 2013, 0.34, 0.38), ('Meta Platforms, In', 2016, 0.5, 1.07), ('Meta Platforms, In', 2017, 1.07, 0.09), ('Meta Platforms, In', 2018, 0.09, 0.0), ('Meta Platforms, In', 2019, 0.0, 0.23), ('Meta Platforms, In', 2022, -0.13, 0.38), ('Oracle Corporation', 2014, -0.15, 0.7), ('Oracle Corporation', 2015, 0.7, -0.14), ('Oracle Corporation', 2021, 0.93, -0.21), ('Oracle Corporation', 2022, -0.21, 2.09)]
